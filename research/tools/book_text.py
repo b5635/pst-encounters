@@ -15,6 +15,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, ".cache", "books")
 BOOKS = {
   "pscs": "Planescape Boxed Set_ Campaign Setting.pdf",
+  "cage": "tsr02609 - In The Cage - A guide to Sigil.pdf",
+  "uncaged": "tsr02624 - Uncaged - Faces of Sigil.pdf",
+  "factol": "Planescape_ The Factol's Manifesto 2611.00.pdf",
+  "law": "tsr02607 - Planes of Law.pdf",
+  "conflict": "Planes of Conflict (Advanced Dungeons & Dragons, 2nd Edition_ Planescape, Campaign Expansion 2615) -1.pdf",
   "psmc1": "Monstrous Compendium_ Planescape Appendix I.pdf",
   "psmc2": "Monstrous Compendium_ Planescape Appendix II.pdf",
   "psmc3": "Planescape_ Monstrous Compendium Appendix III.pdf",

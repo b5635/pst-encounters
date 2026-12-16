@@ -3,7 +3,7 @@
 | Status | skeleton |
 |---|---|
 | Stage | 7 |
-| Built from | `eternal`, `wells`, `hellbound`, `abyss` |
+| Built from | `eternal`, `wells`, `hellbound`, `abyss`, `law`, `conflict`, `cage` |
 | Done when | each usable scene has a page, a summary and a possible place in the game |
 
 ## Scenes

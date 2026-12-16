@@ -10,6 +10,11 @@ All PDFs are in `research/`. All are AD&D 2nd Edition products by TSR (the Monst
 | Id | Title | PDF pages | Text | Priority |
 |---|---|---|---|---|
 | `pscs` | Planescape Campaign Setting (boxed set) | 294 | text layer, 78 pages without | high |
+| `cage` | In the Cage: A Guide to Sigil (2609) | 138 | text layer, 33 pages without | high: wards, streets, daily life |
+| `uncaged` | Uncaged: Faces of Sigil (2624) | 131 | scan | high: people of Sigil |
+| `factol` | The Factol's Manifesto (2611) | 170 | text layer, 38 pages without | high: factions |
+| `law` | Planes of Law (boxed set, 2607) | 320 | text layer, 113 pages without | high for Baator |
+| `conflict` | Planes of Conflict (boxed set, 2615) | 246 | scan | high for Carceri and the Outlands |
 | `psmc1` | Planescape Monstrous Compendium Appendix | 130 | text layer, 20 pages without | high |
 | `psmc2` | Planescape Monstrous Compendium Appendix II | 130 | text layer, 23 pages without | high |
 | `psmc3` | Planescape Monstrous Compendium Appendix III | 130 | scan | high |
@@ -31,8 +36,7 @@ in column order, then as `#rows` read straight across, which is the one to use f
 
 ## Asked for in the brief, not found
 
-Planes of Chaos, Planes of Law, Planes of Conflict, Faces of Evil: The Fiends, A Guide to the Astral Plane, the Dungeon Master's Guide. Also useful and
-missing: In the Cage (a guide to Sigil), Uncaged: Faces of Sigil, The Factol's Manifesto. They would help most for Sigil's
-daily life and factions.
+Planes of Chaos, Faces of Evil: The Fiends, A Guide to the Astral Plane, the Dungeon Master's Guide. Faces of Evil would help most, for how fiends
+behave. The owner added `cage`, `uncaged`, `factol`, `law` and `conflict` on 2026-12-16.
 
 Game manuals present: BG2:EE (`E:\Baldur's Gate II - Enhanced Edition\Manuals`, `BGManual2.pdf`) and IWD:EE (two PDFs in its folder).

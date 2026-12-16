@@ -10,8 +10,9 @@ Task states: `todo`, `next`, `doing`, `done`, `blocked`.
 2. Stage 0.1: make the sandbox copy and prove that it keeps its own saves.
 3. Stage 2.1: port test with one IWD sprite (class `monster_icewind`). The project depends on the answer.
 
-Book text (`.cache/books/`): 11 of 12 books are complete. The Monstrous Manual (`mm`) has a scrambled text layer, so it was being redone with OCR
-when this was written. It needs 385 pages; check with `.venv\Scripts\python -I tools\book_text.py list`, and run `build mm` to continue if it has fewer. The OCR spot-check (0.4) is still to do.
+Book text (`.cache/books/`): 17 books. 11 are complete. Still being OCRed when this was written: `mm` (385 pages), `cage` (138), `factol` (170),
+`law` (320), `uncaged` (131), `conflict` (246). Compare with `.venv\Scripts\python -I tools\book_text.py list`. If one has fewer pages, run
+`build ID`: it continues where it stopped. The OCR spot-check (0.4) is still to do.
 
 ## Stages
 
@@ -24,7 +25,7 @@ when this was written. It needs 385 pages; check with `.venv\Scripts\python -I t
 | 4 Story state | todo | needs 1.3, 1.6 |
 | 5 BG2 creatures | todo | needs 1.4, 1.5. 4,735 CREs |
 | 6 IWD creatures | todo | needs 1.4, 1.5. 1,062 CREs. Do before 5 where they overlap |
-| 7 Books | todo | can start now. 12 books |
+| 7 Books | todo | can start now. 17 books |
 | 8 Engine, WeiDU, mods | todo | needs 0.1 |
 | 9 Comparison, G1 summary | todo | needs 2-8 |
 | 10 Ecology | locked | after G1 |
@@ -51,7 +52,7 @@ when this was written. It needs 385 pages; check with `.venv\Scripts\python -I t
 
 ### Stage 7 books
 
-`psmc1`, `psmc2`, `psmc3`, `pscs`, `eternal`, `wells`, `hellbound`, `abyss`, `mm`, `mc1`, `rl12`, `rl3`: all `todo`, in this order.
+`psmc1`, `psmc2`, `psmc3`, `pscs`, `cage`, `factol`, `uncaged`, `eternal`, `wells`, `hellbound`, `law`, `conflict`, `abyss`, `mm`, `mc1`, `rl12`, `rl3`: all `todo`, in this order.
 
 ## Open questions
 
@@ -73,8 +74,6 @@ when this was written. It needs 385 pages; check with `.venv\Scripts\python -I t
 ## Questions for the owner
 
 1. May a session download Near Infinity (free Infinity Engine editor, official GitHub release)? Useful, not required.
-2. Can you add In the Cage, Uncaged: Faces of Sigil, The Factol's Manifesto, Planes of Conflict, or Planes of Law to `research/`?
-   They cover Sigil, its factions, the Outlands and Baator, which the current books only touch.
 
 ## Log
 
@@ -83,3 +82,4 @@ when this was written. It needs 385 pages; check with `.venv\Scripts\python -I t
 | 2026-12-16 | Audit of games, tools and books. `ie.py`, `census.py`, `book_text.py`, `check.py` written. Seed tables for 208 areas and 6,890 creatures. Plan, skeletons and handoff written |
 | 2026-12-16 | Owner: no ported spells, PST spells only. `pst_spells.csv` added (168 files). Git history deleted and repo started fresh, nothing committed yet |
 | 2026-12-16 | `sprites.py` draws 411 distinct BG2 and IWD sprites on three local pages. Owner picked what stays: [allowed_creatures.md](creatures/allowed_creatures.md) holds the 105 sprites the mod may use, and nothing else may be ported. Recolors and reuse as other creatures are allowed |
+| 2026-12-16 | Owner added five books: In the Cage, Uncaged, The Factol's Manifesto, Planes of Law, Planes of Conflict. Registered in `book_text.py` |

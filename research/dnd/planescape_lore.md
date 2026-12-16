@@ -3,7 +3,7 @@
 | Status | skeleton |
 |---|---|
 | Stage | 7 |
-| Built from | `pscs`, `eternal`, `wells`, `hellbound` |
+| Built from | `pscs`, `cage`, `uncaged`, `law`, `conflict`, `eternal`, `wells`, `hellbound` |
 | Done when | each claim used by an encounter is here with a page |
 
 ## Sigil

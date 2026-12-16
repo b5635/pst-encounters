@@ -65,9 +65,8 @@ All checked on 2026-12-16 unless labelled otherwise.
    how they look beside upscaled ones.
 7. **The live install is modded**: PST-UB-Reloaded 2.5 and the owner's voice mod (18,108 WAVs). It changes 21 areas (see the last
    column of area_index.csv). Use `pstee_clean` as the baseline and compare with `pstee`.
-8. **Books**: 12 unique titles. 5 are scans without text, and the Monstrous Manual's text layer is unusable. `book_text.py` handles both. Planes of Chaos/Law/Conflict, Faces of
-   Evil, the Astral guide, In the Cage, Uncaged, The Factol's Manifesto and the DMG are **not** here. Do not cite them
-   as read.
+8. **Books**: 17 unique titles. 7 are scans without text, and the Monstrous Manual's text layer is unusable. `book_text.py` handles both. Planes of Chaos, Faces of Evil,
+   the Astral guide and the DMG are **not** here. Do not cite them as read.
 
 ## Changes from the brief
 
@@ -106,7 +105,7 @@ Done: audit, resource reader, seed indexes, book text tool, this library. Left:
   `engine_name` in `engine.lua` so its saves and settings go to their own Documents folder. Check that it starts and the
   owner's saves are untouched.
 - 0.2 Ask the owner whether to download Near Infinity (Java 21 is installed). It is a second opinion for our extractors, not required.
-- 0.3 Ask the owner about the missing books.
+- 0.3 Done: the owner added five books on 2026-12-16.
 - 0.4 Spot-check the OCR: 3 pages of each scanned book against the page image, stat blocks first. Record the error rate.
 
 ### Stage 1. Extractors
@@ -185,7 +184,8 @@ IWD:EE and BG2:EE share many sprites. Work on IWD first where both have the crea
 
 ### Stage 7. Books (brief part 7)
 
-Order: `psmc1`, `psmc2`, `psmc3`, `pscs`, `eternal`, `wells`, `hellbound`, `abyss`, `mm`, `mc1`, `rl12`, `rl3`.
+Order: `psmc1`, `psmc2`, `psmc3`, `pscs`, `cage`, `factol`, `uncaged`, `eternal`, `wells`, `hellbound`, `law` (Baator first), `conflict` (Carceri and
+Outlands first), `abyss`, `mm`, `mc1`, `rl12`, `rl3`.
 `python -I tools/book_text.py grep` finds things; reading finds what you did not know to search for, so read the Planescape books
 through. Check every number from an OCR page against the page image. Ravenloft is another setting: use it for stats and
 ideas, not as proof that something lives in Sigil.
