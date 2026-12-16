@@ -1,0 +1,169 @@
+spl,name,type,level,ability_headers,range_raw,casting_time,cre_that_have_it,has_description
+BBRIDGE,<NO TEXT>,special,2,1,0,0,0,yes
+BDBBSHLD,Black-Barbed Shield,wizard,4,1,6,3,0,yes
+BDBUMP1,,innate,1,1,30,0,0,no
+BDBUMP2,,innate,1,1,30,0,0,no
+BDC0_128,,priest,6,1,1,8,0,no
+BDC1_75,,priest,6,1,1,8,0,no
+BDC2_19,,priest,6,1,1,8,0,no
+BDC2_82,,priest,6,1,1,8,0,no
+BDC3_41,,priest,6,1,1,8,0,no
+BDC6_7,,priest,6,1,1,8,0,no
+BDD11,,priest,6,1,1,8,0,no
+BDD110,,priest,6,1,1,8,0,no
+BDD115,,priest,6,1,1,8,0,no
+BDD12,,priest,6,1,1,8,0,no
+BDD120,,priest,6,1,1,8,0,no
+BDD125,,priest,6,1,1,8,0,no
+BDD13,,priest,6,1,1,8,0,no
+BDD135,,priest,6,1,1,8,0,no
+BDD14,,priest,6,1,1,8,0,no
+BDD15,,priest,6,1,1,8,0,no
+BDD21,,priest,6,1,1,8,0,no
+BDD31,,priest,6,1,1,8,0,no
+BDD35,,priest,6,1,1,8,0,no
+BDD350,,priest,6,1,1,8,0,no
+BDDM1,,priest,6,1,1,8,0,no
+BDRMITEM,,innate,1,1,1,0,0,no
+BSTORM,<NO TEXT>,special,7,7,0,0,0,yes
+CDDETEVL,,priest,1,1,1,9,0,yes
+CDHP3000,,innate,1,1,1,0,0,no
+DHELL,<NO TEXT>,special,0,1,0,0,0,yes
+EXOBASE,,special,0,1,0,0,0,no
+EXODIE,,special,0,1,0,0,0,no
+HOWL,<NO TEXT>,special,0,1,0,0,0,yes
+IGARM,,special,0,1,100,0,0,no
+IGSPARK,,special,0,1,1000,0,0,no
+ISTR,<NO TEXT>,special,0,1,0,0,0,yes
+LITANY,<NO TEXT>,special,0,1,0,0,0,yes
+PACIFY,<NO TEXT>,special,0,1,0,0,0,yes
+PRAYERB,,priest,3,25,40,0,0,no
+PRAYERG,,priest,3,25,40,0,0,no
+SPIN001,,innate,0,1,320,0,0,no
+SPIN002,,innate,0,1,320,0,0,no
+SPIN003,,innate,0,1,320,0,0,no
+SPIN004,,innate,0,1,320,0,0,no
+SPIN005,,innate,0,1,320,0,0,no
+SPIN006,,innate,0,1,320,0,0,no
+SPIN007,,innate,0,1,320,0,0,no
+SPIN008,,innate,0,1,320,0,0,no
+SPIN009,,innate,0,1,320,0,0,no
+SPIN010,,innate,0,1,320,0,0,no
+SPIN011,,innate,1,1,320,0,0,no
+SPIN012,,innate,0,1,320,0,0,no
+SPIN013,,innate,0,1,320,0,0,no
+SPIN014,,innate,0,1,320,0,0,no
+SPIN015,,innate,0,1,320,0,0,no
+SPIN101,Litany of Curses,innate,1,1,50,0,3,yes
+SPIN102,Skull Mob,innate,1,1,320,0,0,yes
+SPIN103,Stories-Bones-Tell,innate,1,1,50,0,0,yes
+SPIN104,Sensory Touch,innate,1,1,1,0,3,yes
+SPIN106,,innate,1,1,75,0,0,no
+SPIN107,Kiss,innate,1,1,1,0,3,yes
+SPIN108,Raise Dead,innate,1,1,90,5,0,yes
+SPPR101,Blessing,priest,1,1,180,1,4,yes
+SPPR102,Cure Light Wounds,priest,1,1,1,1,5,yes
+SPPR103,Curse,priest,1,1,180,1,5,yes
+SPPR104,Detect Evil,priest,1,1,1,1,3,yes
+SPPR105,Halo of Lesser Revelation,priest,1,1,240,1,3,yes
+SPPR106,Protection from Evil,priest,1,1,1,1,4,yes
+SPPR201,Aid,priest,2,23,1,1,3,yes
+SPPR202,Cure Moderate Wounds,priest,2,1,1,2,5,yes
+SPPR204,Spiritual Hammer,priest,2,23,90,1,7,yes
+SPPR301,Call Lightning,priest,3,21,180,3,5,yes
+SPPR302,Flamewalk,priest,3,1,1,3,3,yes
+SPPR303,Prayer,priest,3,21,1,1,3,yes
+SPPR304,Speak with Dead,priest,3,1,50,1,3,yes
+SPPR307,Remove Curse,priest,3,1,1,3,1,yes
+SPPR401,Cure Serious Wounds,priest,4,1,1,4,5,yes
+SPPR501,Cure Critical Wounds,priest,5,1,1,8,0,yes
+SPPR502,Raise Dead,priest,5,1,90,5,0,yes
+SPPR601,Heal,priest,6,1,1,6,8,yes
+SPWI001,,wizard,1,1,1,3,1,no
+SPWI002,,wizard,1,1,1,3,0,no
+SPWI003,,wizard,1,1,1,3,0,no
+SPWI004,,wizard,1,1,5,3,1,no
+SPWI005,,wizard,1,1,5,3,0,no
+SPWI006,,wizard,1,1,5,3,0,no
+SPWI007,,wizard,1,1,5,3,8,no
+SPWI008,,wizard,1,1,5,3,0,no
+SPWI009,,wizard,1,1,5,3,0,no
+SPWI010,,wizard,1,1,5,3,0,no
+SPWI101,Chromatic Orb,wizard,1,9,50,1,12,yes
+SPWI102,Armor,wizard,1,1,1,1,12,yes
+SPWI103,Minor Embalming,wizard,1,1,1,1,0,yes
+SPWI104,Fist of Iron,wizard,1,1,1,1,0,yes
+SPWI105,Identify,wizard,1,1,1,0,0,yes
+SPWI107,Magic Missile,wizard,1,9,80,1,16,yes
+SPWI108,Pacify,wizard,1,25,180,1,0,yes
+SPWI108A,,wizard,1,1,1,3,0,yes
+SPWI111,Shield,wizard,1,1,10,1,4,yes
+SPWI113,Missile of Patience,wizard,1,3,50,1,2,yes
+SPWI114,Friends,wizard,1,1,1,1,1,yes
+SPWI115,Blindness,wizard,1,25,120,1,8,yes
+SPWI116,Tongues of Flame,wizard,1,9,80,1,7,yes
+SPWI117,Seeking Flames,wizard,1,1,180,1,4,yes
+SPWI118,Scripture of Steel,wizard,1,1,180,1,4,yes
+SPWI119,Submerge the Will,wizard,1,1,10,1,3,yes
+SPWI120,Vilquar's Eye,wizard,1,25,60,1,3,yes
+SPWI121,Reign of Anger,wizard,1,9,40,1,4,yes
+SPWI201,Adder's Kiss,wizard,2,1,150,6,11,yes
+SPWI202,Black-Barbed Curse,wizard,2,1,30,2,4,yes
+SPWI203,Black-Barbed Shield,wizard,2,1,1,2,2,yes
+SPWI204,Blood Bridge,wizard,2,1,1,2,0,yes
+SPWI205,Greater Embalming,wizard,2,1,1,2,0,yes
+SPWI207,Ice Knife,wizard,2,1,50,2,16,yes
+SPWI209,Pain Mirror,wizard,2,1,1,2,2,yes
+SPWI211,Strength,wizard,2,1,1,2,1,yes
+SPWI212,Swarm Curse,wizard,2,1,100,2,4,yes
+SPWI213,Horror,wizard,2,1,75,2,13,yes
+SPWI214,Luck,wizard,2,23,30,2,2,yes
+SPWI215,Knock,wizard,2,1,180,1,0,yes
+SPWI216,Blur,wizard,2,23,1,2,1,yes
+SPWI217,Ignus' Terror,wizard,2,1,75,2,3,yes
+SPWI218,Infernal Orb,wizard,2,1,50,1,4,yes
+SPWI219,Power of One,wizard,2,1,1,2,4,yes
+SPWI301,Ball Lightning,wizard,3,1,240,3,16,yes
+SPWI304,Cloak of Warding,wizard,3,1,1,3,6,yes
+SPWI305,Elysium's Tears,wizard,3,1,90,3,14,yes
+SPWI307,Hold Undead,wizard,3,21,180,3,1,yes
+SPWI308,Tasha's Unbearable Derisive Laughter,wizard,3,1,50,3,2,yes
+SPWI309,Vampiric Touch,wizard,3,11,1,3,9,yes
+SPWI310,Ax of Torment,wizard,3,1,50,3,3,yes
+SPWI311,Zerthimon's Focus,wizard,3,1,50,3,0,yes
+SPWI312,Infernal Shield,wizard,3,1,1,3,6,yes
+SPWI313,Fiery Rain,wizard,3,1,90,3,3,yes
+SPWI314,Balance in All Things,wizard,3,1,1,3,0,yes
+SPWI401,Blacksphere,wizard,4,2,30,4,2,yes
+SPWI402,Confusion,wizard,4,1,120,4,5,yes
+SPWI405,Force Missiles,wizard,4,19,125,4,16,yes
+SPWI406,Improved Strength,wizard,4,1,1,4,5,yes
+SPWI408,Shroud of Shadows,wizard,4,1,1,4,6,yes
+SPWI409,Remove Curse,wizard,4,1,1,3,0,yes
+SPWI410,Elemental Strike,wizard,4,19,125,4,4,yes
+SPWI501,Cloudkill,wizard,5,1,100,5,6,yes
+SPWI502,Cone of Cold,wizard,5,2,30,5,8,yes
+SPWI504,Enoll Eva's Duplication,wizard,5,1,50,4,0,yes
+SPWI505,Desert Hell,wizard,5,1,50,5,3,yes
+SPWI506,Fire and Ice,wizard,5,1,150,5,8,yes
+SPWI601,Antimagic Shell,wizard,6,1,1,1,10,yes
+SPWI602,Globe of Invulnerability,wizard,6,1,1,3,6,yes
+SPWI603,Howl of Pandemonium,wizard,6,1,50,6,1,yes
+SPWI604,Chain Lightning Storm,wizard,6,1,50,6,5,yes
+SPWI701,Acid Storm,wizard,7,12,30,7,3,yes
+SPWI702,Blade Storm,wizard,7,1,75,7,3,yes
+SPWI704,Guardian Mantle,wizard,7,1,1,7,6,yes
+SPWI705,Stygian Ice Storm,wizard,7,1,50,7,0,yes
+SPWI802,Meteor Storm Bombardment,wizard,8,1,50,8,6,yes
+SPWI803,Deathbolt,wizard,8,10,100,8,2,yes
+SPWI804,Ignus' Fury,wizard,8,10,100,8,1,yes
+SPWI805,"Power Word, Blind",wizard,8,10,240,8,9,yes
+SPWI807,Mechanus Cannon,wizard,8,1,50,2,1,yes
+SPWI901,Celestial Host,wizard,9,1,100,9,0,yes
+SPWI902,Conflagration,wizard,9,8,50,0,6,yes
+SPWI905,Elysium's Fires,wizard,9,1,90,9,1,yes
+SPWI909,"Power Word, Kill",wizard,9,5,135,1,0,yes
+SPWI912,Abyssal Fury,wizard,9,1,50,9,0,yes
+SPWI914,Rune of Torment,wizard,9,1,1,9,0,yes
+SSHADOW,<NO TEXT>,special,0,1,0,0,0,yes
+STR,<NO TEXT>,special,0,1,0,0,0,yes

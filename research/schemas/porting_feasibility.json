@@ -1,0 +1,23 @@
+{
+  "applies_to": "creature_porting/porting_feasibility.json",
+  "required": [
+    "family",
+    "best_source",
+    "feasibility",
+    "feasibility_why",
+    "lore_fit",
+    "lore_why",
+    "missing",
+    "label"
+  ],
+  "fields": {
+    "family": "fam-name",
+    "best_source": "game:CRE",
+    "feasibility": "list of grades from CONVENTIONS.md",
+    "feasibility_why": "evidence",
+    "lore_fit": "grade",
+    "lore_why": "reason with pages",
+    "missing": "what is still untested",
+    "label": "evidence label"
+  }
+}

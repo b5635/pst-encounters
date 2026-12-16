@@ -1,0 +1,104 @@
+animation_id,name,cre_count,humanoid_cre,can_cast,attack_sequences,cast_bams,can_talk,can_run,values_not_found_as_bam,example_cre
+0xF000,Abishai,10,3,own art,attack1 attack2,csp1abs,yes,yes,,ABISHAB ABISHAB1 ABISHBH AETHEL ALLEY BURT GRIS PESTIL
+0xF001,Advocate,3,3,no,attack1 attack2,,yes,yes,,CARETKR GFCLERK IANNIS
+0xF002,Annah,3,3,reuses another sequence,attack1 attack2,,yes,yes,,ANNAH ANNAHEG ANNAHF
+0xF003,Baurier Male,0,0,no,attack1 attack2,,yes,yes,cat1bau cat2bau cc2sbau cdfbbau chitbau crunbau cs2cbau csf1bau cstcbau cstdbau ctk1bau cwlkbau,
+0xF004,Campatuskanella,1,0,no,attack1 attack2,,no,yes,,CAMP
+0xF005,Collector,20,19,no,attack1 attack2,,yes,yes,,ANAMOLI BVCOLL COLLECT COLLECTH CRSTLOT2 HENSDALE HERMIT MARROW
+0xF006,Thug,118,97,own art,attack1 attack2,dsp1cth,yes,yes,,ATHUG BARR BATHUG BATHUG02 BATHUG03 BATHUG04 BATHUG05 BATHUG06
+0xF007,Cornugon,4,4,own art,attack1 attack2,csp1cor,yes,yes,,CORNCAP CORNUG CORNUG1 TEK
+0xF008,Cranium Rat,10,0,reuses another sequence,attack1 attack2,,no,yes,,MANYA MANYAS1 MANYB MANYC RAT RAT2 RAT3 RAT4
+0xF009,Curst Guard,7,7,no,attack1 attack2,,yes,yes,,CHEKKA CRSTCAPT CRSTGRD DEADGRD GIB JUJOG YELAAN
+0xF00A,Curst Townie Female,25,25,own art,attack1 attack2,dsp1ctf,yes,yes,,ANARCHY1 CARCFEM CARCFEM2 CARCFEM3 CARCFEM4 CARCFEM5 CRSTANC4 CRSTANC5
+0xF00B,Curst Townie Male,29,29,own art,attack1 attack2,dsp1ctm,yes,yes,,ANARCHY2 AVENGER BLACKR BOOTLEG CARCMAL CARCMAL2 CARCMAL3 CARCMAL4
+0xF00C,[12]	// Dabus,2,2,no,attack1 attack2,,yes,yes,,ADABUS DABUS
+0xF00D,Dakkon,3,3,own art,attack1 attack2,dsp1dkk dsp2dkk,yes,yes,,DAKKON DAKKONEG DAKKONF
+0xF00E,Deionarra,2,0,own art,attack1 attack2,csp1dei,yes,yes,,DEIONF DEIONS
+0xF00F,Dhall,2,2,no,attack1 attack2,,yes,no,,DHALL TEMPMAN
+0xF010,"Drone, Heavy Kill-Me",4,4,no,attack1 attack2,,yes,yes,,CHIGH CMED CMOD CSUM
+0xF011,"Drone, Light Kill-Me",1,1,no,attack1 attack2,,yes,yes,,CLOW
+0xF012,Drone Wizard,1,1,own art,attack1 attack2,csp1wiz csp2wiz,yes,yes,,CBOSS
+0xF013,Dustman Female,17,17,own art,attack1 attack2,dsp1dtf,yes,yes,,0203FD1 0203FD2 ANAZI CFANARCH DUSTFB DUSTFB2 DUSTFB3 DUSTFBAR
+0xF014,Dustman Male,40,38,own art,attack1 attack2,dsp1dtm,yes,yes,,0201GD1 0201GD2 0201MD1 0203MD1 0203MD2 0203MD3 ASHMAN AWAIT
+0xF015,Ebb Creakknees,1,1,no,attack1 attack2,,yes,yes,,EBB
+0xF016,Fall From Grace,3,3,own art,attack1 attack2,csp1ffg csp2ffg,yes,yes,,GRACE GRACEEG GRACEF
+0xF017,Fhjull,1,1,own art,attack1 attack2,csp1fhj csp2fhj,yes,yes,,FHJULL
+0xF018,Garolyth,2,2,own art,attack1 attack2,csp1gar,no,yes,,GEHERL GHRIST
+0xF019,Ghoul Female,8,0,no,attack1 attack2,,yes,yes,,GHOULCE3 GHOULF GHOULF01 GHOULF02 GHOULF03 GHOULF04 GHOULF05 GHOULF06
+0xF01A,Ghoul Male,12,0,no,attack1 attack2,,yes,yes,,GHOUL2 GHOUL3 GHOULCE1 GHOULCE2 GHOULM GHOULM01 GHOULM02 GHOULM03
+0xF01B,Ghoul Male Stone Golem,1,1,no,attack1 attack2,,no,no,,GHOULSG
+0xF01C,Ghoul Queen Acaste,1,0,no,attack1 attack2,,yes,no,,ACASTE
+0xF01D,Githzerai,16,16,own art,attack1 attack2,dsp1gyt,yes,yes,,3PLANES ANIZIUS BURGHER CRSDSTL GAOHA GITH GITH2 GITHANG
+0xF01E,Glabrezu,5,2,own art,attack1 attack2,csp1gla,no,yes,,AGRIL BOXDMN2 GLABREZ GLABREZX ILQUIXT
+0xF01F,Godsman,28,28,no,attack1 attack2,,yes,yes,,CRSSMTH GFWEAPS GODSMAN GODSMAN2 GODSMAN3 GODSMAN4 GODSMAN5 GODSMAN6
+0xF020,Godsman Guard,3,3,no,attack1 attack2,,yes,yes,,GFGUARD GFIGRD GGUARD
+0xF021,Grillig,1,0,no,attack1 attack2,,no,yes,,GRILL
+0xF022,Gronk,1,0,no,attack1 attack2,,no,yes,,GRONK
+0xF023,Horse Guy,2,0,no,attack1 attack2,,no,yes,,BSOHMIEN HORSE
+0xF024,Ignus,3,3,own art,attack1 attack2,csp1igy csp2igy,yes,yes,,IGNUS IGNUSEG IGNUSF
+0xF025,James Bird,1,0,no,attack1 attack2,,no,yes,,BIRD
+0xF026,Lim-Lim,5,0,no,attack1 attack2,,no,yes,,DEADLIM GREEN LIMLIM OUTLIM PET_LIM
+0xF027,Lady of Pain,1,1,no,attack1 attack2,,no,no,,LADY
+0xF028,Lemure,3,3,no,attack1 attack2,,no,yes,,BOXDMN1 LEMURE LEMURE1
+0xF029,Lothar,1,1,own art,attack1 attack2,csp1lth csp2lth csp3lth,yes,no,,LOTHAR
+0xF02A,Merchant,38,38,own art,attack1 attack2,dsp1mht,yes,no,,AAALEK AALEK ABLE ANZE ARLO BARKIS BARKP BARSE
+0xF02B,Mercykiller,1,1,no,attack1 attack2,,yes,yes,,SCMKRS
+0xF02C,Midwife,1,1,own art,attack1 attack2,dsp1mid dsp2mid,yes,no,,ULTHERA
+0xF02D,Modron,7,7,own art,attack1 attack2,csp1mdr csp2mdr,yes,yes,,BPATRON6 BPATRON7 BPATRON8 MODENG MODMAZ MODMDO MODRON
+0xF02E,Morte,3,0,reuses another sequence,attack1 attack2,,yes,yes,,MORTE MORTEEG MORTEF
+0xF02F,NOA Nameless One with Axe,0,0,own art,attack1 attack2,dsp1noa dsp2noa,yes,yes,,
+0xF030,NOC Nameless One with Club,0,0,own art,attack1 attack2,dsp1noc dsp2noc,yes,yes,,
+0xF031,Nameless One with Dagger,0,0,own art,attack1 attack2,dsp1nod dsp2nod,yes,yes,,
+0xF032,Nameless One with Fist,2,2,own art,attack1 attack2,dsp1nof dsp2nof,yes,yes,,CHARBASE NAMELESS
+0xF033,Nameless One with Hammer,0,0,own art,attack1 attack2,dsp1noh dsp2noh,yes,yes,,
+0xF034,Nordom,3,3,own art,attack1 attack2,csp1ndm csp2ndm,yes,yes,,NORDOM NORDOMEG NORDOMF
+0xF035,Nupperibo,3,3,no,attack1 attack2,,no,yes,,CASSIUS NUPPER NUPPER1
+0xF036,Pharod,1,1,no,attack1 attack2,,yes,no,,PHAROD
+0xF037,Prostitute (False Colored),10,10,no,attack1 attack2,,yes,yes,,DOLORA ECCO KESAI SADJULI SIABHA TOUTHVD UCHO1 UCHO2
+0xF038,Ravel Puzzlewell,2,2,own art,attack1 attack2,csp1puz csp2puz,yes,no,,RAVEL RAVELCUT
+0xF039,Shadow,4,0,no,attack1 attack2,,no,yes,,DSHAD1 DSHAD2 DSHAD3 SHADOW
+0xF03A,"Skeleton, Giant Armored",4,0,no,attack1 attack2,,no,no,armsk10,ROYALGD SKELAR SKELG SKELG1
+0xF03B,"Skeleton, Priest",1,0,own art,attack1 attack2,dsp1spt dsp2spt,yes,yes,,HARGRI
+0xF03C,"Skeleton, Worker",27,0,no,attack1 attack2,,yes,yes,,DNDOUBT DNMERCH DN_MERCH DN_SKEL DN_SKEL1 DN_SKEL2 DN_SKEL3 DN_SKEL4
+0xF03D,"Lower Class Townie, Female",88,87,own art,attack1 attack2,dsp1hlf,yes,yes,,AMARYSSE BEDAI BURIEDF BURIEDF1 BURIEDF2 BURIEDF3 BURIEDF4 BURIEDF5
+0xF03E,"Lower Class Townie, Male",139,137,own art,attack1 attack2,dsp1hlm,yes,yes,,ADAHN ALAIS ANGYAR BAEN BARKING BINIAN BOOTSHNR BPATRON4
+0xF03F,"Upper Class Townie, Female",34,34,own art,attack1 attack2,dsp1huf,yes,yes,,ARTIST BAIT BROCUS2 CWACTF1 CWACTF2 CWCAFEF1 CWCAFEF2 CWFEM
+0xF040,"Upper Class Townie, Male",60,59,own art,attack1 attack2,dsp1hum,yes,yes,,ACTOR1 ACTOR2 ADYZOEL BPATRON3 BROCUS BROCUS3 BROCUS4 BROCUS5
+0xF041,Transcendent One,7,7,own art,attack1 attack2 attack3,csp1trz csp2trz csp3trz,yes,no,,TRANS TRANS2 TRANS3 TRANS4 TRANS5 TRANSCUT TRANSF
+0xF042,Trigit,1,0,no,attack1 attack2,,no,yes,,TRIGIT
+0xF043,Trelon,3,0,no,attack1 attack2,,no,yes,,BTRELON GEHERLX TRELON
+0xF044,Trias,3,3,own art,attack1 attack2,csp1trs csp2trs,yes,yes,,TRIASA TRIASB TRIASC
+0xF045,Trocopotoca,2,0,no,attack1 attack2,,no,yes,,TROCO WTROPO
+0xF046,Vargoille,1,0,no,attack1 attack2,,no,yes,,VARG
+0xF047,Vhailor,2,0,reuses another sequence,attack1 attack2,,yes,yes,,VHAILEG VHAILF
+0xF048,Wererat,15,0,no,attack1 attack2,,yes,yes,,RAIMON SHAD THESIK WERERAT WERERAT2 WRAT01 WRAT02 WRAT03
+0xF049,"Wererat, Mantuok",1,1,own art,attack1 attack2,csp1wrm csp2wrm,yes,yes,,MANTUOK
+0xF04A,[74]	// Worm Creature,1,1,no,attack1 attack2,,no,no,,WORM
+0xF04B,"Zombie, Female",28,0,no,attack1 attack2,,yes,no,,DN_ZOMF DN_ZOMF1 DN_ZOMF2 DN_ZOMF3 DN_ZOMF4 DN_ZOMF5 DN_ZOMF6 NONAMEZ
+0xF04C,"Zombie, Male",46,1,no,attack1 attack2,,yes,no,,DLGPROXY DN_ZOMM DN_ZOMM1 DN_ZOMM2 DN_ZOMM3 DN_ZOMM4 DN_ZOMM5 DN_ZOMM6
+0xF04D,Fell,1,1,own art,attack1 attack2,csp1fel,yes,no,,FELL
+0xF04E,Shadow Mark II,1,0,no,attack1 attack2,,no,yes,,SHADOW2
+0xF04F,Shadow Mark III,2,0,no,attack1 attack2,,no,yes,,FORTSHAD SHADOW3
+0xF050,Thokola,10,10,no,attack1 attack2,,yes,yes,,GORT THKGRD THKGRD2 THKSLAV THKSLAV2 THKSLAV3 THOK THOKOLA
+0xF051,Nameless One with Severed Arm,0,0,reuses another sequence,attack1 attack2,,yes,yes,,
+0xF052,Nameless One with Zombie Disguise,0,0,no,attack1 attack2,,yes,no,,
+0xF053,Tiefling Female,8,8,own art,attack1 attack2,dsp1tff,yes,yes,,BVTIEFF KIMASXI LWTIEFF LWTIEFF2 LWTIEFF3 SEVTAI TPAINT WARR4
+0xF054,Large Thug,23,12,own art,attack1 attack2,dsp1tlr,yes,yes,,ANARCHY3 BISH CANLEAD CRADDO CRSTTHG CRSTTHG2 CRSTTHG3 CRSTTHG4
+0xF055,Male Tiefling,13,12,own art,attack1 attack2,dsp1tfm,yes,yes,,BRASKEN BVTIEFM BVTIEFM2 JHELAI LOWDEN LWTIEFM LWTIEFM2 LWTIEFM3
+0xF056,Baurier Male (False Colored),5,3,no,attack1 attack2,,yes,yes,,BARIA BARIH PTHUG1 SBAUR WARR5
+0xF057,Harmonium,14,14,no,attack1 attack2,,yes,yes,,CORVUS CRSTHARM DRIXEL FHGUARD HARSLAV HBDYGRD HGUARD MARQUEZ
+0xF058,Midwife (False color),14,14,own art,attack1 attack2,dsp1mid dsp2mid,yes,no,,ELOBRND KOSSAH LWCUSF2 MARTA MEBBETH MEIRAM MERCHFO MICCAH
+0xF059,Aasimar Female,10,10,own art,attack1 attack2,dsp1aaf,yes,yes,,AELWYN BPATRON2 FSTCLRK NEML SAROSSA SENSAF1 SENSF2 SENSF3
+0xF05A,"Abishai, Green",3,0,own art,attack1 attack2,csp1gab,yes,yes,,ABISHAG ABISHAG1 GROSUK
+0xF05B,"Abishai, Red",2,0,own art,attack1 attack2,csp1rab,yes,yes,,ABISHAR ABISHAR1
+0xF05C,Townie Wizard,23,23,own art,attack1 attack2,dsp1twz dsp2twz dsp3twz,yes,yes,,AOLA APPRENT APPRENT2 APPRENT3 APPRENT4 APPRENT5 BPATRON1 CHOSMAG2
+0xF05D,Nameless One with Dustman Disguise,0,0,own art,attack1 attack2,dsp1nom,yes,yes,,
+0xF05E,Aaron's Uber Head for AR0510,1,1,no,,,no,no,,VAULT9
+0xF05F,Qui-Sai the Statue Guy,1,1,no,attack1 attack2,,no,no,,QUISAIF
+0xF060,Trias on Dias,1,1,reuses another sequence,attack1 attack2,,yes,yes,,TRIAS
+0xF061,Nameless One Incarnations,3,3,own art,attack1 attack2,dsp1nof dsp2nof,yes,yes,,INCAR1 INCAR2 INCAR3
+0xF062,Vhailor Still,1,0,no,,,no,no,,VHAIL
+0xF100,*_Pillar_of_Skulls,1,0,no,,,no,no,,PILLAR
+0xF101,*_Iron_Golem,2,1,no,,,no,no,,COAX IRONGOLM
+0xF22E,"Skeleton, Armored, Large",0,0,no,attack1 attack2,,no,no,,
+0xF80E,Deionarra Translucent,0,0,own art,,csp1dei,yes,yes,,

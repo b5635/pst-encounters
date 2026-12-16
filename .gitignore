@@ -1,0 +1,10 @@
+# copyrighted or large: never publish
+research/*.pdf
+research/.cache/
+research/iesdp-master/
+sandbox/
+# local
+research/.venv/
+__pycache__/
+# sprite gallery: game art
+research/creatures/sprite_gallery/*.html

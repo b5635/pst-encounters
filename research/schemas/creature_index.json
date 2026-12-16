@@ -1,0 +1,29 @@
+{
+  "applies_to": "creatures/*/creature_index.json",
+  "required": [
+    "id",
+    "name",
+    "family",
+    "source_stats",
+    "animation",
+    "sounds",
+    "dependencies",
+    "used_in",
+    "triage",
+    "extracted_by",
+    "spell_mapping"
+  ],
+  "fields": {
+    "id": "game:CRE",
+    "name": "display name",
+    "family": "fam-name",
+    "source_stats": "full extractor dump",
+    "animation": "0x id",
+    "sounds": "refs",
+    "dependencies": "ITM, EFF, BCS, WAV, and source SPL listed for mapping only",
+    "used_in": "areas and scripts",
+    "triage": "keep|humanoid_use_pst_body|story_npc|duplicate|helper|no_fit",
+    "extracted_by": "script",
+    "spell_mapping": "[{\"source\": \"SPL or ability\", \"pst_spell\": \"SPWI### or null if dropped\", \"why\": \"\"}]"
+  }
+}

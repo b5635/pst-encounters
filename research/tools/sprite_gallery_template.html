@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+:root{color-scheme:dark;--bg:#1b1c1f;--panel:#25272b;--line:#3a3d43;--ink:#ecebe7;--dim:#a3a39d;--accent:#d9a24a;--stage:#4a4d50}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+body[data-stage=dark]{--stage:#101113}body[data-stage=light]{--stage:#d4d1c8}body[data-stage=green]{--stage:#4d6145}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 20px}
+h1{font-size:20px;margin:0 0 2px;font-weight:600}.nav a{margin-left:8px}.note{margin:0 0 10px;color:var(--dim)}a{color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+#q{width:min(280px,100%)}label{display:flex;gap:6px;align-items:center}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#count{color:var(--dim);margin-left:auto}
+main{padding:8px 20px 60px}
+h2{font-size:17px;font-weight:600;margin:26px 0 12px}h2 span{color:var(--dim);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;padding:0;text-align:left;overflow:hidden;content-visibility:auto;contain-intrinsic-size:170px 222px}
+.card:hover{border-color:var(--accent)}
+.stage{height:160px;width:100%;background:var(--stage);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pair{display:flex;align-items:flex-start;gap:6px}.pair img{display:block;flex:none}
+.none{color:var(--ink);opacity:.6;font-size:13px}
+.cap{padding:8px 10px;min-height:60px}.cap b{display:block;font-weight:600;overflow-wrap:anywhere}
+.cap small{color:var(--dim)}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:min(1100px,94vw);max-height:92vh;padding:20px}
+dialog::backdrop{background:#000a}
+.top{display:flex;justify-content:space-between;align-items:start;gap:12px}.top h2{margin:0 0 4px}
+.seqs{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+figure{margin:0;max-width:100%}figure div{background:var(--stage);border-radius:6px;padding:12px;min-width:130px;min-height:130px;display:flex;align-items:center;justify-content:center;overflow:auto}
+figure img{image-rendering:pixelated}
+figcaption{color:var(--dim);font-size:13px;margin-top:4px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:var(--dim)}dd{margin:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body data-stage="grey">
+<header>
+<h1>{{TITLE}}</h1>
+<p class="note">{{NOTE}} <span class="nav">Other pages: {{LINKS}}</span></p>
+<div class="bar">
+<input id="q" type="search" placeholder="Search by name, ID or file" aria-label="Search">
+<select id="game" aria-label="Game"><option value="">Both games</option><option value="bg2ee">In BG2:EE</option><option value="iwdee">In IWD:EE</option><option value="only-bg2ee">Only in BG2:EE</option><option value="only-iwdee">Only in IWD:EE</option></select>
+<select id="group" aria-label="Type"><option value="">All types</option></select>
+<select id="seq" aria-label="Animation"><option value="idle">Idle</option><option value="ready">Combat ready</option><option value="walk">Walk</option><option value="attack">Attack</option><option value="cast">Cast</option><option value="death">Death</option></select>
+<select id="stage" aria-label="Background"><option value="grey">Grey background</option><option value="dark">Dark background</option><option value="light">Light background</option><option value="green">Green background</option></select>
+<label><input id="tno" type="checkbox" checked> Show the Nameless One for scale</label>
+<span id="count" aria-live="polite"></span>
+</div>
+</header>
+<main id="main"></main>
+<dialog id="dlg"></dialog>
+<script>
+const D=/*DATA*/[],N=/*NAMELESS*/null;
+const G={bg2ee:'BG2:EE',iwdee:'IWD:EE'},L={idle:'Idle',ready:'Combat ready',walk:'Walk',attack:'Attack',cast:'Cast',death:'Death'};
+const W={S:'sword',A:'axe',C:'club',M:'mace',W:'warhammer',F:'flail',H:'halberd',Q:'quarterstaff',B:'bow',D:'dagger'};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const frames=d=>{const f=['walk','attack'].filter(s=>d.s[s]).map(s=>s+' '+d.s[s][3]);return f.length?'<br>Frames: '+f.join(', '):''};
+const src=a=>'data:image/webp;base64,'+a[0];
+D.forEach(d=>{if(d.z)d.g=d.z;const a=d.s.ready||d.s.idle||d.s.walk;d.h=a&&a[5]/N[5]});
+D.forEach(d=>d.x=[d.t,d.r,d.p,...d.n,...Object.values(d.u).flatMap(u=>Object.entries(u).flat())].join(' ').toLowerCase().replace(/_/g,' '));
+$('group').append(...[...new Set(D.map(d=>d.g))].map(g=>new Option(g)));
+// Creature and Nameless One share one scale and one ground line. W, H: room to fit in, max: largest zoom.
+function pair(a,alt,W,H,max){
+  const on=$('tno').checked,up=on?Math.max(a[4],N[4]):a[4],down=Math.max(a[2]-a[4],on?N[2]-N[4]:-1e9),w=a[1]+(on?N[1]:0);
+  const k=Math.min(max,(W-(on?6:0))/w,H/(up+down)),im=(s,t)=>`<img alt="${esc(t)}" src="${src(s)}" style="width:${s[1]*k}px;height:${s[2]*k}px;margin-top:${(up-s[4])*k}px">`;
+  return `<span class="pair">${on?im(N,'The Nameless One'):''}${im(a,alt)}</span>`;
+}
+// Only sprites near the screen are decoded and animated.
+const io=new IntersectionObserver(es=>es.forEach(e=>{const i=e.target,d=D[i.dataset.i];
+  if(e.isIntersecting){const s=$('seq').value,a=d.s[s];i.innerHTML=a?pair(a,`${d.t}, ${L[s].toLowerCase()}`,i.clientWidth-12,i.clientHeight-8,1):'<span class="none">No such animation</span>'}
+  else i.innerHTML=''}),{rootMargin:'200px'});
+function draw(){
+  io.disconnect();
+  const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),g=$('game').value,t=$('group').value;
+  const hit=D.map((d,i)=>[d,i]).filter(([d])=>(!t||d.g===t)&&(!g||(g.startsWith('only-')?d.u[g.slice(5)]&&Object.keys(d.u).length===1:d.u[g]))&&q.every(w=>d.x.includes(w)));
+  const by={};hit.forEach(h=>(by[h[0].g]??=[]).push(h));
+  $('main').innerHTML=Object.entries(by).map(([k,v])=>`<section><h2>${esc(k)} <span>${v.length}</span></h2><div class="grid">${v.map(([d,i])=>
+    `<button class="card" data-c="${i}"><span class="stage" data-i="${i}"></span><span class="cap"><b>${esc(d.t)}${d.a?', armor '+d.a:''}</b><small>${esc(d.r)} · ${Object.keys(d.u).map(x=>G[x]).join(', ')}${frames(d)}</small></span></button>`).join('')}</div></section>`).join('')||'<p>Nothing matches. Try a shorter search.</p>';
+  $('count').textContent=`${hit.length} of ${D.length} sprites`;
+  document.querySelectorAll('.stage').forEach(s=>io.observe(s));
+}
+function show(d){
+  const big=Math.max(...Object.values(d.s).map(a=>a[1]))>230?1:2;
+  $('dlg').innerHTML=`<div class="top"><div><h2>${esc(d.t)}${d.a?', armor '+d.a:''}</h2></div><button autofocus onclick="dlg.close()">Close</button></div>
+  <div class="seqs">${Object.entries(d.s).map(([s,a])=>`<figure><div>${pair(a,L[s],Math.min(1100,innerWidth*.94)-80,1e9,big)}</div><figcaption>${L[s]}, ${a[3]} frames, ${a[1]}×${a[2]}</figcaption></figure>`).join('')}</div>
+  <dl>${d.y?`<dt>Not used because</dt><dd>${esc(d.y)}</dd>`:''}${d.h?`<dt>Height</dt><dd>${d.h.toFixed(2)} of the Nameless One's, including raised weapons</dd>`:''}<dt>Files</dt><dd>${d.r.split(' / ').map(r=>esc(r)+'*.BAM').join(', ')}${d.p?', palette '+esc(d.p)+'.BMP':''}</dd>
+  ${Object.entries(d.u).map(([g,u])=>`<dt>${G[g]}</dt><dd>${Object.entries(u).map(([i,n])=>i+' '+esc(n)).join('<br>')}</dd>`).join('')}
+  <dt>Type</dt><dd>${esc(d.k)}</dd>${d.w?`<dt>Weapon shown</dt><dd>${W[d.w]||esc(d.w)}</dd>`:''}
+  ${d.f?'<dt>Colors</dt><dd>Set per creature. This is the most common set.</dd>':''}
+  <dt>Used by</dt><dd>${d.n.map(esc).join(', ')||'No creature file uses it'}${d.nn>d.n.length?` and ${d.nn-d.n.length} more`:''}</dd></dl>`;
+  $('dlg').showModal();
+}
+$('main').onclick=e=>{const c=e.target.closest('.card');if(c)show(D[c.dataset.c])};
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('q').oninput=draw;for(const i of['game','group','seq','tno'])$(i).onchange=draw;
+$('stage').onchange=e=>document.body.dataset.stage=e.target.value;
+draw();
+</script>
+</body>
+</html>

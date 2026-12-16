@@ -1,0 +1,1328 @@
+game,animation_id,ids_name,card,page,reason,group,ini_class,bam_prefix,armor,weapon_overlay,palette,sequences,width,height
+iwdee,0xE240,ANIMATED_PLATE_BRONZE,Animated Plate Bronze,main,,Monsters,monster_icewind,MANI,,,,idle ready walk attack cast death,82,85
+iwdee,0xE241,ANIMATED_PLATE_DARK,Animated Plate Dark,main,,Monsters,monster_icewind,MAN2,,,,idle ready walk attack cast death,80,85
+iwdee,0xE242,ANIMATED_PLATE_GREEN,Animated Plate Green,main,,Monsters,monster_icewind,MAN3,,,,idle ready walk attack cast death,96,100
+bg2ee,0x3000,ANKHEG,Ankheg,filtered out,Older sprite,Monsters,monster_ankheg,MAKH,,,,idle ready walk attack cast death,102,127
+iwdee,0x3000,ANKHEG,Ankheg,filtered out,Older sprite,Monsters,monster_ankheg,MAKH,,,,idle ready walk attack cast death,102,127
+iwdee,0xE243,ARUNDEL,Arundel,wrong size,Too small,Monsters,monster_icewind,MARU,,,,idle ready walk attack cast death,43,60
+iwdee,0xE24A,BARBARIAN_ICASARACHT,Barbarian Icasaracht,filtered out,Removed by the owner,Monsters,monster_icewind,MBAI,,,,idle ready walk,64,84
+iwdee,0xE249,BARBARIAN_SHAMAN_CLUB,Barbarian Shaman Club,filtered out,Removed by the owner,Monsters,monster_icewind,MBA6,,,,idle ready walk attack cast death,73,65
+iwdee,0xE247,BARBARIAN_SHAMAN_HAMMER,Barbarian Shaman Hammer,filtered out,Removed by the owner,Monsters,monster_icewind,MBA4,,,,idle ready walk attack cast death,50,68
+iwdee,0xE248,BARBARIAN_SHAMAN_STAFF,Barbarian Shaman Staff,filtered out,Removed by the owner,Monsters,monster_icewind,MBA5,,,,idle ready walk attack cast death,91,68
+iwdee,0xE246,BARBARIAN_WARRIOR_BROWN,Barbarian Warrior Brown,filtered out,Removed by the owner,Monsters,monster_icewind,MBA3,,A,,idle ready walk attack cast death,64,63
+iwdee,0xE245,BARBARIAN_WARRIOR_RED,Barbarian Warrior Red,filtered out,Removed by the owner,Monsters,monster_icewind,MBA2,,A,,idle ready walk attack cast death,62,64
+iwdee,0xE244,BARBARIAN_WARRIOR_TAN,Barbarian Warrior Tan,filtered out,Removed by the owner,Monsters,monster_icewind,MBA1,,A,,idle ready walk attack cast death,50,61
+bg2ee,0x7100,BASILISK,Basilisk,filtered out,Older sprite,Monsters,monster_old,MBAS,,,,idle ready walk attack cast death,96,60
+iwdee,0x7100,BASILISK,Basilisk,filtered out,Older sprite,Monsters,monster_old,MBAS,,,,idle ready walk attack cast death,96,60
+bg2ee,0x7101,BASILISK_GREATER,Basilisk Greater,filtered out,Older sprite,Monsters,monster_old,MBAS,,,MBAS_GR,idle ready walk attack cast death,96,60
+iwdee,0x7101,BASILISK_GREATER,Basilisk Greater,filtered out,Older sprite,Monsters,monster_old,MBAS,,,MBAS_GR,idle ready walk attack cast death,96,60
+bg2ee,0x7200,BEAR_BLACK,Bear Black,filtered out,Older sprite,Monsters,monster_old,MBER,,,MBER_BL,idle ready walk attack death,65,58
+iwdee,0x7200,BEAR_BLACK,Bear Black,filtered out,Older sprite,Monsters,monster_old,MBER,,,MBER_BL,idle ready walk attack death,65,58
+bg2ee,0x7201,BEAR_BROWN,Bear Brown,filtered out,Older sprite,Monsters,monster_old,MBER,,,,idle ready walk attack death,65,58
+iwdee,0x7201,BEAR_BROWN,Bear Brown,filtered out,Older sprite,Monsters,monster_old,MBER,,,,idle ready walk attack death,65,58
+bg2ee,0x7202,BEAR_CAVE,Bear Cave,filtered out,Older sprite,Monsters,monster_old,MBER,,,MBER_CA,idle ready walk attack death,65,58
+iwdee,0x7202,BEAR_CAVE,Bear Cave,filtered out,Older sprite,Monsters,monster_old,MBER,,,MBER_CA,idle ready walk attack death,65,58
+bg2ee,0x7203,BEAR_POLAR,Bear Polar,filtered out,Older sprite,Monsters,monster_old,MBER,,,MBER_PO,idle ready walk attack death,65,58
+iwdee,0x7203,BEAR_POLAR,Bear Polar,filtered out,Older sprite,Monsters,monster_old,MBER,,,MBER_PO,idle ready walk attack death,65,58
+iwdee,0xE220,BEETLE_BLACK,Beetle Black,main,,Monsters,monster_icewind,MBBM,,,,idle ready walk attack cast death,58,42
+iwdee,0xE200,BEETLE_COPPER,Beetle Copper,main,,Monsters,monster_icewind,MBET,,,,idle ready walk attack cast death,79,55
+iwdee,0xE210,BEETLE_FIRE,Beetle Fire,main,,Monsters,monster_icewind,MBFI,,,,idle ready walk attack cast death,34,25
+iwdee,0xE230,BEETLE_RHINOCEROS,Beetle Rhinoceros,main,,Monsters,monster_icewind,MBRH,,,,idle ready walk attack cast death,220,148
+bg2ee,0x7F02,BEHOLDER,Beholder,main,,Monsters,monster,MBEH,,,,idle ready walk attack cast death,101,178
+iwdee,0x7F02,BEHOLDER,Beholder,main,,Monsters,monster,MBEH,,,,idle ready walk attack cast death,101,178
+bg2ee,0x7F15,BEHOLDER_SMALL,Beholder Small,main,,Monsters,monster,MBES,,,,idle ready walk attack cast death,50,90
+iwdee,0x7F15,BEHOLDER_SMALL,Beholder Small,main,,Monsters,monster,MBES,,,,idle ready walk attack cast death,50,90
+iwdee,0xE256,BELHIFET,Belhifet,filtered out,Removed by the owner,Monsters,monster_icewind,MBE1,,,,idle ready walk attack cast death,159,166
+iwdee,0xE257,BELHIFET_PRIEST,Belhifet Priest,filtered out,Removed by the owner,Monsters,monster_icewind,MBE2,,,,idle ready walk attack cast death,52,75
+bg2ee,0x7802,BLACK_PUDDING,Black Pudding,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_BL,idle ready walk attack cast death,40,32
+bg2ee,0x7F39,BLOB_MIST_CREATURE,Blob Mist Creature,filtered out,Older sprite,Monsters,monster,MMST,,,,idle,55,49
+iwdee,0x7F39,BLOB_MIST_CREATURE,Blob Mist Creature,filtered out,Older sprite,Monsters,monster,MMST,,,,idle,55,49
+bg2ee,0xE265,BOAR_ARCTIC,Boar Arctic,main,,Monsters,monster_icewind,MBOA,,,,idle ready walk attack cast death,67,58
+iwdee,0xE265,BOAR_ARCTIC,Boar Arctic,main,,Monsters,monster_icewind,MBOA,,,,idle ready walk attack cast death,67,58
+bg2ee,0xE27F,BOAR_WILD,Boar Wild,main,,Monsters,monster_icewind,MBOA,,,MBOA_BR,idle ready walk attack cast death,67,58
+bg2ee,0x7314,BURNING_MAN,Burning Man,main,,Monsters,monster,MFIE,,,MFIEG3B,idle ready walk attack cast death,93,106
+iwdee,0x7314,BURNING_MAN,Burning Man,main,,Monsters,monster,MFIE,,,MFIEG3B,idle ready walk attack cast death,93,106
+bg2ee,0xA100,CARRION_CRAWLER,Carrion Crawler,filtered out,Older sprite,Monsters,monster_large16,MCAR,,,,idle ready walk attack death,94,79
+iwdee,0xA100,CARRION_CRAWLER,Carrion Crawler,filtered out,Older sprite,Monsters,monster_large16,MCAR,,,,idle ready walk attack death,94,79
+bg2ee,0xE0E0,CORNUGON,Cornugon,filtered out,PST has its own,Monsters,monster_icewind,MCOR,,,,idle ready walk attack cast death,103,95
+iwdee,0xE0E0,CORNUGON,Cornugon,filtered out,PST has its own,Monsters,monster_icewind,MCOR,,,,idle ready walk attack cast death,103,95
+iwdee,0xE260,CREEPING_DOOM,Creeping Doom,filtered out,Removed by the owner,Monsters,monster_icewind,MCRD,,,,idle ready walk attack cast death,57,42
+iwdee,0xE000,CYCLOPS,Cyclops,main,,Monsters,monster_icewind,MCYC,,,,idle ready walk attack cast death,122,173
+bg2ee,0x7F19,DANCING_SWORD,Dancing Sword,main,,Monsters,monster,MDSW,,,,idle ready walk attack cast death,20,46
+iwdee,0x7F19,DANCING_SWORD,Dancing Sword,main,,Monsters,monster,MDSW,,,,idle ready walk attack cast death,20,46
+bg2ee,0x2300,DEATH_KNIGHT,Death Knight,filtered out,Older sprite,Monsters,monster_layered,MDKN,,,,idle ready walk attack cast death,89,113
+iwdee,0x2300,DEATH_KNIGHT,Death Knight,filtered out,Older sprite,Monsters,monster_layered,MDKN,,,,idle ready walk attack cast death,89,113
+bg2ee,0x7F46,DEATH_TYRANT,Death Tyrant,main,,Monsters,monster,MBEG,,,,idle ready walk attack cast death,101,178
+iwdee,0x7F46,DEATH_TYRANT,Death Tyrant,main,,Monsters,monster,MBEG,,,,idle ready walk attack cast death,101,178
+bg2ee,0x7F0E,DEMILICH,Demilich,main,,Monsters,monster,MDLI,,,,idle ready walk attack cast death,17,62
+iwdee,0x7F0E,DEMILICH,Demilich,main,,Monsters,monster,MDLI,,,,idle ready walk attack cast death,17,62
+bg2ee,0x1300,DEMOGORGON,Demogorgon,main,,Monsters,multi_new,MDEM,,,,idle ready walk attack cast death,181,189
+iwdee,0x1300,DEMOGORGON,Demogorgon,main,,Monsters,multi_new,MDEM,,,,idle ready walk attack cast death,181,189
+bg2ee,0x7F3C,DEVA_MONADIC,Deva Monadic,main,,Monsters,monster,MASG,,,,idle ready walk attack cast death,61,102
+iwdee,0x7F3C,DEVA_MONADIC,Deva Monadic,main,,Monsters,monster,MASL,,,,idle ready walk attack cast death,69,109
+iwdee,0x7F49,DEVA_MONADIC_FALLEN,Deva Monadic Fallen,main,,Monsters,monster,MDMF,,,,idle ready walk attack cast death,59,98
+bg2ee,0x7F05,DJINNI,Djinni,wrong size,Too small,Monsters,monster,MDJI,,,,idle ready walk attack cast death,56,91
+iwdee,0x7F05,DJINNI,Djinni,wrong size,Too small,Monsters,monster,MDJI,,,,idle ready walk attack cast death,56,91
+bg2ee,0x7F06,DJINNI_LEGS,Djinni Legs,wrong size,Too small,Monsters,monster,MDJL,,,,idle ready walk attack cast death,58,97
+iwdee,0x7F06,DJINNI_LEGS,Djinni Legs,wrong size,Too small,Monsters,monster,MDJL,,,,idle ready walk attack cast death,58,97
+bg2ee,0x7603,DOG_GRAY,Dog Gray,filtered out,Older sprite,Monsters,monster_old,MDOG,,,MDOG_GR,idle ready walk attack death,36,31
+bg2ee,0x7402,DOG_MOON,Dog Moon,filtered out,Older sprite,Monsters,monster_old,MDOG,,,MDOG_MO,idle ready walk attack death,36,31
+iwdee,0x7402,DOG_MOON,Dog Moon,filtered out,Older sprite,Monsters,monster_old,MDOG,,,MDOG_MO,idle ready walk attack death,36,31
+bg2ee,0x7401,DOG_WAR,Dog War,filtered out,Older sprite,Monsters,monster_old,MDOG,,,MDOG_WA,idle ready walk attack death,36,31
+iwdee,0x7401,DOG_WAR,Dog War,filtered out,Older sprite,Monsters,monster_old,MDOG,,,MDOG_WA,idle ready walk attack death,36,31
+bg2ee,0x7400,DOG_WILD,Dog Wild,filtered out,Older sprite,Monsters,monster_old,MDOG,,,MDOG_WI,idle ready walk attack death,36,31
+iwdee,0x7400,DOG_WILD,Dog Wild,filtered out,Older sprite,Monsters,monster_old,MDOG,,,MDOG_WI,idle ready walk attack death,36,31
+bg2ee,0x7500,DOPPLEGANGER,Doppleganger,filtered out,Older sprite,Monsters,monster_old,MDOP,,,,idle ready walk attack cast death,40,62
+iwdee,0x7500,DOPPLEGANGER,Doppleganger,filtered out,Older sprite,Monsters,monster_old,MDOP,,,,idle ready walk attack cast death,40,62
+bg2ee,0x7501,DOPPLEGANGER_GREATER,Doppleganger Greater,filtered out,Older sprite,Monsters,monster_old,MDOP,,,MDOP_GR,idle ready walk attack cast death,40,62
+iwdee,0x7501,DOPPLEGANGER_GREATER,Doppleganger Greater,filtered out,Older sprite,Monsters,monster_old,MDOP,,,MDOP_GR,idle ready walk attack cast death,40,62
+bg2ee,0x1204,DRAGON_AQUA,Dragon Aqua,wrong size,Too big,Monsters,multi_new,MDR1,,,MDR1_AQ,idle walk attack death,420,404
+iwdee,0x1204,DRAGON_AQUA,Dragon Aqua,wrong size,Too big,Monsters,multi_new,MDR1,,,MDR1_AQ,idle walk attack death,420,404
+bg2ee,0x1201,DRAGON_BLACK,Dragon Black,wrong size,Too big,Monsters,multi_new,MDR2,,,,idle walk attack death,456,443
+iwdee,0x1201,DRAGON_BLACK,Dragon Black,wrong size,Too big,Monsters,multi_new,MDR2,,,,idle walk attack death,456,443
+bg2ee,0x1205,DRAGON_BLUE,Dragon Blue,wrong size,Too big,Monsters,multi_new,MDR1,,,MDR1_BL,idle walk attack death,420,404
+iwdee,0x1205,DRAGON_BLUE,Dragon Blue,wrong size,Too big,Monsters,multi_new,MDR1,,,MDR1_BL,idle walk attack death,420,404
+bg2ee,0x1206,DRAGON_BROWN,Dragon Brown,wrong size,Too big,Monsters,multi_new,MDR1,,,MDR1_BR,idle walk attack death,420,404
+iwdee,0x1206,DRAGON_BROWN,Dragon Brown,wrong size,Too big,Monsters,multi_new,MDR1,,,MDR1_BR,idle walk attack death,420,404
+bg2ee,0x1203,DRAGON_GREEN,Dragon Green,wrong size,Too big,Monsters,multi_new,MDR1,,,MDR1_GR,idle walk attack death,420,404
+iwdee,0x1203,DRAGON_GREEN,Dragon Green,wrong size,Too big,Monsters,multi_new,MDR1,,,MDR1_GR,idle walk attack death,420,404
+bg2ee,0x1207,DRAGON_MULTICOLOR,Dragon Multicolor,wrong size,Too big,Monsters,multi_new,MDR1,,,MDR1_MC,idle walk attack death,420,404
+iwdee,0x1207,DRAGON_MULTICOLOR,Dragon Multicolor,wrong size,Too big,Monsters,multi_new,MDR1,,,MDR1_MC,idle walk attack death,420,404
+bg2ee,0x1208,DRAGON_PURPLE,Dragon Purple,wrong size,Too big,Monsters,multi_new,MDR1,,,MDR1_PU,idle walk attack death,420,404
+iwdee,0x1208,DRAGON_PURPLE,Dragon Purple,wrong size,Too big,Monsters,multi_new,MDR1,,,MDR1_PU,idle walk attack death,420,404
+bg2ee,0x1200,DRAGON_RED,Dragon Red,wrong size,Too big,Monsters,multi_new,MDR1,,,,idle walk attack death,420,404
+iwdee,0x1200,DRAGON_RED,Dragon Red,wrong size,Too big,Monsters,multi_new,MDR1,,,,idle walk attack death,420,404
+bg2ee,0x1202,DRAGON_SILVER,Dragon Silver,wrong size,Too big,Monsters,multi_new,MDR3,,,,idle walk attack death,421,418
+iwdee,0x1202,DRAGON_SILVER,Dragon Silver,wrong size,Too big,Monsters,multi_new,MDR3,,,,idle walk attack death,421,418
+iwdee,0x1101,DRAGON_WHITE,Dragon White,wrong size,Too big,Monsters,monster_quadrant,MWDR,,,,idle ready walk attack death,344,387
+bg2ee,0x7F27,DROW,Drow,wrong size,Too small,Monsters,monster,MDRO,,,,idle ready walk attack cast death,48,56
+iwdee,0x7F27,DROW,Drow,wrong size,Too small,Monsters,monster,MDRO,,,,idle ready walk attack cast death,48,56
+bg2ee,0x7F29,DROW_FEMALE,Drow Female,wrong size,Too small,Monsters,monster,MFDR,,,,idle ready walk attack cast death,31,57
+iwdee,0x7F29,DROW_FEMALE,Drow Female,wrong size,Too small,Monsters,monster,MFDR,,,,idle ready walk attack cast death,31,57
+iwdee,0xE25F,DROWNED_DEAD,Drowned Dead,filtered out,Removed by the owner,Monsters,monster_icewind,MDRD,,,,idle ready walk attack cast death,59,71
+bg2ee,0x7F41,EFREETI_NOBLE,Efreeti Noble,main,,Monsters,monster,MDJL,,,MDJL_E1,idle ready walk attack cast death,58,97
+iwdee,0x7F41,EFREETI_NOBLE,Efreeti Noble,main,,Monsters,monster,MDJL,,,MDJL_E1,idle ready walk attack cast death,58,97
+bg2ee,0x7320,ELEMENTAL_AIR,Elemental Air,main,,Monsters,monster,MAIR,,,,idle ready walk attack cast death,106,109
+iwdee,0x7320,ELEMENTAL_AIR,Elemental Air,main,,Monsters,monster,MAIR,,,,idle ready walk attack cast death,106,109
+bg2ee,0x7321,ELEMENTAL_AIR_SMALL,Elemental Air Small,main,,Monsters,monster,MAIS,,,,idle ready walk attack cast death,50,54
+iwdee,0x7321,ELEMENTAL_AIR_SMALL,Elemental Air Small,main,,Monsters,monster,MAIS,,,,idle ready walk attack cast death,50,54
+bg2ee,0x7300,ELEMENTAL_EARTH,Elemental Earth,main,,Monsters,monster,MEAE,,,,idle ready walk attack cast death,82,133
+iwdee,0x7300,ELEMENTAL_EARTH,Elemental Earth,main,,Monsters,monster,MEAE,,,,idle ready walk attack cast death,82,133
+iwdee,0xE24B,ELEMENTAL_EARTH_IWD,Elemental Earth,main,,Monsters,monster_icewind,MELE,,,,idle ready walk attack cast death,88,106
+bg2ee,0x7301,ELEMENTAL_EARTH_SMALL,Elemental Earth Small,main,,Monsters,monster,MEAS,,,,idle ready walk attack cast death,41,67
+iwdee,0x7301,ELEMENTAL_EARTH_SMALL,Elemental Earth Small,main,,Monsters,monster,MEAS,,,,idle ready walk attack cast death,41,67
+iwdee,0xE24C,ELEMENTAL_FIRE_IWD,Elemental Fire,main,,Monsters,monster_icewind,MELF,,,,idle ready walk attack cast death,93,113
+bg2ee,0x7310,ELEMENTAL_FIRE,Elemental Fire,main,,Monsters,monster,MFIE,,,,idle ready walk attack cast death,93,106
+iwdee,0x7310,ELEMENTAL_FIRE,Elemental Fire,main,,Monsters,monster,MFIE,,,,idle ready walk attack cast death,93,106
+bg2ee,0x7312,ELEMENTAL_FIRE_PURPLE,Elemental Fire Purple,main,,Monsters,monster,MFIE,,,MFIEG1B,idle ready walk attack cast death,93,106
+iwdee,0x7312,ELEMENTAL_FIRE_PURPLE,Elemental Fire Purple,main,,Monsters,monster,MFIE,,,MFIEG1B,idle ready walk attack cast death,93,106
+bg2ee,0x7311,ELEMENTAL_FIRE_SMALL,Elemental Fire Small,main,,Monsters,monster,MFIS,,,,idle ready walk attack cast death,66,76
+iwdee,0x7311,ELEMENTAL_FIRE_SMALL,Elemental Fire Small,main,,Monsters,monster,MFIS,,,,idle ready walk attack cast death,66,76
+bg2ee,0x7313,ELEMENTAL_FIRE_SMALL_PURPLE,Elemental Fire Small Purple,main,,Monsters,monster,MFIS,,,MFISG1B,idle ready walk attack cast death,66,76
+iwdee,0x7313,ELEMENTAL_FIRE_SMALL_PURPLE,Elemental Fire Small Purple,main,,Monsters,monster,MFIS,,,MFISG1B,idle ready walk attack cast death,66,76
+iwdee,0xE24D,ELEMENTAL_WATER,Elemental Water,main,,Monsters,monster_icewind,MELW,,,,idle ready walk attack cast death,98,104
+bg2ee,0x7600,ETTERCAP,Ettercap,filtered out,Older sprite,Monsters,monster_old,METT,,,,idle ready walk attack death,38,51
+iwdee,0x7600,ETTERCAP,Ettercap,filtered out,Older sprite,Monsters,monster_old,METT,,,,idle ready walk attack death,38,51
+bg2ee,0xE010,ETTIN,Ettin,main,,Monsters,monster_icewind,METN,,,,idle ready walk attack cast death,152,161
+iwdee,0xE010,ETTIN,Ettin,main,,Monsters,monster_icewind,METN,,,,idle ready walk attack cast death,152,161
+bg2ee,0xE292,ETTIN_GHOST,Ettin Ghost,main,,Monsters,monster_icewind,METN,,,METN_GH,idle ready walk attack death,152,161
+bg2ee,0x1102,FIEND_BLUE,Fiend Blue,main,,Monsters,monster_quadrant,MTAN,,,MTAN_BL,idle ready walk attack cast death,162,151
+iwdee,0x1102,FIEND_BLUE,Fiend Blue,main,,Monsters,monster_quadrant,MTAN,,,MTAN_BL,idle ready walk attack cast death,162,151
+bg2ee,0x1103,FIEND_GREEN,Fiend Green,main,,Monsters,monster_quadrant,MTAN,,,MTAN_GR,idle ready walk attack cast death,162,151
+iwdee,0x1103,FIEND_GREEN,Fiend Green,main,,Monsters,monster_quadrant,MTAN,,,MTAN_GR,idle ready walk attack cast death,162,151
+bg2ee,0x1104,FIEND_RED,Fiend Red,main,,Monsters,monster_quadrant,MTAN,,,MTAN_RD,idle ready walk attack cast death,162,151
+iwdee,0x1104,FIEND_RED,Fiend Red,main,,Monsters,monster_quadrant,MTAN,,,MTAN_RD,idle ready walk attack cast death,162,151
+bg2ee,0x7702,GHAST,Ghast,filtered out,Older sprite,Monsters,monster_old,MGHL,,,MGHL_GA,idle ready walk attack death,39,58
+iwdee,0x7702,GHAST,Ghast,filtered out,Older sprite,Monsters,monster_old,MGHL,,,MGHL_GA,idle ready walk attack death,39,58
+iwdee,0xE320,GHAST_GREATER,Ghast Greater,wrong size,Too small,Monsters,monster_icewind,MGH3,,,,idle ready walk attack cast death,46,60
+iwdee,0xE300,GHOST,Ghost,wrong size,Too small,Monsters,monster_icewind,MGHO,,,,idle ready walk attack cast death,33,66
+bg2ee,0x7700,GHOUL,Ghoul,filtered out,Older sprite,Monsters,monster_old,MGHL,,,,idle ready walk attack death,39,58
+iwdee,0x7700,GHOUL,Ghoul,filtered out,Older sprite,Monsters,monster_old,MGHL,,,,idle ready walk attack death,39,58
+iwdee,0xE310,GHOUL_GREATER,Ghoul Greater,wrong size,Too small,Monsters,monster_icewind,MGH2,,,,idle ready walk attack cast death,46,60
+bg2ee,0x7F3E,GIANT_FIRE,Giant Fire,main,,Monsters,monster,MFIG,,,,idle ready walk attack cast death,121,172
+iwdee,0x7F3E,GIANT_FIRE,Giant Fire,main,,Monsters,monster,MFIG,,,,idle ready walk attack cast death,121,172
+iwdee,0xE24E,GIANT_FIRE_IWD,Giant Fire,main,,Monsters,monster_icewind,MGFI,,W,,idle ready walk attack cast death,138,206
+iwdee,0xE24F,GIANT_FROST,Giant Frost,main,,Monsters,monster_icewind,MGFR,,,,idle ready walk attack cast death,138,219
+iwdee,0xE251,GIANT_VERBEEG,Giant Verbeeg,main,,Monsters,monster_icewind,MGVE,,,,idle ready walk attack cast death,124,117
+bg2ee,0x7F3F,GIANT_YAGA-SHURA,Giant Yaga-Shura,main,,Monsters,monster,MFIG,,,MFIGG1B,idle ready walk attack cast death,121,172
+iwdee,0x7F3F,GIANT_YAGA-SHURA,Giant Yaga-Shura,main,,Monsters,monster,MFIG,,,MFIGG1B,idle ready walk attack cast death,121,172
+bg2ee,0x7800,GIBBERLING,Gibberling,filtered out,Older sprite,Monsters,monster_old,MGIB,,,,idle ready walk attack death,38,43
+iwdee,0x7800,GIBBERLING,Gibberling,filtered out,Older sprite,Monsters,monster_old,MGIB,,,,idle ready walk attack death,38,43
+bg2ee,0x7801,GIBBERLING_BROOD,Gibberling Brood,filtered out,Older sprite,Monsters,monster_old,MGIB,,,MGIB_BR,idle ready walk attack death,38,43
+bg2ee,0x7F14,GITHYANKI,Githyanki,wrong size,Too small,Monsters,monster,MGIT,,,,idle ready walk attack cast death,44,75
+iwdee,0x7F14,GITHYANKI,Githyanki,wrong size,Too small,Monsters,monster,MGIT,,,,idle ready walk attack cast death,44,75
+bg2ee,0xE0F1,GLABREZU,Glabrezu,filtered out,PST has its own,Monsters,monster_icewind,MGLA,,,,idle ready walk attack cast death,99,109
+iwdee,0xE0F1,GLABREZU,Glabrezu,filtered out,PST has its own,Monsters,monster_icewind,MGLA,,,,idle ready walk attack cast death,99,109
+bg2ee,0x8000,GNOLL,Gnoll,filtered out,Older sprite,Monsters,monster_layered,MGNL,,H,,idle ready walk attack death,90,83
+iwdee,0x8000,GNOLL,Gnoll,filtered out,Older sprite,Monsters,monster_layered,MGNL,,H,,idle ready walk attack death,90,83
+bg2ee,0xE400,GOBLIN_AXE,Goblin Axe,main,,Monsters,monster_icewind,MGO1,,,,idle ready walk attack cast death,32,43
+iwdee,0xE400,GOBLIN_AXE,Goblin Axe,main,,Monsters,monster_icewind,MGO1,,,,idle ready walk attack cast death,32,43
+bg2ee,0xE410,GOBLIN_BOW,Goblin Bow,main,,Monsters,monster_icewind,MGO2,,,,idle ready walk attack cast death,41,45
+iwdee,0xE410,GOBLIN_BOW,Goblin Bow,main,,Monsters,monster_icewind,MGO2,,,,idle ready walk attack cast death,41,45
+iwdee,0xE270,GOBLIN_CAPTAIN,Goblin Captain,main,,Monsters,monster_icewind,MGO5,,,,idle ready walk attack cast death,54,52
+bg2ee,0xE420,GOBLIN_ELITE_AXE,Goblin Elite Axe,main,,Monsters,monster_icewind,MGO3,,,,idle ready walk attack cast death,39,43
+iwdee,0xE420,GOBLIN_ELITE_AXE,Goblin Elite Axe,main,,Monsters,monster_icewind,MGO3,,,,idle ready walk attack cast death,39,43
+bg2ee,0xE430,GOBLIN_ELITE_BOW,Goblin Elite Bow,main,,Monsters,monster_icewind,MGO4,,,,idle ready walk attack cast death,41,44
+iwdee,0xE430,GOBLIN_ELITE_BOW,Goblin Elite Bow,main,,Monsters,monster_icewind,MGO4,,,,idle ready walk attack cast death,41,44
+bg2ee,0x7F07,GOLEM_CLAY,Golem Clay,main,,Monsters,monster,MGLC,,,,idle ready walk attack cast death,49,100
+iwdee,0x7F07,GOLEM_CLAY,Golem Clay,main,,Monsters,monster,MGLC,,,,idle ready walk attack cast death,49,100
+bg2ee,0xE0F0,GOLEM_ICE,Golem Ice,main,,Monsters,monster_icewind,MGIC,,,,idle ready walk attack cast death,100,118
+iwdee,0xE0F0,GOLEM_ICE,Golem Ice,main,,Monsters,monster_icewind,MGIC,,,,idle ready walk attack cast death,100,118
+iwdee,0xE250,GOLEM_IRON_IWD,Golem Iron,main,,Monsters,monster_icewind,MGIR,,,,idle ready walk attack cast death,98,138
+bg2ee,0x7F04,GOLEM_IRON,Golem Iron,main,,Monsters,monster,MIGO,,,,idle ready walk attack death,78,138
+iwdee,0x7F04,GOLEM_IRON,Golem Iron,main,,Monsters,monster,MIGO,,,,idle ready walk attack death,78,138
+bg2ee,0x7F40,GOLEM_MINI,Golem Mini,main,,Monsters,monster,MGLM,,,,idle ready walk attack cast death,24,50
+iwdee,0x7F40,GOLEM_MINI,Golem Mini,main,,Monsters,monster,MGLM,,,,idle ready walk attack cast death,24,50
+bg2ee,0x7904,GRAY_OOZE,Gray Ooze,filtered out,Older sprite,Monsters,monster_old,MSLI,,,,idle ready walk attack cast death,40,32
+iwdee,0x7904,GRAY_OOZE,Gray Ooze,filtered out,Older sprite,Monsters,monster_old,MSLI,,,,idle ready walk attack cast death,40,32
+bg2ee,0x7F0B,GREATCAT_LEOPARD,Greatcat Leopard,main,,Monsters,monster,MGCL,,,,idle ready walk attack cast death,95,71
+iwdee,0x7F0B,GREATCAT_LEOPARD,Greatcat Leopard,main,,Monsters,monster,MGCL,,,,idle ready walk attack cast death,95,71
+bg2ee,0x7F0A,GREATCAT_PANTHER,Greatcat Panther,main,,Monsters,monster,MGCP,,,,idle ready walk attack cast death,95,71
+iwdee,0x7F0A,GREATCAT_PANTHER,Greatcat Panther,main,,Monsters,monster,MGCP,,,,idle ready walk attack cast death,95,71
+bg2ee,0x7F51,HAKEASHAR,Hakeashar,filtered out,Older sprite,Monsters,monster,MMST,,,MMST_HA,idle,55,49
+iwdee,0x7F51,HAKEASHAR,Hakeashar,filtered out,Older sprite,Monsters,monster,MMST,,,MMST_HA,idle,55,49
+bg2ee,0x7000,HALF_OGRE,Half Ogre,filtered out,Older sprite,Monsters,monster_old,MOGH,,,,idle ready walk attack death,63,83
+iwdee,0x7000,HALF_OGRE,Half Ogre,filtered out,Older sprite,Monsters,monster_old,MOGH,,,,idle ready walk attack death,63,83
+iwdee,0xE252,HARPY,Harpy,main,,Monsters,monster_icewind,MHAR,,,,idle ready walk attack cast death,166,181
+iwdee,0xE040,HISTACHII,Histachii,main,,Monsters,monster_icewind,MHIS,,,,idle ready walk attack cast death,55,83
+bg2ee,0x8100,HOBGOBLIN,Hobgoblin,filtered out,Older sprite,Monsters,monster_layered,MHOB,,B,,idle ready walk attack death,51,70
+iwdee,0x8100,HOBGOBLIN,Hobgoblin,filtered out,Older sprite,Monsters,monster_layered,MHOB,,B,,idle ready walk attack death,51,70
+bg2ee,0x7F03,IMP,Imp,main,,Monsters,monster,MIMP,,,,idle ready walk attack cast death,39,61
+iwdee,0x7F03,IMP,Imp,main,,Monsters,monster,MIMP,,,,idle ready walk attack cast death,39,61
+bg2ee,0x8200,KOBOLD,Kobold,filtered out,Older sprite,Monsters,monster_layered,MKOB,,S,,idle ready walk attack death,47,42
+iwdee,0x8200,KOBOLD,Kobold,filtered out,Older sprite,Monsters,monster_layered,MKOB,,S,,idle ready walk attack death,47,42
+bg2ee,0x7C01,KOBOLD_TASLOI,Kobold Tasloi,filtered out,Older sprite,Monsters,monster_old,MTAS,,,,idle ready walk attack death,42,48
+iwdee,0x7C01,KOBOLD_TASLOI,Kobold Tasloi,filtered out,Older sprite,Monsters,monster_old,MTAS,,,,idle ready walk attack death,42,48
+bg2ee,0x7C00,KOBOLD_XVART,Kobold Xvart,filtered out,Older sprite,Monsters,monster_old,MXVT,,,,idle ready walk attack cast death,41,46
+iwdee,0x7C00,KOBOLD_XVART,Kobold Xvart,filtered out,Older sprite,Monsters,monster_old,MXVT,,,,idle ready walk attack cast death,41,46
+bg2ee,0x7F0C,KUO-TOA,Kuo-Toa,wrong size,Too small,Monsters,monster,MKUO,,,,idle ready walk attack cast death,71,82
+iwdee,0x7F0C,KUO-TOA,Kuo-Toa,wrong size,Too small,Monsters,monster,MKUO,,,,idle ready walk attack cast death,71,82
+bg2ee,0x7F28,KUO-TOA_LARGE,Kuo-Toa Large,main,,Monsters,monster,MKUL,,,,idle ready walk attack death,104,121
+iwdee,0x7F28,KUO-TOA_LARGE,Kuo-Toa Large,main,,Monsters,monster,MKUL,,,,idle ready walk attack death,104,121
+bg2ee,0x7F45,LAGOON_CREATURE,Lagoon Creature,wrong size,Too small,Monsters,monster,MSAI,,,,idle ready walk attack cast death,33,57
+iwdee,0x7F45,LAGOON_CREATURE,Lagoon Creature,wrong size,Too small,Monsters,monster,MSAI,,,,idle ready walk attack cast death,33,57
+bg2ee,0x7F0D,LICH,Lich,wrong size,Too small,Monsters,monster,MLIC,,,,idle ready walk attack cast death,32,70
+iwdee,0x7F0D,LICH,Lich,wrong size,Too small,Monsters,monster,MLIC,,,,idle ready walk attack cast death,32,70
+bg2ee,0xE050,LICH_BLACK,Lich Black,wrong size,Too small,Monsters,monster_icewind,MLER,,,,idle ready walk attack cast death,47,67
+iwdee,0xE050,LICH_BLACK,Lich Black,wrong size,Too small,Monsters,monster_icewind,MLER,,,,idle ready walk attack cast death,47,67
+iwdee,0xE060,LICH_WHITE,Lich White,wrong size,Too small,Monsters,monster_icewind,MLIC,,,,idle ready walk attack cast death,47,67
+iwdee,0xE520,LIZARD_KING,Lizard King,main,,Monsters,monster_icewind,MLI3,,,,idle ready walk attack cast death,177,130
+iwdee,0xE510,LIZARD_MAN,Lizard Man,main,,Monsters,monster_icewind,MLI2,,A,,idle ready walk attack cast death,97,86
+bg2ee,0xE500,LIZARD_MAN_ELITE,Lizard Man Elite,main,,Monsters,monster_icewind,MLIZ,,H,,idle ready walk attack cast death,142,103
+iwdee,0xE500,LIZARD_MAN_ELITE,Lizard Man Elite,main,,Monsters,monster_icewind,MLIZ,,H,,idle ready walk attack cast death,142,103
+iwdee,0xE25C,MARILITH_IWD,Marilith,main,,Monsters,monster_icewind,MTA2,,,,idle ready walk attack cast death,130,146
+bg2ee,0xE020,DONOT_USE,Marilith,main,,Monsters,monster_icewind,MTAN,,,,idle ready walk attack cast death,129,146
+bg2ee,0xE090,MARILITH,Marilith,main,,Monsters,monster_icewind,MTAN,,,,idle ready walk attack cast death,129,146
+iwdee,0xE020,DONOT_USE,Marilith,main,,Monsters,monster_icewind,MTAN,,,,idle ready walk attack cast death,129,146
+iwdee,0xE090,MARILITH,Marilith,main,,Monsters,monster_icewind,MTAN,,,,idle ready walk attack cast death,129,146
+bg2ee,0x7601,MAUREZHI,Maurezhi,filtered out,Older sprite,Monsters,monster_old,MGHL,,,MGHL_MA,idle ready walk attack death,39,58
+iwdee,0x7601,MAUREZHI,Maurezhi,filtered out,Older sprite,Monsters,monster_old,MGHL,,,MGHL_MA,idle ready walk attack death,39,58
+bg2ee,none,MDJC (unused),Mdjc (Unused),wrong size,Too small,Monsters,monster,MDJC,,,,idle ready walk attack cast death,58,97
+bg2ee,0x7F3D,MELISSAN,Melissan,main,,Monsters,monster,MMEL,,,,idle ready walk attack cast death,116,105
+iwdee,0x7F3D,MELISSAN,Melissan,main,,Monsters,monster,MMEL,,,,idle ready walk attack cast death,116,105
+bg2ee,0x7F01,MINDFLAYER,Mindflayer,wrong size,Too small,Monsters,monster,MMIN,,,,idle ready walk attack cast death,35,72
+iwdee,0x7F01,MINDFLAYER,Mindflayer,wrong size,Too small,Monsters,monster,MMIN,,,,idle ready walk attack cast death,35,72
+bg2ee,0xE070,MINOTAUR,Minotaur,main,,Monsters,monster_icewind,MMIN,,,,idle ready walk attack cast death,92,99
+iwdee,0xE070,MINOTAUR,Minotaur,main,,Monsters,monster_icewind,MMIN,,,,idle ready walk attack cast death,92,99
+bg2ee,0x7F35,MIST_CREATURE,Mist Creature,main,,Monsters,monster,MMIS,,,,idle ready walk attack cast death,90,105
+iwdee,0x7F35,MIST_CREATURE,Mist Creature,main,,Monsters,monster,MMIS,,,,idle ready walk attack cast death,90,105
+bg2ee,0xE080,MUMMY,Mummy,wrong size,Too small,Monsters,monster_icewind,MMUM,,,,idle ready walk attack cast death,54,79
+iwdee,0xE080,MUMMY,Mummy,wrong size,Too small,Monsters,monster_icewind,MMUM,,,,idle ready walk attack cast death,54,79
+bg2ee,0xE610,MYCONID_BLUE,Myconid Blue,main,,Monsters,monster_icewind,MMY2,,,,idle ready walk attack cast death,80,85
+iwdee,0xE610,MYCONID_BLUE,Myconid Blue,main,,Monsters,monster_icewind,MMY2,,,,idle ready walk attack cast death,80,85
+bg2ee,0xE600,MYCONID_RED,Myconid Red,main,,Monsters,monster_icewind,MMYC,,,,idle ready walk attack cast death,79,85
+iwdee,0xE600,MYCONID_RED,Myconid Red,main,,Monsters,monster_icewind,MMYC,,,,idle ready walk attack cast death,79,85
+bg2ee,0x7602,MYRLOCHAR,Myrlochar,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_MY,idle ready walk attack death,70,66
+bg2ee,0x7F50,NISHRUU,Nishruu,filtered out,Older sprite,Monsters,monster,MMST,,,MMST_NI,idle,55,49
+iwdee,0x7F50,NISHRUU,Nishruu,filtered out,Older sprite,Monsters,monster,MMST,,,MMST_NI,idle,55,49
+bg2ee,0x9000,OGRE,Ogre,filtered out,Older sprite,Monsters,monster_large,MOGR,,,,idle ready walk attack death,83,92
+iwdee,0x9000,OGRE,Ogre,filtered out,Older sprite,Monsters,monster_large,MOGR,,,,idle ready walk attack death,83,92
+bg2ee,0x2200,OGRE_MAGE,Ogre Mage,filtered out,Older sprite,Monsters,monster_layered,MOGM,,S,,idle ready walk attack cast death,63,82
+iwdee,0x2200,OGRE_MAGE,Ogre Mage,filtered out,Older sprite,Monsters,monster_layered,MOGM,,S,,idle ready walk attack cast death,63,82
+bg2ee,0x7001,OGRILLON,Ogrillon,filtered out,Older sprite,Monsters,monster_old,MOGN,,,,idle ready walk attack death,51,72
+iwdee,0x7001,OGRILLON,Ogrillon,filtered out,Older sprite,Monsters,monster_old,MOGN,,,,idle ready walk attack death,51,72
+bg2ee,0xE820,ORC_ELITE_MELEE,Orc Elite Melee,wrong size,Too small,Monsters,monster_icewind,MOR3,,,,idle ready walk attack cast death,65,66
+iwdee,0xE820,ORC_ELITE_MELEE,Orc Elite Melee,wrong size,Too small,Monsters,monster_icewind,MOR3,,,,idle ready walk attack cast death,65,66
+bg2ee,0xE830,ORC_ELITE_RANGE,Orc Elite Range,wrong size,Too small,Monsters,monster_icewind,MOR4,,,,idle ready walk attack cast death,74,81
+iwdee,0xE830,ORC_ELITE_RANGE,Orc Elite Range,wrong size,Too small,Monsters,monster_icewind,MOR4,,,,idle ready walk attack cast death,74,81
+bg2ee,0xE800,ORC_MELEE,Orc Melee,wrong size,Too small,Monsters,monster_icewind,MOR1,,,,idle ready walk attack cast death,67,74
+iwdee,0xE800,ORC_MELEE,Orc Melee,wrong size,Too small,Monsters,monster_icewind,MOR1,,,,idle ready walk attack cast death,67,74
+bg2ee,0xE810,ORC_RANGE,Orc Range,wrong size,Too small,Monsters,monster_icewind,MOR2,,,,idle ready walk attack cast death,75,81
+iwdee,0xE810,ORC_RANGE,Orc Range,wrong size,Too small,Monsters,monster_icewind,MOR2,,,,idle ready walk attack cast death,75,81
+bg2ee,0xE840,ORC_SHAMAN,Orc Shaman,wrong size,Too small,Monsters,monster_icewind,MOR5,,,,idle ready walk attack cast death,62,65
+iwdee,0xE840,ORC_SHAMAN,Orc Shaman,wrong size,Too small,Monsters,monster_icewind,MOR5,,,,idle ready walk attack cast death,62,65
+bg2ee,0xE700,OROG,Orog,main,,Monsters,monster_icewind,MNO1,,,,idle ready walk attack cast death,95,102
+iwdee,0xE700,OROG,Orog,main,,Monsters,monster_icewind,MNO1,,,,idle ready walk attack cast death,95,102
+bg2ee,0xE720,OROG_CHIEFTAIN,Orog Chieftain,main,,Monsters,monster_icewind,MNO3,,,,idle ready walk attack cast death,119,143
+iwdee,0xE720,OROG_CHIEFTAIN,Orog Chieftain,main,,Monsters,monster_icewind,MNO3,,,,idle ready walk attack cast death,119,143
+bg2ee,0xE710,OROG_ELITE,Orog Elite,main,,Monsters,monster_icewind,MNO2,,,,idle ready walk attack cast death,95,102
+iwdee,0xE710,OROG_ELITE,Orog Elite,main,,Monsters,monster_icewind,MNO2,,,,idle ready walk attack cast death,95,102
+bg2ee,0x7F08,OTYUGH,Otyugh,main,,Monsters,monster,MOTY,,,,idle ready walk attack cast death,126,105
+iwdee,0x7F08,OTYUGH,Otyugh,main,,Monsters,monster,MOTY,,,,idle ready walk attack cast death,126,105
+iwdee,0x7F4C,PLANETAR,Planetar,main,,Monsters,monster,MPLN,,,,idle ready walk attack cast death,69,108
+iwdee,0x7F4D,PLANETAR_FALLEN,Planetar Fallen,main,,Monsters,monster,MPLF,,,,idle ready walk attack cast death,59,98
+bg2ee,0x7F10,RAKSHASA,Rakshasa,wrong size,Too small,Monsters,monster,MRAK,,,,idle ready walk attack cast death,43,71
+iwdee,0x7F10,RAKSHASA,Rakshasa,wrong size,Too small,Monsters,monster,MRAK,,,,idle ready walk attack cast death,43,71
+bg2ee,0x7F2E,RAVER,Raver,main,,Monsters,monster,MRAV,,,,idle ready walk attack cast death,222,194
+iwdee,0x7F2E,RAVER,Raver,main,,Monsters,monster,MRAV,,,,idle ready walk attack cast death,222,194
+iwdee,0xE253,REMORHAZ,Remorhaz,main,,Monsters,monster_icewind,MREM,,,,idle ready walk attack cast death,137,146
+bg2ee,0x7701,REVENANT,Revenant,filtered out,Older sprite,Monsters,monster_old,MGHL,,,MGHL_RE,idle ready walk attack death,39,58
+iwdee,0x7701,REVENANT,Revenant,filtered out,Older sprite,Monsters,monster_old,MGHL,,,MGHL_RE,idle ready walk attack death,39,58
+bg2ee,0x7F09,SAHUAGIN,Sahuagin,main,,Monsters,monster,MSAH,,,,idle ready walk attack cast death,56,86
+iwdee,0x7F09,SAHUAGIN,Sahuagin,main,,Monsters,monster,MSAH,,,,idle ready walk attack cast death,56,86
+iwdee,0xE261,SAHUAGIN_IWD,Sahuagin,main,,Monsters,monster_icewind,MSAH,,S,,idle ready walk attack cast death,69,89
+bg2ee,0x7F23,SAHUAGIN_LARGE,Sahuagin Large,main,,Monsters,monster,MSAT,,,,idle ready walk attack cast death,77,122
+iwdee,0x7F23,SAHUAGIN_LARGE,Sahuagin Large,main,,Monsters,monster,MSAT,,,,idle ready walk attack cast death,77,122
+iwdee,0xE262,SAHUAGIN_LARGE_IWD,Sahuagin Large,main,,Monsters,monster_icewind,MSAT,,S,,idle ready walk attack cast death,96,125
+bg2ee,0xE900,SALAMANDER_FIRE,Salamander Fire,main,,Monsters,monster_icewind,MSAL,,,,idle ready walk attack cast death,124,115
+iwdee,0xE900,SALAMANDER_FIRE,Salamander Fire,main,,Monsters,monster_icewind,MSAL,,,,idle ready walk attack cast death,124,115
+bg2ee,0xE910,SALAMANDER_FROST,Salamander Frost,main,,Monsters,monster_icewind,MSA2,,,,idle ready walk attack cast death,124,115
+iwdee,0xE910,SALAMANDER_FROST,Salamander Frost,main,,Monsters,monster_icewind,MSA2,,,,idle ready walk attack cast death,124,115
+iwdee,0xE255,SEER,Seer,wrong size,Too small,Monsters,monster_icewind,MSEE,,,,idle ready walk attack cast death,40,52
+bg2ee,0x7703,SHADOW,Shadow,filtered out,Removed by the owner,Monsters,monster,MSHD,,,,idle ready walk attack cast death,56,74
+iwdee,0x7703,SHADOW,Shadow,filtered out,Removed by the owner,Monsters,monster,MSHD,,,,idle ready walk attack cast death,56,74
+iwdee,0xEA20,SHADOW_LARGE,Shadow Large,main,,Monsters,monster_icewind,MSH2,,,,idle ready walk attack cast death,46,92
+iwdee,0xEA10,SHADOW_SMALL,Shadow Small,filtered out,Removed by the owner,Monsters,monster_icewind,MSH1,,,,idle ready walk attack cast death,33,66
+bg2ee,0x7302,SHAMBLING_MOUND,Shambling Mound,main,,Monsters,monster,MEAE,,,MEAE_SH,idle ready walk attack cast death,82,133
+iwdee,0x7302,SHAMBLING_MOUND,Shambling Mound,main,,Monsters,monster,MEAE,,,MEAE_SH,idle ready walk attack cast death,82,133
+bg2ee,0xEA00,SHRIEKER,Shrieker,main,,Monsters,monster_icewind,MSHR,,,,idle ready walk attack cast death,88,103
+iwdee,0xEA00,SHRIEKER,Shrieker,main,,Monsters,monster_icewind,MSHR,,,,idle ready walk attack cast death,88,103
+bg2ee,0x2000,SIRINE,Sirine,filtered out,Older sprite,Monsters,monster_layered,MSIR,,B,,idle ready walk attack cast death,33,54
+iwdee,0x2000,SIRINE,Sirine,filtered out,Older sprite,Monsters,monster_layered,MSIR,,B,,idle ready walk attack cast death,33,54
+bg2ee,0xEB20,SKELETON_FIEND,Skeleton Fiend,main,,Monsters,monster_icewind,MSKB,,,,idle ready walk attack cast death,129,143
+iwdee,0xEB20,SKELETON_FIEND,Skeleton Fiend,main,,Monsters,monster_icewind,MSKB,,,,idle ready walk attack cast death,129,143
+bg2ee,0xEB00,SKELETON_MONSTER,Skeleton Monster,main,,Monsters,monster_icewind,MSKT,,S,,idle ready walk attack cast death,102,86
+iwdee,0xEB00,SKELETON_MONSTER,Skeleton Monster,main,,Monsters,monster_icewind,MSKT,,S,,idle ready walk attack cast death,102,86
+bg2ee,0xEB10,SKELETON_WARRIOR,Skeleton Warrior,main,,Monsters,monster_icewind,MSKA,,S,,idle ready walk attack cast death,82,84
+iwdee,0xEB10,SKELETON_WARRIOR,Skeleton Warrior,main,,Monsters,monster_icewind,MSKA,,S,,idle ready walk attack cast death,82,84
+bg2ee,0x7F32,SLAYER,Slayer,main,,Monsters,monster,MSLY,,,,idle ready walk attack cast death,74,103
+iwdee,0x7F32,SLAYER,Slayer,main,,Monsters,monster,MSLY,,,,idle ready walk attack cast death,74,103
+bg2ee,0x7900,SLIME_GREEN,Slime Green,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_GR,idle ready walk attack cast death,40,32
+iwdee,0x7900,SLIME_GREEN,Slime Green,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_GR,idle ready walk attack cast death,40,32
+bg2ee,0x7902,SLIME_MUSTARD,Slime Mustard,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_MU,idle ready walk attack cast death,40,32
+iwdee,0x7902,SLIME_MUSTARD,Slime Mustard,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_MU,idle ready walk attack cast death,40,32
+bg2ee,0x7903,SLIME_OCHRE,Slime Ochre,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_OC,idle ready walk attack cast death,40,32
+iwdee,0x7903,SLIME_OCHRE,Slime Ochre,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_OC,idle ready walk attack cast death,40,32
+bg2ee,0x7901,SLIME_OLIVE,Slime Olive,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_OL,idle ready walk attack cast death,40,32
+iwdee,0x7901,SLIME_OLIVE,Slime Olive,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_OL,idle ready walk attack cast death,40,32
+bg2ee,0x7F13,SNAKE,Snake,main,,Monsters,monster,MSNK,,,,idle ready walk attack cast death,112,79
+iwdee,0x7F13,SNAKE,Snake,main,,Monsters,monster,MSNK,,,,idle ready walk attack cast death,112,79
+bg2ee,0x7F60,SNAKE_WATER,Snake Water,main,,Monsters,monster,MSNK,,,MSNK_W1,idle ready walk attack cast death,112,79
+bg2ee,0x7F3B,SOLAR,Solar,main,,Monsters,monster,MSOG,,,,idle ready walk attack cast death,61,100
+iwdee,0x7F3B,SOLAR,Solar,main,,Monsters,monster,MSOL,,,,idle ready walk attack cast death,69,108
+bg2ee,0x7A00,SPIDER_GIANT,Spider Giant,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_GI,idle ready walk attack death,70,66
+iwdee,0x7A00,SPIDER_GIANT,Spider Giant,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_GI,idle ready walk attack death,70,66
+bg2ee,0x7A01,SPIDER_HUGE,Spider Huge,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_HU,idle ready walk attack death,70,66
+iwdee,0x7A01,SPIDER_HUGE,Spider Huge,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_HU,idle ready walk attack death,70,66
+bg2ee,0x7A02,SPIDER_PHASE,Spider Phase,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_PH,idle ready walk attack death,70,66
+iwdee,0x7A02,SPIDER_PHASE,Spider Phase,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_PH,idle ready walk attack death,70,66
+bg2ee,0x7F2F,SPIDER_SMALL,Spider Small,filtered out,Older sprite,Monsters,monster,MSPS,,,,idle ready walk attack death,32,30
+iwdee,0x7F2F,SPIDER_SMALL,Spider Small,filtered out,Older sprite,Monsters,monster,MSPS,,,,idle ready walk attack death,32,30
+bg2ee,0x7A03,SPIDER_SWORD,Spider Sword,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_SW,idle ready walk attack death,70,66
+iwdee,0x7A03,SPIDER_SWORD,Spider Sword,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_SW,idle ready walk attack death,70,66
+bg2ee,0x7604,SPIDER_WATER,Spider Water,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_WA,idle ready walk attack death,70,66
+bg2ee,0x4300,STATIC_SPIDER_WOMAN,Spider Woman,filtered out,Older sprite,Monsters,town_static,MSPLG1,,,,idle death,70,53
+iwdee,0x4300,STATIC_SPIDER_WOMAN,Spider Woman,filtered out,Older sprite,Monsters,town_static,MSPLG1,,,,idle death,70,53
+bg2ee,0x7A04,SPIDER_WRAITH,Spider Wraith,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_WR,idle ready walk attack death,70,66
+iwdee,0x7A04,SPIDER_WRAITH,Spider Wraith,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_WR,idle ready walk attack death,70,66
+iwdee,0xE263,SVIRFNEBLIN_DARK_AXE,Svirfneblin Dark Axe,filtered out,Removed by the owner,Monsters,monster_icewind,MSV3,,,,idle ready walk attack cast death,41,38
+iwdee,0xE264,SVIRFNEBLIN_DARK_NOAXE,Svirfneblin Dark Noaxe,filtered out,Removed by the owner,Monsters,monster_icewind,MSV4,,,,idle ready walk attack cast death,33,38
+iwdee,0xE259,SVIRFNEBLIN_PALE_AXE,Svirfneblin Pale Axe,filtered out,Removed by the owner,Monsters,monster_icewind,MSVI,,,,idle ready walk attack cast death,41,38
+iwdee,0xE25A,SVIRFNEBLIN_PALE_NOAXE,Svirfneblin Pale Noaxe,filtered out,Removed by the owner,Monsters,monster_icewind,MSV2,,,,idle ready walk attack cast death,33,38
+bg2ee,0x1100,TANARRI,Tanarri,main,,Monsters,monster_quadrant,MTAN,,,,idle ready walk attack cast death,162,151
+iwdee,0x1100,TANARRI,Tanarri,main,,Monsters,monster_quadrant,MTAN,,,,idle ready walk attack cast death,162,151
+bg2ee,0x7F00,TROLL,Troll,main,,Monsters,monster,MTRO,,,,idle ready walk attack cast death,68,108
+iwdee,0x7F00,TROLL,Troll,main,,Monsters,monster,MTRO,,,,idle ready walk attack cast death,68,108
+bg2ee,0xE0B0,TROLL_BLUE,Troll Blue,wrong size,Too small,Monsters,monster_icewind,MTRO,,,,idle ready walk attack cast death,72,75
+iwdee,0xE0B0,TROLL_BLUE,Troll Blue,wrong size,Too small,Monsters,monster_icewind,MTRO,,,,idle ready walk attack cast death,72,75
+iwdee,0xE0A0,TROLL_ICE,Troll Ice,wrong size,Too small,Monsters,monster_icewind,MTIC,,,,idle ready walk attack cast death,73,70
+iwdee,0xE254,TROLL_SCRAG,Troll Scrag,filtered out,Removed by the owner,Monsters,monster_icewind,MSCR,,,,idle ready walk attack cast death,55,86
+bg2ee,0x7F0F,TROLL_SMALL,Troll Small,wrong size,Too small,Monsters,monster,MTRS,,,,idle ready walk attack cast death,34,51
+iwdee,0x7F0F,TROLL_SMALL,Troll Small,wrong size,Too small,Monsters,monster,MTRS,,,,idle ready walk attack cast death,34,51
+iwdee,0xE0C0,TROLL_SNOW,Troll Snow,filtered out,Removed by the owner,Monsters,monster_icewind,MTSN,,,,idle ready walk attack cast death,91,90
+bg2ee,0xE28A,TROLL_SPECTRAL,Troll Spectral,wrong size,Too small,Monsters,monster_icewind,MTRO,,,MTRO_DK,idle ready walk attack death,72,75
+iwdee,0xE25D,TUNDRA_YETI,Tundra Yeti,main,,Monsters,monster_icewind,MYET,,,,idle ready walk attack cast death,83,94
+bg2ee,0x7F11,UMBER_HULK,Umber Hulk,main,,Monsters,monster,MUMB,,,,idle ready walk attack cast death,58,80
+iwdee,0x7F11,UMBER_HULK,Umber Hulk,main,,Monsters,monster,MUMB,,,,idle ready walk attack cast death,58,80
+iwdee,0xE0D0,UMBER_HULK_ELDER,Umber Hulk Elder,main,,Monsters,monster_icewind,MUMB,,,,idle ready walk attack cast death,96,96
+iwdee,0xE25B,UMBER_HULK_VODYANOI,Umber Hulk Vodyanoi,main,,Monsters,monster_icewind,MUM2,,,,idle ready walk attack cast death,97,101
+bg2ee,0x7F12,VAMPIRE,Vampire,wrong size,Too small,Monsters,monster,MVAM,,,,idle ready walk attack cast death,28,58
+iwdee,0x7F12,VAMPIRE,Vampire,wrong size,Too small,Monsters,monster,MVAM,,,,idle ready walk attack cast death,28,58
+bg2ee,0x7F22,VAMPIRE_FEMALE,Vampire Female,wrong size,Too small,Monsters,monster,MVAF,,,,idle ready walk attack cast death,16,69
+iwdee,0x7F22,VAMPIRE_FEMALE,Vampire Female,wrong size,Too small,Monsters,monster,MVAF,,,,idle ready walk attack cast death,16,69
+bg2ee,0xE0F2,WAILING_VIRGIN,Wailing Virgin,wrong size,Too small,Monsters,monster_icewind,MWAV,,,,idle ready walk attack cast,47,59
+iwdee,0xE0F2,WAILING_VIRGIN,Wailing Virgin,wrong size,Too small,Monsters,monster_icewind,MWAV,,,,idle ready walk attack cast,47,59
+bg2ee,0xEF10,WATER_WEIRD,Water Weird,main,,Monsters,monster_icewind,MWWE,,,,idle ready walk attack cast death,89,117
+iwdee,0xEF10,WATER_WEIRD,Water Weird,main,,Monsters,monster_icewind,MWWE,,,,idle ready walk attack cast death,89,117
+bg2ee,0x7E00,WEREWOLF,Werewolf,filtered out,Older sprite,Monsters,monster_old,MWER,,,,idle ready walk attack cast death,62,78
+iwdee,0x7E00,WEREWOLF,Werewolf,filtered out,Older sprite,Monsters,monster_old,MWER,,,,idle ready walk attack cast death,62,78
+bg2ee,0x7E01,WEREWOLF_GREATER,Werewolf Greater,filtered out,Older sprite,Monsters,monster_old,MGWE,,,,idle ready walk attack cast death,69,86
+iwdee,0x7E01,WEREWOLF_GREATER,Werewolf Greater,filtered out,Older sprite,Monsters,monster_old,MGWE,,,,idle ready walk attack cast death,69,86
+iwdee,0xE25E,WIGHT_BARROW,Wight Barrow,wrong size,Too small,Monsters,monster_icewind,MWI4,,S,,idle ready walk attack cast death,52,70
+iwdee,0xEC00,WIGHT_GRAY,Wight Gray,wrong size,Too small,Monsters,monster_icewind,MWIG,,,,idle ready walk attack cast death,53,60
+iwdee,0xEC10,WIGHT_GREEN,Wight Green,wrong size,Too small,Monsters,monster_icewind,MWI2,,,,idle ready walk attack cast death,53,60
+iwdee,0xEC20,WIGHT_YELLOW,Wight Yellow,main,,Monsters,monster_icewind,MWI3,,,,idle ready walk attack cast death,70,81
+bg2ee,0x7F38,WIZARD_EYE,Wizard Eye,main,,Monsters,monster,MEYE,,,,idle ready walk attack cast death,13,65
+iwdee,0x7F38,WIZARD_EYE,Wizard Eye,main,,Monsters,monster,MEYE,,,,idle ready walk attack cast death,13,65
+bg2ee,0x7B00,WOLF,Wolf,filtered out,Older sprite,Monsters,monster_old,MWLF,,,,idle ready walk attack cast death,46,40
+iwdee,0x7B00,WOLF,Wolf,filtered out,Older sprite,Monsters,monster_old,MWLF,,,,idle ready walk attack cast death,46,40
+bg2ee,0x7B02,WOLF_DIRE,Wolf Dire,filtered out,Older sprite,Monsters,monster_old,MWLF,,,MWLF_DI,idle ready walk attack cast death,46,40
+iwdee,0x7B02,WOLF_DIRE,Wolf Dire,filtered out,Older sprite,Monsters,monster_old,MWLF,,,MWLF_DI,idle ready walk attack cast death,46,40
+bg2ee,0x7B05,WOLF_DREAD,Wolf Dread,filtered out,Older sprite,Monsters,monster_old,MWLF,,,MWLF_DR,idle ready walk attack cast death,46,40
+iwdee,0x7B05,WOLF_DREAD,Wolf Dread,filtered out,Older sprite,Monsters,monster_old,MWLF,,,MWLF_DR,idle ready walk attack cast death,46,40
+bg2ee,0x7B06,WOLF_SHADOW,Wolf Shadow,filtered out,Older sprite,Monsters,monster_old,MWLS,,,,idle ready walk attack cast death,41,38
+iwdee,0x7B06,WOLF_SHADOW,Wolf Shadow,filtered out,Older sprite,Monsters,monster_old,MWLS,,,,idle ready walk attack cast death,41,38
+bg2ee,0x7B04,WOLF_VAMPIRIC,Wolf Vampiric,filtered out,Older sprite,Monsters,monster_old,MWLF,,,MWLF_VA,idle ready walk attack cast death,46,40
+iwdee,0x7B04,WOLF_VAMPIRIC,Wolf Vampiric,filtered out,Older sprite,Monsters,monster_old,MWLF,,,MWLF_VA,idle ready walk attack cast death,46,40
+bg2ee,0x7B03,WOLF_WINTER,Wolf Winter,filtered out,Older sprite,Monsters,monster_old,MWLF,,,MWLF_WI,idle ready walk attack cast death,46,40
+iwdee,0x7B03,WOLF_WINTER,Wolf Winter,filtered out,Older sprite,Monsters,monster_old,MWLF,,,MWLF_WI,idle ready walk attack cast death,46,40
+bg2ee,0x7B01,WOLF_WORG,Wolf Worg,filtered out,Older sprite,Monsters,monster_old,MWLF,,,MWLF_WO,idle ready walk attack cast death,46,40
+iwdee,0x7B01,WOLF_WORG,Wolf Worg,filtered out,Older sprite,Monsters,monster_old,MWLF,,,MWLF_WO,idle ready walk attack cast death,46,40
+bg2ee,0x1004,WYRMLING_ALBINO,Wyrmling Albino,filtered out,Older sprite,Monsters,monster_quadrant,MWYV,,,MWYV_AL,idle ready walk attack death,197,181
+bg2ee,0xA000,WYVERN,Wyvern,filtered out,Older sprite,Monsters,monster_large16,MWYV,,,,idle ready walk attack death,96,88
+iwdee,0xA000,WYVERN,Wyvern,filtered out,Older sprite,Monsters,monster_large16,MWYV,,,,idle ready walk attack death,96,88
+bg2ee,0x1000,WYVERN_BIG,Wyvern Big,filtered out,Older sprite,Monsters,monster_quadrant,MWYV,,,,idle ready walk attack death,197,181
+iwdee,0x1000,WYVERN_BIG,Wyvern Big,filtered out,Older sprite,Monsters,monster_quadrant,MWYV,,,,idle ready walk attack death,197,181
+bg2ee,0x7F2D,WYVERN_FAMILIAR,Wyvern Familiar,filtered out,Older sprite,Monsters,monster,MWFM,,,,idle ready walk attack cast death,37,63
+iwdee,0x7F2D,WYVERN_FAMILIAR,Wyvern Familiar,filtered out,Older sprite,Monsters,monster,MWFM,,,,idle ready walk attack cast death,37,63
+bg2ee,0xA200,WYVERN_WHITE,Wyvern White,filtered out,Older sprite,Monsters,monster_large16,MWYV,,,MWYV_WS,idle ready walk attack death,96,88
+iwdee,0xA200,WYVERN_WHITE,Wyvern White,filtered out,Older sprite,Monsters,monster_large16,MWYV,,,MWYV_WS,idle ready walk attack death,96,88
+bg2ee,0x1003,WYVERN_WHITE_BIG,Wyvern White Big,filtered out,Older sprite,Monsters,monster_quadrant,MWYV,,,MWYV_WH,idle ready walk attack death,197,181
+iwdee,0x1003,WYVERN_WHITE_BIG,Wyvern White Big,filtered out,Older sprite,Monsters,monster_quadrant,MWYV,,,MWYV_WH,idle ready walk attack death,197,181
+bg2ee,0x7F43,YOCHLOL,Yochlol,main,,Monsters,monster,MOTY,,,MOTY_Y1,idle ready walk attack cast death,126,105
+iwdee,0x7F43,YOCHLOL,Yochlol,main,,Monsters,monster,MOTY,,,MOTY_Y1,idle ready walk attack cast death,126,105
+bg2ee,0xED00,YUAN-TI,Yuan-Ti,main,,Monsters,monster_icewind,MYU1,,S,,idle ready walk attack cast death,90,88
+iwdee,0xED00,YUAN-TI,Yuan-Ti,main,,Monsters,monster_icewind,MYU1,,S,,idle ready walk attack cast death,90,88
+bg2ee,0xED10,YUAN-TI_ELITE,Yuan-Ti Elite,main,,Monsters,monster_icewind,MYU2,,S,,idle ready walk attack cast death,106,103
+iwdee,0xED10,YUAN-TI_ELITE,Yuan-Ti Elite,main,,Monsters,monster_icewind,MYU2,,S,,idle ready walk attack cast death,106,103
+bg2ee,0xED20,YUAN-TI_PRIEST,Yuan-Ti Priest,wrong size,Too small,Monsters,monster_icewind,MYU3,,,,idle ready walk attack cast death,62,79
+iwdee,0xED20,YUAN-TI_PRIEST,Yuan-Ti Priest,wrong size,Too small,Monsters,monster_icewind,MYU3,,,,idle ready walk attack cast death,62,79
+bg2ee,0x7D00,ZOMBIE,Zombie,filtered out,Older sprite,Monsters,monster_old,MZOM,,,,idle ready walk attack death,43,59
+iwdee,0x7D00,ZOMBIE,Zombie,filtered out,Older sprite,Monsters,monster_old,MZOM,,,,idle ready walk attack death,43,59
+iwdee,0xEE10,ZOMBIE_BLUE,Zombie Blue,filtered out,Removed by the owner,Monsters,monster_icewind,MZO3,,,,idle ready walk attack cast death,45,71
+iwdee,0xEE00,ZOMBIE_YELLOW,Zombie Yellow,filtered out,Removed by the owner,Monsters,monster_icewind,MZO2,,,,idle ready walk attack cast death,44,72
+bg2ee,0xC000,BAT_INSIDE,Bat Inside / Bat Outside,filtered out,Older sprite,Animals,ambient,ABAT,,,,idle ready walk death,17,21
+bg2ee,0xC500,BAT_OUTSIDE,Bat Inside / Bat Outside,filtered out,Older sprite,Animals,ambient,ABAT,,,,idle ready walk death,17,21
+iwdee,0xC000,BAT_INSIDE,Bat Inside / Bat Outside,filtered out,Older sprite,Animals,ambient,ABAT,,,,idle ready walk death,17,21
+iwdee,0xC500,BAT_OUTSIDE,Bat Inside / Bat Outside,filtered out,Older sprite,Animals,ambient,ABAT,,,,idle ready walk death,17,21
+bg2ee,0xD300,BIRD,Bird / Bird Inside,filtered out,Older sprite,Animals,flying,ABIRG1,,,,idle walk,12,10
+bg2ee,0xD400,BIRD_INSIDE,Bird / Bird Inside,filtered out,Older sprite,Animals,flying,ABIRG1,,,,idle walk,12,10
+iwdee,0xD300,BIRD,Bird / Bird Inside,filtered out,Older sprite,Animals,flying,ABIRG1,,,,idle walk,12,10
+iwdee,0xD400,BIRD_INSIDE,Bird / Bird Inside,filtered out,Older sprite,Animals,flying,ABIRG1,,,,idle walk,12,10
+bg2ee,0xC100,CAT,Cat,filtered out,Older sprite,Animals,ambient,ACAT,,,,idle ready walk death,21,17
+iwdee,0xC100,CAT,Cat,filtered out,Older sprite,Animals,ambient,ACAT,,,,idle ready walk death,21,17
+bg2ee,0xC200,CHICKEN,Chicken,filtered out,Older sprite,Animals,ambient,ACHK,,,,idle ready walk death,16,17
+iwdee,0xC200,CHICKEN,Chicken,filtered out,Older sprite,Animals,ambient,ACHK,,,,idle ready walk death,16,17
+bg2ee,0xB000,COW,Cow,filtered out,Older sprite,Animals,ambient_static,ACOW,,,,idle ready death,67,62
+iwdee,0xB000,COW,Cow,filtered out,Older sprite,Animals,ambient_static,ACOW,,,,idle ready death,67,62
+bg2ee,0x7F18,DEER,Deer,main,,Animals,monster,ADER,,,,idle ready walk attack cast death,41,51
+iwdee,0x7F18,DEER,Deer,main,,Animals,monster,ADER,,,,idle ready walk attack cast death,41,51
+bg2ee,0xD000,EAGLE,Eagle,filtered out,Older sprite,Animals,flying,AEAGG1,,,,idle walk,56,33
+iwdee,0xD000,EAGLE,Eagle,filtered out,Older sprite,Animals,flying,AEAGG1,,,,idle walk,56,33
+bg2ee,0x7F20,GROUNDHOG,Groundhog,main,,Animals,monster,AGRO,,,,idle ready walk attack cast death,11,15
+iwdee,0x7F20,GROUNDHOG,Groundhog,main,,Animals,monster,AGRO,,,,idle ready walk attack cast death,11,15
+bg2ee,0xB100,HORSE,Horse,filtered out,Older sprite,Animals,ambient_static,AHRS,,,,idle ready death,73,74
+iwdee,0xB100,HORSE,Horse,filtered out,Older sprite,Animals,ambient_static,AHRS,,,,idle ready death,73,74
+bg2ee,0x7F16,MOOSE,Moose,main,,Animals,monster,AMOO,,,,idle ready walk attack cast death,99,113
+iwdee,0x7F16,MOOSE,Moose,main,,Animals,monster,AMOO,,,,idle ready walk attack cast death,99,113
+bg2ee,0x7F21,PHEASANT,Pheasant,main,,Animals,monster,APHE,,,,idle ready walk attack cast death,25,29
+iwdee,0x7F21,PHEASANT,Pheasant,main,,Animals,monster,APHE,,,,idle ready walk attack cast death,25,29
+bg2ee,0x7F17,RABBIT,Rabbit,main,,Animals,monster,ARAB,,,,idle ready walk attack cast death,12,15
+iwdee,0x7F17,RABBIT,Rabbit,main,,Animals,monster,ARAB,,,,idle ready walk attack cast death,12,15
+bg2ee,0xC300,RAT,Rat / Rat Outside,filtered out,Older sprite,Animals,ambient,ARAT,,,,idle ready walk death,16,12
+bg2ee,0xCC04,RAT_OUTSIDE,Rat / Rat Outside,filtered out,Older sprite,Animals,ambient,ARAT,,,,idle ready walk death,16,12
+iwdee,0xC300,RAT,Rat / Rat Outside,filtered out,Older sprite,Animals,ambient,ARAT,,,,idle ready walk death,16,12
+bg2ee,0xD100,SEAGULL,Seagull,filtered out,Older sprite,Animals,flying,AGULG1,,,,idle walk,29,20
+iwdee,0xD100,SEAGULL,Seagull,filtered out,Older sprite,Animals,flying,AGULG1,,,,idle walk,29,20
+bg2ee,0xC400,SQUIRREL,Squirrel,filtered out,Older sprite,Animals,ambient,ASQU,,,,idle ready walk death,12,12
+iwdee,0xC400,SQUIRREL,Squirrel,filtered out,Older sprite,Animals,ambient,ASQU,,,,idle ready walk death,12,12
+bg2ee,0xD200,VULTURE,Vulture,filtered out,Older sprite,Animals,flying,AVULG1,,,,idle walk,44,29
+iwdee,0xD200,VULTURE,Vulture,filtered out,Older sprite,Animals,flying,AVULG1,,,,idle walk,44,29
+bg2ee,0x7F2C,AMNIAN_SOLDIER,Amnian Soldier,wrong size,Too small,People,monster,NSOL,,,,idle ready walk attack cast death,42,80
+iwdee,0x7F2C,AMNIAN_SOLDIER,Amnian Soldier,wrong size,Too small,People,monster,NSOL,,,,idle ready walk attack cast death,42,80
+bg2ee,0xC600,BEGGAR_MAN,Beggar Man,filtered out,Older sprite,People,ambient,NBEGH,,,,idle ready walk death,43,54
+iwdee,0xC600,BEGGAR_MAN,Beggar Man,filtered out,Older sprite,People,ambient,NBEGH,,,,idle ready walk death,43,54
+bg2ee,0xB200,STATIC_BEGGAR_MAN,Beggar Man,filtered out,Older sprite,People,ambient_static,NBEGL,,,,idle ready death,43,54
+iwdee,0xB200,STATIC_BEGGAR_MAN,Beggar Man,filtered out,Older sprite,People,ambient_static,NBEGL,,,,idle ready death,43,54
+bg2ee,0x7F30,BODHI,Bodhi,wrong size,Too small,People,monster,NBOH,,,,idle ready walk attack cast death,14,66
+iwdee,0x7F30,BODHI,Bodhi,wrong size,Too small,People,monster,NBOH,,,,idle ready walk attack cast death,14,66
+bg2ee,0xC700,BOY,Boy,filtered out,Older sprite,People,ambient,NBOYH,,,,idle ready walk death,25,43
+iwdee,0xC700,BOY,Boy,filtered out,Older sprite,People,ambient,NBOYH,,,,idle ready walk death,25,43
+bg2ee,0xB300,STATIC_BOY,Boy,filtered out,Older sprite,People,ambient_static,NBOYL,,,,idle ready death,25,43
+iwdee,0xB300,STATIC_BOY,Boy,filtered out,Older sprite,People,ambient_static,NBOYL,,,,idle ready death,25,43
+bg2ee,0x7F55,CRUSADER_SOLDIER,Crusader Soldier,wrong size,Too small,People,monster,NSOL,,,NSOL_C1,idle ready walk attack cast death,42,80
+bg2ee,0x7F31,ELLESIME,Ellesime,wrong size,Too small,People,monster,NELL,,,,idle ready walk attack cast death,23,54
+iwdee,0x7F31,ELLESIME,Ellesime,wrong size,Too small,People,monster,NELL,,,,idle ready walk attack cast death,23,54
+bg2ee,0xC800,FAT_MAN,Fat Man,filtered out,Older sprite,People,ambient,NFAMH,,,,idle ready walk death,41,59
+iwdee,0xC800,FAT_MAN,Fat Man,filtered out,Older sprite,People,ambient,NFAMH,,,,idle ready walk death,41,59
+bg2ee,0xB400,STATIC_FAT_MAN,Fat Man,filtered out,Older sprite,People,ambient_static,NFAML,,,,idle ready death,41,59
+iwdee,0xB400,STATIC_FAT_MAN,Fat Man,filtered out,Older sprite,People,ambient_static,NFAML,,,,idle ready death,41,59
+bg2ee,0xC810,FAT_WOMAN,Fat Woman,filtered out,Older sprite,People,ambient,NFAWH,,,,idle ready walk death,41,59
+iwdee,0xC810,FAT_WOMAN,Fat Woman,filtered out,Older sprite,People,ambient,NFAWH,,,,idle ready walk death,41,59
+bg2ee,0xB410,STATIC_FAT_WOMAN,Fat Woman,filtered out,Older sprite,People,ambient_static,NFAWL,,,,idle ready death,41,59
+iwdee,0xB410,STATIC_FAT_WOMAN,Fat Woman,filtered out,Older sprite,People,ambient_static,NFAWL,,,,idle ready death,41,59
+bg2ee,0xC710,GIRL,Girl,filtered out,Older sprite,People,ambient,NGRLH,,,,idle ready walk death,24,42
+iwdee,0xC710,GIRL,Girl,filtered out,Older sprite,People,ambient,NGRLH,,,,idle ready walk death,24,42
+bg2ee,0xB310,STATIC_GIRL,Girl,filtered out,Older sprite,People,ambient_static,NGRLL,,,,idle ready death,24,42
+iwdee,0xB310,STATIC_GIRL,Girl,filtered out,Older sprite,People,ambient_static,NGRLL,,,,idle ready death,24,42
+bg2ee,0xC610,HARLOT_WOMAN,Harlot Woman,filtered out,Older sprite,People,ambient,NPROH,,,,idle ready walk death,33,61
+iwdee,0xC610,HARLOT_WOMAN,Harlot Woman,filtered out,Older sprite,People,ambient,NPROH,,,,idle ready walk death,33,61
+bg2ee,0xB210,STATIC_HARLOT_WOMAN,Harlot Woman,filtered out,Older sprite,People,ambient_static,NPROL,,,,idle ready death,33,61
+iwdee,0xB210,STATIC_HARLOT_WOMAN,Harlot Woman,filtered out,Older sprite,People,ambient_static,NPROL,,,,idle ready death,33,61
+bg2ee,0x4200,STATIC_HUMANCLERIC_MAN_CHAIR,Humancleric Man Chair,filtered out,Older sprite,People,town_static,SHMCM,,,,idle death,28,33
+iwdee,0x4200,STATIC_HUMANCLERIC_MAN_CHAIR,Humancleric Man Chair,filtered out,Older sprite,People,town_static,SHMCM,,,,idle death,28,33
+bg2ee,0x7F3A,IRENICUS_ROBED,Irenicus Robed,wrong size,Too small,People,monster,NIRO,,,,idle ready walk attack cast death,73,70
+iwdee,0x7F3A,IRENICUS_ROBED,Irenicus Robed,wrong size,Too small,People,monster,NIRO,,,,idle ready walk attack cast death,73,70
+bg2ee,0x7F37,JON_IRENICUS,Jon Irenicus,wrong size,Too small,People,monster,NIRE,,,,idle ready walk attack cast death,33,66
+iwdee,0x7F37,JON_IRENICUS,Jon Irenicus,wrong size,Too small,People,monster,NIRE,,,,idle ready walk attack cast death,33,66
+bg2ee,0xCA00,NOBLE_MAN,Noble Man,filtered out,Older sprite,People,ambient,NNOMH,,,,idle ready walk death,32,66
+iwdee,0xCA00,NOBLE_MAN,Noble Man,filtered out,Older sprite,People,ambient,NNOMH,,,,idle ready walk death,32,66
+bg2ee,0xB600,STATIC_NOBLE_MAN,Noble Man,filtered out,Older sprite,People,ambient_static,NNOML,,,,idle ready death,32,66
+iwdee,0xB600,STATIC_NOBLE_MAN,Noble Man,filtered out,Older sprite,People,ambient_static,NNOML,,,,idle ready death,32,66
+bg2ee,0x4000,STATIC_NOBLE_MAN_CHAIR,Noble Man Chair,filtered out,Older sprite,People,town_static,SNOMC,,,,idle death,43,57
+iwdee,0x4000,STATIC_NOBLE_MAN_CHAIR,Noble Man Chair,filtered out,Older sprite,People,town_static,SNOMC,,,,idle death,43,57
+bg2ee,0x4002,STATIC_NOBLE_MAN_MATTE,Noble Man Matte,filtered out,Older sprite,People,town_static,SNOMM,,,,idle death,21,39
+iwdee,0x4002,STATIC_NOBLE_MAN_MATTE,Noble Man Matte,filtered out,Older sprite,People,town_static,SNOMM,,,,idle death,21,39
+bg2ee,0xCA10,NOBLE_WOMAN,Noble Woman,filtered out,Older sprite,People,ambient,NNOWH,,,,idle ready walk death,34,68
+iwdee,0xCA10,NOBLE_WOMAN,Noble Woman,filtered out,Older sprite,People,ambient,NNOWH,,,,idle ready walk death,34,68
+bg2ee,0xB610,STATIC_NOBLE_WOMAN,Noble Woman,filtered out,Older sprite,People,ambient_static,NNOWL,,,,idle ready death,34,68
+iwdee,0xB610,STATIC_NOBLE_WOMAN,Noble Woman,filtered out,Older sprite,People,ambient_static,NNOWL,,,,idle ready death,34,68
+bg2ee,0x4010,STATIC_NOBLE_WOMAN_CHAIR,Noble Woman Chair,filtered out,Older sprite,People,town_static,SNOWC,,,,idle death,48,59
+iwdee,0x4010,STATIC_NOBLE_WOMAN_CHAIR,Noble Woman Chair,filtered out,Older sprite,People,town_static,SNOWC,,,,idle death,48,59
+bg2ee,0x4012,STATIC_NOBLE_WOMAN_MATTE,Noble Woman Matte,filtered out,Older sprite,People,town_static,SNOWM,,,,idle death,20,39
+iwdee,0x4012,STATIC_NOBLE_WOMAN_MATTE,Noble Woman Matte,filtered out,Older sprite,People,town_static,SNOWM,,,,idle death,20,39
+bg2ee,0xC900,PEASANT_MAN,Peasant Man,filtered out,Older sprite,People,ambient,NSIMH,,,,idle ready walk death,32,60
+iwdee,0xC900,PEASANT_MAN,Peasant Man,filtered out,Older sprite,People,ambient,NSIMH,,,,idle ready walk death,32,60
+bg2ee,0xB500,STATIC_PEASANT_MAN,Peasant Man,filtered out,Older sprite,People,ambient_static,NSIML,,,,idle ready death,32,60
+iwdee,0xB500,STATIC_PEASANT_MAN,Peasant Man,filtered out,Older sprite,People,ambient_static,NSIML,,,,idle ready death,32,60
+bg2ee,0x4100,STATIC_PEASANT_MAN_CHAIR,Peasant Man Chair,filtered out,Older sprite,People,town_static,SSIMC,,,,idle death,40,53
+iwdee,0x4100,STATIC_PEASANT_MAN_CHAIR,Peasant Man Chair,filtered out,Older sprite,People,town_static,SSIMC,,,,idle death,40,53
+bg2ee,0x4102,STATIC_PEASANT_MAN_MATTE,Peasant Man Matte,filtered out,Older sprite,People,town_static,SSIMM,,,,idle death,24,36
+iwdee,0x4102,STATIC_PEASANT_MAN_MATTE,Peasant Man Matte,filtered out,Older sprite,People,town_static,SSIMM,,,,idle death,24,36
+bg2ee,0x4101,STATIC_PEASANT_MAN_STOOL,Peasant Man Stool,filtered out,Older sprite,People,town_static,SSIMS,,,,idle death,43,60
+iwdee,0x4101,STATIC_PEASANT_MAN_STOOL,Peasant Man Stool,filtered out,Older sprite,People,town_static,SSIMS,,,,idle death,43,60
+bg2ee,0xC910,PEASANT_WOMAN,Peasant Woman,filtered out,Older sprite,People,ambient,NSIWH,,,,idle ready walk death,30,57
+iwdee,0xC910,PEASANT_WOMAN,Peasant Woman,filtered out,Older sprite,People,ambient,NSIWH,,,,idle ready walk death,30,57
+bg2ee,0xB510,STATIC_PEASANT_WOMAN,Peasant Woman,filtered out,Older sprite,People,ambient_static,NSIWL,,,,idle ready death,30,57
+iwdee,0xB510,STATIC_PEASANT_WOMAN,Peasant Woman,filtered out,Older sprite,People,ambient_static,NSIWL,,,,idle ready death,30,57
+bg2ee,0x4110,STATIC_PEASANT_WOMAN_CHAIR,Peasant Woman Chair,filtered out,Older sprite,People,town_static,SSIWC,,,,idle death,38,50
+iwdee,0x4110,STATIC_PEASANT_WOMAN_CHAIR,Peasant Woman Chair,filtered out,Older sprite,People,town_static,SSIWC,,,,idle death,38,50
+bg2ee,0x4112,STATIC_PEASANT_WOMAN_MATTE,Peasant Woman Matte,filtered out,Older sprite,People,town_static,SSIWM,,,,idle death,17,27
+iwdee,0x4112,STATIC_PEASANT_WOMAN_MATTE,Peasant Woman Matte,filtered out,Older sprite,People,town_static,SSIWM,,,,idle death,17,27
+bg2ee,0x7F24,PIRATE,Pirate,wrong size,Too small,People,monster,NPIR,,,,idle ready walk attack cast death,50,75
+iwdee,0x7F24,PIRATE,Pirate,wrong size,Too small,People,monster,NPIR,,,,idle ready walk attack cast death,50,75
+bg2ee,0x7F42,RED_WIZARD,Red Wizard / Nrwz (Unused),wrong size,Too small,People,monster,NIRO / NRWZ,,,NIRO_RD,idle ready walk attack cast death,73,70
+bg2ee,none,NRWZ (unused),Red Wizard / Nrwz (Unused),wrong size,Too small,People,monster,NIRO / NRWZ,,,NIRO_RD,idle ready walk attack cast death,73,70
+iwdee,0x7F42,RED_WIZARD,Red Wizard / Nrwz (Unused),wrong size,Too small,People,monster,NIRO / NRWZ,,,NIRO_RD,idle ready walk attack cast death,73,70
+iwdee,none,NRWZ (unused),Red Wizard / Nrwz (Unused),wrong size,Too small,People,monster,NIRO / NRWZ,,,NIRO_RD,idle ready walk attack cast death,73,70
+bg2ee,0x7F54,SAILOR_DARK,Sailor Dark,wrong size,Too small,People,monster,NSAI,,,NSAI_D1,idle ready walk attack cast death,27,69
+bg2ee,0x7F52,SAILOR_GREEN,Sailor Green,wrong size,Too small,People,monster,NSAI,,,NSAI_G1,idle ready walk attack cast death,27,69
+iwdee,0x7F52,SAILOR_GREEN,Sailor Green,wrong size,Too small,People,monster,NSAI,,,NSAI_G1,idle ready walk attack cast death,27,69
+bg2ee,0x7F2A,SAILOR_MAN,Sailor Man,wrong size,Too small,People,monster,NSAI,,,,idle ready walk attack cast death,27,69
+iwdee,0x7F2A,SAILOR_MAN,Sailor Man,wrong size,Too small,People,monster,NSAI,,,,idle ready walk attack cast death,27,69
+bg2ee,0x7F53,SAILOR_RED,Sailor Red,wrong size,Too small,People,monster,NSAI,,,NSAI_R1,idle ready walk attack cast death,27,69
+bg2ee,0x7F36,SHADOW_THIEF,Shadow Thief,wrong size,Too small,People,monster,NSHD,,,,idle ready walk attack cast death,28,47
+iwdee,0x7F36,SHADOW_THIEF,Shadow Thief,wrong size,Too small,People,monster,NSHD,,,,idle ready walk attack cast death,28,47
+bg2ee,0xCB00,SLAVE,Slave,filtered out,Older sprite,People,ambient,NSLVH,,,,idle ready walk death,33,59
+iwdee,0xCB00,SLAVE,Slave,filtered out,Older sprite,People,ambient,NSLVH,,,,idle ready walk death,33,59
+bg2ee,0xB700,STATIC_SLAVE,Slave,filtered out,Older sprite,People,ambient_static,NSLVL,,,,idle ready death,33,59
+iwdee,0xB700,STATIC_SLAVE,Slave,filtered out,Older sprite,People,ambient_static,NSLVL,,,,idle ready death,33,59
+iwdee,0x7D01,SLAVE_FIGHTER,Slave Fighter,filtered out,Older sprite,People,monster_old,NSLF,,,,idle ready walk attack cast death,33,59
+bg2ee,0x4600,SLEEPING_DWARF,Sleeping Dwarf,filtered out,Older sprite,People,town_static,LDMF,,,,idle death,47,37
+iwdee,0x4600,SLEEPING_DWARF,Sleeping Dwarf,filtered out,Older sprite,People,town_static,LDMF,,,,idle death,47,37
+bg2ee,0x4500,SLEEPING_FAT_MAN_HUMAN,Sleeping Fat Man Human,filtered out,Older sprite,People,town_static,LFAM,,,,idle death,54,54
+iwdee,0x4500,SLEEPING_FAT_MAN_HUMAN,Sleeping Fat Man Human,filtered out,Older sprite,People,town_static,LFAM,,,,idle death,54,54
+bg2ee,0x4700,SLEEPING_MAN_ELF,Sleeping Man Elf,filtered out,Older sprite,People,town_static,LEMF,,,,idle death,46,30
+iwdee,0x4700,SLEEPING_MAN_ELF,Sleeping Man Elf,filtered out,Older sprite,People,town_static,LEMF,,,,idle death,46,30
+bg2ee,0x4800,SLEEPING_MAN_HALFLING,Sleeping Man Halfling,filtered out,Older sprite,People,town_static,LIMC,,,,idle death,37,31
+iwdee,0x4800,SLEEPING_MAN_HALFLING,Sleeping Man Halfling,filtered out,Older sprite,People,town_static,LIMC,,,,idle death,37,31
+bg2ee,0x4400,SLEEPING_MAN_HUMAN,Sleeping Man Human,filtered out,Older sprite,People,town_static,LHMC,,,,idle death,41,35
+iwdee,0x4400,SLEEPING_MAN_HUMAN,Sleeping Man Human,filtered out,Older sprite,People,town_static,LHMC,,,,idle death,41,35
+bg2ee,0x4710,SLEEPING_WOMAN_ELF,Sleeping Woman Elf,filtered out,Older sprite,People,town_static,LEFF,,,,idle death,46,31
+iwdee,0x4710,SLEEPING_WOMAN_ELF,Sleeping Woman Elf,filtered out,Older sprite,People,town_static,LEFF,,,,idle death,46,31
+bg2ee,0x4410,SLEEPING_WOMAN_HUMAN,Sleeping Woman Human,filtered out,Older sprite,People,town_static,LHFC,,,,idle death,51,33
+iwdee,0x4410,SLEEPING_WOMAN_HUMAN,Sleeping Woman Human,filtered out,Older sprite,People,town_static,LHFC,,,,idle death,51,33
+bg2ee,0x2100,VOLO,Volo,filtered out,Older sprite,People,monster_layered,UVOL,,M,,idle ready walk attack cast death,42,59
+iwdee,0x2100,VOLO,Volo,filtered out,Older sprite,People,monster_layered,UVOL,,M,,idle ready walk attack cast death,42,59
+bg2ee,0x5012,CLERIC_FEMALE_DWARF_LOW,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,1,,,idle ready walk attack cast death,29,48
+bg2ee,0x5112,FIGHTER_FEMALE_DWARF_LOW,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,1,,,idle ready walk attack cast death,29,48
+bg2ee,0x6012,CLERIC_FEMALE_DWARF,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,1,,,idle ready walk attack cast death,29,48
+bg2ee,0x6112,FIGHTER_FEMALE_DWARF,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,1,,,idle ready walk attack cast death,29,48
+iwdee,0x5012,CLERIC_FEMALE_DWARF_LOW,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,1,,,idle ready walk attack cast death,29,48
+iwdee,0x5112,FIGHTER_FEMALE_DWARF_LOW,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,1,,,idle ready walk attack cast death,29,48
+iwdee,0x6012,CLERIC_FEMALE_DWARF,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,1,,,idle ready walk attack cast death,29,48
+iwdee,0x6112,FIGHTER_FEMALE_DWARF,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,1,,,idle ready walk attack cast death,29,48
+bg2ee,0x5012,CLERIC_FEMALE_DWARF_LOW,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,2,,,idle ready walk attack cast death,29,48
+bg2ee,0x5112,FIGHTER_FEMALE_DWARF_LOW,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,2,,,idle ready walk attack cast death,29,48
+bg2ee,0x6012,CLERIC_FEMALE_DWARF,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,2,,,idle ready walk attack cast death,29,48
+bg2ee,0x6112,FIGHTER_FEMALE_DWARF,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,2,,,idle ready walk attack cast death,29,48
+iwdee,0x5012,CLERIC_FEMALE_DWARF_LOW,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,2,,,idle ready walk attack cast death,29,48
+iwdee,0x5112,FIGHTER_FEMALE_DWARF_LOW,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,2,,,idle ready walk attack cast death,29,48
+iwdee,0x6012,CLERIC_FEMALE_DWARF,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,2,,,idle ready walk attack cast death,29,48
+iwdee,0x6112,FIGHTER_FEMALE_DWARF,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,2,,,idle ready walk attack cast death,29,48
+bg2ee,0x5012,CLERIC_FEMALE_DWARF_LOW,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x5112,FIGHTER_FEMALE_DWARF_LOW,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x6012,CLERIC_FEMALE_DWARF,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x6112,FIGHTER_FEMALE_DWARF,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x5012,CLERIC_FEMALE_DWARF_LOW,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x5112,FIGHTER_FEMALE_DWARF_LOW,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x6012,CLERIC_FEMALE_DWARF,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x6112,FIGHTER_FEMALE_DWARF,Cleric / Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x5011,CLERIC_FEMALE_ELF_LOW,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,1,,,idle ready walk attack cast death,23,55
+bg2ee,0x5111,FIGHTER_FEMALE_ELF_LOW,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,1,,,idle ready walk attack cast death,23,55
+bg2ee,0x6011,CLERIC_FEMALE_ELF,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,1,,,idle ready walk attack cast death,23,55
+bg2ee,0x6111,FIGHTER_FEMALE_ELF,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,1,,,idle ready walk attack cast death,23,55
+iwdee,0x5011,CLERIC_FEMALE_ELF_LOW,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,1,,,idle ready walk attack cast death,23,55
+iwdee,0x5111,FIGHTER_FEMALE_ELF_LOW,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,1,,,idle ready walk attack cast death,23,55
+iwdee,0x6011,CLERIC_FEMALE_ELF,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,1,,,idle ready walk attack cast death,23,55
+iwdee,0x6111,FIGHTER_FEMALE_ELF,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,1,,,idle ready walk attack cast death,23,55
+bg2ee,0x5011,CLERIC_FEMALE_ELF_LOW,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,2,,,idle ready walk attack cast death,23,55
+bg2ee,0x5111,FIGHTER_FEMALE_ELF_LOW,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,2,,,idle ready walk attack cast death,23,55
+bg2ee,0x6011,CLERIC_FEMALE_ELF,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,2,,,idle ready walk attack cast death,23,55
+bg2ee,0x6111,FIGHTER_FEMALE_ELF,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,2,,,idle ready walk attack cast death,23,55
+iwdee,0x5011,CLERIC_FEMALE_ELF_LOW,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,2,,,idle ready walk attack cast death,23,55
+iwdee,0x5111,FIGHTER_FEMALE_ELF_LOW,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,2,,,idle ready walk attack cast death,23,55
+iwdee,0x6011,CLERIC_FEMALE_ELF,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,2,,,idle ready walk attack cast death,23,55
+iwdee,0x6111,FIGHTER_FEMALE_ELF,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,2,,,idle ready walk attack cast death,23,55
+bg2ee,0x5011,CLERIC_FEMALE_ELF_LOW,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,3,,,idle ready walk attack cast death,23,55
+bg2ee,0x5111,FIGHTER_FEMALE_ELF_LOW,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,3,,,idle ready walk attack cast death,23,55
+bg2ee,0x6011,CLERIC_FEMALE_ELF,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,3,,,idle ready walk attack cast death,23,55
+bg2ee,0x6111,FIGHTER_FEMALE_ELF,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,3,,,idle ready walk attack cast death,23,55
+iwdee,0x5011,CLERIC_FEMALE_ELF_LOW,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,3,,,idle ready walk attack cast death,23,55
+iwdee,0x5111,FIGHTER_FEMALE_ELF_LOW,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,3,,,idle ready walk attack cast death,23,55
+iwdee,0x6011,CLERIC_FEMALE_ELF,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,3,,,idle ready walk attack cast death,23,55
+iwdee,0x6111,FIGHTER_FEMALE_ELF,Cleric / Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFB,3,,,idle ready walk attack cast death,23,55
+bg2ee,0x5013,CLERIC_FEMALE_HALFLING_LOW,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x5113,FIGHTER_FEMALE_HALFLING_LOW,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x6013,CLERIC_FEMALE_HALFLING,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x6014,CLERIC_FEMALE_GNOME,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x6113,FIGHTER_FEMALE_HALFLING,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x6114,FIGHTER_FEMALE_GNOME,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x5013,CLERIC_FEMALE_HALFLING_LOW,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x5113,FIGHTER_FEMALE_HALFLING_LOW,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x6013,CLERIC_FEMALE_HALFLING,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x6014,CLERIC_FEMALE_GNOME,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x6113,FIGHTER_FEMALE_HALFLING,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x6114,FIGHTER_FEMALE_GNOME,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x5013,CLERIC_FEMALE_HALFLING_LOW,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,2,,,idle ready walk attack cast death,28,48
+bg2ee,0x5113,FIGHTER_FEMALE_HALFLING_LOW,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,2,,,idle ready walk attack cast death,28,48
+bg2ee,0x6013,CLERIC_FEMALE_HALFLING,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,2,,,idle ready walk attack cast death,28,48
+bg2ee,0x6014,CLERIC_FEMALE_GNOME,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,2,,,idle ready walk attack cast death,28,48
+bg2ee,0x6113,FIGHTER_FEMALE_HALFLING,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,2,,,idle ready walk attack cast death,28,48
+bg2ee,0x6114,FIGHTER_FEMALE_GNOME,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,2,,,idle ready walk attack cast death,28,48
+iwdee,0x5013,CLERIC_FEMALE_HALFLING_LOW,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,2,,,idle ready walk attack cast death,28,48
+iwdee,0x5113,FIGHTER_FEMALE_HALFLING_LOW,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,2,,,idle ready walk attack cast death,28,48
+iwdee,0x6013,CLERIC_FEMALE_HALFLING,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,2,,,idle ready walk attack cast death,28,48
+iwdee,0x6014,CLERIC_FEMALE_GNOME,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,2,,,idle ready walk attack cast death,28,48
+iwdee,0x6113,FIGHTER_FEMALE_HALFLING,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,2,,,idle ready walk attack cast death,28,48
+iwdee,0x6114,FIGHTER_FEMALE_GNOME,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,2,,,idle ready walk attack cast death,28,48
+bg2ee,0x5013,CLERIC_FEMALE_HALFLING_LOW,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,3,,,idle ready walk attack cast death,28,48
+bg2ee,0x5113,FIGHTER_FEMALE_HALFLING_LOW,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,3,,,idle ready walk attack cast death,28,48
+bg2ee,0x6013,CLERIC_FEMALE_HALFLING,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,3,,,idle ready walk attack cast death,28,48
+bg2ee,0x6014,CLERIC_FEMALE_GNOME,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,3,,,idle ready walk attack cast death,28,48
+bg2ee,0x6113,FIGHTER_FEMALE_HALFLING,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,3,,,idle ready walk attack cast death,28,48
+bg2ee,0x6114,FIGHTER_FEMALE_GNOME,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,3,,,idle ready walk attack cast death,28,48
+iwdee,0x5013,CLERIC_FEMALE_HALFLING_LOW,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,3,,,idle ready walk attack cast death,28,48
+iwdee,0x5113,FIGHTER_FEMALE_HALFLING_LOW,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,3,,,idle ready walk attack cast death,28,48
+iwdee,0x6013,CLERIC_FEMALE_HALFLING,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,3,,,idle ready walk attack cast death,28,48
+iwdee,0x6014,CLERIC_FEMALE_GNOME,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,3,,,idle ready walk attack cast death,28,48
+iwdee,0x6113,FIGHTER_FEMALE_HALFLING,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,3,,,idle ready walk attack cast death,28,48
+iwdee,0x6114,FIGHTER_FEMALE_GNOME,Cleric / Fighter Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFB,3,,,idle ready walk attack cast death,28,48
+bg2ee,0x5010,CLERIC_FEMALE_HUMAN_LOW,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,1,,,idle ready walk attack cast death,23,63
+bg2ee,0x5110,FIGHTER_FEMALE_HUMAN_LOW,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,1,,,idle ready walk attack cast death,23,63
+bg2ee,0x6010,CLERIC_FEMALE_HUMAN,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,1,,,idle ready walk attack cast death,23,63
+bg2ee,0x6015,CLERIC_FEMALE_HALFORC,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,1,,,idle ready walk attack cast death,23,63
+bg2ee,0x6110,FIGHTER_FEMALE_HUMAN,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,1,,,idle ready walk attack cast death,23,63
+bg2ee,0x6115,FIGHTER_FEMALE_HALFORC,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,1,,,idle ready walk attack cast death,23,63
+iwdee,0x5010,CLERIC_FEMALE_HUMAN_LOW,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,1,,,idle ready walk attack cast death,23,63
+iwdee,0x5110,FIGHTER_FEMALE_HUMAN_LOW,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,1,,,idle ready walk attack cast death,23,63
+iwdee,0x6010,CLERIC_FEMALE_HUMAN,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,1,,,idle ready walk attack cast death,23,63
+iwdee,0x6015,CLERIC_FEMALE_HALFORC,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,1,,,idle ready walk attack cast death,23,63
+iwdee,0x6110,FIGHTER_FEMALE_HUMAN,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,1,,,idle ready walk attack cast death,23,63
+iwdee,0x6115,FIGHTER_FEMALE_HALFORC,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,1,,,idle ready walk attack cast death,23,63
+bg2ee,0x5010,CLERIC_FEMALE_HUMAN_LOW,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,2,,,idle ready walk attack cast death,23,63
+bg2ee,0x5110,FIGHTER_FEMALE_HUMAN_LOW,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,2,,,idle ready walk attack cast death,23,63
+bg2ee,0x6010,CLERIC_FEMALE_HUMAN,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,2,,,idle ready walk attack cast death,23,63
+bg2ee,0x6015,CLERIC_FEMALE_HALFORC,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,2,,,idle ready walk attack cast death,23,63
+bg2ee,0x6110,FIGHTER_FEMALE_HUMAN,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,2,,,idle ready walk attack cast death,23,63
+bg2ee,0x6115,FIGHTER_FEMALE_HALFORC,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,2,,,idle ready walk attack cast death,23,63
+iwdee,0x5010,CLERIC_FEMALE_HUMAN_LOW,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,2,,,idle ready walk attack cast death,23,63
+iwdee,0x5110,FIGHTER_FEMALE_HUMAN_LOW,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,2,,,idle ready walk attack cast death,23,63
+iwdee,0x6010,CLERIC_FEMALE_HUMAN,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,2,,,idle ready walk attack cast death,23,63
+iwdee,0x6015,CLERIC_FEMALE_HALFORC,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,2,,,idle ready walk attack cast death,23,63
+iwdee,0x6110,FIGHTER_FEMALE_HUMAN,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,2,,,idle ready walk attack cast death,23,63
+iwdee,0x6115,FIGHTER_FEMALE_HALFORC,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,2,,,idle ready walk attack cast death,23,63
+bg2ee,0x5010,CLERIC_FEMALE_HUMAN_LOW,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,3,,,idle ready walk attack cast death,23,63
+bg2ee,0x5110,FIGHTER_FEMALE_HUMAN_LOW,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,3,,,idle ready walk attack cast death,23,63
+bg2ee,0x6010,CLERIC_FEMALE_HUMAN,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,3,,,idle ready walk attack cast death,23,63
+bg2ee,0x6015,CLERIC_FEMALE_HALFORC,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,3,,,idle ready walk attack cast death,23,63
+bg2ee,0x6110,FIGHTER_FEMALE_HUMAN,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,3,,,idle ready walk attack cast death,23,63
+bg2ee,0x6115,FIGHTER_FEMALE_HALFORC,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,3,,,idle ready walk attack cast death,23,63
+iwdee,0x5010,CLERIC_FEMALE_HUMAN_LOW,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,3,,,idle ready walk attack cast death,23,63
+iwdee,0x5110,FIGHTER_FEMALE_HUMAN_LOW,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,3,,,idle ready walk attack cast death,23,63
+iwdee,0x6010,CLERIC_FEMALE_HUMAN,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,3,,,idle ready walk attack cast death,23,63
+iwdee,0x6015,CLERIC_FEMALE_HALFORC,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,3,,,idle ready walk attack cast death,23,63
+iwdee,0x6110,FIGHTER_FEMALE_HUMAN,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,3,,,idle ready walk attack cast death,23,63
+iwdee,0x6115,FIGHTER_FEMALE_HALFORC,Cleric / Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFB,3,,,idle ready walk attack cast death,23,63
+bg2ee,0x5002,CLERIC_MALE_DWARF_LOW,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x5102,FIGHTER_MALE_DWARF_LOW,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x6002,CLERIC_MALE_DWARF,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x6004,CLERIC_MALE_GNOME,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x6102,FIGHTER_MALE_DWARF,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x6104,FIGHTER_MALE_GNOME,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x5002,CLERIC_MALE_DWARF_LOW,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x5102,FIGHTER_MALE_DWARF_LOW,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x6002,CLERIC_MALE_DWARF,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x6004,CLERIC_MALE_GNOME,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x6102,FIGHTER_MALE_DWARF,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x6104,FIGHTER_MALE_GNOME,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x5002,CLERIC_MALE_DWARF_LOW,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,2,,,idle ready walk attack cast death,29,48
+bg2ee,0x5102,FIGHTER_MALE_DWARF_LOW,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,2,,,idle ready walk attack cast death,29,48
+bg2ee,0x6002,CLERIC_MALE_DWARF,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,2,,,idle ready walk attack cast death,29,48
+bg2ee,0x6004,CLERIC_MALE_GNOME,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,2,,,idle ready walk attack cast death,29,48
+bg2ee,0x6102,FIGHTER_MALE_DWARF,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,2,,,idle ready walk attack cast death,29,48
+bg2ee,0x6104,FIGHTER_MALE_GNOME,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,2,,,idle ready walk attack cast death,29,48
+iwdee,0x5002,CLERIC_MALE_DWARF_LOW,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,2,,,idle ready walk attack cast death,29,48
+iwdee,0x5102,FIGHTER_MALE_DWARF_LOW,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,2,,,idle ready walk attack cast death,29,48
+iwdee,0x6002,CLERIC_MALE_DWARF,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,2,,,idle ready walk attack cast death,29,48
+iwdee,0x6004,CLERIC_MALE_GNOME,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,2,,,idle ready walk attack cast death,29,48
+iwdee,0x6102,FIGHTER_MALE_DWARF,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,2,,,idle ready walk attack cast death,29,48
+iwdee,0x6104,FIGHTER_MALE_GNOME,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,2,,,idle ready walk attack cast death,29,48
+bg2ee,0x5002,CLERIC_MALE_DWARF_LOW,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x5102,FIGHTER_MALE_DWARF_LOW,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x6002,CLERIC_MALE_DWARF,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x6004,CLERIC_MALE_GNOME,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x6102,FIGHTER_MALE_DWARF,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x6104,FIGHTER_MALE_GNOME,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x5002,CLERIC_MALE_DWARF_LOW,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x5102,FIGHTER_MALE_DWARF_LOW,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x6002,CLERIC_MALE_DWARF,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x6004,CLERIC_MALE_GNOME,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x6102,FIGHTER_MALE_DWARF,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x6104,FIGHTER_MALE_GNOME,Cleric / Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x5001,CLERIC_MALE_ELF_LOW,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,1,,,idle ready walk attack cast death,24,54
+bg2ee,0x5101,FIGHTER_MALE_ELF_LOW,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,1,,,idle ready walk attack cast death,24,54
+bg2ee,0x6001,CLERIC_MALE_ELF,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,1,,,idle ready walk attack cast death,24,54
+bg2ee,0x6101,FIGHTER_MALE_ELF,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,1,,,idle ready walk attack cast death,24,54
+iwdee,0x5001,CLERIC_MALE_ELF_LOW,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,1,,,idle ready walk attack cast death,24,54
+iwdee,0x5101,FIGHTER_MALE_ELF_LOW,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,1,,,idle ready walk attack cast death,24,54
+iwdee,0x6001,CLERIC_MALE_ELF,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,1,,,idle ready walk attack cast death,24,54
+iwdee,0x6101,FIGHTER_MALE_ELF,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,1,,,idle ready walk attack cast death,24,54
+bg2ee,0x5001,CLERIC_MALE_ELF_LOW,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,2,,,idle ready walk attack cast death,23,54
+bg2ee,0x5101,FIGHTER_MALE_ELF_LOW,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,2,,,idle ready walk attack cast death,23,54
+bg2ee,0x6001,CLERIC_MALE_ELF,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,2,,,idle ready walk attack cast death,23,54
+bg2ee,0x6101,FIGHTER_MALE_ELF,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,2,,,idle ready walk attack cast death,23,54
+iwdee,0x5001,CLERIC_MALE_ELF_LOW,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,2,,,idle ready walk attack cast death,23,54
+iwdee,0x5101,FIGHTER_MALE_ELF_LOW,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,2,,,idle ready walk attack cast death,23,54
+iwdee,0x6001,CLERIC_MALE_ELF,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,2,,,idle ready walk attack cast death,23,54
+iwdee,0x6101,FIGHTER_MALE_ELF,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,2,,,idle ready walk attack cast death,23,54
+bg2ee,0x5001,CLERIC_MALE_ELF_LOW,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,3,,,idle ready walk attack cast death,23,54
+bg2ee,0x5101,FIGHTER_MALE_ELF_LOW,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,3,,,idle ready walk attack cast death,23,54
+bg2ee,0x6001,CLERIC_MALE_ELF,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,3,,,idle ready walk attack cast death,23,54
+bg2ee,0x6101,FIGHTER_MALE_ELF,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,3,,,idle ready walk attack cast death,23,54
+iwdee,0x5001,CLERIC_MALE_ELF_LOW,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,3,,,idle ready walk attack cast death,23,54
+iwdee,0x5101,FIGHTER_MALE_ELF_LOW,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,3,,,idle ready walk attack cast death,23,54
+iwdee,0x6001,CLERIC_MALE_ELF,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,3,,,idle ready walk attack cast death,23,54
+iwdee,0x6101,FIGHTER_MALE_ELF,Cleric / Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMB,3,,,idle ready walk attack cast death,23,54
+bg2ee,0x5003,CLERIC_MALE_HALFLING_LOW,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x5103,FIGHTER_MALE_HALFLING_LOW,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x6003,CLERIC_MALE_HALFLING,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x6103,FIGHTER_MALE_HALFLING,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x5003,CLERIC_MALE_HALFLING_LOW,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x5103,FIGHTER_MALE_HALFLING_LOW,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x6003,CLERIC_MALE_HALFLING,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,1,,,idle ready walk attack cast death,28,48
+iwdee,0x6103,FIGHTER_MALE_HALFLING,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x5003,CLERIC_MALE_HALFLING_LOW,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,2,,,idle ready walk attack cast death,28,48
+bg2ee,0x5103,FIGHTER_MALE_HALFLING_LOW,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,2,,,idle ready walk attack cast death,28,48
+bg2ee,0x6003,CLERIC_MALE_HALFLING,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,2,,,idle ready walk attack cast death,28,48
+bg2ee,0x6103,FIGHTER_MALE_HALFLING,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,2,,,idle ready walk attack cast death,28,48
+iwdee,0x5003,CLERIC_MALE_HALFLING_LOW,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,2,,,idle ready walk attack cast death,28,48
+iwdee,0x5103,FIGHTER_MALE_HALFLING_LOW,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,2,,,idle ready walk attack cast death,28,48
+iwdee,0x6003,CLERIC_MALE_HALFLING,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,2,,,idle ready walk attack cast death,28,48
+iwdee,0x6103,FIGHTER_MALE_HALFLING,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,2,,,idle ready walk attack cast death,28,48
+bg2ee,0x5003,CLERIC_MALE_HALFLING_LOW,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x5103,FIGHTER_MALE_HALFLING_LOW,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x6003,CLERIC_MALE_HALFLING,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x6103,FIGHTER_MALE_HALFLING,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x5003,CLERIC_MALE_HALFLING_LOW,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x5103,FIGHTER_MALE_HALFLING_LOW,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x6003,CLERIC_MALE_HALFLING,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,3,,,idle ready walk attack cast death,29,48
+iwdee,0x6103,FIGHTER_MALE_HALFLING,Cleric / Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMB,3,,,idle ready walk attack cast death,29,48
+bg2ee,0x5000,CLERIC_MALE_HUMAN_LOW,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,1,,,idle ready walk attack cast death,29,61
+bg2ee,0x5100,FIGHTER_MALE_HUMAN_LOW,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,1,,,idle ready walk attack cast death,29,61
+bg2ee,0x6000,CLERIC_MALE_HUMAN,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,1,,,idle ready walk attack cast death,29,61
+bg2ee,0x6005,CLERIC_MALE_HALFORC,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,1,,,idle ready walk attack cast death,29,61
+bg2ee,0x6100,FIGHTER_MALE_HUMAN,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,1,,,idle ready walk attack cast death,29,61
+bg2ee,0x6105,FIGHTER_MALE_HALFORC,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,1,,,idle ready walk attack cast death,29,61
+iwdee,0x5000,CLERIC_MALE_HUMAN_LOW,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,1,,,idle ready walk attack cast death,29,61
+iwdee,0x5100,FIGHTER_MALE_HUMAN_LOW,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,1,,,idle ready walk attack cast death,29,61
+iwdee,0x6000,CLERIC_MALE_HUMAN,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,1,,,idle ready walk attack cast death,29,61
+iwdee,0x6005,CLERIC_MALE_HALFORC,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,1,,,idle ready walk attack cast death,29,61
+iwdee,0x6100,FIGHTER_MALE_HUMAN,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,1,,,idle ready walk attack cast death,29,61
+iwdee,0x6105,FIGHTER_MALE_HALFORC,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,1,,,idle ready walk attack cast death,29,61
+bg2ee,0x5000,CLERIC_MALE_HUMAN_LOW,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,2,,,idle ready walk attack cast death,29,61
+bg2ee,0x5100,FIGHTER_MALE_HUMAN_LOW,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,2,,,idle ready walk attack cast death,29,61
+bg2ee,0x6000,CLERIC_MALE_HUMAN,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,2,,,idle ready walk attack cast death,29,61
+bg2ee,0x6005,CLERIC_MALE_HALFORC,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,2,,,idle ready walk attack cast death,29,61
+bg2ee,0x6100,FIGHTER_MALE_HUMAN,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,2,,,idle ready walk attack cast death,29,61
+bg2ee,0x6105,FIGHTER_MALE_HALFORC,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,2,,,idle ready walk attack cast death,29,61
+iwdee,0x5000,CLERIC_MALE_HUMAN_LOW,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,2,,,idle ready walk attack cast death,29,61
+iwdee,0x5100,FIGHTER_MALE_HUMAN_LOW,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,2,,,idle ready walk attack cast death,29,61
+iwdee,0x6000,CLERIC_MALE_HUMAN,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,2,,,idle ready walk attack cast death,29,61
+iwdee,0x6005,CLERIC_MALE_HALFORC,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,2,,,idle ready walk attack cast death,29,61
+iwdee,0x6100,FIGHTER_MALE_HUMAN,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,2,,,idle ready walk attack cast death,29,61
+iwdee,0x6105,FIGHTER_MALE_HALFORC,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,2,,,idle ready walk attack cast death,29,61
+bg2ee,0x5000,CLERIC_MALE_HUMAN_LOW,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,3,,,idle ready walk attack cast death,29,62
+bg2ee,0x5100,FIGHTER_MALE_HUMAN_LOW,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,3,,,idle ready walk attack cast death,29,62
+bg2ee,0x6000,CLERIC_MALE_HUMAN,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,3,,,idle ready walk attack cast death,29,62
+bg2ee,0x6005,CLERIC_MALE_HALFORC,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,3,,,idle ready walk attack cast death,29,62
+bg2ee,0x6100,FIGHTER_MALE_HUMAN,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,3,,,idle ready walk attack cast death,29,62
+bg2ee,0x6105,FIGHTER_MALE_HALFORC,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,3,,,idle ready walk attack cast death,29,62
+iwdee,0x5000,CLERIC_MALE_HUMAN_LOW,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,3,,,idle ready walk attack cast death,29,62
+iwdee,0x5100,FIGHTER_MALE_HUMAN_LOW,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,3,,,idle ready walk attack cast death,29,62
+iwdee,0x6000,CLERIC_MALE_HUMAN,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,3,,,idle ready walk attack cast death,29,62
+iwdee,0x6005,CLERIC_MALE_HALFORC,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,3,,,idle ready walk attack cast death,29,62
+iwdee,0x6100,FIGHTER_MALE_HUMAN,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,3,,,idle ready walk attack cast death,29,62
+iwdee,0x6105,FIGHTER_MALE_HALFORC,Cleric / Fighter Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMB,3,,,idle ready walk attack cast death,29,62
+bg2ee,0x5001,CLERIC_MALE_ELF_LOW,Cleric / Thief Male Elf,filtered out,Character body,Character bodies,character,CEMC / CEMT,4,,,idle ready walk attack cast death,24,55
+bg2ee,0x5301,THIEF_MALE_ELF_LOW,Cleric / Thief Male Elf,filtered out,Character body,Character bodies,character,CEMC / CEMT,4,,,idle ready walk attack cast death,24,55
+bg2ee,0x6001,CLERIC_MALE_ELF,Cleric / Thief Male Elf,filtered out,Character body,Character bodies,character,CEMC / CEMT,4,,,idle ready walk attack cast death,24,55
+iwdee,0x5001,CLERIC_MALE_ELF_LOW,Cleric / Thief Male Elf,filtered out,Character body,Character bodies,character,CEMC / CEMT,4,,,idle ready walk attack cast death,24,55
+iwdee,0x5301,THIEF_MALE_ELF_LOW,Cleric / Thief Male Elf,filtered out,Character body,Character bodies,character,CEMC / CEMT,4,,,idle ready walk attack cast death,24,55
+iwdee,0x6001,CLERIC_MALE_ELF,Cleric / Thief Male Elf,filtered out,Character body,Character bodies,character,CEMC / CEMT,4,,,idle ready walk attack cast death,24,55
+bg2ee,0x5012,CLERIC_FEMALE_DWARF_LOW,Cleric Female Dwarf,filtered out,Character body,Character bodies,character,CDFC,4,,,idle ready walk attack cast death,30,48
+bg2ee,0x6012,CLERIC_FEMALE_DWARF,Cleric Female Dwarf,filtered out,Character body,Character bodies,character,CDFC,4,,,idle ready walk attack cast death,30,48
+iwdee,0x5012,CLERIC_FEMALE_DWARF_LOW,Cleric Female Dwarf,filtered out,Character body,Character bodies,character,CDFC,4,,,idle ready walk attack cast death,30,48
+iwdee,0x6012,CLERIC_FEMALE_DWARF,Cleric Female Dwarf,filtered out,Character body,Character bodies,character,CDFC,4,,,idle ready walk attack cast death,30,48
+bg2ee,0x5011,CLERIC_FEMALE_ELF_LOW,Cleric Female Elf,filtered out,Character body,Character bodies,character,CEFC,4,,,idle ready walk attack cast death,24,55
+bg2ee,0x6011,CLERIC_FEMALE_ELF,Cleric Female Elf,filtered out,Character body,Character bodies,character,CEFC,4,,,idle ready walk attack cast death,24,55
+iwdee,0x5011,CLERIC_FEMALE_ELF_LOW,Cleric Female Elf,filtered out,Character body,Character bodies,character,CEFC,4,,,idle ready walk attack cast death,24,55
+iwdee,0x6011,CLERIC_FEMALE_ELF,Cleric Female Elf,filtered out,Character body,Character bodies,character,CEFC,4,,,idle ready walk attack cast death,24,55
+bg2ee,0x5013,CLERIC_FEMALE_HALFLING_LOW,Cleric Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFC,4,,,idle ready walk attack cast death,30,48
+bg2ee,0x6013,CLERIC_FEMALE_HALFLING,Cleric Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFC,4,,,idle ready walk attack cast death,30,48
+bg2ee,0x6014,CLERIC_FEMALE_GNOME,Cleric Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFC,4,,,idle ready walk attack cast death,30,48
+iwdee,0x5013,CLERIC_FEMALE_HALFLING_LOW,Cleric Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFC,4,,,idle ready walk attack cast death,30,48
+iwdee,0x6013,CLERIC_FEMALE_HALFLING,Cleric Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFC,4,,,idle ready walk attack cast death,30,48
+iwdee,0x6014,CLERIC_FEMALE_GNOME,Cleric Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFC,4,,,idle ready walk attack cast death,30,48
+bg2ee,0x5010,CLERIC_FEMALE_HUMAN_LOW,Cleric Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFC,4,,,idle ready walk attack cast death,24,63
+bg2ee,0x6010,CLERIC_FEMALE_HUMAN,Cleric Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFC,4,,,idle ready walk attack cast death,24,63
+bg2ee,0x6015,CLERIC_FEMALE_HALFORC,Cleric Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFC,4,,,idle ready walk attack cast death,24,63
+iwdee,0x5010,CLERIC_FEMALE_HUMAN_LOW,Cleric Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFC,4,,,idle ready walk attack cast death,24,63
+iwdee,0x6010,CLERIC_FEMALE_HUMAN,Cleric Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFC,4,,,idle ready walk attack cast death,24,63
+iwdee,0x6015,CLERIC_FEMALE_HALFORC,Cleric Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFC,4,,,idle ready walk attack cast death,24,63
+bg2ee,0x5002,CLERIC_MALE_DWARF_LOW,Cleric Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMC,4,,,idle ready walk attack cast death,30,50
+bg2ee,0x6002,CLERIC_MALE_DWARF,Cleric Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMC,4,,,idle ready walk attack cast death,30,50
+bg2ee,0x6004,CLERIC_MALE_GNOME,Cleric Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMC,4,,,idle ready walk attack cast death,30,50
+iwdee,0x5002,CLERIC_MALE_DWARF_LOW,Cleric Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMC,4,,,idle ready walk attack cast death,30,50
+iwdee,0x6002,CLERIC_MALE_DWARF,Cleric Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMC,4,,,idle ready walk attack cast death,30,50
+iwdee,0x6004,CLERIC_MALE_GNOME,Cleric Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMC,4,,,idle ready walk attack cast death,30,50
+bg2ee,0x5003,CLERIC_MALE_HALFLING_LOW,Cleric Male Halfling,filtered out,Character body,Character bodies,character,CIMC,4,,,idle ready walk attack cast death,30,48
+bg2ee,0x6003,CLERIC_MALE_HALFLING,Cleric Male Halfling,filtered out,Character body,Character bodies,character,CIMC,4,,,idle ready walk attack cast death,30,48
+iwdee,0x5003,CLERIC_MALE_HALFLING_LOW,Cleric Male Halfling,filtered out,Character body,Character bodies,character,CIMC,4,,,idle ready walk attack cast death,30,48
+iwdee,0x6003,CLERIC_MALE_HALFLING,Cleric Male Halfling,filtered out,Character body,Character bodies,character,CIMC,4,,,idle ready walk attack cast death,30,48
+bg2ee,0x5000,CLERIC_MALE_HUMAN_LOW,Cleric Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMC,4,,,idle ready walk attack cast death,30,61
+bg2ee,0x6000,CLERIC_MALE_HUMAN,Cleric Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMC,4,,,idle ready walk attack cast death,30,61
+bg2ee,0x6005,CLERIC_MALE_HALFORC,Cleric Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMC,4,,,idle ready walk attack cast death,30,61
+iwdee,0x5000,CLERIC_MALE_HUMAN_LOW,Cleric Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMC,4,,,idle ready walk attack cast death,30,61
+iwdee,0x6000,CLERIC_MALE_HUMAN,Cleric Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMC,4,,,idle ready walk attack cast death,30,61
+iwdee,0x6005,CLERIC_MALE_HALFORC,Cleric Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMC,4,,,idle ready walk attack cast death,30,61
+bg2ee,0x6400,DRIZZT,Drizzt,filtered out,Character body,Character bodies,character_old,UDRZ,1,,,idle ready walk attack cast death,41,55
+iwdee,0x6400,DRIZZT,Drizzt,filtered out,Character body,Character bodies,character_old,UDRZ,1,,,idle ready walk attack cast death,41,55
+bg2ee,0x6401,ELMINSTER,Elminster,filtered out,Character body,Character bodies,character_old,UELM,1,,,idle ready walk attack cast death,31,72
+iwdee,0x6401,ELMINSTER,Elminster,filtered out,Character body,Character bodies,character_old,UELM,1,,,idle ready walk attack cast death,31,72
+bg2ee,0x5113,FIGHTER_FEMALE_HALFLING_LOW,Fighter / Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFF / CIFT,4,,,idle ready walk attack cast death,28,48
+bg2ee,0x5313,THIEF_FEMALE_HALFLING_LOW,Fighter / Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFF / CIFT,4,,,idle ready walk attack cast death,28,48
+bg2ee,0x6113,FIGHTER_FEMALE_HALFLING,Fighter / Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFF / CIFT,4,,,idle ready walk attack cast death,28,48
+bg2ee,0x6114,FIGHTER_FEMALE_GNOME,Fighter / Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFF / CIFT,4,,,idle ready walk attack cast death,28,48
+bg2ee,0x6313,THIEF_FEMALE_HALFLING,Fighter / Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFF / CIFT,4,,,idle ready walk attack cast death,28,48
+iwdee,0x5113,FIGHTER_FEMALE_HALFLING_LOW,Fighter / Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFF / CIFT,4,,,idle ready walk attack cast death,28,48
+iwdee,0x5313,THIEF_FEMALE_HALFLING_LOW,Fighter / Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFF / CIFT,4,,,idle ready walk attack cast death,28,48
+iwdee,0x6113,FIGHTER_FEMALE_HALFLING,Fighter / Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFF / CIFT,4,,,idle ready walk attack cast death,28,48
+iwdee,0x6114,FIGHTER_FEMALE_GNOME,Fighter / Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFF / CIFT,4,,,idle ready walk attack cast death,28,48
+iwdee,0x6313,THIEF_FEMALE_HALFLING,Fighter / Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFF / CIFT,4,,,idle ready walk attack cast death,28,48
+bg2ee,0x5100,FIGHTER_MALE_HUMAN_LOW,Fighter / Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMF / CHMT,4,,,idle ready walk attack cast death,30,61
+bg2ee,0x5300,THIEF_MALE_HUMAN_LOW,Fighter / Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMF / CHMT,4,,,idle ready walk attack cast death,30,61
+bg2ee,0x6100,FIGHTER_MALE_HUMAN,Fighter / Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMF / CHMT,4,,,idle ready walk attack cast death,30,61
+bg2ee,0x6105,FIGHTER_MALE_HALFORC,Fighter / Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMF / CHMT,4,,,idle ready walk attack cast death,30,61
+bg2ee,0x6300,THIEF_MALE_HUMAN,Fighter / Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMF / CHMT,4,,,idle ready walk attack cast death,30,61
+bg2ee,0x6305,THIEF_MALE_HALFORC,Fighter / Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMF / CHMT,4,,,idle ready walk attack cast death,30,61
+iwdee,0x5100,FIGHTER_MALE_HUMAN_LOW,Fighter / Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMF / CHMT,4,,,idle ready walk attack cast death,30,61
+iwdee,0x5300,THIEF_MALE_HUMAN_LOW,Fighter / Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMF / CHMT,4,,,idle ready walk attack cast death,30,61
+iwdee,0x6100,FIGHTER_MALE_HUMAN,Fighter / Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMF / CHMT,4,,,idle ready walk attack cast death,30,61
+iwdee,0x6105,FIGHTER_MALE_HALFORC,Fighter / Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMF / CHMT,4,,,idle ready walk attack cast death,30,61
+iwdee,0x6300,THIEF_MALE_HUMAN,Fighter / Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMF / CHMT,4,,,idle ready walk attack cast death,30,61
+iwdee,0x6305,THIEF_MALE_HALFORC,Fighter / Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMF / CHMT,4,,,idle ready walk attack cast death,30,61
+bg2ee,0x5112,FIGHTER_FEMALE_DWARF_LOW,Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFF,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x6112,FIGHTER_FEMALE_DWARF,Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFF,4,,,idle ready walk attack cast death,29,48
+iwdee,0x5112,FIGHTER_FEMALE_DWARF_LOW,Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFF,4,,,idle ready walk attack cast death,29,48
+iwdee,0x6112,FIGHTER_FEMALE_DWARF,Fighter Female Dwarf,filtered out,Character body,Character bodies,character,CDFF,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x5111,FIGHTER_FEMALE_ELF_LOW,Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFF,4,,,idle ready walk attack cast death,24,56
+bg2ee,0x6111,FIGHTER_FEMALE_ELF,Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFF,4,,,idle ready walk attack cast death,24,56
+iwdee,0x5111,FIGHTER_FEMALE_ELF_LOW,Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFF,4,,,idle ready walk attack cast death,24,56
+iwdee,0x6111,FIGHTER_FEMALE_ELF,Fighter Female Elf,filtered out,Character body,Character bodies,character,CEFF,4,,,idle ready walk attack cast death,24,56
+bg2ee,0x5110,FIGHTER_FEMALE_HUMAN_LOW,Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFF,4,,,idle ready walk attack cast death,24,63
+bg2ee,0x6110,FIGHTER_FEMALE_HUMAN,Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFF,4,,,idle ready walk attack cast death,24,63
+bg2ee,0x6115,FIGHTER_FEMALE_HALFORC,Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFF,4,,,idle ready walk attack cast death,24,63
+iwdee,0x5110,FIGHTER_FEMALE_HUMAN_LOW,Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFF,4,,,idle ready walk attack cast death,24,63
+iwdee,0x6110,FIGHTER_FEMALE_HUMAN,Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFF,4,,,idle ready walk attack cast death,24,63
+iwdee,0x6115,FIGHTER_FEMALE_HALFORC,Fighter Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFF,4,,,idle ready walk attack cast death,24,63
+bg2ee,0x5102,FIGHTER_MALE_DWARF_LOW,Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMF,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x6102,FIGHTER_MALE_DWARF,Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMF,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x6104,FIGHTER_MALE_GNOME,Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMF,4,,,idle ready walk attack cast death,29,48
+iwdee,0x5102,FIGHTER_MALE_DWARF_LOW,Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMF,4,,,idle ready walk attack cast death,29,48
+iwdee,0x6102,FIGHTER_MALE_DWARF,Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMF,4,,,idle ready walk attack cast death,29,48
+iwdee,0x6104,FIGHTER_MALE_GNOME,Fighter Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMF,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x5101,FIGHTER_MALE_ELF_LOW,Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMF,4,,,idle ready walk attack cast death,24,54
+bg2ee,0x6101,FIGHTER_MALE_ELF,Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMF,4,,,idle ready walk attack cast death,24,54
+iwdee,0x5101,FIGHTER_MALE_ELF_LOW,Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMF,4,,,idle ready walk attack cast death,24,54
+iwdee,0x6101,FIGHTER_MALE_ELF,Fighter Male Elf,filtered out,Character body,Character bodies,character,CEMF,4,,,idle ready walk attack cast death,24,54
+bg2ee,0x5103,FIGHTER_MALE_HALFLING_LOW,Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMF,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x6103,FIGHTER_MALE_HALFLING,Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMF,4,,,idle ready walk attack cast death,29,48
+iwdee,0x5103,FIGHTER_MALE_HALFLING_LOW,Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMF,4,,,idle ready walk attack cast death,29,48
+iwdee,0x6103,FIGHTER_MALE_HALFLING,Fighter Male Halfling,filtered out,Character body,Character bodies,character,CIMF,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x5212,MAGE_FEMALE_DWARF_LOW,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x6212,MAGE_FEMALE_DWARF,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x6214,MAGE_FEMALE_GNOME,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,1,,,idle ready walk attack cast death,28,48
+iwdee,0x5212,MAGE_FEMALE_DWARF_LOW,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,1,,,idle ready walk attack cast death,28,48
+iwdee,0x6212,MAGE_FEMALE_DWARF,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,1,,,idle ready walk attack cast death,28,48
+iwdee,0x6214,MAGE_FEMALE_GNOME,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,1,,,idle ready walk attack cast death,28,48
+bg2ee,0x5212,MAGE_FEMALE_DWARF_LOW,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,2,,,idle ready walk attack cast death,30,48
+bg2ee,0x6212,MAGE_FEMALE_DWARF,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,2,,,idle ready walk attack cast death,30,48
+bg2ee,0x6214,MAGE_FEMALE_GNOME,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,2,,,idle ready walk attack cast death,30,48
+iwdee,0x5212,MAGE_FEMALE_DWARF_LOW,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,2,,,idle ready walk attack cast death,30,48
+iwdee,0x6212,MAGE_FEMALE_DWARF,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,2,,,idle ready walk attack cast death,30,48
+iwdee,0x6214,MAGE_FEMALE_GNOME,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,2,,,idle ready walk attack cast death,30,48
+bg2ee,0x5212,MAGE_FEMALE_DWARF_LOW,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,3,,,idle ready walk attack cast death,33,48
+bg2ee,0x6212,MAGE_FEMALE_DWARF,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,3,,,idle ready walk attack cast death,33,48
+bg2ee,0x6214,MAGE_FEMALE_GNOME,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,3,,,idle ready walk attack cast death,33,48
+iwdee,0x5212,MAGE_FEMALE_DWARF_LOW,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,3,,,idle ready walk attack cast death,33,48
+iwdee,0x6212,MAGE_FEMALE_DWARF,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,3,,,idle ready walk attack cast death,33,48
+iwdee,0x6214,MAGE_FEMALE_GNOME,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,3,,,idle ready walk attack cast death,33,48
+bg2ee,0x5212,MAGE_FEMALE_DWARF_LOW,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,4,,,idle ready walk attack cast death,34,49
+bg2ee,0x6212,MAGE_FEMALE_DWARF,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,4,,,idle ready walk attack cast death,34,49
+bg2ee,0x6214,MAGE_FEMALE_GNOME,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,4,,,idle ready walk attack cast death,34,49
+iwdee,0x5212,MAGE_FEMALE_DWARF_LOW,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,4,,,idle ready walk attack cast death,34,49
+iwdee,0x6212,MAGE_FEMALE_DWARF,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,4,,,idle ready walk attack cast death,34,49
+iwdee,0x6214,MAGE_FEMALE_GNOME,Mage Female Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDFW,4,,,idle ready walk attack cast death,34,49
+bg2ee,0x5211,MAGE_FEMALE_ELF_LOW,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,1,,,idle ready walk attack cast death,25,55
+bg2ee,0x6211,MAGE_FEMALE_ELF,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,1,,,idle ready walk attack cast death,25,55
+iwdee,0x5211,MAGE_FEMALE_ELF_LOW,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,1,,,idle ready walk attack cast death,25,55
+iwdee,0x6211,MAGE_FEMALE_ELF,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,1,,,idle ready walk attack cast death,25,55
+bg2ee,0x5211,MAGE_FEMALE_ELF_LOW,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,2,,,idle ready walk attack cast death,26,55
+bg2ee,0x6211,MAGE_FEMALE_ELF,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,2,,,idle ready walk attack cast death,26,55
+iwdee,0x5211,MAGE_FEMALE_ELF_LOW,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,2,,,idle ready walk attack cast death,26,55
+iwdee,0x6211,MAGE_FEMALE_ELF,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,2,,,idle ready walk attack cast death,26,55
+bg2ee,0x5211,MAGE_FEMALE_ELF_LOW,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,3,,,idle ready walk attack cast death,27,57
+bg2ee,0x6211,MAGE_FEMALE_ELF,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,3,,,idle ready walk attack cast death,27,57
+iwdee,0x5211,MAGE_FEMALE_ELF_LOW,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,3,,,idle ready walk attack cast death,27,57
+iwdee,0x6211,MAGE_FEMALE_ELF,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,3,,,idle ready walk attack cast death,27,57
+bg2ee,0x5211,MAGE_FEMALE_ELF_LOW,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,4,,,idle ready walk attack cast death,27,58
+bg2ee,0x6211,MAGE_FEMALE_ELF,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,4,,,idle ready walk attack cast death,27,58
+iwdee,0x5211,MAGE_FEMALE_ELF_LOW,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,4,,,idle ready walk attack cast death,27,58
+iwdee,0x6211,MAGE_FEMALE_ELF,Mage Female Elf,filtered out,Character body,Character bodies,character,CEFW,4,,,idle ready walk attack cast death,27,58
+bg2ee,0x5210,MAGE_FEMALE_HUMAN_LOW,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,1,,,idle ready walk attack cast death,23,63
+bg2ee,0x6210,MAGE_FEMALE_HUMAN,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,1,,,idle ready walk attack cast death,23,63
+bg2ee,0x6215,MAGE_FEMALE_HALFORC,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,1,,,idle ready walk attack cast death,23,63
+iwdee,0x5210,MAGE_FEMALE_HUMAN_LOW,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,1,,,idle ready walk attack cast death,23,63
+iwdee,0x6210,MAGE_FEMALE_HUMAN,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,1,,,idle ready walk attack cast death,23,63
+iwdee,0x6215,MAGE_FEMALE_HALFORC,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,1,,,idle ready walk attack cast death,23,63
+bg2ee,0x5210,MAGE_FEMALE_HUMAN_LOW,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,2,,,idle ready walk attack cast death,24,63
+bg2ee,0x6210,MAGE_FEMALE_HUMAN,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,2,,,idle ready walk attack cast death,24,63
+bg2ee,0x6215,MAGE_FEMALE_HALFORC,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,2,,,idle ready walk attack cast death,24,63
+iwdee,0x5210,MAGE_FEMALE_HUMAN_LOW,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,2,,,idle ready walk attack cast death,24,63
+iwdee,0x6210,MAGE_FEMALE_HUMAN,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,2,,,idle ready walk attack cast death,24,63
+iwdee,0x6215,MAGE_FEMALE_HALFORC,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,2,,,idle ready walk attack cast death,24,63
+bg2ee,0x5210,MAGE_FEMALE_HUMAN_LOW,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,3,,,idle ready walk attack cast death,28,63
+bg2ee,0x6210,MAGE_FEMALE_HUMAN,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,3,,,idle ready walk attack cast death,28,63
+bg2ee,0x6215,MAGE_FEMALE_HALFORC,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,3,,,idle ready walk attack cast death,28,63
+iwdee,0x5210,MAGE_FEMALE_HUMAN_LOW,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,3,,,idle ready walk attack cast death,28,63
+iwdee,0x6210,MAGE_FEMALE_HUMAN,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,3,,,idle ready walk attack cast death,28,63
+iwdee,0x6215,MAGE_FEMALE_HALFORC,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,3,,,idle ready walk attack cast death,28,63
+bg2ee,0x5210,MAGE_FEMALE_HUMAN_LOW,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,4,,,idle ready walk attack cast death,28,63
+bg2ee,0x6210,MAGE_FEMALE_HUMAN,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,4,,,idle ready walk attack cast death,28,63
+bg2ee,0x6215,MAGE_FEMALE_HALFORC,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,4,,,idle ready walk attack cast death,28,63
+iwdee,0x5210,MAGE_FEMALE_HUMAN_LOW,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,4,,,idle ready walk attack cast death,28,63
+iwdee,0x6210,MAGE_FEMALE_HUMAN,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,4,,,idle ready walk attack cast death,28,63
+iwdee,0x6215,MAGE_FEMALE_HALFORC,Mage Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFW,4,,,idle ready walk attack cast death,28,63
+bg2ee,0x5202,MAGE_MALE_DWARF_LOW,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,1,,,idle ready walk attack cast death,29,47
+bg2ee,0x6202,MAGE_MALE_DWARF,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,1,,,idle ready walk attack cast death,29,47
+bg2ee,0x6204,MAGE_MALE_GNOME,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,1,,,idle ready walk attack cast death,29,47
+iwdee,0x5202,MAGE_MALE_DWARF_LOW,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,1,,,idle ready walk attack cast death,29,47
+iwdee,0x6202,MAGE_MALE_DWARF,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,1,,,idle ready walk attack cast death,29,47
+iwdee,0x6204,MAGE_MALE_GNOME,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,1,,,idle ready walk attack cast death,29,47
+bg2ee,0x5202,MAGE_MALE_DWARF_LOW,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,2,,,idle ready walk attack cast death,30,47
+bg2ee,0x6202,MAGE_MALE_DWARF,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,2,,,idle ready walk attack cast death,30,47
+bg2ee,0x6204,MAGE_MALE_GNOME,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,2,,,idle ready walk attack cast death,30,47
+iwdee,0x5202,MAGE_MALE_DWARF_LOW,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,2,,,idle ready walk attack cast death,30,47
+iwdee,0x6202,MAGE_MALE_DWARF,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,2,,,idle ready walk attack cast death,30,47
+iwdee,0x6204,MAGE_MALE_GNOME,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,2,,,idle ready walk attack cast death,30,47
+bg2ee,0x5202,MAGE_MALE_DWARF_LOW,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,3,,,idle ready walk attack cast death,34,47
+bg2ee,0x6202,MAGE_MALE_DWARF,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,3,,,idle ready walk attack cast death,34,47
+bg2ee,0x6204,MAGE_MALE_GNOME,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,3,,,idle ready walk attack cast death,34,47
+iwdee,0x5202,MAGE_MALE_DWARF_LOW,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,3,,,idle ready walk attack cast death,34,47
+iwdee,0x6202,MAGE_MALE_DWARF,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,3,,,idle ready walk attack cast death,34,47
+iwdee,0x6204,MAGE_MALE_GNOME,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,3,,,idle ready walk attack cast death,34,47
+bg2ee,0x5202,MAGE_MALE_DWARF_LOW,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,4,,,idle ready walk attack cast death,34,52
+bg2ee,0x6202,MAGE_MALE_DWARF,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,4,,,idle ready walk attack cast death,34,52
+bg2ee,0x6204,MAGE_MALE_GNOME,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,4,,,idle ready walk attack cast death,34,52
+iwdee,0x5202,MAGE_MALE_DWARF_LOW,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,4,,,idle ready walk attack cast death,34,52
+iwdee,0x6202,MAGE_MALE_DWARF,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,4,,,idle ready walk attack cast death,34,52
+iwdee,0x6204,MAGE_MALE_GNOME,Mage Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMW,4,,,idle ready walk attack cast death,34,52
+bg2ee,0x5201,MAGE_MALE_ELF_LOW,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,1,,,idle ready walk attack cast death,23,55
+bg2ee,0x6201,MAGE_MALE_ELF,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,1,,,idle ready walk attack cast death,23,55
+iwdee,0x5201,MAGE_MALE_ELF_LOW,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,1,,,idle ready walk attack cast death,23,55
+iwdee,0x6201,MAGE_MALE_ELF,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,1,,,idle ready walk attack cast death,23,55
+bg2ee,0x5201,MAGE_MALE_ELF_LOW,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,2,,,idle ready walk attack cast death,24,55
+bg2ee,0x6201,MAGE_MALE_ELF,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,2,,,idle ready walk attack cast death,24,55
+iwdee,0x5201,MAGE_MALE_ELF_LOW,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,2,,,idle ready walk attack cast death,24,55
+iwdee,0x6201,MAGE_MALE_ELF,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,2,,,idle ready walk attack cast death,24,55
+bg2ee,0x5201,MAGE_MALE_ELF_LOW,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,3,,,idle ready walk attack cast death,28,55
+bg2ee,0x6201,MAGE_MALE_ELF,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,3,,,idle ready walk attack cast death,28,55
+iwdee,0x5201,MAGE_MALE_ELF_LOW,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,3,,,idle ready walk attack cast death,28,55
+iwdee,0x6201,MAGE_MALE_ELF,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,3,,,idle ready walk attack cast death,28,55
+bg2ee,0x5201,MAGE_MALE_ELF_LOW,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,4,,,idle ready walk attack cast death,28,57
+bg2ee,0x6201,MAGE_MALE_ELF,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,4,,,idle ready walk attack cast death,28,57
+iwdee,0x5201,MAGE_MALE_ELF_LOW,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,4,,,idle ready walk attack cast death,28,57
+iwdee,0x6201,MAGE_MALE_ELF,Mage Male Elf,filtered out,Character body,Character bodies,character,CEMW,4,,,idle ready walk attack cast death,28,57
+bg2ee,0x5200,MAGE_MALE_HUMAN_LOW,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,1,,,idle ready walk attack cast death,29,62
+bg2ee,0x6200,MAGE_MALE_HUMAN,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,1,,,idle ready walk attack cast death,29,62
+bg2ee,0x6205,MAGE_MALE_HALFORC,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,1,,,idle ready walk attack cast death,29,62
+iwdee,0x5200,MAGE_MALE_HUMAN_LOW,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,1,,,idle ready walk attack cast death,29,62
+iwdee,0x6200,MAGE_MALE_HUMAN,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,1,,,idle ready walk attack cast death,29,62
+iwdee,0x6205,MAGE_MALE_HALFORC,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,1,,,idle ready walk attack cast death,29,62
+bg2ee,0x5200,MAGE_MALE_HUMAN_LOW,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,2,,,idle ready walk attack cast death,30,63
+bg2ee,0x6200,MAGE_MALE_HUMAN,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,2,,,idle ready walk attack cast death,30,63
+bg2ee,0x6205,MAGE_MALE_HALFORC,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,2,,,idle ready walk attack cast death,30,63
+iwdee,0x5200,MAGE_MALE_HUMAN_LOW,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,2,,,idle ready walk attack cast death,30,63
+iwdee,0x6200,MAGE_MALE_HUMAN,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,2,,,idle ready walk attack cast death,30,63
+iwdee,0x6205,MAGE_MALE_HALFORC,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,2,,,idle ready walk attack cast death,30,63
+bg2ee,0x5200,MAGE_MALE_HUMAN_LOW,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,3,,,idle ready walk attack cast death,38,62
+bg2ee,0x6200,MAGE_MALE_HUMAN,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,3,,,idle ready walk attack cast death,38,62
+bg2ee,0x6205,MAGE_MALE_HALFORC,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,3,,,idle ready walk attack cast death,38,62
+iwdee,0x5200,MAGE_MALE_HUMAN_LOW,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,3,,,idle ready walk attack cast death,38,62
+iwdee,0x6200,MAGE_MALE_HUMAN,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,3,,,idle ready walk attack cast death,38,62
+iwdee,0x6205,MAGE_MALE_HALFORC,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,3,,,idle ready walk attack cast death,38,62
+bg2ee,0x5200,MAGE_MALE_HUMAN_LOW,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,4,,,idle ready walk attack cast death,37,64
+bg2ee,0x6200,MAGE_MALE_HUMAN,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,4,,,idle ready walk attack cast death,37,64
+bg2ee,0x6205,MAGE_MALE_HALFORC,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,4,,,idle ready walk attack cast death,37,64
+iwdee,0x5200,MAGE_MALE_HUMAN_LOW,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,4,,,idle ready walk attack cast death,37,64
+iwdee,0x6200,MAGE_MALE_HUMAN,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,4,,,idle ready walk attack cast death,37,64
+iwdee,0x6205,MAGE_MALE_HALFORC,Mage Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMW,4,,,idle ready walk attack cast death,37,64
+bg2ee,0x6402,MONK,Monk,filtered out,Character body,Character bodies,character_old,CMNK,1,,,idle ready walk attack cast death,20,56
+iwdee,0x6402,MONK,Monk,filtered out,Character body,Character bodies,character_old,CMNK,1,,,idle ready walk attack cast death,20,56
+bg2ee,0x6510,MONK_FEMALE_HUMAN,Monk Female Human,filtered out,Character body,Character bodies,character,CHFM,1,,,idle ready walk attack cast death,23,63
+iwdee,0x6510,MONK_FEMALE_HUMAN,Monk Female Human,filtered out,Character body,Character bodies,character,CHFM,1,,,idle ready walk attack cast death,23,63
+bg2ee,0x6500,MONK_MALE_HUMAN,Monk Male Human,filtered out,Character body,Character bodies,character,CHMM,1,,,idle ready walk attack cast death,29,62
+iwdee,0x6500,MONK_MALE_HUMAN,Monk Male Human,filtered out,Character body,Character bodies,character,CHMM,1,,,idle ready walk attack cast death,29,62
+bg2ee,0x6404,SAREVOK,Sarevok,filtered out,Character body,Character bodies,character_old,USAR,1,,,idle ready walk attack death,43,78
+iwdee,0x6404,SAREVOK,Sarevok,filtered out,Character body,Character bodies,character_old,USAR,1,,,idle ready walk attack death,43,78
+bg2ee,0x6403,SKELETON,Skeleton,filtered out,Character body,Character bodies,character_old,MSKL,1,,,idle ready walk attack cast death,17,55
+iwdee,0x6403,SKELETON,Skeleton,filtered out,Character body,Character bodies,character_old,MSKL,1,,,idle ready walk attack cast death,17,55
+bg2ee,0x5312,THIEF_FEMALE_DWARF_LOW,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,1,,,idle ready walk attack cast death,29,49
+bg2ee,0x6312,THIEF_FEMALE_DWARF,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,1,,,idle ready walk attack cast death,29,49
+iwdee,0x5312,THIEF_FEMALE_DWARF_LOW,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,1,,,idle ready walk attack cast death,29,49
+iwdee,0x6312,THIEF_FEMALE_DWARF,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,1,,,idle ready walk attack cast death,29,49
+bg2ee,0x5312,THIEF_FEMALE_DWARF_LOW,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,2,,,idle ready walk attack cast death,29,49
+bg2ee,0x6312,THIEF_FEMALE_DWARF,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,2,,,idle ready walk attack cast death,29,49
+iwdee,0x5312,THIEF_FEMALE_DWARF_LOW,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,2,,,idle ready walk attack cast death,29,49
+iwdee,0x6312,THIEF_FEMALE_DWARF,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,2,,,idle ready walk attack cast death,29,49
+bg2ee,0x5312,THIEF_FEMALE_DWARF_LOW,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,3,,,idle ready walk attack cast death,29,49
+bg2ee,0x6312,THIEF_FEMALE_DWARF,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,3,,,idle ready walk attack cast death,29,49
+iwdee,0x5312,THIEF_FEMALE_DWARF_LOW,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,3,,,idle ready walk attack cast death,29,49
+iwdee,0x6312,THIEF_FEMALE_DWARF,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,3,,,idle ready walk attack cast death,29,49
+bg2ee,0x5312,THIEF_FEMALE_DWARF_LOW,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x6312,THIEF_FEMALE_DWARF,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,4,,,idle ready walk attack cast death,29,48
+iwdee,0x5312,THIEF_FEMALE_DWARF_LOW,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,4,,,idle ready walk attack cast death,29,48
+iwdee,0x6312,THIEF_FEMALE_DWARF,Thief Female Dwarf,filtered out,Character body,Character bodies,character,CDFT,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x5311,THIEF_FEMALE_ELF_LOW,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,1,,,idle ready walk attack cast death,23,56
+bg2ee,0x6311,THIEF_FEMALE_ELF,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,1,,,idle ready walk attack cast death,23,56
+iwdee,0x5311,THIEF_FEMALE_ELF_LOW,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,1,,,idle ready walk attack cast death,23,56
+iwdee,0x6311,THIEF_FEMALE_ELF,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,1,,,idle ready walk attack cast death,23,56
+bg2ee,0x5311,THIEF_FEMALE_ELF_LOW,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,2,,,idle ready walk attack cast death,23,56
+bg2ee,0x6311,THIEF_FEMALE_ELF,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,2,,,idle ready walk attack cast death,23,56
+iwdee,0x5311,THIEF_FEMALE_ELF_LOW,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,2,,,idle ready walk attack cast death,23,56
+iwdee,0x6311,THIEF_FEMALE_ELF,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,2,,,idle ready walk attack cast death,23,56
+bg2ee,0x5311,THIEF_FEMALE_ELF_LOW,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,3,,,idle ready walk attack cast death,23,56
+bg2ee,0x6311,THIEF_FEMALE_ELF,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,3,,,idle ready walk attack cast death,23,56
+iwdee,0x5311,THIEF_FEMALE_ELF_LOW,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,3,,,idle ready walk attack cast death,23,56
+iwdee,0x6311,THIEF_FEMALE_ELF,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,3,,,idle ready walk attack cast death,23,56
+bg2ee,0x5311,THIEF_FEMALE_ELF_LOW,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,4,,,idle ready walk attack cast death,24,56
+bg2ee,0x6311,THIEF_FEMALE_ELF,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,4,,,idle ready walk attack cast death,24,56
+iwdee,0x5311,THIEF_FEMALE_ELF_LOW,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,4,,,idle ready walk attack cast death,24,56
+iwdee,0x6311,THIEF_FEMALE_ELF,Thief Female Elf,filtered out,Character body,Character bodies,character,CEFT,4,,,idle ready walk attack cast death,24,56
+bg2ee,0x6314,THIEF_FEMALE_GNOME,Thief Female Gnome,filtered out,Character body,Character bodies,character,CIFT,4,,,idle ready walk attack cast death,28,48
+iwdee,0x6314,THIEF_FEMALE_GNOME,Thief Female Gnome,filtered out,Character body,Character bodies,character,CIFT,4,,,idle ready walk attack cast death,28,48
+bg2ee,0x5313,THIEF_FEMALE_HALFLING_LOW,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,1,,,idle ready walk attack cast death,28,49
+bg2ee,0x6313,THIEF_FEMALE_HALFLING,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,1,,,idle ready walk attack cast death,28,49
+bg2ee,0x6314,THIEF_FEMALE_GNOME,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,1,,,idle ready walk attack cast death,28,49
+iwdee,0x5313,THIEF_FEMALE_HALFLING_LOW,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,1,,,idle ready walk attack cast death,28,49
+iwdee,0x6313,THIEF_FEMALE_HALFLING,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,1,,,idle ready walk attack cast death,28,49
+iwdee,0x6314,THIEF_FEMALE_GNOME,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,1,,,idle ready walk attack cast death,28,49
+bg2ee,0x5313,THIEF_FEMALE_HALFLING_LOW,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,2,,,idle ready walk attack cast death,28,49
+bg2ee,0x6313,THIEF_FEMALE_HALFLING,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,2,,,idle ready walk attack cast death,28,49
+bg2ee,0x6314,THIEF_FEMALE_GNOME,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,2,,,idle ready walk attack cast death,28,49
+iwdee,0x5313,THIEF_FEMALE_HALFLING_LOW,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,2,,,idle ready walk attack cast death,28,49
+iwdee,0x6313,THIEF_FEMALE_HALFLING,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,2,,,idle ready walk attack cast death,28,49
+iwdee,0x6314,THIEF_FEMALE_GNOME,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,2,,,idle ready walk attack cast death,28,49
+bg2ee,0x5313,THIEF_FEMALE_HALFLING_LOW,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,3,,,idle ready walk attack cast death,28,49
+bg2ee,0x6313,THIEF_FEMALE_HALFLING,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,3,,,idle ready walk attack cast death,28,49
+bg2ee,0x6314,THIEF_FEMALE_GNOME,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,3,,,idle ready walk attack cast death,28,49
+iwdee,0x5313,THIEF_FEMALE_HALFLING_LOW,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,3,,,idle ready walk attack cast death,28,49
+iwdee,0x6313,THIEF_FEMALE_HALFLING,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,3,,,idle ready walk attack cast death,28,49
+iwdee,0x6314,THIEF_FEMALE_GNOME,Thief Female Halfling / Gnome,filtered out,Character body,Character bodies,character,CIFT,3,,,idle ready walk attack cast death,28,49
+bg2ee,0x5310,THIEF_FEMALE_HUMAN_LOW,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,1,,,idle ready walk attack cast death,24,64
+bg2ee,0x6310,THIEF_FEMALE_HUMAN,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,1,,,idle ready walk attack cast death,24,64
+bg2ee,0x6315,THIEF_FEMALE_HALFORC,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,1,,,idle ready walk attack cast death,24,64
+iwdee,0x5310,THIEF_FEMALE_HUMAN_LOW,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,1,,,idle ready walk attack cast death,24,64
+iwdee,0x6310,THIEF_FEMALE_HUMAN,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,1,,,idle ready walk attack cast death,24,64
+iwdee,0x6315,THIEF_FEMALE_HALFORC,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,1,,,idle ready walk attack cast death,24,64
+bg2ee,0x5310,THIEF_FEMALE_HUMAN_LOW,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,2,,,idle ready walk attack cast death,24,64
+bg2ee,0x6310,THIEF_FEMALE_HUMAN,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,2,,,idle ready walk attack cast death,24,64
+bg2ee,0x6315,THIEF_FEMALE_HALFORC,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,2,,,idle ready walk attack cast death,24,64
+iwdee,0x5310,THIEF_FEMALE_HUMAN_LOW,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,2,,,idle ready walk attack cast death,24,64
+iwdee,0x6310,THIEF_FEMALE_HUMAN,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,2,,,idle ready walk attack cast death,24,64
+iwdee,0x6315,THIEF_FEMALE_HALFORC,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,2,,,idle ready walk attack cast death,24,64
+bg2ee,0x5310,THIEF_FEMALE_HUMAN_LOW,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,3,,,idle ready walk attack cast death,24,64
+bg2ee,0x6310,THIEF_FEMALE_HUMAN,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,3,,,idle ready walk attack cast death,24,64
+bg2ee,0x6315,THIEF_FEMALE_HALFORC,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,3,,,idle ready walk attack cast death,24,64
+iwdee,0x5310,THIEF_FEMALE_HUMAN_LOW,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,3,,,idle ready walk attack cast death,24,64
+iwdee,0x6310,THIEF_FEMALE_HUMAN,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,3,,,idle ready walk attack cast death,24,64
+iwdee,0x6315,THIEF_FEMALE_HALFORC,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,3,,,idle ready walk attack cast death,24,64
+bg2ee,0x5310,THIEF_FEMALE_HUMAN_LOW,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,4,,,idle ready walk attack cast death,24,63
+bg2ee,0x6310,THIEF_FEMALE_HUMAN,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,4,,,idle ready walk attack cast death,24,63
+bg2ee,0x6315,THIEF_FEMALE_HALFORC,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,4,,,idle ready walk attack cast death,24,63
+iwdee,0x5310,THIEF_FEMALE_HUMAN_LOW,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,4,,,idle ready walk attack cast death,24,63
+iwdee,0x6310,THIEF_FEMALE_HUMAN,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,4,,,idle ready walk attack cast death,24,63
+iwdee,0x6315,THIEF_FEMALE_HALFORC,Thief Female Human / Halforc,filtered out,Character body,Character bodies,character,CHFT,4,,,idle ready walk attack cast death,24,63
+bg2ee,0x5302,THIEF_MALE_DWARF_LOW,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,1,,,idle ready walk attack cast death,29,49
+bg2ee,0x6302,THIEF_MALE_DWARF,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,1,,,idle ready walk attack cast death,29,49
+bg2ee,0x6304,THIEF_MALE_GNOME,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,1,,,idle ready walk attack cast death,29,49
+iwdee,0x5302,THIEF_MALE_DWARF_LOW,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,1,,,idle ready walk attack cast death,29,49
+iwdee,0x6302,THIEF_MALE_DWARF,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,1,,,idle ready walk attack cast death,29,49
+iwdee,0x6304,THIEF_MALE_GNOME,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,1,,,idle ready walk attack cast death,29,49
+bg2ee,0x5302,THIEF_MALE_DWARF_LOW,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,2,,,idle ready walk attack cast death,30,49
+bg2ee,0x6302,THIEF_MALE_DWARF,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,2,,,idle ready walk attack cast death,30,49
+bg2ee,0x6304,THIEF_MALE_GNOME,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,2,,,idle ready walk attack cast death,30,49
+iwdee,0x5302,THIEF_MALE_DWARF_LOW,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,2,,,idle ready walk attack cast death,30,49
+iwdee,0x6302,THIEF_MALE_DWARF,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,2,,,idle ready walk attack cast death,30,49
+iwdee,0x6304,THIEF_MALE_GNOME,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,2,,,idle ready walk attack cast death,30,49
+bg2ee,0x5302,THIEF_MALE_DWARF_LOW,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,3,,,idle ready walk attack cast death,30,49
+bg2ee,0x6302,THIEF_MALE_DWARF,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,3,,,idle ready walk attack cast death,30,49
+bg2ee,0x6304,THIEF_MALE_GNOME,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,3,,,idle ready walk attack cast death,30,49
+iwdee,0x5302,THIEF_MALE_DWARF_LOW,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,3,,,idle ready walk attack cast death,30,49
+iwdee,0x6302,THIEF_MALE_DWARF,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,3,,,idle ready walk attack cast death,30,49
+iwdee,0x6304,THIEF_MALE_GNOME,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,3,,,idle ready walk attack cast death,30,49
+bg2ee,0x5302,THIEF_MALE_DWARF_LOW,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x6302,THIEF_MALE_DWARF,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x6304,THIEF_MALE_GNOME,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,4,,,idle ready walk attack cast death,29,48
+iwdee,0x5302,THIEF_MALE_DWARF_LOW,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,4,,,idle ready walk attack cast death,29,48
+iwdee,0x6302,THIEF_MALE_DWARF,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,4,,,idle ready walk attack cast death,29,48
+iwdee,0x6304,THIEF_MALE_GNOME,Thief Male Dwarf / Gnome,filtered out,Character body,Character bodies,character,CDMT,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x5301,THIEF_MALE_ELF_LOW,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,1,,,idle ready walk attack cast death,23,56
+bg2ee,0x6301,THIEF_MALE_ELF,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,1,,,idle ready walk attack cast death,23,56
+iwdee,0x5301,THIEF_MALE_ELF_LOW,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,1,,,idle ready walk attack cast death,23,56
+iwdee,0x6301,THIEF_MALE_ELF,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,1,,,idle ready walk attack cast death,23,56
+bg2ee,0x5301,THIEF_MALE_ELF_LOW,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,2,,,idle ready walk attack cast death,23,56
+bg2ee,0x6301,THIEF_MALE_ELF,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,2,,,idle ready walk attack cast death,23,56
+iwdee,0x5301,THIEF_MALE_ELF_LOW,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,2,,,idle ready walk attack cast death,23,56
+iwdee,0x6301,THIEF_MALE_ELF,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,2,,,idle ready walk attack cast death,23,56
+bg2ee,0x5301,THIEF_MALE_ELF_LOW,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,3,,,idle ready walk attack cast death,23,56
+bg2ee,0x6301,THIEF_MALE_ELF,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,3,,,idle ready walk attack cast death,23,56
+iwdee,0x5301,THIEF_MALE_ELF_LOW,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,3,,,idle ready walk attack cast death,23,56
+iwdee,0x6301,THIEF_MALE_ELF,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,3,,,idle ready walk attack cast death,23,56
+bg2ee,0x6301,THIEF_MALE_ELF,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,4,,,idle ready walk attack cast death,24,55
+iwdee,0x6301,THIEF_MALE_ELF,Thief Male Elf,filtered out,Character body,Character bodies,character,CEMT,4,,,idle ready walk attack cast death,24,55
+bg2ee,0x5303,THIEF_MALE_HALFLING_LOW,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,1,,,idle ready walk attack cast death,28,49
+bg2ee,0x6303,THIEF_MALE_HALFLING,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,1,,,idle ready walk attack cast death,28,49
+iwdee,0x5303,THIEF_MALE_HALFLING_LOW,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,1,,,idle ready walk attack cast death,28,49
+iwdee,0x6303,THIEF_MALE_HALFLING,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,1,,,idle ready walk attack cast death,28,49
+bg2ee,0x5303,THIEF_MALE_HALFLING_LOW,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,2,,,idle ready walk attack cast death,28,49
+bg2ee,0x6303,THIEF_MALE_HALFLING,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,2,,,idle ready walk attack cast death,28,49
+iwdee,0x5303,THIEF_MALE_HALFLING_LOW,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,2,,,idle ready walk attack cast death,28,49
+iwdee,0x6303,THIEF_MALE_HALFLING,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,2,,,idle ready walk attack cast death,28,49
+bg2ee,0x5303,THIEF_MALE_HALFLING_LOW,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,3,,,idle ready walk attack cast death,28,49
+bg2ee,0x6303,THIEF_MALE_HALFLING,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,3,,,idle ready walk attack cast death,28,49
+iwdee,0x5303,THIEF_MALE_HALFLING_LOW,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,3,,,idle ready walk attack cast death,28,49
+iwdee,0x6303,THIEF_MALE_HALFLING,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,3,,,idle ready walk attack cast death,28,49
+bg2ee,0x5303,THIEF_MALE_HALFLING_LOW,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x6303,THIEF_MALE_HALFLING,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,4,,,idle ready walk attack cast death,29,48
+iwdee,0x5303,THIEF_MALE_HALFLING_LOW,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,4,,,idle ready walk attack cast death,29,48
+iwdee,0x6303,THIEF_MALE_HALFLING,Thief Male Halfling,filtered out,Character body,Character bodies,character,CIMT,4,,,idle ready walk attack cast death,29,48
+bg2ee,0x5300,THIEF_MALE_HUMAN_LOW,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,1,,,idle ready walk attack cast death,28,62
+bg2ee,0x6300,THIEF_MALE_HUMAN,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,1,,,idle ready walk attack cast death,28,62
+bg2ee,0x6305,THIEF_MALE_HALFORC,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,1,,,idle ready walk attack cast death,28,62
+iwdee,0x5300,THIEF_MALE_HUMAN_LOW,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,1,,,idle ready walk attack cast death,28,62
+iwdee,0x6300,THIEF_MALE_HUMAN,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,1,,,idle ready walk attack cast death,28,62
+iwdee,0x6305,THIEF_MALE_HALFORC,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,1,,,idle ready walk attack cast death,28,62
+bg2ee,0x5300,THIEF_MALE_HUMAN_LOW,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,2,,,idle ready walk attack cast death,28,62
+bg2ee,0x6300,THIEF_MALE_HUMAN,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,2,,,idle ready walk attack cast death,28,62
+bg2ee,0x6305,THIEF_MALE_HALFORC,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,2,,,idle ready walk attack cast death,28,62
+iwdee,0x5300,THIEF_MALE_HUMAN_LOW,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,2,,,idle ready walk attack cast death,28,62
+iwdee,0x6300,THIEF_MALE_HUMAN,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,2,,,idle ready walk attack cast death,28,62
+iwdee,0x6305,THIEF_MALE_HALFORC,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,2,,,idle ready walk attack cast death,28,62
+bg2ee,0x5300,THIEF_MALE_HUMAN_LOW,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,3,,,idle ready walk attack cast death,28,62
+bg2ee,0x6300,THIEF_MALE_HUMAN,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,3,,,idle ready walk attack cast death,28,62
+bg2ee,0x6305,THIEF_MALE_HALFORC,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,3,,,idle ready walk attack cast death,28,62
+iwdee,0x5300,THIEF_MALE_HUMAN_LOW,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,3,,,idle ready walk attack cast death,28,62
+iwdee,0x6300,THIEF_MALE_HUMAN,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,3,,,idle ready walk attack cast death,28,62
+iwdee,0x6305,THIEF_MALE_HALFORC,Thief Male Human / Halforc,filtered out,Character body,Character bodies,character,CHMT,3,,,idle ready walk attack cast death,28,62
+bg2ee,0x1101,DRAGON_WHITE,,,,NO BAM IN THIS GAME,,MWDR,,,,,,
+bg2ee,0x1105,DRAGON_GREEN_IWD,,,,NO BAM IN THIS GAME,,MWDR,,,,,,
+bg2ee,0x4001,NULL_ANIMATION,,,,NO BAM IN THIS GAME,,SNONE,,,,,,
+bg2ee,0x6621,FIGHTER_FEMALE_HUMAN_BG1,,,,NO BAM IN THIS GAME,,XHFF,,,,,,
+bg2ee,0x7D01,SLAVE_FIGHTER,,,,NO BAM IN THIS GAME,,NSLF,,,,,,
+bg2ee,0x7D02,CHICKEN_BROWN,,,,NO BAM IN THIS GAME,,ACHB,,,,,,
+bg2ee,0x7D03,CHICKEN_WHITE,,,,NO BAM IN THIS GAME,,ACHW,,,,,,
+bg2ee,0x7D04,HARLOT_FIGHTER,,,,NO BAM IN THIS GAME,,NPRF,,,,,,
+bg2ee,0x7D05,NOBLEMAN_FIGHTER,,,,NO BAM IN THIS GAME,,NNMF,,,,,,
+bg2ee,0x7D06,NOBLEWOMAN_FIGHTER,,,,NO BAM IN THIS GAME,,NNWF,,,,,,
+bg2ee,0x7D07,PEASANT_MAN_FIGHTER,,,,NO BAM IN THIS GAME,,NSMF,,,,,,
+bg2ee,0x7D08,PEASANT_WOMAN_FIGHTER,,,,NO BAM IN THIS GAME,,NSWF,,,,,,
+bg2ee,0x7F2B,MDK2_MAX,,,,NO BAM IN THIS GAME,,MMAX,,,,,,
+bg2ee,0x7F33,MDK2_KURT,,,,NO BAM IN THIS GAME,,MKUR,,,,,,
+bg2ee,0x7F34,MDK2_DOCTOR,,,,NO BAM IN THIS GAME,,MDOC,,,,,,
+bg2ee,0x7F44,ELLESIME_WHITE,,,,NO BAM IN THIS GAME,,NELW,,,,,,
+bg2ee,0x7F47,GIANT_FIRE_2,,,,NO BAM IN THIS GAME,,MFI2,,,,,,
+bg2ee,0x7F48,SOLAR_FALLEN,,,,NO BAM IN THIS GAME,,MSOF,,,,,,
+bg2ee,0x7F49,DEVA_MONADIC_FALLEN,,,,NO BAM IN THIS GAME,,MDMF,,,,,,
+bg2ee,0x7F4A,DEVA_ASTRAL,,,,NO BAM IN THIS GAME,,MDAS,,,,,,
+bg2ee,0x7F4B,DEVA_ASTRAL_FALLEN,,,,NO BAM IN THIS GAME,,MDAF,,,,,,
+bg2ee,0x7F4C,PLANETAR,,,,NO BAM IN THIS GAME,,MPLN,,,,,,
+bg2ee,0x7F4D,PLANETAR_FALLEN,,,,NO BAM IN THIS GAME,,MPLF,,,,,,
+bg2ee,0x7F4E,DEVA_MOVANIC,,,,NO BAM IN THIS GAME,,MDVM,,,,,,
+bg2ee,0x7F4F,DEVA_MOVANIC_FALLEN,,,,NO BAM IN THIS GAME,,MDVF,,,,,,
+bg2ee,0x7F56,WILL_O_WISP,,,,NO BAM IN THIS GAME,,MWIL,,,,,,
+bg2ee,0x7F57,WILL_O_WISP_SMALL,,,,NO BAM IN THIS GAME,,MWIS,,,,,,
+bg2ee,0x7F58,ABISHAI_BLACK,,,,NO BAM IN THIS GAME,,MABB,,,,,,
+bg2ee,0x7F59,ABISHAI_GREEN,,,,NO BAM IN THIS GAME,,MABG,,,,,,
+bg2ee,0x7F5A,ABISHAI_RED,,,,NO BAM IN THIS GAME,,MABR,,,,,,
+bg2ee,0x7F5B,ABISHAI_BLUE,,,,NO BAM IN THIS GAME,,MABR,,,,,,
+bg2ee,0x7F5C,HAG_NIGHT,,,,NO BAM IN THIS GAME,,MHAG,,,,,,
+bg2ee,0x7F5D,HAG_GREEN,,,,NO BAM IN THIS GAME,,MHAG,,,,,,
+bg2ee,0x7F5E,HAG_SEA,,,,NO BAM IN THIS GAME,,MHAG,,,,,,
+bg2ee,0x7F5F,HAG_ANNIS,,,,NO BAM IN THIS GAME,,MHAN,,,,,,
+bg2ee,0x7F61,DRAGON_RED_JUVENILE,,,,NO BAM IN THIS GAME,,MDRJ,,,,,,
+bg2ee,0x7F62,DRAGON_GREEN_JUVENILE,,,,NO BAM IN THIS GAME,,MDRJ,,,,,,
+bg2ee,0xA201,MEGALOCENTIPEDE,,,,NO BAM IN THIS GAME,,MCEN,,,,,,
+bg2ee,0xA202,TUNNEL_WORM,,,,NO BAM IN THIS GAME,,MTUN,,,,,,
+bg2ee,0xCC00,KEG1,,,,NO BAM IN THIS GAME,,MKG1,,,,,,
+bg2ee,0xCC01,KEG2,,,,NO BAM IN THIS GAME,,MKG2,,,,,,
+bg2ee,0xCC02,KEG3,,,,NO BAM IN THIS GAME,,MKG3,,,,,,
+bg2ee,0xE000,CYCLOPS,,,,NO BAM IN THIS GAME,,MCYC,,,,,,
+bg2ee,0xE040,HISTACHII,,,,NO BAM IN THIS GAME,,MHIS,,,,,,
+bg2ee,0xE0A0,TROLL_ICE,,,,NO BAM IN THIS GAME,,MTIC,,,,,,
+bg2ee,0xE0C0,TROLL_SNOW,,,,NO BAM IN THIS GAME,,MTSN,,,,,,
+bg2ee,0xE200,BEETLE_BORING,,,,NO BAM IN THIS GAME,,MBET,,,,,,
+bg2ee,0xE210,BEETLE_FIRE,,,,NO BAM IN THIS GAME,,MBFI,,,,,,
+bg2ee,0xE220,BEETLE_BOMBARDIER,,,,NO BAM IN THIS GAME,,MBBM,,,,,,
+bg2ee,0xE230,BEETLE_RHINOCEROS,,,,NO BAM IN THIS GAME,,MBRH,,,,,,
+bg2ee,0xE240,ANIMATED_PLATE_BRONZE,,,,NO BAM IN THIS GAME,,MANI,,,,,,
+bg2ee,0xE241,ANIMATED_PLATE_DARK,,,,NO BAM IN THIS GAME,,MAN2,,,,,,
+bg2ee,0xE242,ANIMATED_PLATE_GREEN,,,,NO BAM IN THIS GAME,,MAN3,,,,,,
+bg2ee,0xE243,ARUNDEL,,,,NO BAM IN THIS GAME,,MARU,,,,,,
+bg2ee,0xE244,BARBARIAN_WARRIOR_TAN,,,,NO BAM IN THIS GAME,,MBA1,,,,,,
+bg2ee,0xE245,BARBARIAN_WARRIOR_RED,,,,NO BAM IN THIS GAME,,MBA2,,,,,,
+bg2ee,0xE246,BARBARIAN_WARRIOR_BROWN,,,,NO BAM IN THIS GAME,,MBA3,,,,,,
+bg2ee,0xE247,BARBARIAN_SHAMAN_HAMMER,,,,NO BAM IN THIS GAME,,MBA4,,,,,,
+bg2ee,0xE248,BARBARIAN_SHAMAN_STAFF,,,,NO BAM IN THIS GAME,,MBA5,,,,,,
+bg2ee,0xE249,BARBARIAN_SHAMAN_CLUB,,,,NO BAM IN THIS GAME,,MBA6,,,,,,
+bg2ee,0xE24A,BARBARIAN_ICASARACHT,,,,NO BAM IN THIS GAME,,MBAI,,,,,,
+bg2ee,0xE24B,ELEMENTAL_EARTH_IWD,,,,NO BAM IN THIS GAME,,MELE,,,,,,
+bg2ee,0xE24C,ELEMENTAL_FIRE_IWD,,,,NO BAM IN THIS GAME,,MELF,,,,,,
+bg2ee,0xE24D,ELEMENTAL_WATER,,,,NO BAM IN THIS GAME,,MELW,,,,,,
+bg2ee,0xE24E,GIANT_FIRE_IWD,,,,NO BAM IN THIS GAME,,MGFI,,,,,,
+bg2ee,0xE24F,GIANT_FROST,,,,NO BAM IN THIS GAME,,MGFR,,,,,,
+bg2ee,0xE250,GOLEM_IRON_IWD,,,,NO BAM IN THIS GAME,,MGIR,,,,,,
+bg2ee,0xE251,GIANT_VERBEEG,,,,NO BAM IN THIS GAME,,MGVE,,,,,,
+bg2ee,0xE252,HARPY,,,,NO BAM IN THIS GAME,,MHAR,,,,,,
+bg2ee,0xE253,REMORHAZ,,,,NO BAM IN THIS GAME,,MREM,,,,,,
+bg2ee,0xE254,TROLL_SCRAG,,,,NO BAM IN THIS GAME,,MSCR,,,,,,
+bg2ee,0xE255,SEER,,,,NO BAM IN THIS GAME,,MSEE,,,,,,
+bg2ee,0xE259,SVIRFNEBLIN_PALE_AXE,,,,NO BAM IN THIS GAME,,MSVI,,,,,,
+bg2ee,0xE25A,SVIRFNEBLIN_PALE_NOAXE,,,,NO BAM IN THIS GAME,,MSV2,,,,,,
+bg2ee,0xE25B,UMBER_HULK_VODYANOI,,,,NO BAM IN THIS GAME,,MUM2,,,,,,
+bg2ee,0xE25C,MARILITH_IWD,,,,NO BAM IN THIS GAME,,MTA2,,,,,,
+bg2ee,0xE25D,TUNDRA_YETI,,,,NO BAM IN THIS GAME,,MYET,,,,,,
+bg2ee,0xE25E,WIGHT_BARROW,,,,NO BAM IN THIS GAME,,MWI4,,,,,,
+bg2ee,0xE25F,DROWNED_DEAD,,,,NO BAM IN THIS GAME,,MDRD,,,,,,
+bg2ee,0xE260,CREEPING_DOOM,,,,NO BAM IN THIS GAME,,MCRD,,,,,,
+bg2ee,0xE263,SVIRFNEBLIN_DARK_AXE,,,,NO BAM IN THIS GAME,,MSV3,,,,,,
+bg2ee,0xE264,SVIRFNEBLIN_DARK_NOAXE,,,,NO BAM IN THIS GAME,,MSV4,,,,,,
+bg2ee,0xE266,BUGBEAR_CAPTAIN,,,,NO BAM IN THIS GAME,,MBU2,,,,,,
+bg2ee,0xE267,BUGBEAR,,,,NO BAM IN THIS GAME,,MBUG,,,,,,
+bg2ee,0xE26A,HALFDRAGON_RED,,,,NO BAM IN THIS GAME,,MDH2,,,,,,
+bg2ee,0xE26B,TREANT_DARK,,,,NO BAM IN THIS GAME,,MDTR,,,,,,
+bg2ee,0xE26D,FEYR_GREATER,,,,NO BAM IN THIS GAME,,MFE2,,,,,,
+bg2ee,0xE26E,FEYR,,,,NO BAM IN THIS GAME,,MFEY,,,,,,
+bg2ee,0xE26F,GIANT_FOMORIAN,,,,NO BAM IN THIS GAME,,MGFO,,,,,,
+bg2ee,0xE270,GOBLIN_CAPTAIN,,,,NO BAM IN THIS GAME,,MGO5,,,,,,
+bg2ee,0xE271,GOBLIN_SHAMAN,,,,NO BAM IN THIS GAME,,MGOC,,,,,,
+bg2ee,0xE272,GOBLIN_WORG,,,,NO BAM IN THIS GAME,,MGWO,,,,,,
+bg2ee,0xE273,GOBLIN_WORG_CAPTAIN,,,,NO BAM IN THIS GAME,,MGW2,,,,,,
+bg2ee,0xE274,HOOK_HORROR,,,,NO BAM IN THIS GAME,,MHOH,,,,,,
+bg2ee,0xE276,LEMURE,,,,NO BAM IN THIS GAME,,MLEM,,,,,,
+bg2ee,0xE279,OROG_SHAMAN,,,,NO BAM IN THIS GAME,,MNOS,,,,,,
+bg2ee,0xE27D,WEREBADGER,,,,NO BAM IN THIS GAME,,MWEB,,,,,,
+bg2ee,0xE27E,WERERAT,,,,NO BAM IN THIS GAME,,MWRA,,,,,,
+bg2ee,0xE280,WORG,,,,NO BAM IN THIS GAME,,MWOR,,,,,,
+bg2ee,0xE281,YUAN-TI_HALF,,,,NO BAM IN THIS GAME,,MYUH,,,,,,
+bg2ee,0xE282,DRIDER_FEMALE,,,,NO BAM IN THIS GAME,,MDRF,,,,,,
+bg2ee,0xE283,DRIDER_MALE,,,,NO BAM IN THIS GAME,,MDRM,,,,,,
+bg2ee,0xE288,GOBLIN_WORG_ELITE,,,,NO BAM IN THIS GAME,,MGWO,,,,,,
+bg2ee,0xE289,GOBLIN_WORG_SHAMAN,,,,NO BAM IN THIS GAME,,MGW2,,,,,,
+bg2ee,0xE28B,ABISHAI_WHITE,,,,NO BAM IN THIS GAME,,MABW,,,,,,
+bg2ee,0xE28C,DRAGON_WHITE_YOUNG,,,,NO BAM IN THIS GAME,,MWD2,,,,,,
+bg2ee,0xE28D,DRAGON_SILVER_YOUNG,,,,NO BAM IN THIS GAME,,MWD2,,,,,,
+bg2ee,0xE28E,DRAGON_GREEN_YOUNG,,,,NO BAM IN THIS GAME,,MWD2,,,,,,
+bg2ee,0xE28F,DROWNED_DEAD_RED,,,,NO BAM IN THIS GAME,,MDRD,,,,,,
+bg2ee,0xE290,HALFDRAGON_GREEN,,,,NO BAM IN THIS GAME,,MDH2,,,,,,
+bg2ee,0xE291,BUGBEAR_SHAMAN,,,,NO BAM IN THIS GAME,,MBU2,,,,,,
+bg2ee,0xE293,GIANT_HILL,,,,NO BAM IN THIS GAME,,MGHI,,,,,,
+bg2ee,0xE294,BONEBAT,,,,NO BAM IN THIS GAME,,MBON,,,,,,
+bg2ee,0xE300,GHOST,,,,NO BAM IN THIS GAME,,MGHO,,,,,,
+bg2ee,0xE310,GHOUL_GREATER,,,,NO BAM IN THIS GAME,,MGH2,,,,,,
+bg2ee,0xE320,GHAST_GREATER,,,,NO BAM IN THIS GAME,,MGH3,,,,,,
+bg2ee,0xE440,MKHIIN,,,,NO BAM IN THIS GAME,,MGO6,,,,,,
+bg2ee,0xE441,MKHIIN_BOW,,,,NO BAM IN THIS GAME,,MGO7,,,,,,
+bg2ee,0xE442,MKHIIN_STAFF,,,,NO BAM IN THIS GAME,,MGO8,,,,,,
+bg2ee,0xE443,MKHIIN_ARMOR_AXE,,,,NO BAM IN THIS GAME,,MGO9,,,,,,
+bg2ee,0xE444,MKHIIN_ARMOR_BOW,,,,NO BAM IN THIS GAME,,MGO10,,,,,,
+bg2ee,0xE510,LIZARD_MAN,,,,NO BAM IN THIS GAME,,MLI2,,,,,,
+bg2ee,0xE520,LIZARD_KING,,,,NO BAM IN THIS GAME,,MLI3,,,,,,
+bg2ee,0xEA10,SHADOW_SMALL,,,,NO BAM IN THIS GAME,,MSH1,,,,,,
+bg2ee,0xEA20,SHADOW_LARGE,,,,NO BAM IN THIS GAME,,MSH2,,,,,,
+bg2ee,0xEC00,WIGHT_GRAY,,,,NO BAM IN THIS GAME,,MWIG,,,,,,
+bg2ee,0xEC10,WIGHT_GREEN,,,,NO BAM IN THIS GAME,,MWI2,,,,,,
+bg2ee,0xEC20,WIGHT_YELLOW,,,,NO BAM IN THIS GAME,,MWI3,,,,,,
+bg2ee,0xEE00,ZOMBIE_YELLOW,,,,NO BAM IN THIS GAME,,MZO2,,,,,,
+bg2ee,0xEE10,ZOMBIE_BLUE,,,,NO BAM IN THIS GAME,,MZO3,,,,,,
+iwdee,0x7D02,CHICKEN_BROWN,,,,NO BAM IN THIS GAME,,MCHB,,,,,,
+iwdee,0x7D03,CHICKEN_WHITE,,,,NO BAM IN THIS GAME,,MCHW,,,,,,
+iwdee,0x7F2B,MDK2_MAX,,,,NO BAM IN THIS GAME,,MMAX,,,,,,
+iwdee,0x7F33,MDK2_KURT,,,,NO BAM IN THIS GAME,,MKUR,,,,,,
+iwdee,0x7F34,MDK2_DOCTOR,,,,NO BAM IN THIS GAME,,MDOC,,,,,,
+iwdee,0x7F44,ELLESIME_WHITE,,,,NO BAM IN THIS GAME,,NELW,,,,,,
+iwdee,0x7F47,GIANT_FIRE_2,,,,NO BAM IN THIS GAME,,MFI2,,,,,,
+iwdee,0x7F48,SOLAR_FALLEN,,,,NO BAM IN THIS GAME,,MSOF,,,,,,
+iwdee,0x7F4A,DEVA_ASTRAL,,,,NO BAM IN THIS GAME,,MDAS,,,,,,
+iwdee,0x7F4B,DEVA_ASTRAL_FALLEN,,,,NO BAM IN THIS GAME,,MDAF,,,,,,
+iwdee,0x7F4E,DEVA_MOVANIC,,,,NO BAM IN THIS GAME,,MDVM,,,,,,
+iwdee,0x7F4F,DEVA_MOVANIC_FALLEN,,,,NO BAM IN THIS GAME,,MDVF,,,,,,
+iwdee,0xE258,HEPHERNAAN,,,,NO BAM IN THIS GAME,,MBE3,,,,,,
+iwdee,0xE26B,TREANT_DARK,,,,NO BAM IN THIS GAME,,MDTR,,,,,,
+iwdee,0xE26E,FEYR,,,,NO BAM IN THIS GAME,,MFEY,,,,,,
+iwdee,0xE276,LEMURE,,,,NO BAM IN THIS GAME,,MLEM,,,,,,
+iwdee,0xE283,DRIDER_MALE,,,,NO BAM IN THIS GAME,,MDRM,,,,,,
+iwdee,0xE288,KEG1,,,,NO BAM IN THIS GAME,,MKG1,,,,,,
+iwdee,0xE289,KEG2,,,,NO BAM IN THIS GAME,,MKG2,,,,,,
+iwdee,0xE28A,KEG3,,,,NO BAM IN THIS GAME,,MKG3,,,,,,
+iwdee,0xE28B,ABISHAI_WHITE,,,,NO BAM IN THIS GAME,,MABW,,,,,,
+iwdee,0xE28C,DRAGON_WHITE_YOUNG,,,,NO BAM IN THIS GAME,,MWD2,,,,,,
+bg2ee,0x6405,DOOM_GUARD,,,,NOT DRAWN: no usable frames,,MDGU,,,,,,
+bg2ee,0x6406,DOOM_GUARD_LARGER,,,,NOT DRAWN: no usable frames,,MDGU,,,,,,
+bg2ee,0xE060,LICH_WHITE,,,,NOT DRAWN: no usable frames,,MLIC,,,,,,
+bg2ee,0xE0D0,UMBER_HULK_ELDER,,,,NOT DRAWN: no usable frames,,MUMB,,,,,,
+bg2ee,0xE261,SAHUAGIN_IWD,,,,NOT DRAWN: no usable frames,,MSAH,,,,,,
+bg2ee,0xE262,SAHUAGIN_LARGE_IWD,,,,NOT DRAWN: no usable frames,,MSAT,,,,,,
+iwdee,0x6405,DOOM_GUARD,,,,NOT DRAWN: no usable frames,,MDGU,,,,,,
+iwdee,0x6406,DOOM_GUARD_LARGER,,,,NOT DRAWN: no usable frames,,MDGU,,,,,,

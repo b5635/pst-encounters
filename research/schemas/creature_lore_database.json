@@ -1,0 +1,37 @@
+{
+  "applies_to": "dnd/creature_lore_database.json",
+  "required": [
+    "name",
+    "family",
+    "book",
+    "pdf_page",
+    "printed_page",
+    "edition",
+    "habitat",
+    "behaviour",
+    "intelligence",
+    "society",
+    "numbers",
+    "abilities",
+    "relations",
+    "game_use",
+    "label"
+  ],
+  "fields": {
+    "name": "creature",
+    "family": "fam-name or null",
+    "book": "book id",
+    "pdf_page": "number",
+    "printed_page": "number or null",
+    "edition": "2E",
+    "habitat": "",
+    "behaviour": "",
+    "intelligence": "",
+    "society": "",
+    "numbers": "No. appearing",
+    "abilities": "short",
+    "relations": "",
+    "game_use": "idea or null",
+    "label": "evidence label"
+  }
+}
