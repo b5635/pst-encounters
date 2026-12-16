@@ -82,4 +82,4 @@ when this was written. It needs 385 pages; check with `.venv\Scripts\python -I t
 |---|---|
 | 2026-12-16 | Audit of games, tools and books. `ie.py`, `census.py`, `book_text.py`, `check.py` written. Seed tables for 208 areas and 6,890 creatures. Plan, skeletons and handoff written |
 | 2026-12-16 | Owner: no ported spells, PST spells only. `pst_spells.csv` added (168 files). Git history deleted and repo started fresh, nothing committed yet |
-| 2026-12-16 | `sprites.py` draws 411 distinct BG2 and IWD sprites on three local pages. Owner picked what stays: [allowed_creatures.md](creatures/allowed_creatures.md) holds the 110 sprites the mod may use, and nothing else may be ported. Recolors and reuse as other creatures are allowed |
+| 2026-12-16 | `sprites.py` draws 411 distinct BG2 and IWD sprites on three local pages. Owner picked what stays: [allowed_creatures.md](creatures/allowed_creatures.md) holds the 105 sprites the mod may use, and nothing else may be ported. Recolors and reuse as other creatures are allowed |

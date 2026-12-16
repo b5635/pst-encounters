@@ -22,7 +22,7 @@
 | [BG2 creature_seed.csv](creatures/baldurs_gate_2/creature_seed.csv) | 4,735 | same |
 | [IWD creature_seed.csv](creatures/icewind_dale/creature_seed.csv) | 1,062 | same |
 | [animation_seed.csv](creatures/animation_sound_database/animation_seed.csv) | 1,077 | every animation id in the three games: class, BAM prefix, sounds, users |
-| [allowed_creatures.md](creatures/allowed_creatures.md) | 110 | the only BG2 and IWD creature sprites the mod may use, with the rules for reusing them |
+| [allowed_creatures.md](creatures/allowed_creatures.md) | 105 | the only BG2 and IWD creature sprites the mod may use, with the rules for reusing them |
 | [sprite_index.csv](creatures/sprite_gallery/sprite_index.csv) | 1,327 | every BG2 and IWD creature sprite, which page it is on, size. `tools/sprites.py` also builds three local HTML galleries next to it (not in git) |
 | [pst_bodies.csv](creatures/planescape/pst_bodies.csv) | 103 | PST bodies: who can cast, attack, talk, run |
 | [pst_spells.csv](creatures/planescape/pst_spells.csv) | 168 | every PST spell file: the only spells creatures may use |

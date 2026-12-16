@@ -49,7 +49,8 @@ REMOVED = {
   "Removed by the owner": ["Shadow", "Shadow Small", "Zombie Blue", "Zombie Yellow", "Troll Scrag", "Troll Snow", "Svirfneblin Dark Axe",
                            "Svirfneblin Dark Noaxe", "Svirfneblin Pale Axe", "Svirfneblin Pale Noaxe", "Drowned Dead", "Belhifet",
                            "Belhifet Priest", "Creeping Doom", "Barbarian Icasaracht", "Barbarian Warrior Brown", "Barbarian Warrior Red",
-                           "Barbarian Warrior Tan", "Barbarian Shaman Club", "Barbarian Shaman Hammer", "Barbarian Shaman Staff"],
+                           "Barbarian Warrior Tan", "Barbarian Shaman Club", "Barbarian Shaman Hammer", "Barbarian Shaman Staff",
+                           "Goblin Axe", "Goblin Bow", "Goblin Captain", "Goblin Elite Axe", "Goblin Elite Bow"],
   "PST has its own": ["Cornugon", "Glabrezu"]}  # pstee_clean 0xF007 and 0xF01E, see pst_bodies.csv
 SPECIAL = {"Demogorgon", "Giant Yaga-Shura", "Melissan", "Raver", "Slayer"}  # made for one story character or plot in the source game
 LOOSE = ("MDJC", "NRWZ")  # complete creature BAM sets in the game files that no animation INI names

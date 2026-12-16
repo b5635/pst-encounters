@@ -155,15 +155,15 @@ bg2ee,0xE0F1,GLABREZU,Glabrezu,filtered out,PST has its own,Monsters,monster_ice
 iwdee,0xE0F1,GLABREZU,Glabrezu,filtered out,PST has its own,Monsters,monster_icewind,MGLA,,,,idle ready walk attack cast death,99,109
 bg2ee,0x8000,GNOLL,Gnoll,filtered out,Older sprite,Monsters,monster_layered,MGNL,,H,,idle ready walk attack death,90,83
 iwdee,0x8000,GNOLL,Gnoll,filtered out,Older sprite,Monsters,monster_layered,MGNL,,H,,idle ready walk attack death,90,83
-bg2ee,0xE400,GOBLIN_AXE,Goblin Axe,main,,Monsters,monster_icewind,MGO1,,,,idle ready walk attack cast death,32,43
-iwdee,0xE400,GOBLIN_AXE,Goblin Axe,main,,Monsters,monster_icewind,MGO1,,,,idle ready walk attack cast death,32,43
-bg2ee,0xE410,GOBLIN_BOW,Goblin Bow,main,,Monsters,monster_icewind,MGO2,,,,idle ready walk attack cast death,41,45
-iwdee,0xE410,GOBLIN_BOW,Goblin Bow,main,,Monsters,monster_icewind,MGO2,,,,idle ready walk attack cast death,41,45
-iwdee,0xE270,GOBLIN_CAPTAIN,Goblin Captain,main,,Monsters,monster_icewind,MGO5,,,,idle ready walk attack cast death,54,52
-bg2ee,0xE420,GOBLIN_ELITE_AXE,Goblin Elite Axe,main,,Monsters,monster_icewind,MGO3,,,,idle ready walk attack cast death,39,43
-iwdee,0xE420,GOBLIN_ELITE_AXE,Goblin Elite Axe,main,,Monsters,monster_icewind,MGO3,,,,idle ready walk attack cast death,39,43
-bg2ee,0xE430,GOBLIN_ELITE_BOW,Goblin Elite Bow,main,,Monsters,monster_icewind,MGO4,,,,idle ready walk attack cast death,41,44
-iwdee,0xE430,GOBLIN_ELITE_BOW,Goblin Elite Bow,main,,Monsters,monster_icewind,MGO4,,,,idle ready walk attack cast death,41,44
+bg2ee,0xE400,GOBLIN_AXE,Goblin Axe,filtered out,Removed by the owner,Monsters,monster_icewind,MGO1,,,,idle ready walk attack cast death,32,43
+iwdee,0xE400,GOBLIN_AXE,Goblin Axe,filtered out,Removed by the owner,Monsters,monster_icewind,MGO1,,,,idle ready walk attack cast death,32,43
+bg2ee,0xE410,GOBLIN_BOW,Goblin Bow,filtered out,Removed by the owner,Monsters,monster_icewind,MGO2,,,,idle ready walk attack cast death,41,45
+iwdee,0xE410,GOBLIN_BOW,Goblin Bow,filtered out,Removed by the owner,Monsters,monster_icewind,MGO2,,,,idle ready walk attack cast death,41,45
+iwdee,0xE270,GOBLIN_CAPTAIN,Goblin Captain,filtered out,Removed by the owner,Monsters,monster_icewind,MGO5,,,,idle ready walk attack cast death,54,52
+bg2ee,0xE420,GOBLIN_ELITE_AXE,Goblin Elite Axe,filtered out,Removed by the owner,Monsters,monster_icewind,MGO3,,,,idle ready walk attack cast death,39,43
+iwdee,0xE420,GOBLIN_ELITE_AXE,Goblin Elite Axe,filtered out,Removed by the owner,Monsters,monster_icewind,MGO3,,,,idle ready walk attack cast death,39,43
+bg2ee,0xE430,GOBLIN_ELITE_BOW,Goblin Elite Bow,filtered out,Removed by the owner,Monsters,monster_icewind,MGO4,,,,idle ready walk attack cast death,41,44
+iwdee,0xE430,GOBLIN_ELITE_BOW,Goblin Elite Bow,filtered out,Removed by the owner,Monsters,monster_icewind,MGO4,,,,idle ready walk attack cast death,41,44
 bg2ee,0x7F07,GOLEM_CLAY,Golem Clay,main,,Monsters,monster,MGLC,,,,idle ready walk attack cast death,49,100
 iwdee,0x7F07,GOLEM_CLAY,Golem Clay,main,,Monsters,monster,MGLC,,,,idle ready walk attack cast death,49,100
 bg2ee,0xE0F0,GOLEM_ICE,Golem Ice,main,,Monsters,monster_icewind,MGIC,,,,idle ready walk attack cast death,100,118
