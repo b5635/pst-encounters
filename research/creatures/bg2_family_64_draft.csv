@@ -1,0 +1,62 @@
+anim_id,sprite,cre_count,hp_range,xp_range,ac_range,races,sounds,lore_match,lore_score,abilities,cite,status,distinct_names,grab_bag
+0X7F03,Imp,62,0-48,0-7500,2-10,"DEMONIC,IMP,MEPHIT",IMP,Imp,1.0,,mm pdf p201,lore-backed,19,GRAB-BAG
+0X7F09,Sahuagin,51,19-8100,0-8000,2-10,SAHUAGIN,SAHUAGIN,Sahuagin,1.0,,mm pdf p306,lore-backed,16,GRAB-BAG
+0X1100,Tanarri,50,5-192,0-55000,1-10,"DEMONIC,HUMAN,NO_RACE,PLANATAR",TANARRI,,0.0,,,NEEDS LORE LOOKUP,18,GRAB-BAG
+0X7F00,Troll,49,25-172,175-15000,0-10,TROLL,TROLL,Troll,1.0,Regeneration,mm pdf p349,lore-backed,12,GRAB-BAG
+0X7F07,Golem Clay,36,30-6000,0-26000,1-9,"DEMONIC,GOLEM,OGRE",GOLEM_CLAY,Clay Golem,1.0,,mm pdf p167,lore-backed,14,GRAB-BAG
+0X7310,Elemental Fire,30,64-192,0-50000,0-2,ELEMENTAL,ELEMENTAL_FIRE,Fire Elemental,1.0,+2 weapon or better to hit,mm pdf p100,lore-backed,7,GRAB-BAG
+0X7320,Elemental Air,29,13-192,0-56000,0-10,"ELEMENTAL,HUMAN,SPECTRE",ELEMENTAL_AIR,Air Elemental,1.0,+2 weapon or better to hit,mm pdf p99,lore-backed,10,GRAB-BAG
+0X7F02,Beholder,27,56-180,0-50000,0-4,BEHOLDER,BEHOLDER,Beholder,1.0,Magic; Anti-magic ray,mm pdf p21,lore-backed,10,GRAB-BAG
+0X7300,Elemental Earth,23,64-230,0-58000,1-2,ELEMENTAL,ELEMENTAL_EARTH,Earth Elemental,1.0,+2 weapon or better to hit,mm pdf p99,lore-backed,6,GRAB-BAG
+0X7F0B,Greatcat Leopard,19,12-72,0-975,1-6,"CAT,NO_RACE",GREATCAT_LEOPARD,,0.0,,,NEEDS LORE LOOKUP,10,GRAB-BAG
+0X7F04,Golem Iron,16,10-240,0-30000,1-10,"?,DEMONIC,GOLEM",GOLEM_IRON,Iron Golem,1.0,,mm pdf p166,lore-backed,10,GRAB-BAG
+0X7F0A,Greatcat Panther,15,32-100,0-14000,2-6,"CAT,NO_RACE",GREATCAT_PANTHER,,0.0,,,NEEDS LORE LOOKUP,6,GRAB-BAG
+0X7F3E,Giant Fire,15,89-250,8000-40500,0-0,"DWARF,GIANT",GIANT_FIRE,Fire Giant,1.0,Hurling rocks for 2-20 (2d10); Resistant to fire,mm pdf p137,lore-backed,5,GRAB-BAG
+0XEB10,Skeleton Warrior,14,70-180,0-18000,2-5,"HUMAN,SKELETON",SKELETON_WARRIOR,"Skeleton, Warrior",1.0,,mm pdf p317,lore-backed,1,
+0X7F13,Snake,14,8-100,0-22000,0-10,NO_RACE,SNAKE,,0.0,,,NEEDS LORE LOOKUP,6,GRAB-BAG
+0X7F35,Mist Creature,14,36-110,0-12000,0-10,"MIST,WRAITH",MIST_CREATURE,,0.0,,,NEEDS LORE LOOKUP,13,GRAB-BAG
+0X7F3B,Solar,13,80-130,13000-30000,,"DEMONIC,PLANATAR,SOLAR",SOLAR,,0.0,,,NEEDS LORE LOOKUP,6,GRAB-BAG
+0X7F41,Efreeti Noble,12,80-224,0-22000,2-2,GENIE,EFREETI_NOBLE,Efreeti,0.5,,mm pdf p126,lore-backed,4,
+0X7F11,Umber Hulk,11,44-150,0-18000,2-4,UMBERHULK,UMBER_HULK,Umber Hulk,1.0,Nil,mm pdf p352,lore-backed,2,
+0X7F3C,Deva Monadic,11,96-272,0-32000,,"ANTISOLAR,DARKPLANATAR,DEMONIC",DEVA_MONADIC,,0.0,,,NEEDS LORE LOOKUP,7,GRAB-BAG
+0X7F17,Rabbit,11,1-130,0-6000,5-6,"ELF,RABBIT",RABBIT,,0.0,,,NEEDS LORE LOOKUP,6,GRAB-BAG
+0XE070,Minotaur,10,45-180,0-15000,0-10,"GNOLL,OGRE,UMBERHULK",MINOTAUR,Minotaur,1.0,"Grapple, charge; +2 bonus on surprise roll",mm pdf p252,lore-backed,6,GRAB-BAG
+0X7F38,Wizard Eye,10,2-100,0-15000,2-6,"BASILISK,BEHOLDER,ELF,GNOME,HUMAN,NO_RACE,WRAITH",WIZARD_EYE,,0.2,,,NEEDS LORE LOOKUP,9,GRAB-BAG
+0X7F32,Slayer (special),10,80-217,0-46000,10-10,"DEMONIC,HUMAN,LICH",SLAYER,,0.0,,,NEEDS LORE LOOKUP,5,GRAB-BAG
+0XE700,Orog,10,40-120,0-6000,2-10,"HALFORC,ORC",OROG,,0.0,,,NEEDS LORE LOOKUP,4,
+0XEB20,Skeleton Fiend,9,70-200,0-22000,0-1,"DEMONIC,GOLEM,SKELETON",SKELETON_FIEND,Skeleton,0.5,Nil,mm pdf p315,lore-backed,6,GRAB-BAG
+0XE500,Lizard Man Elite,8,32-130,0-9000,0-10,"HUMAN,YUANTI",LIZARD_MAN_ELITE,Lizard Man,0.67,Nil; Nil,mm pdf p227,lore-backed,5,GRAB-BAG
+0X7311,Elemental Fire Small,8,64-96,0-6000,2-4,ELEMENTAL,ELEMENTAL_FIRE_SMALL,Fire Elemental,0.67,+2 weapon or better to hit,mm pdf p100,lore-backed,3,
+0X7321,Elemental Air Small,8,64-128,0-3000,2-4,ELEMENTAL,ELEMENTAL_AIR_SMALL,Air Elemental,0.67,+2 weapon or better to hit,mm pdf p99,lore-backed,4,
+0X7F23,Sahuagin Large,8,72-129,0-4000,5-5,SAHUAGIN,SAHUAGIN_LARGE,Sahuagin,0.5,,mm pdf p306,lore-backed,4,
+0X7301,Elemental Earth Small,7,56-64,0-6000,2-4,ELEMENTAL,ELEMENTAL_EARTH_SMALL,Earth Elemental,0.67,+2 weapon or better to hit,mm pdf p99,lore-backed,3,
+0X7F15,Beholder Small,6,2-101,0-9000,0-9,BEHOLDER,BEHOLDER_SMALL,Beholder,0.5,Magic; Anti-magic ray,mm pdf p21,lore-backed,2,
+0X7F0E,Demilich,6,50-66,0-55000,,"DEMILICH,LICH",DEMILICH,Demilich,1.0,"Howl (death ray, 20-ft radius, save vs death or permanently dead); gem soul-trap (5-8 gem teeth drain the life essence); curse; Only harmed by specific spells (forget, dispel evil, shatter, holy word, power word kill) and specific weapons (vorpal / +4 or better / mace of disruption); dust form stores energy from attacks and cannot be turned",mm pdf p222,lore-backed,5,GRAB-BAG
+0X7302,Shambling Mound,6,7-160,0-16000,0-10,"ELEMENTAL,ELF",SHAMBLING_MOUND,,0.0,,,NEEDS LORE LOOKUP,2,
+0XE910,Salamander Frost,6,73-133,0-28000,0-5,"DEMONIC,SAHUAGIN,SALAMANDER",SALAMANDER_FROST,Salamander,0.5,Heat 1-6; +1 or better to hit,mm pdf p103,lore-backed,5,GRAB-BAG
+0X7F28,Kuo-Toa Large,6,56-124,1400-6000,1-4,KUO-TOA,KUO-TOA_LARGE,Kuo-toa,0.67,,mm pdf p215,lore-backed,5,GRAB-BAG
+0XE900,Salamander Fire,6,54-125,1400-24000,0-3,"NO_RACE,SALAMANDER",SALAMANDER_FIRE,Salamander,0.5,Heat 1-6; +1 or better to hit,mm pdf p103,lore-backed,4,
+0X7F16,Moose,6,12-130,65-6000,3-6,"ELF,NO_RACE",MOOSE,,0.0,,,NEEDS LORE LOOKUP,2,
+0X7F19,Dancing Sword,5,36-50,0-2500,,SWORD,DANCING_SWORD,,0.0,,,NEEDS LORE LOOKUP,5,GRAB-BAG
+0X7F2E,Raver (special),5,80-534,0-50000,10-10,"DEMONIC,HALFORC,NO_RACE",RAVER,,0.0,,,NEEDS LORE LOOKUP,2,
+0XEB00,Skeleton Monster,5,60-105,0-10000,1-3,"HUMAN,SKELETON",SKELETON_MONSTER,Skeleton,0.5,Nil,mm pdf p315,lore-backed,2,
+0XED10,Yuan-Ti Elite,5,72-150,5000-13000,0-10,YUANTI,YUAN-TI_ELITE,Yuan-ti,0.67,Spells; Nil,mm pdf p369,lore-backed,3,
+0XE010,Ettin,5,80-96,0-5000,2-3,ETTIN,ETTIN,,0.0,,,NEEDS LORE LOOKUP,1,
+0XE710,Orog Elite,4,40-116,175-6000,3-10,"OGRE,ORC",OROG_ELITE,,0.0,,,NEEDS LORE LOOKUP,4,
+0XE0F0,Golem Ice,4,80-180,0-56000,1-3,"ELEMENTAL,GOLEM",GOLEM_ICE,,0.33,,,NEEDS LORE LOOKUP,2,
+0XEF10,Water Weird,4,128-180,0-27000,2-4,ELEMENTAL,WATER_WEIRD,,0.33,,,NEEDS LORE LOOKUP,3,
+0X7F08,Otyugh,4,42-82,650-8000,0-3,OTYUGH,OTYUGH,Otyugh,1.0,"Grab, disease; Never surprised",mm pdf p283,lore-backed,2,
+0X7F18,Deer,3,10-50,0-6000,3-10,"ELF,NO_RACE",DEER,,0.0,,,NEEDS LORE LOOKUP,2,
+0X7F20,Groundhog,3,1-48,0-1,0-10,NO_RACE,GROUNDHOG,,0.0,,,NEEDS LORE LOOKUP,2,
+0XE600,Myconid Red,3,40-40,0-5600,10-10,"MYCONID,NO_RACE",MYCONID_RED,Myconid,0.5,Spore clouds; Poisonous skin,mm pdf p264,lore-backed,3,
+0XE720,Orog Chieftain,2,30-225,175-12000,4-8,ORC,OROG_CHIEFTAIN,,0.0,,,NEEDS LORE LOOKUP,2,
+0X7F3D,Melissan (special),2,250-250,91000-91000,,HUMAN,MELISSAN,,0.0,,,NEEDS LORE LOOKUP,1,
+0XEA00,Shrieker,2,80-80,420-420,10-10,NO_RACE,SHRIEKER,,0.0,,,NEEDS LORE LOOKUP,1,
+0XED00,Yuan-Ti,2,48-75,1500-3000,0-0,YUANTI,YUAN-TI,Yuan-ti,1.0,Spells; Nil,mm pdf p369,lore-backed,1,
+0X7F21,Pheasant,2,1-105,1-7500,10-10,"ELF,NO_RACE",PHEASANT,,0.0,,,NEEDS LORE LOOKUP,1,
+0XE265,Boar Arctic,1,32-32,0-0,6-6,NO_RACE,BOAR_ARCTIC,,0.0,,,NEEDS LORE LOOKUP,1,
+0X1300,Demogorgon (special),1,290-290,36000-36000,,DEMONIC,DEMOGORGON,,0.0,,,NEEDS LORE LOOKUP,1,
+0X7314,Burning Man,1,120-120,12000-12000,0-0,GOLEM,BURNING_MAN,,0.33,,,NEEDS LORE LOOKUP,1,
+0X7312,Elemental Fire Purple,1,64-64,8000-8000,,GOLEM,ELEMENTAL_FIRE_PURPLE,Fire Elemental,0.67,+2 weapon or better to hit,mm pdf p100,lore-backed,1,
+0XE610,Myconid Blue,1,50-50,1200-1200,2-2,MYCONID,MYCONID_BLUE,Myconid,0.5,Spore clouds; Poisonous skin,mm pdf p264,lore-backed,1,
+0X7F40,Golem Mini,1,72-72,0-0,7-7,GOLEM,GOLEM_MINI,,0.33,,,NEEDS LORE LOOKUP,1,

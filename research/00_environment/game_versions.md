@@ -35,6 +35,13 @@
 Rerun: `python -I research/tools/ie.py census GAME`. BG2:EE includes Throne of Bhaal and Black Pits 2. IWD:EE includes Heart of Winter and Trials
 of the Luremaster (INFERRED from the area lists, check in stage 6).
 
+## Our sandbox (stage 0.1, 2026-12-16)
+
+`D:\pst-encounters\sandbox\pstee` — full copy of `pstee_clean` (3.11 GB, 2,325 files, SHA-256 of `Torment.exe` matches).
+`engine.lua` says `engine_name="PST Encounters Sandbox"`, so its saves and settings go to
+`Documents\PST Encounters Sandbox` and never near the owner's folder (verified by a 3,377-file before/after diff).
+Launch test passed 2026-12-16. `ie.py` id: `pstee_sandbox`. This is the only game copy we may change.
+
 ## Other copies, not used
 
 | Path | What |

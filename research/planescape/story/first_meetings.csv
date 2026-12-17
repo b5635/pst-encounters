@@ -1,0 +1,592 @@
+area,verdict,source,dlg,actor_or_section
+AR0100,add_neutral,cre,ABISHAB,ABISHBH
+AR0100,add_neutral,cre,DCOLLECH,COLLECTH
+AR0100,add_neutral,cre,DDABUS,DABUS
+AR0100,add_neutral,cre,DDUSTMB,DUSTMB
+AR0100,add_neutral,cre,DFLEECE,FLEECE
+AR0100,add_neutral,cre,DGHIVEF,GHF1
+AR0100,add_neutral,cre,DGHIVEF,GHF2
+AR0100,add_neutral,cre,DGHIVEF,GHF3
+AR0100,add_neutral,cre,DGHIVEM,GHM1
+AR0100,add_neutral,cre,DGHIVEM,GHM2
+AR0100,add_neutral,cre,DGHIVEM,GHM3
+AR0100,add_neutral,cre,DHARLOTN,HARLOT01
+AR0100,add_neutral,cre,DHARLOTN,HARLOT02
+AR0100,add_neutral,cre,DHARLOTN,HARLOT03
+AR0100,add_neutral,cre,DHARLOTN,HARLOT04
+AR0100,add_neutral,cre,DHARLOTN,HARLOT05
+AR0100,add_neutral,cre,DHIVEF1,HIVEF1
+AR0100,add_neutral,cre,DHIVEW1,HIVEW1
+AR0100,add_neutral,cre,DHIVEW1,HIVEW2
+AR0100,add_neutral,cre,DMHULT,MHULT
+AR0100,add_neutral,cre,DPORPHIR,PORPHIR
+AR0100,add_neutral,cre,DTHUGB1,THUGB1A
+AR0100,add_neutral,cre,DTHUGB1,THUGB1B
+AR0100,add_neutral,cre,DTHUGB1,THUGB1C
+AR0100,add_neutral,cre,DTHUGB1,THUGB1D
+AR0100,add_neutral,cre,DTHUGOE,THUGOE
+AR0100,add_neutral,cre,DTOUTHVA,TOUTHVA
+AR0108,add_neutral,are,DTHUGT1,Trash Warrens Thug (TWTHUG1A)
+AR0108,add_neutral,are,DTHUGT2,Trash Warrens Thug (TWTHUG1B)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1C)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1K)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1L)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1M)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1N)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1O)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1A)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1B)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1C)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1D)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1E)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1F)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1G)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1H)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1I)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1J)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1K)
+AR0108,add_neutral,are,DTHUGS1,Trash Warrens Thug (TWTHUG1L)
+AR0108,add_neutral,are,DTHUGB1,Trash Warrens Thug (TWTHUG1B)
+AR0108,add_neutral,are,DTHUGB2,Trash Warrens Thug (TWTHUG1K)
+AR0108,add_neutral,are,DTHUGB3,Trash Warrens Thug (TWTHUG1N)
+AR0108,add_neutral,cre,DANAM,ANAMOLI
+AR0108,add_neutral,cre,DBISH,BISH
+AR0108,add_neutral,cre,DBVCOLL,BVCOLL
+AR0108,add_neutral,cre,DFBVGER,BVTIEFF
+AR0108,add_neutral,cre,DMBVGER,BVTIEFM
+AR0108,add_neutral,cre,DMBVGER,BVTIEFM2
+AR0108,add_neutral,cre,NONE,RAT
+AR0108,add_neutral,cre,NONE,SPELRAT
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1A
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1B
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1C
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1D
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1E
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1F
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1G
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1H
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1I
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1J
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1K
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1L
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1M
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1N
+AR0108,add_neutral,cre,DTHUGP1,TWTHUG1O
+AR0200,add_neutral,cre,DANNAH,ANNAH
+AR0200,add_neutral,cre,DBAEN,BAEN
+AR0200,add_neutral,cre,DDABUS,DABUS
+AR0200,add_neutral,cre,DDEATHON,DEATHON
+AR0200,add_neutral,cre,DDUSTFB,DUSTFB
+AR0200,add_neutral,cre,DDUSTFB,DUSTFB2
+AR0200,add_neutral,cre,DDUSTFB,DUSTFB3
+AR0200,add_neutral,cre,DDUSTHGG,DUSTHGG
+AR0200,add_neutral,cre,DDUSTMB,DUSTMB
+AR0200,add_neutral,cre,DDUSTMB,DUSTMB2
+AR0200,add_neutral,cre,DDUSTMB,DUSTMB4
+AR0200,add_neutral,cre,DDUSTMB,DUSTMB5
+AR0200,add_neutral,cre,DDUSTMB,DUSTMB6
+AR0200,add_neutral,cre,DGHIVEF,GHF1
+AR0200,add_neutral,cre,DGHIVEF,GHF2
+AR0200,add_neutral,cre,DGHIVEF,GHF3
+AR0200,add_neutral,cre,DGHIVEM,GHM1
+AR0200,add_neutral,cre,DGHIVEM,GHM2
+AR0200,add_neutral,cre,DGHIVEM,GHM3
+AR0200,add_neutral,cre,DHARLOTN,HARLOT03
+AR0200,add_neutral,cre,DHARLOTN,HARLOT04
+AR0200,add_neutral,cre,DHARLOTN,HARLOT05
+AR0200,add_neutral,cre,DHARLOTN,HARLOT07
+AR0200,add_neutral,cre,DHARLOTN,HARLOT08
+AR0200,add_neutral,cre,DHARLOTN,HARLOT09
+AR0200,add_neutral,cre,DHIVEF1,HIVEF1
+AR0200,add_neutral,cre,DHIVEF1,HIVEF1B
+AR0200,add_neutral,cre,DHIVEH1,HIVEH1B
+AR0200,add_neutral,cre,DHIVEH1,HIVEH1C
+AR0200,add_neutral,cre,DHIVEW1,HIVEW1
+AR0200,add_neutral,cre,DHIVEW1,HIVEW2
+AR0200,add_neutral,cre,DINGRESS,INGRESS
+AR0200,add_neutral,cre,DMMOURN,MMOURN
+AR0200,add_neutral,cre,DMOURN1,MOURN1
+AR0200,add_neutral,cre,DMOURN2,MOURN2
+AR0200,add_neutral,cre,DMOURN1,MOURN3
+AR0200,add_neutral,cre,DMOURN2,MOURN4
+AR0200,add_neutral,cre,DPOST,POST
+AR0200,add_neutral,cre,DPOX,POX
+AR0200,add_neutral,cre,DQUENTIN,QUENTIN
+AR0200,add_neutral,cre,DSEVTAI,SEVTAI
+AR0200,add_neutral,cre,DTHUGB1,THUGB1A
+AR0200,add_neutral,cre,DTHUGB1,THUGB1B
+AR0200,add_neutral,cre,DTHUGB1,THUGB1C
+AR0200,add_neutral,cre,DTHUGB1,THUGB1D
+AR0200,add_neutral,cre,DTHUGB1,THUGB1E
+AR0200,add_neutral,cre,DTOUTHVB,TOUTHVB
+AR0203,add_neutral,cre,DDUSTFEM,0203FD1
+AR0203,add_neutral,cre,DDUSTFEM,0203FD2
+AR0203,add_neutral,cre,DDUST,0203MD1
+AR0203,add_neutral,cre,DDUST,0203MD2
+AR0203,add_neutral,cre,DDUST,0203MD3
+AR0203,add_neutral,cre,NONE,MRTGHOST
+AR0203,add_neutral,cre,DS1221,S1221
+AR0203,add_neutral,cre,DS42,S42
+AR0203,add_neutral,cre,DS748,S748
+AR0203,add_neutral,cre,DS863,S863
+AR0203,add_neutral,cre,DS996,S996
+AR0203,add_neutral,cre,DZF1148,ZF1148
+AR0203,add_neutral,cre,DZF679,ZF679
+AR0203,add_neutral,cre,DZF832,ZF832
+AR0203,add_neutral,cre,DZM1146,ZM1146
+AR0203,add_neutral,cre,DZM310,ZM310
+AR0203,add_neutral,cre,DZM475,ZM475
+AR0203,add_neutral,cre,DZM613,ZM613
+AR0203,add_neutral,cre,DZM79,ZM79
+AR0300,add_neutral,are,D300MER2,Kossah-Jai (KOSSAH)
+AR0300,add_neutral,are,DGISCORL,Giscorl (GISCORL)
+AR0300,add_neutral,are,D300MER1,Hive Merchant (MERCHMO)
+AR0300,add_neutral,are,D300MER3,Hive Merchant (MERCHM)
+AR0300,add_neutral,are,D300MER4,Hive Merchant (MERCHF)
+AR0300,add_neutral,are,D300MER5,Hive Merchant (MERCHM2)
+AR0300,add_neutral,are,D300MER6,Hive Merchant (MERCHMO2)
+AR0300,add_neutral,are,D300MER8,Meir'am (MEIRAM)
+AR0300,add_neutral,ini,d300mer1,merchant1 (merchmo)
+AR0300,add_neutral,ini,d300mer2,merchant2 (kossah)
+AR0300,add_neutral,ini,d300mer3,merchant3 (merchm)
+AR0300,add_neutral,ini,d300mer4,merchant4 (merchf)
+AR0300,add_neutral,ini,d300mer5,merchant5 (merchm2)
+AR0300,add_neutral,ini,d300mer6,merchant6 (merchmo2)
+AR0300,add_neutral,ini,DGiscorl,merchant7 (giscorl)
+AR0300,add_neutral,ini,d300mer8,merchant8 (meiram)
+AR0300,add_neutral,cre,ABISHAB,ABISHBH
+AR0300,add_neutral,cre,DASHMAN,ASHMAN
+AR0300,add_neutral,cre,DCOLLECH,COLLECTH
+AR0300,add_neutral,cre,DCRADDO,CRADDO
+AR0300,add_neutral,cre,DCREED,CREED
+AR0300,add_neutral,cre,DCRIER,CRIER
+AR0300,add_neutral,cre,DCUSHF,CUSHF
+AR0300,add_neutral,cre,DCUSHF,CUSHF2
+AR0300,add_neutral,cre,DCUSHF,CUSHF3
+AR0300,add_neutral,cre,DCUSHF,CUSHF4
+AR0300,add_neutral,cre,DCUSHF,CUSHF5
+AR0300,add_neutral,cre,DCUSHM,CUSHM
+AR0300,add_neutral,cre,DCUSHM,CUSHM2
+AR0300,add_neutral,cre,DCUSHM,CUSHM3
+AR0300,add_neutral,cre,DCUSHM,CUSHM4
+AR0300,add_neutral,cre,DDABUS,DABUS
+AR0300,add_neutral,cre,DDUSTFB,DUSTFB
+AR0300,add_neutral,cre,DDUSTFB,DUSTFB2
+AR0300,add_neutral,cre,DDUSTFB,DUSTFB3
+AR0300,add_neutral,cre,DDUSTMB,DUSTMB
+AR0300,add_neutral,cre,DDUSTMB,DUSTMB2
+AR0300,add_neutral,cre,DDUSTMB,DUSTMB3
+AR0300,add_neutral,cre,DDUSTMB,DUSTMB4
+AR0300,add_neutral,cre,DDUSTMB,DUSTMB5
+AR0300,add_neutral,cre,DDUSTMB,DUSTMB6
+AR0300,add_neutral,cre,DGAOHA,GAOHA
+AR0300,add_neutral,cre,DGHIVEF,GHF1
+AR0300,add_neutral,cre,DGHIVEF,GHF2
+AR0300,add_neutral,cre,DGHIVEF,GHF3
+AR0300,add_neutral,cre,DGHIVEM,GHM1
+AR0300,add_neutral,cre,DGHIVEM,GHM2
+AR0300,add_neutral,cre,DGHIVEM,GHM3
+AR0300,add_neutral,cre,DGISCORL,GISCORL
+AR0300,add_neutral,cre,DGITH,GITH
+AR0300,add_neutral,cre,DGITH,GITH2
+AR0300,add_neutral,cre,DHARLOTN,HARLOT01
+AR0300,add_neutral,cre,DHARLOTN,HARLOT02
+AR0300,add_neutral,cre,DHARLOTN,HARLOT03
+AR0300,add_neutral,cre,DHARLOTN,HARLOT04
+AR0300,add_neutral,cre,DHARLOTN,HARLOT05
+AR0300,add_neutral,cre,DHARLOTN,HARLOT06
+AR0300,add_neutral,cre,DHARLOTN,HARLOT07
+AR0300,add_neutral,cre,DHARLOTN,HARLOT08
+AR0300,add_neutral,cre,DHARLOTN,HARLOT09
+AR0300,add_neutral,cre,DHARLOTN,HARLOT10
+AR0300,add_neutral,cre,DHARLOTN,HARLOT11
+AR0300,add_neutral,cre,DHIVEF1,HIVEF1
+AR0300,add_neutral,cre,DHIVEF1,HIVEF1B
+AR0300,add_neutral,cre,DHIVEH1,HIVEH1
+AR0300,add_neutral,cre,DHIVEH1,HIVEH1B
+AR0300,add_neutral,cre,DHIVEW1,HIVEW1
+AR0300,add_neutral,cre,DHIVEW1,HIVEW2
+AR0300,add_neutral,cre,DHIVEW1,HIVEW3
+AR0300,add_neutral,cre,DHIVEW1,HIVEW4
+AR0300,add_neutral,cre,DIRONNA,IRONNA
+AR0300,add_neutral,cre,D300MER2,KOSSAH
+AR0300,add_neutral,cre,DLABOR,LABOR
+AR0300,add_neutral,cre,DLABOR,LABOR2
+AR0300,add_neutral,cre,DLABOR,LABOR4
+AR0300,add_neutral,cre,DLABOR,LABOR5
+AR0300,add_neutral,cre,DLIMX,LIMLIM
+AR0300,add_neutral,cre,DLISTENF,LISTENF
+AR0300,add_neutral,cre,DLISTENM,LISTENM
+AR0300,add_neutral,cre,D300MER8,MEIRAM
+AR0300,add_neutral,cre,DMERCHF,MERCHF
+AR0300,add_neutral,cre,DMERCHM,MERCHM
+AR0300,add_neutral,cre,DMERCHM,MERCHM2
+AR0300,add_neutral,cre,DMERCMO,MERCHMO
+AR0300,add_neutral,cre,DMERCMO,MERCHMO2
+AR0300,add_neutral,cre,DPROPHY,PROPHY
+AR0300,add_neutral,cre,DREEK,REEK
+AR0300,add_neutral,cre,DSPEC,SPEC
+AR0300,add_neutral,cre,DTHUGB1,THUGB1A
+AR0300,add_neutral,cre,DTHUGB1,THUGB1B
+AR0300,add_neutral,cre,DTHUGB1,THUGB1C
+AR0300,add_neutral,cre,DTHUGB1,THUGB1D
+AR0300,add_neutral,cre,DTHUGB1,THUGB1E
+AR0300,add_neutral,cre,DTHUGB1,THUGB1F
+AR0300,add_neutral,cre,DTHUGB1,THUGB1G
+AR0300,add_neutral,cre,DTHUGS1,THUGS1
+AR0300,add_neutral,cre,DTOUTHVC,TOUTHVC
+AR0301,add_neutral,ini,GATHUG,0301ra1 (GAThug)
+AR0301,add_neutral,ini,GATHUG,0301ra2 (GAThug02)
+AR0301,add_neutral,ini,GATHUG,0301ra3 (GAThug03)
+AR0301,add_neutral,ini,GATHUG,0301ra4 (GAThug04)
+AR0301,add_neutral,ini,GATHUG,0301ra5 (GAThug05)
+AR0301,add_neutral,ini,GATHUG,0301ra6 (GAThug06)
+AR0301,add_neutral,ini,GATHUG,0301ra7 (GAThug07)
+AR0301,add_neutral,ini,GATHUG,0301ra8 (GAThug08)
+AR0301,add_neutral,ini,GATHUG,0301ra9 (GAThug09)
+AR0301,add_neutral,ini,GATHUG,0301ra10 (GAThug10)
+AR0301,add_neutral,ini,GATHUG,0301ra11 (GAThug)
+AR0301,add_neutral,ini,GATHUG,0301ra12 (GAThug02)
+AR0301,add_neutral,ini,GATHUG,0301ra13 (GAThug03)
+AR0301,add_neutral,ini,GATHUG,0301ra14 (GAThug04)
+AR0301,add_neutral,ini,BATHUG,0301da1 (BAThug)
+AR0301,add_neutral,ini,BATHUG,0301da2 (BAThug02)
+AR0301,add_neutral,ini,BATHUG,0301da3 (BAThug03)
+AR0301,add_neutral,ini,BATHUG,0301da4 (BAThug04)
+AR0301,add_neutral,ini,BATHUG,0301da5 (BAThug05)
+AR0301,add_neutral,ini,BATHUG,0301da6 (BAThug06)
+AR0301,add_neutral,ini,BATHUG,0301da7 (BAThug07)
+AR0301,add_neutral,ini,BATHUG,0301da8 (BAThug08)
+AR0301,add_neutral,ini,BATHUG,0301da9 (BAThug09)
+AR0301,add_neutral,ini,BATHUG,0301da10 (BAThug10)
+AR0301,add_neutral,ini,BATHUG,0301da11 (BAThug)
+AR0301,add_neutral,ini,BATHUG,0301da12 (BAThug02)
+AR0301,add_neutral,ini,BATHUG,0301da13 (BAThug03)
+AR0301,add_neutral,ini,GATHUG,0301rap1 (GAThug05)
+AR0301,add_neutral,ini,GATHUG,0301rap2 (GAThug06)
+AR0301,add_neutral,ini,BATHUG,0301dap1 (BAThug04)
+AR0301,add_neutral,ini,BATHUG,0301dap2 (BAThug05)
+AR0301,add_neutral,ini,DRAngel,0301ramo (GAThug07)
+AR0301,add_neutral,ini,DShiv,0301shmo (BATHUG06)
+AR0301,add_neutral,cre,DBATHUG,BATHUG
+AR0301,add_neutral,cre,DBATHUG,BATHUG02
+AR0301,add_neutral,cre,DBATHUG,BATHUG03
+AR0301,add_neutral,cre,DBATHUG,BATHUG04
+AR0301,add_neutral,cre,DBATHUG,BATHUG05
+AR0301,add_neutral,cre,DBATHUG,BATHUG06
+AR0301,add_neutral,cre,DBATHUG,BATHUG07
+AR0301,add_neutral,cre,DBATHUG,BATHUG08
+AR0301,add_neutral,cre,DBATHUG,BATHUG09
+AR0301,add_neutral,cre,DBATHUG,BATHUG10
+AR0301,add_neutral,cre,DBLACKR,BLACKR
+AR0301,add_neutral,cre,DGATHUG,GATHUG
+AR0301,add_neutral,cre,DGATHUG,GATHUG02
+AR0301,add_neutral,cre,DGATHUG,GATHUG03
+AR0301,add_neutral,cre,DGATHUG,GATHUG04
+AR0301,add_neutral,cre,DGATHUG,GATHUG05
+AR0301,add_neutral,cre,DGATHUG,GATHUG06
+AR0301,add_neutral,cre,DGATHUG,GATHUG07
+AR0301,add_neutral,cre,DGATHUG,GATHUG08
+AR0301,add_neutral,cre,DGATHUG,GATHUG09
+AR0301,add_neutral,cre,DGATHUG,GATHUG10
+AR0301,add_neutral,cre,DKRYS,KRYSTALL
+AR0301,add_neutral,cre,DROTWILL,RWILL
+AR0400,add_neutral,cre,ABISHAB,ABISHBH
+AR0400,add_neutral,cre,DAMARYS,AMARYSSE
+AR0400,add_neutral,cre,DBARIA,BARIA
+AR0400,add_neutral,cre,DBARKING,BARKING
+AR0400,add_neutral,cre,DCOLLECH,COLLECTH
+AR0400,add_neutral,cre,DDAMSEL,DAMSEL
+AR0400,add_neutral,cre,DDRUNK,DRUNK
+AR0400,add_neutral,cre,DDRUNKZ,DRUNKZ
+AR0400,add_neutral,cre,DDRUNKZ,DRUNKZ2
+AR0400,add_neutral,cre,DGHIVEF,GHF1
+AR0400,add_neutral,cre,DGHIVEF,GHF2
+AR0400,add_neutral,cre,DGHIVEF,GHF3
+AR0400,add_neutral,cre,DGHIVEM,GHM1
+AR0400,add_neutral,cre,DGHIVEM,GHM2
+AR0400,add_neutral,cre,DGHIVEM,GHM3
+AR0400,add_neutral,cre,DGITH,GITH
+AR0400,add_neutral,cre,DHARLOTN,HARLOT01
+AR0400,add_neutral,cre,DHARLOTN,HARLOT02
+AR0400,add_neutral,cre,DHARLOTN,HARLOT03
+AR0400,add_neutral,cre,DHARLOTN,HARLOT04
+AR0400,add_neutral,cre,DHARLOTN,HARLOT05
+AR0400,add_neutral,cre,DHARLOTN,HARLOT06
+AR0400,add_neutral,cre,DHARLOTN,HARLOT07
+AR0400,add_neutral,cre,DHARLOTN,HARLOT08
+AR0400,add_neutral,cre,DHARLOTN,HARLOT09
+AR0400,add_neutral,cre,DHARLOTN,HARLOT10
+AR0400,add_neutral,cre,DHARLOTN,HARLOT11
+AR0400,add_neutral,cre,DHARLOTN,HARLOT12
+AR0400,add_neutral,cre,DHARLOTN,HARLOT13
+AR0400,add_neutral,cre,DHARLOTN,HARLOT14
+AR0400,add_neutral,cre,DHARLOTN,HARLOT15
+AR0400,add_neutral,cre,DHARLOTN,HARLOT16
+AR0400,add_neutral,cre,DHARLOTN,HARLOT17
+AR0400,add_neutral,cre,DHARLOTN,HARLOT18
+AR0400,add_neutral,cre,DHARLOTN,HARLOT19
+AR0400,add_neutral,cre,DHARLOTN,HARLOT20
+AR0400,add_neutral,cre,DHARLOTD,HARLOTD
+AR0400,add_neutral,cre,DHIVEF1,HIVEF1
+AR0400,add_neutral,cre,DHIVEF1,HIVEF1B
+AR0400,add_neutral,cre,DHIVEH1,HIVEH1
+AR0400,add_neutral,cre,DHIVEH1,HIVEH1B
+AR0400,add_neutral,cre,DHIVEH1,HIVEH1C
+AR0400,add_neutral,cre,DHIVEH1,HIVEH1D
+AR0400,add_neutral,cre,DHIVEH1,HIVEH1E
+AR0400,add_neutral,cre,DHIVEH1,HIVEH1F
+AR0400,add_neutral,cre,DHIVEH1,HIVEH1G
+AR0400,add_neutral,cre,DHIVEH1,HIVEH1H
+AR0400,add_neutral,cre,DHIVEW1,HIVEW1
+AR0400,add_neutral,cre,DHIVEW1,HIVEW2
+AR0400,add_neutral,cre,DHIVEW1,HIVEW3
+AR0400,add_neutral,cre,DHIVEW1,HIVEW4
+AR0400,add_neutral,cre,DJHELAI,JHELAI
+AR0400,add_neutral,cre,DJOHN,JOHN
+AR0400,add_neutral,cre,DJOHN,JOHN2
+AR0400,add_neutral,cre,DJOHN,JOHN3
+AR0400,add_neutral,cre,DJOHN,JOHN4
+AR0400,add_neutral,cre,DJOHN,JOHN6
+AR0400,add_neutral,cre,DMFTREE,MFTREE
+AR0400,add_neutral,cre,DSDTHUG,SDTHUG4
+AR0400,add_neutral,cre,DSDTHUG,SDTHUG5
+AR0400,add_neutral,cre,DSDTHUG,SDTHUG6
+AR0400,add_neutral,cre,DTHUGB1,THUGB1A
+AR0400,add_neutral,cre,DTHUGB1,THUGB1B
+AR0400,add_neutral,cre,DTHUGB1,THUGB1C
+AR0400,add_neutral,cre,DTHUGB1,THUGB1D
+AR0400,add_neutral,cre,DTHUGB1,THUGB1E
+AR0400,add_neutral,cre,DTHUGB1,THUGB1F
+AR0400,add_neutral,cre,DTHUGP1,THUGP1
+AR0400,add_neutral,cre,DTHUGP2,THUGP2
+AR0400,add_neutral,cre,DTHUGS1,THUGS1
+AR0400,add_neutral,cre,DTHUGV1,THUGV1
+AR0400,add_neutral,cre,DTOUTHVD,TOUTHVD
+AR0500,add_neutral,are,DSGUARD1,Harmonium Officer (HGUARD)
+AR0500,add_neutral,are,DSGUARD2,Harmonium Officer (HGUARD)
+AR0500,add_neutral,are,DSGUARD3,Harmonium Officer (HGUARD)
+AR0500,add_neutral,are,DSGUARD4,Harmonium Officer (HGUARD)
+AR0500,add_neutral,are,DFSLAVE1,Female Slave (FSLAVE1)
+AR0500,add_neutral,are,DMSLAVE3,Male Slave (MSLAVE1)
+AR0500,add_neutral,are,DMSLAVE2,Male Slave (MSLAVE2)
+AR0500,add_neutral,are,DMSLAVE1,Male Slave (MSLAVE3)
+AR0500,add_neutral,are,DGILTSP,Giltspur (GILTSP)
+AR0500,add_neutral,ini,GFGuard,guard1 (gfguard)
+AR0500,add_neutral,ini,GFGuard,guard2 (gfguard)
+AR0500,add_neutral,ini,GFIGrd,guard3 (gfguard)
+AR0500,add_neutral,ini,GFIGrd,guard4 (gfguard)
+AR0500,add_neutral,ini,GFIGrd,guard5 (gfguard)
+AR0500,add_neutral,ini,DGenAM,mmarket1 (LWCusM)
+AR0500,add_neutral,ini,DGenAM,mmarket2 (LWCusM2)
+AR0500,add_neutral,ini,DGenAM,mmarket3 (LWCusM3)
+AR0500,add_neutral,ini,DGenAF,fmarket1 (LWCusF)
+AR0500,add_neutral,ini,DGenAF,fmarket2 (LWCusF2)
+AR0500,add_neutral,ini,DGenAF,fmarket3 (LWCusF3)
+AR0500,add_neutral,ini,dalmidil,gith1 (GithSol)
+AR0500,add_neutral,cre,NONE,ABISHAR1
+AR0500,add_neutral,cre,ABISHAB,ABISHBH
+AR0500,add_neutral,cre,DANAZI,ANAZI
+AR0500,add_neutral,cre,DBEDAI,BEDAI
+AR0500,add_neutral,cre,DBYRON,BYRON
+AR0500,add_neutral,cre,DDERAN,DERAN
+AR0500,add_neutral,cre,DFHGUARD,FHGUARD
+AR0500,add_neutral,cre,DFSLAVE1,FSLAVE1
+AR0500,add_neutral,cre,GFIGRD,GFGUARD
+AR0500,add_neutral,cre,DGILTSP,GILTSP
+AR0500,add_neutral,cre,DYI'MINN,GITHANG
+AR0500,add_neutral,cre,DGITHSOL,GITHSOL
+AR0500,add_neutral,cre,DGITHSOL,GITHSOL2
+AR0500,add_neutral,cre,DGITHSOL,GITHSOL3
+AR0500,add_neutral,cre,DGITHSOL,GITHSOL4
+AR0500,add_neutral,cre,DGITHSOL,GITHSOL5
+AR0500,add_neutral,cre,DGORT,GORT
+AR0500,add_neutral,cre,DGROSUK,GROSUK
+AR0500,add_neutral,cre,DHAMRYS,HAMRYS
+AR0500,add_neutral,cre,DHGUARD,HGUARD
+AR0500,add_neutral,cre,DKIINA,KIINA
+AR0500,add_neutral,cre,DKORUR,KORUR
+AR0500,add_neutral,cre,DLENNY,LENNY
+AR0500,add_neutral,cre,DLWCUSF,LWCUSF
+AR0500,add_neutral,cre,DLWCUSF,LWCUSF2
+AR0500,add_neutral,cre,DLWCUSF,LWCUSF3
+AR0500,add_neutral,cre,DLWCUSM,LWCUSM
+AR0500,add_neutral,cre,DLWCUSM,LWCUSM2
+AR0500,add_neutral,cre,DLWCUSM,LWCUSM3
+AR0500,add_neutral,cre,DLWGF,LWFEM
+AR0500,add_neutral,cre,DLWGF,LWFEM2
+AR0500,add_neutral,cre,DLWGF,LWFEM3
+AR0500,add_neutral,cre,DLWGM,LWMALE
+AR0500,add_neutral,cre,DLWGM,LWMALE2
+AR0500,add_neutral,cre,DLWGM,LWMALE3
+AR0500,add_neutral,cre,DLWGM,LWTHUG
+AR0500,add_neutral,cre,DLWGM,LWTHUG2
+AR0500,add_neutral,cre,DLWGM,LWTHUG3
+AR0500,add_neutral,cre,DLWGM,LWTHUG4
+AR0500,add_neutral,cre,DLWGM,LWTHUG5
+AR0500,add_neutral,cre,DLWGF,LWTIEFF
+AR0500,add_neutral,cre,DLWGF,LWTIEFF2
+AR0500,add_neutral,cre,DLWGF,LWTIEFF3
+AR0500,add_neutral,cre,DLWGM,LWTIEFM
+AR0500,add_neutral,cre,DLWGM,LWTIEFM2
+AR0500,add_neutral,cre,DLWGM,LWTIEFM3
+AR0500,add_neutral,cre,DMHGUARD,MHGUARD
+AR0500,add_neutral,cre,DMSLAVE1,MSLAVE1
+AR0500,add_neutral,cre,DMSLAVE2,MSLAVE2
+AR0500,add_neutral,cre,DMSLAVE3,MSLAVE3
+AR0500,add_neutral,cre,DSABAST,SEBAT
+AR0500,add_neutral,cre,DSENSATE,SENSATE
+AR0500,add_neutral,cre,DPLACE,SHADOW
+AR0500,add_neutral,cre,DTHORP,THORP
+AR0500,add_neutral,cre,DTRIST,TRIST
+AR0500,add_neutral,cre,DVORTEN,VORTEN
+AR0500,add_neutral,cre,DWERERAT,WERERAT
+AR0500,add_neutral,cre,DWERERAT,WERERAT2
+AR0500,add_neutral,cre,DXANTHIA,XANTHIA
+AR0500,add_neutral,cre,DZERB,ZERB
+AR0504,add_neutral,are,DMCF1HLP,Female Shopper (MCFEM)
+AR0504,add_neutral,are,DMCF2NUE,Female Shopper (MCFEM2)
+AR0504,add_neutral,are,DMCF3ANG,Female Shopper (MCFEM3)
+AR0504,add_neutral,are,DMCF4CLU,Female Shopper (MCFEM4)
+AR0504,add_neutral,are,DMCM1HLP,Male Shopper (MCMALE)
+AR0504,add_neutral,are,DMCM2NUE,Male Shopper (MCMALE2)
+AR0504,add_neutral,are,DMCM3ANG,Male Shopper (MCMALE3)
+AR0504,add_neutral,are,DMCM4CLU,Male Shopper (MCMALE4)
+AR0504,add_neutral,ini,dmcf1HLP,citizen1 (mcfem5)
+AR0504,add_neutral,ini,dmcf2NUE,citizen2 (mcfem6)
+AR0504,add_neutral,ini,dmcf3ANG,citizen3 (mcfem7)
+AR0504,add_neutral,ini,dmcf4CLU,citizen4 (mcfem8)
+AR0504,add_neutral,ini,dmw1,citizen5 (mcmale5)
+AR0504,add_neutral,ini,dmw2,citizen6 (mcmale6)
+AR0504,add_neutral,ini,dmw3,citizen7 (mcmale7)
+AR0504,add_neutral,ini,dmw4,citizen8 (market4)
+AR0504,add_neutral,ini,dmcm1HLP,citizen9 (mcmale8)
+AR0504,add_neutral,ini,dmcm2NUE,citizen10 (mcmale9)
+AR0504,add_neutral,ini,dmcm3ANG,citizen11 (mcmale)
+AR0504,add_neutral,ini,dmcm4CLU,citizen12 (mcmale2)
+AR0504,add_neutral,cre,DAALEK,AALEK
+AR0504,add_neutral,cre,DANZE,ANZE
+AR0504,add_neutral,cre,DCINDER,CINMER
+AR0504,add_neutral,cre,DHGCORV,CORVUS
+AR0504,add_neutral,cre,DHGDRIX,DRIXEL
+AR0504,add_neutral,cre,DKARINA,KARINA
+AR0504,add_neutral,cre,DLAZLO,LAZLO
+AR0504,add_neutral,cre,DMW1,MARKET
+AR0504,add_neutral,cre,DMW2,MARKET2
+AR0504,add_neutral,cre,DMW3,MARKET3
+AR0504,add_neutral,cre,DPLACE,MARKET4
+AR0504,add_neutral,cre,DMCF1HLP,MCFEM
+AR0504,add_neutral,cre,DMCF2NUE,MCFEM2
+AR0504,add_neutral,cre,DMCF3ANG,MCFEM3
+AR0504,add_neutral,cre,DMCF4CLU,MCFEM4
+AR0504,add_neutral,cre,DPLACE,MCFEM5
+AR0504,add_neutral,cre,DPLACE,MCFEM6
+AR0504,add_neutral,cre,DPLACE,MCFEM7
+AR0504,add_neutral,cre,DPLACE,MCFEM8
+AR0504,add_neutral,cre,DMCM1HLP,MCMALE
+AR0504,add_neutral,cre,DMCM2NUE,MCMALE2
+AR0504,add_neutral,cre,DMCM3ANG,MCMALE3
+AR0504,add_neutral,cre,DMCM4CLU,MCMALE4
+AR0504,add_neutral,cre,DPLACE,MCMALE5
+AR0504,add_neutral,cre,DPLACE,MCMALE6
+AR0504,add_neutral,cre,DPLACE,MCMALE7
+AR0504,add_neutral,cre,DPLACE,MCMALE8
+AR0504,add_neutral,cre,DPLACE,MCMALE9
+AR0600,add_neutral,cre,DABLE,ABLE
+AR0600,add_neutral,cre,DACTORCW,ACTOR1
+AR0600,add_neutral,cre,DACTORCW,ACTOR2
+AR0600,add_neutral,cre,DAELWYN,AELWYN
+AR0600,add_neutral,cre,DBARKP,BARKP
+AR0600,add_neutral,cre,DCWACTM,CWACTM1
+AR0600,add_neutral,cre,DCWACTM,CWACTM2
+AR0600,add_neutral,cre,DCWCAFEF,CWCAFEF1
+AR0600,add_neutral,cre,DCWCAFEF,CWCAFEF2
+AR0600,add_neutral,cre,DCWCAFEM,CWCAFEM1
+AR0600,add_neutral,cre,DCWCAFEM,CWCAFEM2
+AR0600,add_neutral,cre,DCWMIMEF,CWMIMEF1
+AR0600,add_neutral,cre,DCWMIMEF,CWMIMEF2
+AR0600,add_neutral,cre,DCWMIMEM,CWMIMEM1
+AR0600,add_neutral,cre,DCWPOETF,CWPOETF1
+AR0600,add_neutral,cre,DCWPOETM,CWPOETM1
+AR0600,add_neutral,cre,DCWPOETM,CWPOETM2
+AR0600,add_neutral,cre,DTIPSY,CWTIPSY
+AR0600,add_neutral,cre,DDILIGNC,DILIGNC
+AR0600,add_neutral,cre,DELI,ELI
+AR0600,add_neutral,cre,DELOBRAN,ELOBRND
+AR0600,add_neutral,cre,DYBGANG,GANGER
+AR0600,add_neutral,cre,DYOBOY,GANGLDR
+AR0600,add_neutral,cre,DHBDYGRD,HBDYGRD
+AR0600,add_neutral,cre,DHGUARD,HGUARD
+AR0600,add_neutral,cre,DMALMANR,MALMNR
+AR0600,add_neutral,cre,DMIME,MIME
+AR0600,add_neutral,cre,DMSGR,MSGR
+AR0600,add_neutral,cre,DNEML,NEML
+AR0600,add_neutral,cre,DHPATROL,PATROL
+AR0600,add_neutral,cre,DPOET,POET
+AR0600,add_neutral,cre,DSALABSH,SALABSH
+AR0600,add_neutral,cre,DPLACE,SARGE
+AR0600,add_neutral,cre,DSARHAVA,SARHAVA
+AR0600,add_neutral,cre,DCONVSEN,SENSF1
+AR0600,add_neutral,cre,DCONVSEN,SENSF2
+AR0600,add_neutral,cre,DCONVSEN,SENSM1
+AR0600,add_neutral,cre,DCONVSEN,SENSM2
+AR0600,add_neutral,cre,DPLACE,SHADOW
+AR0600,add_neutral,cre,DTOADY,TOADY1
+AR0600,add_neutral,cre,DTOADY,TOADY2
+AR0600,add_neutral,cre,DUCHO,UCHO1
+AR0600,add_neutral,cre,DUCHO,UCHO2
+AR0600,add_neutral,cre,DUCHO,UCHO3
+AR0603,add_neutral,cre,DS_CLERK,CLERK1
+AR0603,add_neutral,cre,DS_CLERK,CLERK2
+AR0603,add_neutral,cre,DCONVSEN,SENSF1
+AR0603,add_neutral,cre,DCONVSEN,SENSF2
+AR0603,add_neutral,cre,DCONVSEN,SENSF3
+AR0603,add_neutral,cre,DCONVSEN,SENSM1
+AR0603,add_neutral,cre,DCONVSEN,SENSM2
+AR0603,add_neutral,cre,DCONVSEN,SENSM3
+AR0603,add_neutral,cre,DCONVSEN,SENSM4
+AR0603,add_neutral,cre,DTHORNCO,THRNCMB
+AR0606,add_neutral,cre,DB_CRTKR,B_CRTKR
+AR0611,add_neutral,cre,DGONCAL,GNCLVS
+AR0611,add_neutral,cre,DCWPATRN,PATRON1
+AR0611,add_neutral,cre,DCWPATRN,PATRON2
+AR0611,add_neutral,cre,DCWPATRN,PATRON4
+AR0611,add_neutral,cre,DCWPATRN,PATRON5
+AR0611,add_neutral,cre,DCWPATRN,PATRON6
+AR1100,add_neutral,cre,DPLACE,GRILL
+AR1100,add_neutral,cre,DPLACE,GRONK
+AR1400,add_neutral,cre,NONE,GHOUL2
+AR1400,add_neutral,cre,NONE,GHOUL3
+AR1400,add_neutral,cre,NONE,RAT
+AR1400,add_neutral,cre,NONE,SPELRAT
+AR1400,add_neutral,cre,DPLACE,VARG
+AR1400,add_neutral,cre,DWERERAT,WERERAT
+AR1400,add_neutral,cre,DWERERAT,WERERAT2
+AR1400,add_neutral,cre,DZOMBIEW,ZOMBIEW1
+AR1400,add_neutral,cre,DZOMBIEW,ZOMBIEW2
+AR1400,add_neutral,cre,DZOMBIEW,ZOMBIEW3
+AR1400,add_neutral,cre,DZOMBIEW,ZOMBIEW4
+AR1404,add_neutral,cre,NONE,RAT
+AR1700,add_neutral,are,DDRTRGH1,Ghoul (GHOULM05)
+AR1700,add_neutral,are,DDRTRGH2,Ghoul (GHOULM06)
+AR1700,add_neutral,are,DDRNGHGD,Ghoul (GHOULM01)
+AR1700,add_neutral,are,DDRNGHGD,Ghoul (GHOULF03)
+AR1700,add_neutral,are,DDRNGHGD,Ghoul (GHOULM04)
+AR1700,add_neutral,are,DDRNGHGD,Ghoul (GHOULM05)
+AR1700,add_neutral,ini,DDrnGhGd,ghoul1 (ghoulm01)
+AR1700,add_neutral,ini,DDrnGhGd,ghoul2 (ghoulf01)
+AR1700,add_neutral,ini,DDrnGhGd,ghoul3 (ghoulm02)
+AR1700,add_neutral,ini,DDrnGhGd,ghoul4 (ghoulm03)
+AR1700,add_neutral,ini,DDrnGhGd,ghoul5 (ghoulm04)
+AR1700,add_neutral,ini,DDrnGhCp,ghoul6 (ghoulf02)
+AR1700,add_neutral,cre,DGHOULF,GHOULF01
+AR1700,add_neutral,cre,DGHOULF,GHOULF02
+AR1700,add_neutral,cre,DGHOULF,GHOULF03
+AR1700,add_neutral,cre,DGHOULM,GHOULM01
+AR1700,add_neutral,cre,DGHOULM,GHOULM04
+AR1700,add_neutral,cre,DGHOULM,GHOULM05
+AR1700,add_neutral,cre,DGHOULM,GHOULM06
+AR1700,add_neutral,cre,DPLACE,VARG
+AR1700,add_neutral,cre,DPLACE,WTROPO
+AR2000,add_neutral,cre,DPLACE,HORSE
+AR2000,add_neutral,cre,DPLACE,WORM

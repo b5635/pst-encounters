@@ -13,9 +13,11 @@ Import it from other tools: g = Game("pstee"); g.read("AR0202", "ARE"); g.names(
 import os, re, struct, sys
 
 # pstee_clean = the 3.2.2.0 data with no content mods: the baseline. pstee = the live install (UB + voices).
+# pstee_sandbox = our own copy (stage 0.1), engine_name "PST Encounters Sandbox", for throwaway tests.
 GAMES = {
   "pstee_clean": r"D:\GOG Games\Planescape Torment - Enhanced Edition ready to mod",
   "pstee": r"C:\GOG Games\Planescape Torment - Enhanced Edition",
+  "pstee_sandbox": r"D:\pst-encounters\sandbox\pstee",
   "bg2ee": r"E:\Baldur's Gate II - Enhanced Edition",
   "iwdee": r"E:\Icewind Dale Enhanced Edition",
 }

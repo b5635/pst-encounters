@@ -46,6 +46,15 @@ All checked on 2026-12-16 unless labelled otherwise.
    A third source, scripts that call CreateCreature and similar, is not counted yet. VERIFIED,
    [area_index.csv](planescape/areas/area_index.csv). Format: IESDP `file_formats/ie_formats/ini_spawn.htm`.
    IESDP also says the EE engine uses only the last group listed in `events=`. Test before relying on timed spawns.
+   **Update from `spawn.py` (2026-12-16, VERIFIED against pstee_clean):** 60 creature sections are orphans — no group ever runs them
+   (AR0400 drunk1/fright1/fright2, the AR0300 merchants); 10 areas list several groups in `events=` (Q4); `cre_file` may be a
+   comma-separated list of CREs; AR1500 `ENTERSPAWN` has a typo (`gulja.gulka`) so two ghouls never spawn from it; AR0203 has a
+   malformed `[repetitive` header. **Update from `scripts.py` (same day, VERIFIED):** 360 script names referenced by CRE slots,
+   ARE actors or INI `script_name` have no BCS file in the game (clean or live) — e.g. AR0109's rail guards reference 0109GRD2/3/4
+   while only GRD1 and GRD5 exist (Q14). 84 scripts create creatures (the AR2000 Under-the-Hive spawns are script-made, confirming
+   Q5's inference); 931 scripts set globals (stage 4 material). **INI attachment is not settled (Q13):** IESDP says the INI follows the WED name, but 74 areas
+   have ARE-name INIs with no WED-name counterpart (AR0103C, AR0104C, the AR30xx lettered rooms) and AR3006D has only a WED-name
+   one. `spawn.py` reads the ARE-name file as primary and flags conflicts. Test in the sandbox before stage 3 trusts the counts.
 2. **The PST:EE engine still has the BG and IWD animation code.** `CGameAnimationType::SetAnimationType` picks a class from
    the top digit of the id: `0x1` multi/dragon, `0x7` monster, `0x9`/`0xA` large, `0xE` Icewind, `0xF` Planescape. BG2:EE and
    IWD:EE use the same `<ID>.INI` files as PST:EE (for example `E400.INI`). So porting looks like: copy the BAMs, the id
@@ -78,7 +87,7 @@ All checked on 2026-12-16 unless labelled otherwise.
 - Humanoid policy (ground rule 2) and PST spells only (ground rule 4) were added by the owner after the brief. Where the brief asks for spell
   conversion or a spell dependency database, do a **spell mapping** instead: source ability to PST spell, or dropped.
 - Phases C and D were added by the owner: research, then suggestions, then a plan, then the build.
-- The "maps", "animation" and "book text" outputs contain game or book art, so they live in `.cache/` and stay local.
+- The "maps", "animation" and "book text" outputs live in `.cache/`. Book text stays local; area maps and decoded game data are committed (owner, 2026-12-16).
 
 ## Order of work
 
@@ -107,6 +116,11 @@ Done: audit, resource reader, seed indexes, book text tool, this library. Left:
 - 0.2 Ask the owner whether to download Near Infinity (Java 21 is installed). It is a second opinion for our extractors, not required.
 - 0.3 Done: the owner added five books on 2026-12-16.
 - 0.4 Spot-check the OCR: 3 pages of each scanned book against the page image, stat blocks first. Record the error rate.
+  Done 2026-12-16: 51 pages (3 per book), contact sheets in `.cache/books/ocr_spotcheck/`. All page images are legible;
+  the extracted text is the weak part — `#text-layer` stat blocks separate labels from values in a different column
+  order (psmc1, mc1) or drop line starts (psmc2), and `#ocr` text interleaves labels/values and misreads the stylized
+  Planescape T as "+" (psmc3). Findings and the citation rules for stage 7 are in
+  [book_text_quality.md](00_environment/book_text_quality.md).
 
 ### Stage 1. Extractors
 
@@ -118,10 +132,47 @@ Grow `research/tools/`, on top of `ie.py`. Offsets come from `iesdp-master`. Eac
 - 1.3 `scripts.py`: BCS to readable text with PST's IDS files, then an index: who creates which creature, who reads or sets
   which global. Look at `D:\pst-ee-forever\tools\bcs.py`, `world_scripts.py` and `dlg_checks.py` first.
 - 1.4 `cre.py`: all CRE fields, items, known and memorised spells, effects, scripts, dialog. Include the 4 CRE V1.1 files.
+  Done 2026-12-16: all 6,890 CREs parse (1,093 PST + 4,735 BG2 + 1,062 IWD), 0 mismatches against creature_seed.csv (an
+  independent earlier extraction), `deps` works on one creature per game. Effects come in two layouts, both VERIFIED against
+  IESDP opcode semantics through a new opcode-name cache (`tools/opcodes.py` builds 442 opcodes from the IESDP copy into
+  `.cache/opcode_names.json`): V2 = 0x108-byte records (opcode@0x08, param1@0x14, param2@0x18, timing@0x1C, probability@0x24,
+  8-byte source resref@0x28 — anchors from the Forever project's symbols.h), V1 = 0x30-byte word records (opcode@0x00,
+  param1@0x04, param2@0x08, timing@0x0C, probability@0x12; ~1,400 IWD:EE creatures carry proficiency/regeneration/invisibility
+  effects this way). Quirks: the 4 V1.1 files parse with the V1.0 layout (3PLANEA, ARMOIRE, SPLINT, THORNCO — unused test
+  creatures; 3PLANEA uses animation 0xE001, an IWD-class id with no entry in PST's ANIMATE.IDS); HARGRI is the only PST CRE
+  with V1 effects; GENEK has an empty effects section placed after its items; THUGV1 carries item RNDTRE01, which does not
+  exist in PST. The soundset block is 100 strrefs (0xA4-0x234), not 400 — the doc's "4*100" means 4 bytes x 100.
 - 1.5 `itm_spl.py`: ITM, SPL, EFF, PRO, VVC with all references, so a full dependency chain can be listed for any creature.
-- 1.6 `dlg.py`: dialogue text, triggers and actions per NPC.
+  Done 2026-12-16: 9,495 ITM+SPL parsed with 0 layout problems (offsets from the IESDP `_data/file_formats` YAML tables,
+  which DO exist locally — an earlier note saying they were empty was wrong). FB index semantics verified across all PST
+  files: ITM `fb_index` is an index in 48-byte units into the FB segment (729 header + 425 ability groups fit under
+  `fb_offset + index*48 + count*48`, the byte reading never wins); SPL ext/cast FB offsets are absolute bytes. Standalone
+  EFF V2 body = CRE-embedded layout + 8 (opcode@0x10 etc., matches the Forever anchors exactly). VVC fixed 0x1EC. Findings:
+  PST quest items keep only the identified name (strref 0x0C; 313 of 730 ITMs have no unidentified name); Q12 answered —
+  the 59 nameless PST SPLs are internal mechanics (Black-Barbed Dungeon cluster BDD*/BDC*, BDBUMP, BDRMITEM, CDDETEVL...);
+  new Q15: 240 PST / 81 BG2 / 50 IWD files reference resources that do not exist (whole `INT_12*` icon family, `Z_GEN2A`,
+  `Z_CLOTH3/4`, `Z_DAGGR1/2`, `MISC56`); IWD's `#BONECIR.SPL` has a corrupted signature (`SPL\x03V1`) and no users.
+- 1.6 `dlg.py`: dialogue text, triggers and actions per NPC. Done 2026-12-16: 3,950 DLGs parsed (854/2,884/212),
+  0 layout problems. KEY FINDING: trigger and action strings are PLAIN TEXT in all three games (one function call per
+  `\r\n`, e.g. `SetGlobal("OHB_ARZOL_TALK","GLOBAL",1)`), not binary BCS tokens — verified on DTHUGV1/OHBARZOL/CDDAEN,
+  so globals read/set and CreateCreature targets extract with plain regexes (591 PST dialogues touch globals). Transition
+  records are 32 bytes (the IESDP field table sums to 0x20; confirmed by DTHUGV1's table offsets: 148 + 19x32 = 756 =
+  state-trigger offset). Cross-checks: 0 missing next-DLG refs anywhere; 30 PST CREs reference 4 missing DDN* dialogs
+  (Q16, the AR1500 skeleton family created by `1500INIT`); BG2's 649 missing CRE→DLG refs are a convention (dialog field
+  = the CRE's own resref with no file; the engine tolerates it).
 - 1.7 `map.py`: area picture from TIS/PVRZ, search map for walkable ground, overlays. Output to `.cache/maps/`.
-- 1.8 `bam.py`: animation frames per sequence, sheet previews.
+  Done 2026-12-16: renders WED V1.3 tilemaps through headerless TIS to PVRZ pages (zlib -> PVR v3 -> DXT1/DXT5 in
+  pure Python, own PNG encoder) with a walkable-cell overlay; verified on AR1500/AR0100/AR0500 by eye. All 123/400/173
+  WED, 125/460/234 TIS and 6,392 PVRZ parse with 0 problems. Deviations from the IESDP pages (VERIFIED): EE TIS has no
+  header; WED doors are 26-byte records and wall polygons 18-byte; PVRZ carries a 4-byte prefix before the zlib stream.
+  The walk mask (wall polygons + closed door cells) is INFERRED — the engine's pathfinding rules are untested (stage 8).
+- 1.8 `bam.py`: animation frames per sequence, sheet previews. Written 2026-12-16; all 40,656 BAMs indexed into
+  `animations/<sub>/bam_index.csv` (2,704 / 17,188 / 20,764). VERIFIED formats: BAMC = 12-byte header + zlib(BAM)
+  (the "BAMCV1" files that dominate BG2/IWD); BAM V1 frame entries are 12 bytes (w, h, cx, cy words + offset dword,
+  bit 31 = RLE flag) — the IESDP page says 8, but 24 + 40x12 + 2x4 = 512 = the palette offset on A001ABJN settles it;
+  BAM V2 frames reference MOS%04d.PVRZ pages through 24-byte data blocks. `preview NAME` renders a frame sheet;
+  `check` parses every BAM and decodes the first cycle of each. This also fixed a DXT5 alpha-interpolation bug in
+  `map.py` ((8-j) overflowed past 255; the correct step is ((7-j)*a0 + j*a1)/7).
 
 Done when: all 208 areas and all 6,890 CREs parse with no unexplained failure, and `deps` on one PST, one BG2 and one IWD creature
 lists every file it needs.

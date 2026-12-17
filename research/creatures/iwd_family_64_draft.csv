@@ -1,0 +1,74 @@
+anim_id,sprite,cre_count,hp_range,xp_range,ac_range,races,sounds,lore_match,lore_score,abilities,cite,status
+0XEB10,Skeleton Warrior,22,7-84,0-4000,2-7,SKELETON,SKELETON_WARRIOR,"Skeleton, Warrior",1.0,,mm pdf p317,lore-backed
+0XE500,Lizard Man Elite,15,30-47,240-850,4-4,LIZARDMAN,LIZARD_MAN_ELITE,Lizard Man,0.67,Nil; Nil,mm pdf p227,lore-backed
+0XE910,Salamander Frost,12,56-85,2000-5000,2-5,SALAMANDER,SALAMANDER_FROST,Frost Salamander,1.0,Cold: an intense cold encircles the creature (more intense than an ice paraelemental's); anyone within 20 feet suffers 1d8 points of cold damage per round; in battle it rears on two legs and rakes with its front four claws (1d6 each) accompanying its savage bite (2d6); Struck only by +1 or better weapons; immune to cold; suffers 1 additional point of damage per die from fire and heat-based attacks; suffers 1 point of damage per turn in an area significantly above freezing,psmc3 pdf p45,lore-backed
+0X7300,Elemental Earth,11,96-230,0-58000,2-2,ELEMENTAL,ELEMENTAL_EARTH,Earth Elemental,1.0,+2 weapon or better to hit,mm pdf p99,lore-backed
+0XE24B,Elemental Earth,11,56-168,6000-10000,2-2,ELEMENTAL,ELEMENTAL_EARTH_IWD,Earth Elemental,1.0,+2 weapon or better to hit,mm pdf p99,lore-backed
+0XE510,Lizard Man,11,15-28,3-270,5-5,LIZARDMAN,LIZARD_MAN,Lizard Man,1.0,Nil; Nil,mm pdf p227,lore-backed
+0XE0D0,Umber Hulk Elder,10,57-64,4000-4000,2-2,UMBERHULK,UMBER_HULK_ELDER,Umber Hulk,0.67,Nil,mm pdf p352,lore-backed
+0XEB00,Skeleton Monster,10,8-200,65-50000,0-8,"GOLEM,SKELETON",SKELETON_MONSTER,Skeleton,0.5,Nil,mm pdf p315,lore-backed
+0XE25D,Tundra Yeti,10,32-58,420-3000,2-6,GIANT,TUNDRA_YETI,Yeti,0.5,"Squeeze; Immune to normal cold, invisible in snow and ice",mm pdf p368,lore-backed
+0XE900,Salamander Fire,10,56-97,1400-5500,5-5,SALAMANDER,SALAMANDER_FIRE,Salamander,0.5,Heat 1-6; +1 or better to hit,mm pdf p103,lore-backed
+0XE24D,Elemental Water,9,56-168,6000-10000,2-2,ELEMENTAL,ELEMENTAL_WATER,Water Elemental,1.0,+2 weapon or better to hit,mm pdf p100,lore-backed
+0XE24C,Elemental Fire,9,56-168,6000-10000,2-2,ELEMENTAL,ELEMENTAL_FIRE_IWD,Fire Elemental,1.0,+2 weapon or better to hit,mm pdf p100,lore-backed
+0XE261,Sahuagin,9,39-72,500-6000,0-4,SAHUAGIN,SAHUAGIN_IWD,Sahuagin,1.0,,mm pdf p306,lore-backed
+0X7310,Elemental Fire,8,96-192,0-46000,0-2,ELEMENTAL,ELEMENTAL_FIRE,Fire Elemental,1.0,+2 weapon or better to hit,mm pdf p100,lore-backed
+0XE220,Beetle Black,8,16-35,120-420,3-4,BEETLE,BEETLE_BLACK,,0.25,,,NEEDS LORE LOOKUP
+0XE240,Animated Plate Bronze,8,40-800,0-5000,7-7,"DEMONIC,GOLEM,SPECTRAL_UNDEAD",ANIMATED_PLATE_BRONZE,,0.0,,,NEEDS LORE LOOKUP
+0XED10,Yuan-Ti Elite,8,49-70,1400-2500,0-2,YUANTI,YUAN-TI_ELITE,Yuan-ti,0.67,Spells; Nil,mm pdf p369,lore-backed
+0XE070,Minotaur,8,45-142,2000-6000,6-6,MINOTAUR,MINOTAUR,Minotaur,1.0,"Grapple, charge; +2 bonus on surprise roll",mm pdf p252,lore-backed
+0X7F13,Snake,7,8-45,0-0,0-6,NO_RACE,SNAKE,Snake,1.0,Poison (venomous kinds); Constriction (constrictors); Gaze (boalisk); Poison + hypnotic stare (heway); Spit poison (spitting snake); Nil (amphisbaena is immune to cold-based attacks),mm pdf p320,lore-backed
+0XEB20,Skeleton Fiend,7,49-70,1300-4000,2-2,SKELETON,SKELETON_FIEND,Skeleton,0.5,Nil,mm pdf p315,lore-backed
+0X7F0B,Greatcat Leopard,7,12-72,0-0,1-5,"CAT,NO_RACE",GREATCAT_LEOPARD,,0.0,,,NEEDS LORE LOOKUP
+0XED00,Yuan-Ti,7,42-42,1400-1400,4-4,YUANTI,YUAN-TI,Yuan-ti,1.0,Spells; Nil,mm pdf p369,lore-backed
+0X7320,Elemental Air,6,56-180,0-56000,2-2,ELEMENTAL,ELEMENTAL_AIR,Air Elemental,1.0,+2 weapon or better to hit,mm pdf p99,lore-backed
+0XE250,Golem Iron,6,80-80,0-13000,3-3,GOLEM,GOLEM_IRON_IWD,Iron Golem,1.0,,mm pdf p166,lore-backed
+0XE24F,Giant Frost,6,102-145,7000-9000,0-0,GIANT,GIANT_FROST,"Giant, Frost",1.0,Hurling rocks for 2-20 (2d10) - 3 to 200 yards; catches similar large missiles 40% of the time; Impervious to cold,mm pdf p140,lore-backed
+0XE262,Sahuagin Large,6,42-82,2000-3000,0-5,SAHUAGIN,SAHUAGIN_LARGE_IWD,Sahuagin,0.5,,mm pdf p306,lore-backed
+0X7F00,Troll,5,50-101,1400-8000,0-10,TROLL,TROLL,Troll,1.0,Regeneration,mm pdf p349,lore-backed
+0XE0F0,Golem Ice,5,110-150,14000-14000,,GOLEM,GOLEM_ICE,,0.33,,,NEEDS LORE LOOKUP
+0XE252,Harpy,5,100-120,1000-7000,0-0,HARPY,HARPY,Harpy,1.0,Singing and charm; Nil,mm pdf p184,lore-backed
+0XE700,Orog,5,31-40,65-750,2-3,ORC,OROG,Orog,1.0,+1 to damage; Nil,mm pdf p281,lore-backed
+0X7311,Elemental Fire Small,4,64-96,0-0,2-4,ELEMENTAL,ELEMENTAL_FIRE_SMALL,Fire Elemental,0.67,+2 weapon or better to hit,mm pdf p100,lore-backed
+0X7321,Elemental Air Small,4,64-128,0-0,2-4,ELEMENTAL,ELEMENTAL_AIR_SMALL,Air Elemental,0.67,+2 weapon or better to hit,mm pdf p99,lore-backed
+0XE241,Animated Plate Dark,4,60-100,5000-10000,,GOLEM,ANIMATED_PLATE_DARK,,0.0,,,NEEDS LORE LOOKUP
+0XE600,Myconid Red,4,50-50,1750-1750,10-10,MYCONID,MYCONID_RED,Myconid,0.5,Spore clouds; Poisonous skin,mm pdf p264,lore-backed
+0XE253,Remorhaz,4,150-150,10000-10000,,CARRIONCRAWLER,REMORHAZ,,0.0,,,NEEDS LORE LOOKUP
+0XE251,Giant Verbeeg,4,40-50,270-420,3-3,GIANT,GIANT_VERBEEG,"Giant, Verbeeg",1.0,Nil; Nil,mm pdf p147,lore-backed
+0XE000,Cyclops,3,91-91,4000-4000,2-2,GIANT,CYCLOPS,Cyclops,1.0,Hurl boulders; Nil,mm pdf p133,lore-backed
+0X7302,Shambling Mound,3,70-150,9000-12000,0-0,SHAMBLING_MOUND,SHAMBLING_MOUND,Shambling Mound,1.0,"Suffocation: attacks with huge arm-like appendages; a victim hit by both arms in the same round is entangled in slimy vines and rotting vegetable matter, and entangled creatures suffocate in the slime in 2d4 rounds unless the shambler is killed or the victim breaks free with a bend bars/lift gates roll; Immune to blunt weapons; half damage from piercing and slashing; immune to fire; cold half or no damage (depending on save); lightning-based attacks make it grow +1 foot and +1 HD per attack; cannot be killed by lopping off head or limbs (remaining vines rejoin within a round); a wounded shambler heals in a damp clump of foliage in 12 hours; almost totally silent and invisible in its surroundings (-3 penalty to surprise rolls)",mm pdf p293,lore-backed
+0X7F41,Efreeti Noble,3,80-104,0-11000,2-2,GENIE,EFREETI_NOBLE,Efreeti,0.5,,mm pdf p126,lore-backed
+0X7F03,Imp,3,9-12,0-0,8-12,"IMP,MEPHIT",IMP,Imp,1.0,,mm pdf p201,lore-backed
+0XE710,Orog Elite,3,42-54,420-1500,1-3,ORC,OROG_ELITE,Orog,0.5,+1 to damage; Nil,mm pdf p281,lore-backed
+0XEA20,Shadow Large,3,24-64,420-1400,3-7,SPECTRAL_UNDEAD,SHADOW_LARGE,Shadow,0.5,Strength drain; +1 or better weapon to hit,mm pdf p312,lore-backed
+0X7F0A,Greatcat Panther,2,32-33,0-420,6-6,"CAT,NO_RACE",GREATCAT_PANTHER,,0.0,,,NEEDS LORE LOOKUP
+0X7301,Elemental Earth Small,2,64-64,0-0,2-4,ELEMENTAL,ELEMENTAL_EARTH_SMALL,Earth Elemental,0.67,+2 weapon or better to hit,mm pdf p99,lore-backed
+0XE200,Beetle Copper,2,1-24,120-120,3-3,BEETLE,BEETLE_COPPER,,0.25,,,NEEDS LORE LOOKUP
+0XE230,Beetle Rhinoceros,2,84-124,4000-5000,2-2,BEETLE,BEETLE_RHINOCEROS,"Beetle, Giant (Rhinoceros)",0.67,Nil; Nil,mm pdf p18,lore-backed
+0X7F02,Beholder,2,130-130,14000-14000,,BEHOLDER,BEHOLDER,Beholder,1.0,Magic; Anti-magic ray,mm pdf p21,lore-backed
+0XE242,Animated Plate Green,2,60-60,5000-6000,,GOLEM,ANIMATED_PLATE_GREEN,,0.0,,,NEEDS LORE LOOKUP
+0XE210,Beetle Fire,2,4-9,35-35,4-9,BEETLE,BEETLE_FIRE,"Beetle, Giant (Fire)",0.67,Nil; Nil,mm pdf p18,lore-backed
+0XE010,Ettin,2,70-95,3000-5000,2-2,ETTIN,ETTIN,Ettin,1.0,"Nil; Surprised only on a 1 (two heads, one always alert); infravision to 90 feet",mm pdf p135,lore-backed
+0X7F17,Rabbit,2,3-12,0-0,6-7,RABBIT,RABBIT,,0.0,,,NEEDS LORE LOOKUP
+0XE24E,Giant Fire,2,110-110,8000-8000,,GIANT,GIANT_FIRE_IWD,Fire Giant,1.0,Hurling rocks for 2-20 (2d10); Resistant to fire,mm pdf p137,lore-backed
+0X7F07,Golem Clay,2,70-70,14000-16000,5-7,GOLEM,GOLEM_CLAY,Clay Golem,1.0,,mm pdf p167,lore-backed
+0XEC20,Wight Yellow,2,31-31,1400-1400,5-5,GHOUL,WIGHT_YELLOW,Wight,0.5,Energy drain; Hit only by silver or +1 or better magical weapon,mm pdf p360,lore-backed
+0XE720,Orog Chieftain,2,65-85,2000-3000,2-3,ORC,OROG_CHIEFTAIN,Orog,0.5,+1 to damage; Nil,mm pdf p281,lore-backed
+0X7F4D,Planetar Fallen,2,110-110,20000-20000,,DARKPLANATAR,PLANETAR_FALLEN,Planetar,0.5,"Vorpal weapon + special: a large two-handed sword only their kind can wield, with all the power and severing abilities of a vorpal sword (+3 magical attack adjustment, +7 damage from Strength 19, total +6 attack adjustment and +10 damage); three sword attacks per round; Never surprised; regeneration (4 hp per round); automatically detect illusions; immune to nonmagical weapons and magical weapons of +3 or lesser enchantment; not affected by cold, electrical, magic missile, petrification, poison, normal fire-based, or gas attack spells; immune to life-level loss and to charm, confusion, death spell, domination, feeblemind; souls cannot be entrapped or imprisoned; half damage from magical fire, full from acid",psmc1 pdf p10,lore-backed
+0XE25B,Umber Hulk Vodyanoi,2,62-62,3000-3000,2-2,UMBERHULK,UMBER_HULK_VODYANOI,Umber Hulk,0.67,Nil,mm pdf p352,lore-backed
+0XE265,Boar Arctic,1,32-32,0-0,6-6,NO_RACE,BOAR_ARCTIC,,0.0,,,NEEDS LORE LOOKUP
+0X1103,Fiend Green,1,76-76,0-0,,DEMONIC,FIEND_GREEN,,0.0,,,NEEDS LORE LOOKUP
+0X1104,Fiend Red,1,80-80,0-0,,DEMONIC,FIEND_RED,,0.0,,,NEEDS LORE LOOKUP
+0X7F49,Deva Monadic Fallen,1,110-110,20000-20000,,ANTISOLAR,DEVA_MONADIC_FALLEN,,0.33,,,NEEDS LORE LOOKUP
+0X7F3C,Deva Monadic,1,110-110,20000-20000,,SOLAR,DEVA_MONADIC,Deva,0.5,"Smiting (monadic column; astral = Disruption, movanic = see prose); Spell immunity, protection, +1 or better weapons to hit",psmc1 pdf p7,lore-backed
+0XEF10,Water Weird,1,96-96,3500-3500,,ELEMENTAL,WATER_WEIRD,Water Weird,1.0,"Drowning: appears as common water until it detects a living being, then assumes serpentine form over 2 rounds and attacks as a 6 HD creature; those hit must save vs paralyzation or be pulled into the water; each round underwater requires another save, failure means death by drowning; Only 1 hp damage from piercing and slashing weapons; half damage from fire (none on a successful save); intense cold acts as a slow spell; if reduced to 0 hp it is disrupted and re-forms in 2 rounds; a purify water spell instantly kills a single water weird; 50% chance to usurp control of a normal water elemental",mm pdf p104,lore-backed
+0X7F20,Groundhog,1,12-12,0-0,6-6,NO_RACE,GROUNDHOG,,0.0,,,NEEDS LORE LOOKUP
+0X7F04,Golem Iron,1,80-80,25000-25000,3-3,GOLEM,GOLEM_IRON,Iron Golem,1.0,,mm pdf p166,lore-backed
+0XE040,Histachii,1,16-16,120-120,8-8,YUANTI,HISTACHII,Histachii,1.0,See below (berserk); See below (immune to hold and charm),mm pdf p370,lore-backed
+0XE520,Lizard King,1,63-63,1300-1300,3-3,LIZARDMAN,LIZARD_KING,Lizard King,1.0,Skewer; Nil,mm pdf p227,lore-backed
+0XE610,Myconid Blue,1,40-40,750-750,10-10,MYCONID,MYCONID_BLUE,Myconid,0.5,Spore clouds; Poisonous skin,mm pdf p264,lore-backed
+0X7F4C,Planetar,1,110-110,20000-20000,,PLANATAR,PLANETAR,Planetar,1.0,"Vorpal weapon + special: a large two-handed sword only their kind can wield, with all the power and severing abilities of a vorpal sword (+3 magical attack adjustment, +7 damage from Strength 19, total +6 attack adjustment and +10 damage); three sword attacks per round; Never surprised; regeneration (4 hp per round); automatically detect illusions; immune to nonmagical weapons and magical weapons of +3 or lesser enchantment; not affected by cold, electrical, magic missile, petrification, poison, normal fire-based, or gas attack spells; immune to life-level loss and to charm, confusion, death spell, domination, feeblemind; souls cannot be entrapped or imprisoned; half damage from magical fire, full from acid",psmc1 pdf p10,lore-backed
+0XEA00,Shrieker,1,21-21,120-120,7-7,SHRIEKER,SHRIEKER,Shrieker,1.0,Nil; Noise (the shriek - its special defense is listed as 'Noise'; the shriek that gives it its name is described in the Fungus entry prose on p121),mm pdf p120,lore-backed
+0X7F19,Dancing Sword,1,36-36,0-0,,SWORD,DANCING_SWORD,,0.0,,,NEEDS LORE LOOKUP
+0XE25C,Marilith,1,91-91,46000-46000,,DEMONIC,MARILITH_IWD,Marilith,1.0,"Magical weapons, constriction; +2 or better weapon to hit, never surprised, spell immunity",mm pdf p337,lore-backed
+0X7F38,Wizard Eye,1,2-2,0-0,6-6,SPECTRAL_UNDEAD,WIZARD_EYE,,0.2,,,NEEDS LORE LOOKUP

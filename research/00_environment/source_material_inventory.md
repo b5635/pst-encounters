@@ -3,7 +3,7 @@
 | Status | in progress |
 |---|---|
 | Checked | 2026-12-16 |
-| Left to do | publication dates from the title pages, printed page offsets, OCR spot-check (PLAN.md 0.4) |
+| Left to do | publication dates from the title pages, printed page offsets |
 
 All PDFs are in `research/`. All are AD&D 2nd Edition products by TSR (the Monstrous Manual is the later premium reprint).
 

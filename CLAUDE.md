@@ -17,6 +17,7 @@ Hard rules:
   creature are fine. Only the owner adds to or removes from the list.
 - **Never invent** stats, coordinates, page numbers or resource names. Every fact cites its file or book page and
   carries a label: VERIFIED, PARTIALLY VERIFIED, INFERRED, UNKNOWN, NOT APPLICABLE.
-- Books, extracted book text, game art and sounds stay local (`.gitignore`). Notes are summaries in our own words.
+- Books, extracted book text, sounds and raw game files stay local. Decoded game data, area maps and the sprite
+  galleries are committed (owner, 2026-12-16; see `.gitignore`). Notes are summaries in our own words.
 - Put repeated work in a script under `research/tools/`. Run `python -I research/tools/check.py` before ending a session.
 - `D:\pst-ee-forever` is a separate project: read it, do not change it.

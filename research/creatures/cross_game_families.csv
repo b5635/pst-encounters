@@ -1,0 +1,95 @@
+presence,anim_id,iwd_sprite,iwd_cre_count,iwd_hp_range,iwd_xp_range,bg2_sprite,bg2_cre_count,bg2_hp_range,bg2_xp_range,sprite_name_match
+shared,0X7300,Elemental Earth,11,96-230,0-58000,Elemental Earth,23,64-230,0-58000,yes
+shared,0X7301,Elemental Earth Small,2,64-64,0-0,Elemental Earth Small,7,56-64,0-6000,yes
+shared,0X7302,Shambling Mound,3,70-150,9000-12000,Shambling Mound,6,7-160,0-16000,yes
+shared,0X7310,Elemental Fire,8,96-192,0-46000,Elemental Fire,30,64-192,0-50000,yes
+shared,0X7311,Elemental Fire Small,4,64-96,0-0,Elemental Fire Small,8,64-96,0-6000,yes
+shared,0X7320,Elemental Air,6,56-180,0-56000,Elemental Air,29,13-192,0-56000,yes
+shared,0X7321,Elemental Air Small,4,64-128,0-0,Elemental Air Small,8,64-128,0-3000,yes
+shared,0X7F00,Troll,5,50-101,1400-8000,Troll,49,25-172,175-15000,yes
+shared,0X7F02,Beholder,2,130-130,14000-14000,Beholder,27,56-180,0-50000,yes
+shared,0X7F03,Imp,3,9-12,0-0,Imp,62,0-48,0-7500,yes
+shared,0X7F04,Golem Iron,1,80-80,25000-25000,Golem Iron,16,10-240,0-30000,yes
+shared,0X7F07,Golem Clay,2,70-70,14000-16000,Golem Clay,36,30-6000,0-26000,yes
+shared,0X7F0A,Greatcat Panther,2,32-33,0-420,Greatcat Panther,15,32-100,0-14000,yes
+shared,0X7F0B,Greatcat Leopard,7,12-72,0-0,Greatcat Leopard,19,12-72,0-975,yes
+shared,0X7F13,Snake,7,8-45,0-0,Snake,14,8-100,0-22000,yes
+shared,0X7F17,Rabbit,2,3-12,0-0,Rabbit,11,1-130,0-6000,yes
+shared,0X7F19,Dancing Sword,1,36-36,0-0,Dancing Sword,5,36-50,0-2500,yes
+shared,0X7F20,Groundhog,1,12-12,0-0,Groundhog,3,1-48,0-1,yes
+shared,0X7F38,Wizard Eye,1,2-2,0-0,Wizard Eye,10,2-100,0-15000,yes
+shared,0X7F3C,Deva Monadic,1,110-110,20000-20000,Deva Monadic,11,96-272,0-32000,yes
+shared,0X7F41,Efreeti Noble,3,80-104,0-11000,Efreeti Noble,12,80-224,0-22000,yes
+shared,0XE010,Ettin,2,70-95,3000-5000,Ettin,5,80-96,0-5000,yes
+shared,0XE070,Minotaur,8,45-142,2000-6000,Minotaur,10,45-180,0-15000,yes
+shared,0XE0F0,Golem Ice,5,110-150,14000-14000,Golem Ice,4,80-180,0-56000,yes
+shared,0XE265,Boar Arctic,1,32-32,0-0,Boar Arctic,1,32-32,0-0,yes
+shared,0XE500,Lizard Man Elite,15,30-47,240-850,Lizard Man Elite,8,32-130,0-9000,yes
+shared,0XE600,Myconid Red,4,50-50,1750-1750,Myconid Red,3,40-40,0-5600,yes
+shared,0XE610,Myconid Blue,1,40-40,750-750,Myconid Blue,1,50-50,1200-1200,yes
+shared,0XE700,Orog,5,31-40,65-750,Orog,10,40-120,0-6000,yes
+shared,0XE710,Orog Elite,3,42-54,420-1500,Orog Elite,4,40-116,175-6000,yes
+shared,0XE720,Orog Chieftain,2,65-85,2000-3000,Orog Chieftain,2,30-225,175-12000,yes
+shared,0XE900,Salamander Fire,10,56-97,1400-5500,Salamander Fire,6,54-125,1400-24000,yes
+shared,0XE910,Salamander Frost,12,56-85,2000-5000,Salamander Frost,6,73-133,0-28000,yes
+shared,0XEA00,Shrieker,1,21-21,120-120,Shrieker,2,80-80,420-420,yes
+shared,0XEB00,Skeleton Monster,10,8-200,65-50000,Skeleton Monster,5,60-105,0-10000,yes
+shared,0XEB10,Skeleton Warrior,22,7-84,0-4000,Skeleton Warrior,14,70-180,0-18000,yes
+shared,0XEB20,Skeleton Fiend,7,49-70,1300-4000,Skeleton Fiend,9,70-200,0-22000,yes
+shared,0XED00,Yuan-Ti,7,42-42,1400-1400,Yuan-Ti,2,48-75,1500-3000,yes
+shared,0XED10,Yuan-Ti Elite,8,49-70,1400-2500,Yuan-Ti Elite,5,72-150,5000-13000,yes
+shared,0XEF10,Water Weird,1,96-96,3500-3500,Water Weird,4,128-180,0-27000,yes
+iwd_only,0X1103,Fiend Green,1,76-76,0-0,,,,,
+iwd_only,0X1104,Fiend Red,1,80-80,0-0,,,,,
+iwd_only,0X7F49,Deva Monadic Fallen,1,110-110,20000-20000,,,,,
+iwd_only,0X7F4C,Planetar,1,110-110,20000-20000,,,,,
+iwd_only,0X7F4D,Planetar Fallen,2,110-110,20000-20000,,,,,
+iwd_only,0XE000,Cyclops,3,91-91,4000-4000,,,,,
+iwd_only,0XE040,Histachii,1,16-16,120-120,,,,,
+iwd_only,0XE0D0,Umber Hulk Elder,10,57-64,4000-4000,,,,,
+iwd_only,0XE200,Beetle Copper,2,1-24,120-120,,,,,
+iwd_only,0XE210,Beetle Fire,2,4-9,35-35,,,,,
+iwd_only,0XE220,Beetle Black,8,16-35,120-420,,,,,
+iwd_only,0XE230,Beetle Rhinoceros,2,84-124,4000-5000,,,,,
+iwd_only,0XE240,Animated Plate Bronze,8,40-800,0-5000,,,,,
+iwd_only,0XE241,Animated Plate Dark,4,60-100,5000-10000,,,,,
+iwd_only,0XE242,Animated Plate Green,2,60-60,5000-6000,,,,,
+iwd_only,0XE24B,Elemental Earth,11,56-168,6000-10000,,,,,
+iwd_only,0XE24C,Elemental Fire,9,56-168,6000-10000,,,,,
+iwd_only,0XE24D,Elemental Water,9,56-168,6000-10000,,,,,
+iwd_only,0XE24E,Giant Fire,2,110-110,8000-8000,,,,,
+iwd_only,0XE24F,Giant Frost,6,102-145,7000-9000,,,,,
+iwd_only,0XE250,Golem Iron,6,80-80,0-13000,,,,,
+iwd_only,0XE251,Giant Verbeeg,4,40-50,270-420,,,,,
+iwd_only,0XE252,Harpy,5,100-120,1000-7000,,,,,
+iwd_only,0XE253,Remorhaz,4,150-150,10000-10000,,,,,
+iwd_only,0XE25B,Umber Hulk Vodyanoi,2,62-62,3000-3000,,,,,
+iwd_only,0XE25C,Marilith,1,91-91,46000-46000,,,,,
+iwd_only,0XE25D,Tundra Yeti,10,32-58,420-3000,,,,,
+iwd_only,0XE261,Sahuagin,9,39-72,500-6000,,,,,
+iwd_only,0XE262,Sahuagin Large,6,42-82,2000-3000,,,,,
+iwd_only,0XE510,Lizard Man,11,15-28,3-270,,,,,
+iwd_only,0XE520,Lizard King,1,63-63,1300-1300,,,,,
+iwd_only,0XEA20,Shadow Large,3,24-64,420-1400,,,,,
+iwd_only,0XEC20,Wight Yellow,2,31-31,1400-1400,,,,,
+bg2_only,0X1100,,,,,Tanarri,50,5-192,0-55000,
+bg2_only,0X1300,,,,,Demogorgon (special),1,290-290,36000-36000,
+bg2_only,0X7312,,,,,Elemental Fire Purple,1,64-64,8000-8000,
+bg2_only,0X7314,,,,,Burning Man,1,120-120,12000-12000,
+bg2_only,0X7F08,,,,,Otyugh,4,42-82,650-8000,
+bg2_only,0X7F09,,,,,Sahuagin,51,19-8100,0-8000,
+bg2_only,0X7F0E,,,,,Demilich,6,50-66,0-55000,
+bg2_only,0X7F11,,,,,Umber Hulk,11,44-150,0-18000,
+bg2_only,0X7F15,,,,,Beholder Small,6,2-101,0-9000,
+bg2_only,0X7F16,,,,,Moose,6,12-130,65-6000,
+bg2_only,0X7F18,,,,,Deer,3,10-50,0-6000,
+bg2_only,0X7F21,,,,,Pheasant,2,1-105,1-7500,
+bg2_only,0X7F23,,,,,Sahuagin Large,8,72-129,0-4000,
+bg2_only,0X7F28,,,,,Kuo-Toa Large,6,56-124,1400-6000,
+bg2_only,0X7F2E,,,,,Raver (special),5,80-534,0-50000,
+bg2_only,0X7F32,,,,,Slayer (special),10,80-217,0-46000,
+bg2_only,0X7F35,,,,,Mist Creature,14,36-110,0-12000,
+bg2_only,0X7F3B,,,,,Solar,13,80-130,13000-30000,
+bg2_only,0X7F3D,,,,,Melissan (special),2,250-250,91000-91000,
+bg2_only,0X7F3E,,,,,Giant Fire,15,89-250,8000-40500,
+bg2_only,0X7F40,,,,,Golem Mini,1,72-72,0-0,

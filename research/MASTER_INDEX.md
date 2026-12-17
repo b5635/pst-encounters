@@ -1,5 +1,7 @@
 # Master index
 
+Working in Duet or another cloud agent: [DUET.md](DUET.md).
+
 `python -I research/tools/check.py --todo` lists which of these are still skeletons.
 
 ## Start here
@@ -18,18 +20,41 @@
 | File | Rows | What |
 |---|---|---|
 | [area_index.csv](planescape/areas/area_index.csv) | 208 | every PST area: size, creatures by source, doors, exits, changed by mods |
+| [spawn_index.csv](planescape/areas/spawn_index.csv) | 1,089 | every INI spawn section: trigger group, CRE, qty, control variable, scripts, points, orphan flag |
+| [script_index.csv](planescape/scripts/script_index.csv) | 2,582 | every script PST references: who runs it, what it creates, which globals it reads or sets, ChangeAIScript chains |
 | [PST creature_seed.csv](creatures/planescape/creature_seed.csv) | 1,093 | name, animation, level, HP, AC, THAC0, XP, class, scripts |
 | [BG2 creature_seed.csv](creatures/baldurs_gate_2/creature_seed.csv) | 4,735 | same |
 | [IWD creature_seed.csv](creatures/icewind_dale/creature_seed.csv) | 1,062 | same |
+| [PST cre_full.csv](creatures/planescape/cre_full.csv) | 1,093 | every CRE field: names, stats, skills, abilities, known and memorised spells, items and slots, effects with opcodes/params/refs, scripts, dialog. JSON per CRE in `.cache/cre/pstee_clean/` (local) |
+| [BG2 cre_full.csv](creatures/baldurs_gate_2/cre_full.csv) | 4,735 | same |
+| [IWD cre_full.csv](creatures/icewind_dale/cre_full.csv) | 1,062 | same |
+| [PST itm_spl_index.csv](items_spells/planescape/itm_spl_index.csv) | 898 | every ITM and SPL: names, type, price, abilities with damage and charges, spell level/type, icon and effect references. JSON per file in `.cache/itm_spl/pstee_clean/` (local) |
+| [BG2 itm_spl_index.csv](items_spells/baldurs_gate_2/itm_spl_index.csv) | 4,515 | same |
+| [IWD itm_spl_index.csv](items_spells/icewind_dale/itm_spl_index.csv) | 3,082 | same |
+| [PST dlg_index.csv](dialogues/planescape/dlg_index.csv) | 854 | every DLG: states/transitions/actions counts, journal entries, globals set and read, creatures created, next-DLG chains, function names used. JSON per file in `.cache/dlg/pstee_clean/` (local) |
+| [BG2 dlg_index.csv](dialogues/baldurs_gate_2/dlg_index.csv) | 2,884 | same |
+| [IWD dlg_index.csv](dialogues/icewind_dale/dlg_index.csv) | 212 | same |
+| [PST bam_index.csv](animations/planescape/bam_index.csv) | 2,704 | every BAM: version (V1/V2/BAMC-wrapped), frame count, cycles (= animation sequences) with their frame-index ranges, frame sizes, compressed-frame count. JSON per file in `.cache/bam/pstee_clean/` (local); `tools/bam.py preview NAME` renders a sheet |
+| [BG2 bam_index.csv](animations/baldurs_gate_2/bam_index.csv) | 17,188 | same |
+| [IWD bam_index.csv](animations/icewind_dale/bam_index.csv) | 20,764 | same |
 | [animation_seed.csv](creatures/animation_sound_database/animation_seed.csv) | 1,077 | every animation id in the three games: class, BAM prefix, sounds, users |
 | [allowed_creatures.md](creatures/allowed_creatures.md) | 105 | the only BG2 and IWD creature sprites the mod may use, with the rules for reusing them |
 | [sprite_index.csv](creatures/sprite_gallery/sprite_index.csv) | 1,327 | every BG2 and IWD creature sprite, which page it is on, size. `tools/sprites.py` also builds three local HTML galleries next to it (not in git) |
 | [pst_bodies.csv](creatures/planescape/pst_bodies.csv) | 103 | PST bodies: who can cast, attack, talk, run |
 | [pst_spells.csv](creatures/planescape/pst_spells.csv) | 168 | every PST spell file: the only spells creatures may use |
+| [porting_triage.csv](creatures/porting_triage.csv) | 5,797 | stage 5/6 triage: every BG2/IWD CRE tagged keep/drop by anim-id join against PST's casting bodies + the allowed-sprite list |
+| [iwdee_families.csv](creatures/iwdee_families.csv) | 73 | IWD:EE creature families grouped by animation id: CRE count, hp/xp/ac ranges, races, known spells, scripted count, sounds |
+| [bg2ee_families.csv](creatures/bg2ee_families.csv) | 61 | same for BG2:EE |
+| [cross_game_families.csv](creatures/cross_game_families.csv) | 94 | Q66: IWD/BG2 families joined on anim id — 40 shared sprites / 33 IWD-only / 21 BG2-only (one porting vocabulary) |
+| [q64_usedby_disagreements.csv](creatures/q64_usedby_disagreements.csv) | 256 | Q64: every allowed-list "Used by" name vs the anim-id join — 0 disagreements (the owner's recognition column is fully consistent) |
+| [s63_curation.csv](creatures/s63_curation.csv) | 134 | stage 6.3 first pass: per-family keep-pool curation — 374 redundant CREs, dialog counts, default representative, humanoid flags |
+| [iwd_family_64_draft.csv](creatures/iwd_family_64_draft.csv) | 73 | stage 6.4 IWD pass: family→lore-record match (38/73 lore-backed with mm abilities + cite; 35/73 need a lore lookup) |
+| [bg2_family_64_draft.csv](creatures/bg2_family_64_draft.csv) | 61 | stage 6.4 BG2 pass: family→lore match (rough first pass — the manual [bg2_64_mappings_draft.md](creatures/bg2_64_mappings_draft.md) is authoritative: 4 families need lore (all no cached book source — owner); the mm + psmc stat passes are fully worked, 20 mapped from book lore as of 2026-12-16) + grab-bag flag (27/61 heterogeneous, classified in family_report.md) |
+| [usage_index_draft.csv](creatures/usage_index_draft.csv) | 2,515 | stage 6.2 usage index (round 21, 2026-12-16): per-CRE area usage in BG2EE/IWD:EE — game, cre, animation_id, n_areas, n_actors, has_dialog_actor, areas_sample — built from the are.py V1.0 ARE caches (423 + 173 areas, 0 parse failures); group make-up = per-area actor lists in `.cache/are_bg2ee/` / `.cache/are_iwdee/` |
 
 ## Environment
 
-[inventory](00_environment/environment_inventory.md), [game versions](00_environment/game_versions.md), [tools](00_environment/available_tools.md), [books](00_environment/source_material_inventory.md)
+[inventory](00_environment/environment_inventory.md), [game versions](00_environment/game_versions.md), [tools](00_environment/available_tools.md), [books](00_environment/source_material_inventory.md), [book text quality](00_environment/book_text_quality.md)
 
 ## Planescape: Torment
 
@@ -46,7 +71,8 @@
 
 [PST roster](creatures/planescape/existing_roster.md), [humanoid kit](creatures/planescape/humanoid_kit.md), [BG2](creatures/baldurs_gate_2/README.md),
 [IWD](creatures/icewind_dale/README.md), [comparison](creatures/cross_game_comparison/comparison.md),
-[animations and sounds](creatures/animation_sound_database/README.md)
+[animations and sounds](creatures/animation_sound_database/README.md), [porting triage](creatures/porting_triage.md),
+[family report (6.4)](creatures/family_report.md), [IWD ability→PST-spell mappings draft (6.4)](creatures/iwd_64_mappings_draft.md), [BG2 ability→PST-spell mappings draft (6.4)](creatures/bg2_64_mappings_draft.md), [Owner review package — Phase A open judgments (round 19)](OWNER_REVIEW.md)
 
 ## Books
 

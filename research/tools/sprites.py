@@ -1,4 +1,4 @@
-"""Every BG2:EE and IWD:EE creature sprite in three local HTML pages (game art: never publish, see .gitignore).
+"""Every BG2:EE and IWD:EE creature sprite in three local HTML pages (game art, committed by the owner's choice).
 
   python -I sprites.py            -> ../creatures/sprite_gallery/: sprite_gallery.html (newer sprites),
                                      sprite_gallery_older.html (BG1-era sprites and all character bodies),

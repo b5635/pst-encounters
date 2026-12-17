@@ -1,0 +1,135 @@
+game,anim_id,sprite,cre_count,xp_min,xp_max,hp_min,hp_max,scripted_cre,dialog_cres_s63,has_dialog_cres,role_inferred
+iwdee,0XEB10,Skeleton Warrior,22,0,4000,7,84,0,0,False,combatant
+iwdee,0XE500,Lizard Man Elite,15,240,850,30,47,0,0,False,trash/ambient
+iwdee,0XE910,Salamander Frost,12,2000,5000,56,85,0,0,False,combatant
+iwdee,0X7300,Elemental Earth,11,0,58000,96,230,0,0,False,boss/elite
+iwdee,0XE24B,Elemental Earth,11,6000,10000,56,168,0,0,False,boss/elite
+iwdee,0XE510,Lizard Man,11,3,270,15,28,0,0,False,trash/ambient
+iwdee,0XE0D0,Umber Hulk Elder,10,4000,4000,57,64,0,1,True,combatant
+iwdee,0XEB00,Skeleton Monster,10,65,50000,8,200,0,0,False,boss/elite
+iwdee,0XE25D,Tundra Yeti,10,420,3000,32,58,0,0,False,combatant
+iwdee,0XE900,Salamander Fire,10,1400,5500,56,97,0,0,False,combatant
+iwdee,0XE24D,Elemental Water,9,6000,10000,56,168,0,0,False,boss/elite
+iwdee,0XE24C,Elemental Fire,9,6000,10000,56,168,0,0,False,boss/elite
+iwdee,0XE261,Sahuagin,9,500,6000,39,72,0,0,False,combatant
+iwdee,0X7310,Elemental Fire,8,0,46000,96,192,0,0,False,boss/elite
+iwdee,0XE220,Beetle Black,8,120,420,16,35,0,0,False,trash/ambient
+iwdee,0XE240,Animated Plate Bronze,8,0,5000,40,800,0,3,True,combatant
+iwdee,0XED10,Yuan-Ti Elite,8,1400,2500,49,70,0,0,False,combatant
+iwdee,0XE070,Minotaur,8,2000,6000,45,142,0,0,False,combatant
+iwdee,0X7F13,Snake,7,0,0,8,45,0,0,False,trash/ambient
+iwdee,0XEB20,Skeleton Fiend,7,1300,4000,49,70,0,0,False,combatant
+iwdee,0X7F0B,Greatcat Leopard,7,0,0,12,72,0,0,False,trash/ambient
+iwdee,0XED00,Yuan-Ti,7,1400,1400,42,42,0,0,False,combatant
+iwdee,0X7320,Elemental Air,6,0,56000,56,180,0,0,False,boss/elite
+iwdee,0XE250,Golem Iron,6,0,13000,80,80,0,0,False,boss/elite
+iwdee,0XE24F,Giant Frost,6,7000,9000,102,145,0,1,True,boss/elite
+iwdee,0XE262,Sahuagin Large,6,2000,3000,42,82,0,0,False,combatant
+iwdee,0X7F00,Troll,5,1400,8000,50,101,0,1,True,boss/elite
+iwdee,0XE0F0,Golem Ice,5,14000,14000,110,150,0,0,False,boss/elite
+iwdee,0XE252,Harpy,5,1000,7000,100,120,0,1,True,combatant
+iwdee,0XE700,Orog,5,65,750,31,40,0,0,False,trash/ambient
+iwdee,0X7311,Elemental Fire Small,4,0,0,64,96,0,0,False,trash/ambient
+iwdee,0X7321,Elemental Air Small,4,0,0,64,128,0,0,False,trash/ambient
+iwdee,0XE241,Animated Plate Dark,4,5000,10000,60,100,0,0,False,boss/elite
+iwdee,0XE600,Myconid Red,4,1750,1750,50,50,0,0,False,combatant
+iwdee,0XE253,Remorhaz,4,10000,10000,150,150,0,0,False,boss/elite
+iwdee,0XE251,Giant Verbeeg,4,270,420,40,50,0,1,True,trash/ambient
+iwdee,0XE000,Cyclops,3,4000,4000,91,91,0,0,False,combatant
+iwdee,0X7302,Shambling Mound,3,9000,12000,70,150,0,0,False,boss/elite
+iwdee,0X7F41,Efreeti Noble,3,0,11000,80,104,0,0,False,boss/elite
+iwdee,0X7F03,Imp,3,0,0,9,12,0,3,True,trash/ambient
+iwdee,0XE710,Orog Elite,3,420,1500,42,54,0,0,False,combatant
+iwdee,0XEA20,Shadow Large,3,420,1400,24,64,0,0,False,combatant
+iwdee,0X7F0A,Greatcat Panther,2,0,420,32,33,0,0,False,trash/ambient
+iwdee,0X7301,Elemental Earth Small,2,0,0,64,64,0,0,False,trash/ambient
+iwdee,0XE200,Beetle Copper,2,120,120,1,24,0,0,False,trash/ambient
+iwdee,0XE230,Beetle Rhinoceros,2,4000,5000,84,124,0,0,False,combatant
+iwdee,0X7F02,Beholder,2,14000,14000,130,130,0,0,False,boss/elite
+iwdee,0XE242,Animated Plate Green,2,5000,6000,60,60,0,0,False,combatant
+iwdee,0XE210,Beetle Fire,2,35,35,4,9,0,0,False,trash/ambient
+iwdee,0XE010,Ettin,2,3000,5000,70,95,0,0,False,combatant
+iwdee,0X7F17,Rabbit,2,0,0,3,12,0,1,True,trash/ambient
+iwdee,0XE24E,Giant Fire,2,8000,8000,110,110,0,2,True,boss/elite
+iwdee,0X7F07,Golem Clay,2,14000,16000,70,70,0,0,False,boss/elite
+iwdee,0XEC20,Wight Yellow,2,1400,1400,31,31,0,0,False,combatant
+iwdee,0XE720,Orog Chieftain,2,2000,3000,65,85,0,0,False,combatant
+iwdee,0X7F4D,Planetar Fallen,2,20000,20000,110,110,0,2,True,boss/elite
+iwdee,0XE25B,Umber Hulk Vodyanoi,2,3000,3000,62,62,0,0,False,combatant
+iwdee,0XE265,Boar Arctic,1,0,0,32,32,0,0,False,trash/ambient
+iwdee,0X1103,Fiend Green,1,0,0,76,76,0,0,False,trash/ambient
+iwdee,0X1104,Fiend Red,1,0,0,80,80,0,0,False,trash/ambient
+iwdee,0X7F49,Deva Monadic Fallen,1,20000,20000,110,110,0,1,True,boss/elite
+iwdee,0X7F3C,Deva Monadic,1,20000,20000,110,110,0,1,True,boss/elite
+iwdee,0XEF10,Water Weird,1,3500,3500,96,96,0,0,False,combatant
+iwdee,0X7F20,Groundhog,1,0,0,12,12,0,1,True,trash/ambient
+iwdee,0X7F04,Golem Iron,1,25000,25000,80,80,0,0,False,boss/elite
+iwdee,0XE040,Histachii,1,120,120,16,16,0,0,False,trash/ambient
+iwdee,0XE520,Lizard King,1,1300,1300,63,63,0,0,False,combatant
+iwdee,0XE610,Myconid Blue,1,750,750,40,40,0,0,False,trash/ambient
+iwdee,0X7F4C,Planetar,1,20000,20000,110,110,0,1,True,boss/elite
+iwdee,0XEA00,Shrieker,1,120,120,21,21,0,0,False,trash/ambient
+iwdee,0X7F19,Dancing Sword,1,0,0,36,36,0,0,False,trash/ambient
+iwdee,0XE25C,Marilith,1,46000,46000,91,91,0,0,False,boss/elite
+iwdee,0X7F38,Wizard Eye,1,0,0,2,2,0,0,False,trash/ambient
+bg2ee,0X7F03,Imp,62,0,7500,0,48,0,16,True,combatant
+bg2ee,0X7F09,Sahuagin,51,0,8000,19,8100,0,22,True,boss/elite
+bg2ee,0X1100,Tanarri,50,0,55000,5,192,0,20,True,boss/elite
+bg2ee,0X7F00,Troll,49,175,15000,25,172,0,11,True,boss/elite
+bg2ee,0X7F07,Golem Clay,36,0,26000,30,6000,0,16,True,boss/elite
+bg2ee,0X7310,Elemental Fire,30,0,50000,64,192,0,2,True,boss/elite
+bg2ee,0X7320,Elemental Air,29,0,56000,13,192,0,11,True,boss/elite
+bg2ee,0X7F02,Beholder,27,0,50000,56,180,0,12,True,boss/elite
+bg2ee,0X7300,Elemental Earth,23,0,58000,64,230,0,2,True,boss/elite
+bg2ee,0X7F0B,Greatcat Leopard,19,0,975,12,72,0,0,False,trash/ambient
+bg2ee,0X7F04,Golem Iron,16,0,30000,10,240,0,3,True,boss/elite
+bg2ee,0X7F0A,Greatcat Panther,15,0,14000,32,100,0,0,False,boss/elite
+bg2ee,0X7F3E,Giant Fire,15,8000,40500,89,250,0,8,True,boss/elite
+bg2ee,0XEB10,Skeleton Warrior,14,0,18000,70,180,0,6,True,boss/elite
+bg2ee,0X7F13,Snake,14,0,22000,8,100,0,1,True,boss/elite
+bg2ee,0X7F35,Mist Creature,14,0,12000,36,110,0,2,True,boss/elite
+bg2ee,0X7F3B,Solar,13,13000,30000,80,130,0,10,True,boss/elite
+bg2ee,0X7F41,Efreeti Noble,12,0,22000,80,224,0,7,True,boss/elite
+bg2ee,0X7F11,Umber Hulk,11,0,18000,44,150,0,0,False,boss/elite
+bg2ee,0X7F3C,Deva Monadic,11,0,32000,96,272,0,5,True,boss/elite
+bg2ee,0X7F17,Rabbit,11,0,6000,1,130,0,3,True,combatant
+bg2ee,0XE070,Minotaur,10,0,15000,45,180,0,5,True,boss/elite
+bg2ee,0X7F38,Wizard Eye,10,0,15000,2,100,0,9,True,boss/elite
+bg2ee,0X7F32,Slayer (special),10,0,46000,80,217,0,5,True,boss/elite
+bg2ee,0XE700,Orog,10,0,6000,40,120,0,7,True,combatant
+bg2ee,0XEB20,Skeleton Fiend,9,0,22000,70,200,0,2,True,boss/elite
+bg2ee,0XE500,Lizard Man Elite,8,0,9000,32,130,0,4,True,boss/elite
+bg2ee,0X7311,Elemental Fire Small,8,0,6000,64,96,0,0,False,combatant
+bg2ee,0X7321,Elemental Air Small,8,0,3000,64,128,0,0,False,combatant
+bg2ee,0X7F23,Sahuagin Large,8,0,4000,72,129,0,3,True,combatant
+bg2ee,0X7301,Elemental Earth Small,7,0,6000,56,64,0,1,True,combatant
+bg2ee,0X7F15,Beholder Small,6,0,9000,2,101,0,3,True,boss/elite
+bg2ee,0X7F0E,Demilich,6,0,55000,50,66,0,1,True,boss/elite
+bg2ee,0X7302,Shambling Mound,6,0,16000,7,160,0,1,True,boss/elite
+bg2ee,0XE910,Salamander Frost,6,0,28000,73,133,0,0,False,boss/elite
+bg2ee,0X7F28,Kuo-Toa Large,6,1400,6000,56,124,0,2,True,combatant
+bg2ee,0XE900,Salamander Fire,6,1400,24000,54,125,0,1,True,boss/elite
+bg2ee,0X7F16,Moose,6,65,6000,12,130,0,1,True,combatant
+bg2ee,0X7F19,Dancing Sword,5,0,2500,36,50,0,0,False,combatant
+bg2ee,0X7F2E,Raver (special),5,0,50000,80,534,0,1,True,boss/elite
+bg2ee,0XEB00,Skeleton Monster,5,0,10000,60,105,0,2,True,boss/elite
+bg2ee,0XED10,Yuan-Ti Elite,5,5000,13000,72,150,0,1,True,boss/elite
+bg2ee,0XE010,Ettin,5,0,5000,80,96,0,4,True,combatant
+bg2ee,0XE710,Orog Elite,4,175,6000,40,116,0,2,True,combatant
+bg2ee,0XE0F0,Golem Ice,4,0,56000,80,180,0,0,False,boss/elite
+bg2ee,0XEF10,Water Weird,4,0,27000,128,180,0,0,False,boss/elite
+bg2ee,0X7F08,Otyugh,4,650,8000,42,82,0,0,False,boss/elite
+bg2ee,0X7F18,Deer,3,0,6000,10,50,0,2,True,combatant
+bg2ee,0X7F20,Groundhog,3,0,1,1,48,0,2,True,trash/ambient
+bg2ee,0XE600,Myconid Red,3,0,5600,40,40,0,2,True,combatant
+bg2ee,0XE720,Orog Chieftain,2,175,12000,30,225,0,2,True,boss/elite
+bg2ee,0X7F3D,Melissan (special),2,91000,91000,250,250,0,1,True,boss/elite
+bg2ee,0XEA00,Shrieker,2,420,420,80,80,0,0,False,trash/ambient
+bg2ee,0XED00,Yuan-Ti,2,1500,3000,48,75,0,0,False,combatant
+bg2ee,0X7F21,Pheasant,2,1,7500,1,105,0,1,True,combatant
+bg2ee,0XE265,Boar Arctic,1,0,0,32,32,0,0,False,trash/ambient
+bg2ee,0X1300,Demogorgon (special),1,36000,36000,290,290,0,1,True,boss/elite
+bg2ee,0X7314,Burning Man,1,12000,12000,120,120,0,0,False,boss/elite
+bg2ee,0X7312,Elemental Fire Purple,1,8000,8000,64,64,0,0,False,boss/elite
+bg2ee,0XE610,Myconid Blue,1,1200,1200,50,50,0,0,False,combatant
+bg2ee,0X7F40,Golem Mini,1,0,0,72,72,0,0,False,trash/ambient

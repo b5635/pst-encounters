@@ -1,0 +1,257 @@
+sprite,sprite_anim_ids,used_by_name,category,cre_anim_ids
+Animated Plate Bronze,E240,bronze sentry,match,iwdee:E240
+Animated Plate Bronze,E240,vexing thoughts,match,iwdee:E240
+Animated Plate Bronze,E240,animated plate,match,iwdee:E240;iwdee:E241;iwdee:E242
+Animated Plate Bronze,E240,lethias,match,iwdee:E240
+Animated Plate Dark,E241,animated plate,match,iwdee:E240;iwdee:E241;iwdee:E242
+Animated Plate Dark,E241,cryshal sentry,match,iwdee:E241
+Animated Plate Green,E242,animated plate,match,iwdee:E240;iwdee:E241;iwdee:E242
+Animated Plate Green,E242,tarnished sentry,match,iwdee:E242
+Beetle Black,E220,bombardier beetle,match,iwdee:E220
+Beetle Black,E220,boring beetle,match,iwdee:E220
+Beetle Copper,E200,beetle,match,iwdee:E200;iwdee:E210
+Beetle Fire,E210,beetle,match,iwdee:E200;iwdee:E210
+Beetle Fire,E210,fire beetle,match,iwdee:E210
+Beetle Rhinoceros,E230,rhinoceros beetle,match,iwdee:E230
+Beholder,7F02,beholder,match,bg2ee:7F02;iwdee:7F02
+Beholder,7F02,elder orb,match,bg2ee:7F02
+Beholder,7F02,spectator,match,bg2ee:7F02
+Beholder,7F02,hive mother,match,bg2ee:7F02
+Beholder Small,7F15,gauth,match,bg2ee:7F15
+Beholder Small,7F15,gas spore,match,bg2ee:7F15
+Boar Arctic,E265,boar spirit,match,bg2ee:E265;iwdee:E265
+Burning Man,7314,burning man,match,bg2ee:7314
+Cyclops,E000,cyclops,match,iwdee:E000
+Dancing Sword,7F19,magical sword,match,bg2ee:6101;bg2ee:7F19;iwdee:7F19
+Dancing Sword,7F19,bone blade,match,bg2ee:7F19
+Dancing Sword,7F19,ras,match,bg2ee:7F19
+Dancing Sword,7F19,sword,match,bg2ee:7F19
+Demilich,7F0E,flaming skull,match,bg2ee:7F0E
+Demilich,7F0E,demilich,match,bg2ee:7F0E
+Demilich,7F0E,kangaxx the demilich,match,bg2ee:7F0E
+Demilich,7F0E,dogar,match,bg2ee:7F0E
+Demogorgon (special),1300,demogorgon,match,bg2ee:1300
+Deva Monadic,7F3C,fallen deva,match,bg2ee:7F3C;iwdee:7F49
+Deva Monadic,7F3C,fallen solar,match,bg2ee:7F3C
+Deva Monadic,7F3C,the winged,match,bg2ee:7F3C
+Deva Monadic,7F3C,fallen planetar,match,bg2ee:7F3C;iwdee:7F4D
+Deva Monadic,7F3C,deva,match,bg2ee:7F3B;iwdee:7F3C
+Deva Monadic Fallen,7F49,fallen deva,match,bg2ee:7F3C;iwdee:7F49
+Efreeti Noble,7F41,guardian,match,bg2ee:4200;bg2ee:7310;bg2ee:7F41
+Efreeti Noble,7F41,efreeti,match,bg2ee:7F41;iwdee:7F41
+Efreeti Noble,7F41,noble efreeti,match,bg2ee:7F41;iwdee:7F41
+Efreeti Noble,7F41,dormamus,match,bg2ee:7F41
+Elemental Air,7320,air elemental,match,bg2ee:7320;bg2ee:7321;iwdee:7320;iwdee:7321
+Elemental Air,7320,greater air elemental,match,bg2ee:7320
+Elemental Air,7320,helmite ghost,match,bg2ee:7320
+Elemental Air,7320,air spirit,match,bg2ee:7320;iwdee:7320
+Elemental Air Small,7321,lesser air elemental,match,bg2ee:7320;bg2ee:7321
+Elemental Air Small,7321,air elemental,match,bg2ee:7320;bg2ee:7321;iwdee:7320;iwdee:7321
+Elemental Air Small,7321,lesser air spirit,match,bg2ee:7321;iwdee:7321
+Elemental Air Small,7321,aerial servant,match,bg2ee:7321;iwdee:7321
+Elemental Earth,7300,earth elemental,match,bg2ee:7300;bg2ee:7301;iwdee:7300;iwdee:7301;iwdee:E24B
+Elemental Earth,7300,greater earth elemental,match,bg2ee:7300;iwdee:7300
+Elemental Earth,7300,earth spirit,match,bg2ee:7300;iwdee:7300
+Elemental Earth,7300,sunnis,match,bg2ee:7300;iwdee:7300
+Elemental Earth,E24B,earth elemental,match,bg2ee:7300;bg2ee:7301;iwdee:7300;iwdee:7301;iwdee:E24B
+Elemental Earth Small,7301,earth elemental,match,bg2ee:7300;bg2ee:7301;iwdee:7300;iwdee:7301;iwdee:E24B
+Elemental Earth Small,7301,lesser earth elemental,match,bg2ee:7300;bg2ee:7301
+Elemental Earth Small,7301,lesser earth spirit,match,bg2ee:7301;iwdee:7301
+Elemental Fire,E24C,fire elemental,match,bg2ee:7310;bg2ee:7311;iwdee:7310;iwdee:7311;iwdee:E24C
+Elemental Fire,7310,fire elemental,match,bg2ee:7310;bg2ee:7311;iwdee:7310;iwdee:7311;iwdee:E24C
+Elemental Fire,7310,greater fire elemental,match,bg2ee:7001;bg2ee:7310
+Elemental Fire,7310,fire spirit,match,bg2ee:7310;iwdee:7310
+Elemental Fire,7310,zaaman rul,match,bg2ee:7310;iwdee:7310
+Elemental Fire Purple,7312,magic golem,match,bg2ee:7312
+Elemental Fire Small,7311,fire elemental,match,bg2ee:7310;bg2ee:7311;iwdee:7310;iwdee:7311;iwdee:E24C
+Elemental Fire Small,7311,lesser fire spirit,match,bg2ee:7311;iwdee:7311
+Elemental Fire Small,7311,lesser fire elemental,match,bg2ee:7310;bg2ee:7311
+Elemental Water,E24D,water elemental,match,iwdee:E24D
+Ettin,E010,ettin,match,bg2ee:E010;iwdee:E010
+Fiend Green,1103,nabassu,match,bg2ee:1100;iwdee:1103
+Fiend Red,1104,pit fiend,match,bg2ee:7F2E;bg2ee:7F32;iwdee:1104
+Giant Fire,7F3E,fire giant,match,bg2ee:6405;bg2ee:7F3E;bg2ee:9000;iwdee:E24E
+Giant Fire,7F3E,fire giant mage,match,bg2ee:7F3E
+Giant Fire,7F3E,yaga-shura,match,bg2ee:7F3E
+Giant Fire,7F3E,berenn,match,bg2ee:7F3E
+Giant Fire,E24E,fire giant,match,bg2ee:6405;bg2ee:7F3E;bg2ee:9000;iwdee:E24E
+Giant Frost,E24F,frost giant,match,iwdee:E24F
+Giant Frost,E24F,frost giant guard,match,iwdee:E24F
+Giant Frost,E24F,joril's bodyguard,match,iwdee:E24F
+Giant Frost,E24F,gorg,match,iwdee:E24F
+Giant Verbeeg,E251,verbeeg,match,iwdee:E251
+Golem Clay,7F07,stone golem,match,bg2ee:7F07
+Golem Clay,7F07,clay golem,match,bg2ee:7F07
+Golem Clay,7F07,flesh golem,match,bg2ee:7F07
+Golem Clay,7F07,lesser clay golem,match,bg2ee:7F07;bg2ee:7F40
+Golem Ice,E0F0,ice golem sentry,match,iwdee:E0F0
+Golem Ice,E0F0,cryonax,match,bg2ee:E0F0
+Golem Ice,E0F0,ice golem,match,bg2ee:E0F0
+Golem Iron,E250,iron golem,match,bg2ee:7F04;iwdee:E250
+Golem Iron,7F04,adamantite golem,match,bg2ee:7F04;iwdee:7F04
+Golem Iron,7F04,iron golem,match,bg2ee:7F04;iwdee:E250
+Golem Iron,7F04,guardian golem,match,bg2ee:7F04;bg2ee:7F07
+Golem Iron,7F04,bugabo02,match,bg2ee:7F04
+Golem Mini,7F40,lesser clay golem,match,bg2ee:7F07;bg2ee:7F40
+Greatcat Leopard,7F0B,spirit lion,match,bg2ee:7F0B;iwdee:7F0B
+Greatcat Leopard,7F0B,leopard,match,bg2ee:7F0B
+Greatcat Leopard,7F0B,lion,match,bg2ee:7F0B;iwdee:7F0B
+Greatcat Leopard,7F0B,mountain lion,match,bg2ee:7F0B
+Greatcat Panther,7F0A,panther,match,bg2ee:7F0A;iwdee:7F0A
+Greatcat Panther,7F0A,fell cat,match,bg2ee:7F0A
+Greatcat Panther,7F0A,panther spirit,match,bg2ee:7F0A;iwdee:7F0A
+Greatcat Panther,7F0A,guenhwyvar,match,bg2ee:7F0A
+Harpy,E252,harpy,match,iwdee:E252
+Harpy,E252,fiendish harpy,match,iwdee:E252
+Harpy,E252,infernal harpy,match,iwdee:E252
+Harpy,E252,harpy queen,match,iwdee:E252
+Histachii,E040,histachii,match,iwdee:E040
+Imp,7F03,imp,match,bg2ee:7F03;iwdee:7F03
+Imp,7F03,quasit,match,bg2ee:7F03;iwdee:7F03
+Imp,7F03,dust mephit,match,bg2ee:7F03;iwdee:7F03
+Imp,7F03,fire mephit,match,bg2ee:7F03
+Kuo-Toa Large,7F28,kuo-toan captain,match,bg2ee:7F0C;bg2ee:7F28
+Kuo-Toa Large,7F28,kuo-toan monitor,match,bg2ee:7F28
+Kuo-Toa Large,7F28,kuo-toan leader,match,bg2ee:7F28
+Kuo-Toa Large,7F28,master whip,match,bg2ee:7F28
+Lizard King,E520,lizard king,match,iwdee:E520
+Lizard Man,E510,lizard man,match,bg2ee:E500;iwdee:E510
+Lizard Man Elite,E500,tough lizard man,match,iwdee:E500
+Lizard Man Elite,E500,lizard man shaman,match,bg2ee:E500;iwdee:E500
+Lizard Man Elite,E500,lizard man,match,bg2ee:E500;iwdee:E510
+Lizard Man Elite,E500,lizard man captain,match,bg2ee:E500
+Marilith,E25C,yxunomei,match,iwdee:E25C
+Marilith,E020;E090,marilith,match,bg2ee:0000;bg2ee:E090
+Marilith,E020;E090,y'tossi,match,bg2ee:E090
+Melissan (special),7F3D,melissan,match,bg2ee:6210;bg2ee:7F3D
+Minotaur,E070,minotaur,match,bg2ee:E070;iwdee:E070
+Minotaur,E070,blind minotaur,match,iwdee:E070
+Minotaur,E070,garock,match,bg2ee:E070
+Minotaur,E070,maferan,match,bg2ee:E070
+Mist Creature,7F35,poison mist,match,bg2ee:7F35
+Mist Creature,7F35,chaos,match,bg2ee:7F35
+Mist Creature,7F35,ice mist,match,bg2ee:7F35
+Mist Creature,7F35,hakeashar,match,bg2ee:7F35;iwdee:7F51
+Myconid Blue,E610,myconid king,match,bg2ee:E610
+Myconid Blue,E610,blue myconid,match,iwdee:E610
+Myconid Red,E600,red myconid,match,iwdee:E600
+Myconid Red,E600,myconid,match,bg2ee:E600
+Myconid Red,E600,the concocter,match,bg2ee:E600
+Myconid Red,E600,joker,match,bg2ee:6011;bg2ee:E600
+Orog,E700,neo-orog avenger,match,iwdee:E700
+Orog,E700,elite orog,match,bg2ee:E700
+Orog,E700,orog,match,bg2ee:E700;bg2ee:E710;bg2ee:E720
+Orog,E700,chieftain digdag,match,bg2ee:E700
+Orog Chieftain,E720,tazok,match,bg2ee:7000;bg2ee:E720
+Orog Chieftain,E720,orog,match,bg2ee:E700;bg2ee:E710;bg2ee:E720
+Orog Chieftain,E720,krilag,match,iwdee:E720
+Orog Chieftain,E720,neo-orog general,match,iwdee:E720
+Orog Elite,E710,neo-orog marauder,match,iwdee:E710
+Orog Elite,E710,mercenary,match,bg2ee:5100;bg2ee:6010;bg2ee:6100;bg2ee:6101;bg2ee:6110;bg2ee:6201;bg2ee:6305;bg2ee:E710
+Orog Elite,E710,chak,match,bg2ee:E710
+Orog Elite,E710,olaf rassmusen,match,bg2ee:E710
+Otyugh,7F08,otyugh,match,bg2ee:7F08
+Otyugh,7F08,greater otyugh,match,bg2ee:7F08
+Planetar,7F4C,planetar,match,bg2ee:1100;bg2ee:7F3B;iwdee:7F4C
+Planetar Fallen,7F4D,fallen planetar,match,bg2ee:7F3C;iwdee:7F4D
+Raver (special),7F2E,pit fiend,match,bg2ee:7F2E;bg2ee:7F32;iwdee:1104
+Raver (special),7F2E,the ravager,match,bg2ee:7F2E
+Remorhaz,E253,remorhaz,match,iwdee:E253
+Sahuagin,7F09,rebel,match,bg2ee:7F09
+Sahuagin,7F09,sahuagin,match,bg2ee:7F09;iwdee:E261
+Sahuagin,7F09,sahuagin baron,match,bg2ee:7F09
+Sahuagin,7F09,sahuagin royal guard,match,bg2ee:7F09;iwdee:E262
+Sahuagin,E261,sahuagin,match,bg2ee:7F09;iwdee:E261
+Sahuagin,E261,sahuagin elite guard,match,iwdee:E261
+Sahuagin,E261,xactile,match,iwdee:E261
+Sahuagin Large,7F23,sahuagin prince,match,bg2ee:7F23;iwdee:E262
+Sahuagin Large,7F23,king ixilthetocal,match,bg2ee:7F23
+Sahuagin Large,7F23,prince villynaty,match,bg2ee:7F23
+Sahuagin Large,7F23,sahuagin king,match,bg2ee:7F23;iwdee:E262
+Sahuagin Large,E262,sahuagin royal guard,match,bg2ee:7F09;iwdee:E262
+Sahuagin Large,E262,sahuagin king,match,bg2ee:7F23;iwdee:E262
+Sahuagin Large,E262,sahuagin prince,match,bg2ee:7F23;iwdee:E262
+Sahuagin Large,E262,sahuagin royal high priestess,match,iwdee:E262
+Salamander Fire,E900,salamander,match,bg2ee:E900;iwdee:E900
+Salamander Fire,E900,fire salamander,match,bg2ee:E900
+Salamander Fire,E900,thassk kun,match,bg2ee:E900
+Salamander Fire,E900,salamander noble,match,bg2ee:E900
+Salamander Frost,E910,frost salamander,match,bg2ee:E910;iwdee:E910
+Salamander Frost,E910,ice salamander,match,bg2ee:E910
+Salamander Frost,E910,velithuu,match,bg2ee:E910
+Salamander Frost,E910,gelugon,match,bg2ee:E910
+Shadow Large,EA20,myrkul's sending,match,iwdee:EA20
+Shadow Large,EA20,severed soul,match,iwdee:EA20
+Shadow Large,EA20,shadow,match,bg2ee:7703;iwdee:EA10;iwdee:EA20
+Shambling Mound,7302,shambling mound,match,bg2ee:7302;iwdee:7302
+Shambling Mound,7302,shambler,match,iwdee:7302
+Shambling Mound,7302,avatar of rillifane,match,bg2ee:7302
+Shrieker,EA00,spore colony,match,bg2ee:EA00
+Shrieker,EA00,shrieker,match,iwdee:EA00
+Skeleton Fiend,EB20,boneguard skeleton,match,iwdee:EB20
+Skeleton Fiend,EB20,bone fiend,match,bg2ee:EB20
+Skeleton Fiend,EB20,death shade,match,bg2ee:EB20
+Skeleton Fiend,EB20,bone golem,match,bg2ee:EB20
+Skeleton Monster,EB00,tattered skeleton,match,iwdee:EB00
+Skeleton Monster,EB00,skeleton warrior,match,bg2ee:6403;bg2ee:EB00;bg2ee:EB10;bg2ee:EB20;iwdee:6403;iwdee:EB10
+Skeleton Monster,EB00,iced bones,match,iwdee:EB00
+Skeleton Monster,EB00,skeleton cleric,match,bg2ee:EB00
+Skeleton Warrior,EB10,skeleton warrior,match,bg2ee:6403;bg2ee:EB00;bg2ee:EB10;bg2ee:EB20;iwdee:6403;iwdee:EB10
+Skeleton Warrior,EB10,temple guardian,match,iwdee:EB10
+Skeleton Warrior,EB10,armored skeleton,match,iwdee:EB10
+Skeleton Warrior,EB10,therik,match,iwdee:EB10
+Slayer (special),7F32,slayer,match,bg2ee:7F32
+Slayer (special),7F32,pit fiend,match,bg2ee:7F2E;bg2ee:7F32;iwdee:1104
+Slayer (special),7F32,bhaal,match,bg2ee:6404;bg2ee:7F32
+Slayer (special),7F32,ka'rashur,match,bg2ee:7F32
+Snake,7F13,spirit snake,match,bg2ee:7F13;iwdee:7F13
+Snake,7F13,snake spirit,match,bg2ee:7F13;iwdee:7F13
+Snake,7F13,giant snake,match,bg2ee:7F13
+Snake,7F13,boalisk,match,bg2ee:7F13
+Solar,7F3B,planetar,match,bg2ee:1100;bg2ee:7F3B;iwdee:7F4C
+Solar,7F3B,solar,match,bg2ee:7F3B
+Solar,7F3B,planetar of justice,match,bg2ee:7F3B
+Solar,7F3B,deva,match,bg2ee:7F3B;iwdee:7F3C
+Tanarri,1100,balor,match,bg2ee:1100;bg2ee:7F04;bg2ee:7F07
+Tanarri,1100,nabassu,match,bg2ee:1100;iwdee:1103
+Tanarri,1100,tanar'ri,match,bg2ee:1100
+Tanarri,1100,lesser demon lord,match,bg2ee:1100
+Troll,7F00,troll,match,bg2ee:7F00;bg2ee:7F0F;iwdee:7F00;iwdee:E0B0
+Troll,7F00,giant troll,match,bg2ee:7F00;iwdee:7F00
+Troll,7F00,spirit troll,match,bg2ee:7F00;bg2ee:E0B0;iwdee:7F00
+Troll,7F00,nilthiri,match,bg2ee:7F00
+Tundra Yeti,E25D,yeti,match,iwdee:E25D
+Tundra Yeti,E25D,yeti chieftain,match,iwdee:E25D
+Tundra Yeti,E25D,berg yeti,match,iwdee:E25D
+Tundra Yeti,E25D,tundra yeti,match,iwdee:E25D
+Umber Hulk,7F11,umber hulk,match,bg2ee:7F11;iwdee:E0D0
+Umber Hulk,7F11,umber hulk elder,match,bg2ee:7F11
+Umber Hulk Elder,E0D0,umber hulk,match,bg2ee:7F11;iwdee:E0D0
+Umber Hulk Elder,E0D0,saablic tan,match,iwdee:E0D0
+Umber Hulk Vodyanoi,E25B,vodyanoi,match,iwdee:E25B
+Water Weird,EF10,greater water elemental,match,bg2ee:EF10
+Water Weird,EF10,olhydra,match,bg2ee:EF10
+Water Weird,EF10,greater water weird,match,bg2ee:EF10
+Water Weird,EF10,water kin elemental,match,iwdee:EF10
+Wight Yellow,EC20,imbued wight,match,iwdee:EC20
+Wight Yellow,EC20,wight,match,bg2ee:7703;iwdee:EC00;iwdee:EC10;iwdee:EC20
+Wizard Eye,7F38,observer,match,bg2ee:7F02;bg2ee:7F38
+Wizard Eye,7F38,wizard eye,match,bg2ee:7F38;iwdee:7F38
+Wizard Eye,7F38,eye of the beholder,match,bg2ee:7F38
+Wizard Eye,7F38,eye of the dead,match,bg2ee:7F38
+Yuan-Ti,ED00,yuan-ti,match,bg2ee:ED00;iwdee:ED00
+Yuan-Ti Elite,ED10,yuan-ti elite,match,bg2ee:ED10;iwdee:ED10
+Yuan-Ti Elite,ED10,greater yuan-ti,match,bg2ee:ED10
+Yuan-Ti Elite,ED10,yuan-ti champion,match,iwdee:ED10
+Yuan-Ti Elite,ED10,borok-tosst,match,bg2ee:ED10
+Deer,7F18,deer,match,bg2ee:7F18
+Deer,7F18,llylla,match,bg2ee:7F18
+Groundhog,7F20,ferret,match,bg2ee:7F20;iwdee:7F20
+Groundhog,7F20,groundhog,match,bg2ee:7F20
+Moose,7F16,moose,match,bg2ee:7F16
+Moose,7F16,dangerous moose,match,bg2ee:7F16
+Pheasant,7F21,pheasant,match,bg2ee:7F21
+Rabbit,7F17,rabbit,match,bg2ee:7F17;iwdee:7F17
+Rabbit,7F17,ghost,match,bg2ee:7320;bg2ee:7F17;iwdee:E300
+Rabbit,7F17,shadow cavern,match,bg2ee:7F17
+Rabbit,7F17,shadow portal,match,bg2ee:7F17
