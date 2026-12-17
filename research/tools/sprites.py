@@ -1,6 +1,6 @@
 """Every BG2:EE and IWD:EE creature sprite in three local HTML pages (game art, committed by the owner's choice).
 
-  python -I sprites.py            -> ../creatures/sprite_gallery/: sprite_gallery.html (newer sprites),
+  python -I sprites.py            -> ../../docs/sprite_gallery/: sprite_gallery.html (newer sprites),
                                      sprite_gallery_older.html (BG1-era sprites and all character bodies),
                                      sprite_gallery_wrong_size.html and sprite_index.csv,
                                      plus ../creatures/allowed_creatures.md
@@ -428,7 +428,7 @@ def main(rx=None):
       for i, t in u.items(): rows.append([gid, i, t, d["t"], PAGES[d["o"]][0], d["y"], d["g"], d["k"], d["r"], d["a"] or "", d["w"], d["p"], " ".join(d["s"]), d["s"][next(iter(d["s"]))][1], d["s"][next(iter(d["s"]))][2]])
   for m in missing: rows.append([m[0], m[1], m[2], "", "", "", "NO BAM IN THIS GAME", "", m[3]] + [""] * 6)
   for m in empty: rows.append([m[0], m[1], m[2], "", "", "", "NOT DRAWN: " + m[4], "", m[3]] + [""] * 6)
-  out = os.path.join(OUT, ".cache") if rx else os.path.join(OUT, "creatures", "sprite_gallery")
+  out = os.path.join(OUT, ".cache") if rx else os.path.join(os.path.dirname(OUT), "docs", "sprite_gallery")
   os.makedirs(out, exist_ok=True)
   page = open(os.path.join(HERE, "sprite_gallery_template.html"), encoding="utf-8").read()
   page = page.replace("/*NAMELESS*/null", json.dumps(nameless()))

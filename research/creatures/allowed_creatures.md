@@ -22,7 +22,7 @@ research it for porting, plan an encounter around it, or port it.
 6. Spells still come from PST only ([pst_spells.csv](planescape/pst_spells.csv)).
 
 To change the list, edit `WRONG_SIZE` and `REMOVED` in `tools/sprites.py` and run it again. Everything that was left out, with the
-reason, is in [sprite_index.csv](sprite_gallery/sprite_index.csv).
+reason, is in [sprite_index.csv](../../docs/sprite_gallery/sprite_index.csv).
 
 ## The list
 
