@@ -1,6 +1,6 @@
 # Porting triage and sprite families (stages 5 and 6)
 
-| Status | in progress |
+| Status | done |
 |---|---|
 | Stage | 5 (BG2) / 6 (IWD) — IWD first per PLAN.md |
 | Built from | `creatures/allowed_creatures.md` (owner list, 105 sprites), `creatures/{icewind_dale,baldurs_gate_2}/cre_full.csv` (stage-1 extractor), `creatures/animation_sound_database/animation_seed.csv` |
@@ -108,6 +108,28 @@ Elemental Fire ×30, Elemental Air ×29, Beholder ×27.
    (stage 12, Phase B). **Report home + method + a 3-family proof of concept (Beholder / Troll /
    Fire Mephit) are now in [family_report.md](family_report.md)** — Q65 scoped the mapping as a
    per-family judgment (map / dropped / passive), not an opcode trace.
+   **DONE 2026-12-17**: [family_report.md](family_report.md) status done; both mapping drafts
+   ([iwd](iwd_64_mappings_draft.md) / [bg2](bg2_64_mappings_draft.md)) cover all 134 families.
+
+## Close-out (2026-12-17) — stages 5 and 6
+
+The "Done when" bar is met:
+
+- **Every keep-pool CRE is triaged.** IWD 349 / BG2 718 keep-pool CREs: anim-id triage
+  (porting_triage.csv) + s63 curation (374 redundant CREs) + the 24 humanoid flags judged
+  (11 leave / 4 drop / 9 keep, round 16) + the carry-over caster spot-checks (rounds 23/26:
+  caster_variants_bg2.csv / caster_variants_iwd.csv) + the 6.2 usage index (usage_index_draft.csv,
+  round 21) + the 6.4 family dispositions (both mapping drafts, 2026-12-17). Nothing in the keep
+  pools is untriaged.
+- **Every surviving family has a 6.4 report.** All 134 families (IWD 73 + BG2 61) carry a family
+  row in [family_report.md](family_report.md) with stats, abilities→PST-spell (map/dropped/
+  passive), AI, sprite, sounds and rule-3 reuse candidates; the per-family detail tables live in
+  the two mapping drafts. The no-source families are dispositioned (5 printed sources found this
+  pass; 3 proxies; 6 game-file-only owner flags — see the drafts and OWNER_REVIEW.md).
+
+What remains is **owner review** (INFERRED choices + the game-file-only family calls in
+[OWNER_REVIEW.md](../OWNER_REVIEW.md)) and gate G1 — not stage work. Stage 7 (book research)
+continues in parallel; the optional abyss/psmc tail is unchanged.
 
 ## Open questions (stages 5/6)
 

@@ -1,10 +1,69 @@
 # Family report (stage 6.4)
 
-| Status | in progress |
+| Status | done |
 |---|---|
 | Stage | 6.4 (IWD/BG2 sprite-family porting analysis) |
 | Feeds | [creature_porting/porting_feasibility.json](../creature_porting/porting_feasibility.json) (stage 12, Phase B — not written yet; Phase lock) |
-| Sources | family rows ([iwdee_families.csv](iwdee_families.csv) / [bg2ee_families.csv](bg2ee_families.csv)), [allowed_creatures.md](allowed_creatures.md), [planescape/pst_spells.csv](planescape/pst_spells.csv) (168 PST spells), [dnd/creature_lore_database.json](../dnd/creature_lore_database.json) (77 image-verified records: mm + psmc1/2/3) |
+| Sources | family rows ([iwdee_families.csv](iwdee_families.csv) / [bg2ee_families.csv](bg2ee_families.csv)), [allowed_creatures.md](allowed_creatures.md), [planescape/pst_spells.csv](planescape/pst_spells.csv) (168 PST spells), [dnd/creature_lore_database.json](../dnd/creature_lore_database.json) (**88 image-verified records**: mm + psmc1/2/3 + mc1 cross-check) |
+
+## Final coverage (2026-12-17 — stage 6.4 complete)
+
+All **134 families** (IWD 73 + BG2 61; 40 sprites shared across both games per
+[cross_game_families.csv](cross_game_families.csv)) are dispositioned. The per-family
+ability→PST-spell tables live in the two drafts — [iwd_64_mappings_draft.md](iwd_64_mappings_draft.md)
+(73/73) and [bg2_64_mappings_draft.md](bg2_64_mappings_draft.md) (61/61) — each family row carrying
+its source CREs, cited abilities, per-ability map/dropped/passive outcome, AI, sprite, sounds and
+rule-3 reuse candidates. This section is the consolidated status.
+
+**Disposition counts** (per the drafts' own tallies): IWD — 59 families mapped with book records
+before this pass, **+5 resolved with printed sources 2026-12-17** (Remorhaz → mm p301; Beetle Black
+→ mm p18 Bombardier/Boring columns; Boar Arctic → mm p241 Boar, Wild; Rabbit → mm p241 Rabbit row;
+Fiend Red → psmc1 p029 Pit Fiend), **+3 by proxy/partial** (Greatcat Panther → mm Cat, Great
+Leopard column; Deva Monadic Fallen → psmc1-deva + IWD game-file flip; Beetle Copper → mm p18 table
+as the generic beetle source), **+6 game-file-only owner flags** (Groundhog, Dancing Sword,
+Animated Plate Bronze/Green/Dark, Golem Ice) = **73/73**. BG2 — 26 carry-overs + 20 mapped + 7
+psmc stat-pass families + the 6 animals + 4 rule-4 specials, **+7 no-source families dispositioned
+2026-12-17** (Fiend Red sourced; Golem Mini → mm-clay-golem proxy; Greatcat Panther → proxy + game
+file; Burning Man / Dancing Sword / Hakeashar / Nishruu / Mist-Creature oddities → game-file-only
+owner flags) = **61/61**.
+
+**No-source resolution detail** (this pass; full cites in the two drafts):
+
+- **Got printed sources (the project's earlier "no source" claims were wrong):** Fiend Red
+  (psmc1 p029 — the earlier note had checked p017-023 hierarchy prose only), Remorhaz (mm p301),
+  Yochlol (psmc2 p112-114 — the earlier `book_text.py grep` absence claim was wrong; Select-String
+  over cached pages is the ground truth), Beetle Black (mm p18 Bombardier/Boring columns), Boar
+  Arctic (mm p241), Rabbit (mm p241). Seven new lore records were added (DB 81 → 88): psmc1-pit-fiend,
+  mm-remorhaz, psmc2-yochlol, mm-beetle-bombardier, mm-beetle-boring, mm-boar-wild, mm-rabbit.
+- **Resolved by proxy (held-book records):** Golem Mini (CRE is race GOLEM_CLAY "Lesser Clay
+  Golem" → mm-clay-golem), Greatcat Panther (mm-cat-great Leopard column; Cat Lord psmc1 p013-014
+  = unique flavor only), Beetle Copper (mm p18 table as generic beetle source), Deva Monadic Fallen
+  (psmc1-deva + the IWD design flip is game-file: DEVAEVIL script/dialog + priest spell lists).
+- **Still no printed source — game-file evidence + owner call:** Burning Man (BG2 GOLBUR01, race
+  GOLEM/ELEMENTAL_FI; zero word-boundary hits in all 17 books; nearest printed proxy = mm Elemental
+  Fire column pp98-106), Dancing Sword (DMG magic item, not held; only held mention = psmc1 p106
+  molydeus-axe flavor; game CREs are magic-item riders), Hakeashar/Nishruu (BG2 CREs HAKSU/NISHRUSU
+  with wizard lists + NISHRUU item + NISHRU01 script; psmc3 p128 index cross-references "hakeashar
+  (MA2)" — a book the project does not hold), Groundhog (not in the mm Mammal table; trivial
+  critters hp 4 / ac 7 / xp 15), Animated Plate ×3 (no stat block in any held book; psmc3 p090
+  "animated objects" is the Ravid narrative; game file rich: IMMUNE2/SEEALL/BDCONSTR items, op233
+  proficiencies, EFSPAWN1 spawn scripts, dialog bosses Vexing Thoughts / Lethias), Golem Ice (mm
+  Golem entry has no ice column; game file: 5 "Ice Golem Sentry" CREs + ICEGOLEM item + SPAWN
+  scripts).
+- **Web pass deliberately not made:** the project's culture is book-first (CONVENTIONS: other
+  editions add flavor, never stats; books not held are never cited as read), so every remaining gap
+  is either a held-book proxy or an owner supply-source call — a web hunt would only add
+  un-citable community facts.
+
+**Owner queue after this pass** (unchanged items stay as flagged): the six game-file-only families
+(drop vs port-from-game-file vs supply a held book — Burning Man, Dancing Sword, Hakeashar,
+Nishruu, Groundhog, Animated Plate ×3, Golem Ice); the Greatcat Panther unique bodies (Guenhwyvar /
+Faldorn / Fell Cat: leave behind vs rule-4 recolor); the 4 rule-4 specials (Melissan/Bhaal named
+story NPCs → leave behind; Demogorgon/Raver/Slayer owner call); all INFERRED map/dropped/passive
+choices in both drafts (this pass added: pit-fiend spell-like→PST set, yochlol poison→Adder's Kiss
++ charm→Friends, bombardier acid cloud→**Acid Storm SPWI701** — PST does have an acid spell,
+correcting the earlier "no acid analogue" assumption, remorhaz no-spell-mapping); and the
+SNAKEG01 ambiguity + Boalisk stat-bulking flags.
 
 ## Method — how a family's abilities map to PST spells
 
@@ -104,29 +163,30 @@ Per surviving family (after the 6.3 second pass picks the representative CRE):
 - Port note: <one-line feasibility read>
 ```
 
-## Remaining
+## Remaining (historical — all closed 2026-12-17)
 
-- **6.3 second pass** first: dedup / townsfolk / cutscene flags + the 24 BG2 humanoid flags, and a
-  representative CRE per family, so the report covers survivors only.
-- Then the full per-family pass over the IWD (73) and BG2 (61) families — IWD first per PLAN.md,
-  using [cross_game_families.csv](cross_game_families.csv) (Q66: 40 shared sprites) to collapse the
-  two tables where a sprite appears in both games. **IWD lore coverage measured 2026-12-16**
-  (`tools/iwd_family_lore_match.py` → [iwd_family_64_draft.csv](iwd_family_64_draft.csv)):
-  **56/73 IWD families are lore-backed (round-18 re-run at 81 records; round 14 read 52/73; the first run read 38/73)** (image-verified mm abilities + page cite — ready for the
-  ability→PST-spell mapping); **17/73 CSV rows still need a lore lookup (three are covered manually in iwd_64_mappings_draft.md — Greatcat Leopard, Wizard Eye, Fiend Green = DEMNABSU; leaving 14 true gaps incl. Animated Plate ×3, Beetle Black/Copper, Remorhaz, Golem Ice, Fiend Red (Pit Fiend, prose-only source), Deva Monadic Fallen); the first run's 35, splitting into IWD/Planescape
-  signature creatures whose lore sits in psmc1/2/3 or IWD sources rather than mm (Remorhaz,
-  Orog ×3, Greatcat ×2, Salamander Fire/Frost, Golem Ice, Planetar ×2, Deva Monadic ×2, Fiend
-  Green/Red, Giant Fire/Frost/Verbeeg) and a few generic mm creatures the stat pass hadn't captured
-  yet (Animated Plate ×3, Dancing Sword, Wizard Eye, Shambling Mound, Snake, Beetle ×4, Ettin,
-  Boar Arctic, Groundhog, Rabbit). Caveat: a family can span more than one lore record — e.g.
-  "Umber Hulk Vodyanoi" is Umber Hulk **and** Vodyanoi (both mm p352) — the matcher takes the best
-  single match, so multi-creature families need their records merged by hand. The round-15/16/18 draft updates cover **59/73** families (the 56 lore-backed + Greatcat Leopard and Wizard Eye mapped manually + Fiend Green verified as Nabassu).
-- **Ability→PST-spell mapping first draft DONE 2026-12-16** → [iwd_64_mappings_draft.md](iwd_64_mappings_draft.md):
-  all 38 lore-backed rows mapped (26 unique mm records + the Vodyanoi merge). Includes a full
-  168-spell PST pool check — analogues confirmed present (Cloudkill `SPWI501`, Vampiric Touch
-  `SPWI309`, Adder's Kiss `SPWI201`, Power Word Kill `SPWI909`); confirmed gaps (polymorph, wind,
-  summon/gate, sleep, hallucination, exact level-drain) force the Air Elemental / Imp-polymorph /
-  Vodyanoi-eel drops. Awaiting owner review of the INFERRED choices + design-choice caster lists.
+- ~~**6.3 second pass** first~~ — **DONE**: the 24 BG2 humanoid flags were judged (11 leave / 4 drop
+  / 9 keep), dedup/townsfolk/cutscene flags curated into [s63_curation.csv](s63_curation.csv)
+  (374 redundant CREs), and the carry-over caster spot-check closed round 23
+  ([caster_variants_bg2.csv](caster_variants_bg2.csv) — 22/40 shared families hide 134 BG2 caster
+  CREs; named uniques flagged for owner).
+- ~~The full per-family pass over IWD (73) and BG2 (61)~~ — **DONE 2026-12-17**: both drafts cover
+  every family ([iwd_64_mappings_draft.md](iwd_64_mappings_draft.md) /
+  [bg2_64_mappings_draft.md](bg2_64_mappings_draft.md)); the 14 IWD no-source families and the 4 BG2
+  no-source families are dispositioned (Final coverage above). The IWD lore-coverage history
+  (38 → 52 → 56 → 59 lore-backed rows across rounds 14/16/18, measured by
+  [iwd_family_64_draft.csv](iwd_family_64_draft.csv) via `tools/iwd_family_lore_match.py`) is kept as
+  provenance; the matcher's known false-negatives (Greatcat Leopard ↔ mm "Cat, Great", Wizard Eye ↔
+  psmc2 Observer) and multi-creature families (e.g. Umber Hulk **and** Vodyanoi, both mm p352 — the
+  matcher takes one record, so merges are manual) are documented there.
+- ~~Ability→PST-spell mapping first draft~~ — **DONE**: all lore-backed rows mapped in both drafts
+  with the full 168-spell PST pool check (analogues confirmed present: Cloudkill `SPWI501`,
+  Vampiric Touch `SPWI309`, Adder's Kiss `SPWI201`, Power Word Kill `SPWI909`, Acid Storm
+  `SPWI701`; confirmed gaps: polymorph, wind, summon/gate, sleep, hallucination, exact
+  level-drain, detect/invis, wish — the last four verified by grep 2026-12-17). Awaiting owner
+  review of the INFERRED choices + the design-choice caster lists (Troll chieftain, Yuan-ti,
+  Efreeti, Marilith) + PST-native spell effect verification (Adder's Kiss, Submerge the Will,
+  Tasha's Laughter) from spell descriptions.
 
 ## BG2 pass — family heterogeneity (6.4 prep, 2026-12-16)
 
@@ -191,3 +251,10 @@ Sword — owner), **6 animals**
 (passive), **4 rule-4 specials** (Melissan/Bhaal = named story NPCs → leave behind). Awaiting owner
 review of the INFERRED choices. creature_lore_database.json now **76 records** (the 73 above +
 psmc1-nabassu p107, psmc2-spellhaunt p097, mm-vampiric-mist p254 — all image-verified).
+
+**Update 2026-12-17 (no-source pass):** the 4 "need a lore lookup" families are dispositioned —
+Yochlol turned out to have a printed source (psmc2 p112-114; the earlier grep absence claim was
+wrong), Golem Mini resolves onto mm-clay-golem, Greatcat Panther onto mm-cat-great + game file, and
+Burning Man / Dancing Sword stay no-source as game-file-only owner flags. The 14 IWD no-source
+families are dispositioned the same way (5 printed sources, 3 proxies, 6 game-file-only).
+creature_lore_database.json now **88 records**; both drafts are done; see Final coverage above.

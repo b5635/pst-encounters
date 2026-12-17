@@ -1,6 +1,8 @@
 # IWD family report — ability → PST-spell mappings (draft)
 
-Status: in progress (stage 6.4; draft for owner review)
+Status: done (2026-12-17) — all 73 IWD family rows dispositioned; the 14 no-source families are
+resolved in the new section below (5 with printed sources, 3 by proxy/partial, 6 game-file-only
+owner flags)
 Built: 2026-12-16 · method + labels per [family_report.md](family_report.md) · data: [iwd_family_64_draft.csv](iwd_family_64_draft.csv) (38 lore-backed family rows → 26 unique mm records) + full [pst_spells.csv](planescape/pst_spells.csv) dump.
 Round-15 update (2026-12-16): 16 more family rows added — 14 unblocked by the mm/psmc stat passes + IWD matcher re-runs (Salamander Fire/Frost, Fire Giant, Ettin, Orog ×3, Water Weird, Shambling Mound, Shrieker, Snake, Deva Monadic, Planetar ×2) + 2 matcher false-negatives mapped manually (Greatcat Leopard ↔ mm "Cat, Great", Wizard Eye ↔ psmc2 Observer) → **54 of 73 families covered**; round-16 adds Fiend Green (verified by CRE name as DEMNABSU = Nabassu) → 55; round-18 adds Giant Frost, Giant Verbeeg, Beetle Fire, Beetle Rhinoceros (mm p140/p147/p18) → **59 of 73**.
 
@@ -93,9 +95,106 @@ One row per ability. "Family rows" lists the anim_ids covered.
 
 **59 of 73 family rows** are covered: the original 38 lore-backed rows (26 unique mm records + the Vodyanoi merge record) plus the round-15 additions — 14 families unblocked by the mm/psmc stat passes and matcher re-runs (Salamander Fire/Frost, Fire Giant, Ettin, Orog ×3, Water Weird, Shambling Mound, Shrieker, Snake, Deva Monadic, Planetar ×2) and 2 matcher false-negatives mapped manually (Greatcat Leopard ↔ mm "Cat, Great", Wizard Eye ↔ psmc2 Observer) — plus Fiend Green, verified 2026-12-16 by CRE name (DEMNABSU = Nabassu) and mapped to psmc1 p107. Variant rows collapse onto one creature mapping each: Elemental Earth ×3, Elemental Fire ×3, Elemental Air ×2, Skeleton ×2 (+ Warrior ×1), Lizard Man ×2 (+ King ×1), Yuan-ti ×2, Sahuagin ×2, Myconid ×2, Golem Iron ×2, Umber Hulk ×2 (one row also spans Vodyanoi), Orog ×3, Planetar ×2, Salamander ×2.
 
+## No-source family resolutions (2026-12-17 pass)
+
+Method note: absence claims re-checked with `Select-String` over the cached page files after
+`book_text.py grep` proved unreliable (it missed psmc2 p113-114 "yochlol" entirely). Word-boundary
+results below are ground truth. No web pass made: book-first culture (CONVENTIONS), so every
+remaining gap is either a held-book proxy or an owner supply-source call.
+
+**Resolved with a printed source (5):**
+
+- **Remorhaz `0XE253`** → [mm-remorhaz](../dnd/creature_lore_database.json): mm p301 standalone
+  entry (image-verified; cross-checked against mc1 p117 text layer for the four cells the mm render
+  left ambiguous: HD 7-14, 21'-42', XP 4,000 +1,000/HD over 7, morale Elite (13-14)). Mapping: heat
+  lash / melt metal / swallow whole / AC split / MR 75% → passive or dropped; net **no PST-spell
+  mapping** (melee heat monster). Game file: 4 CREs (REMORHA/REMORHAS/REMORHH/RNDREMOR, hp 150 /
+  ac -2 / th 7 / xp 10k; items REMORHA + CDREM + KOSSUTH; EFATKMEL on RNDREMOR).
+- **Beetle Black `0XE220`** → [mm-beetle-bombardier](../dnd/creature_lore_database.json) +
+  [mm-beetle-boring](../dnd/creature_lore_database.json): the mm p18 "Beetle, Giant" table has no
+  black column, but the IWD CREs are literally named **Bombardier Beetle** and **Boring Beetle** —
+  the Bombardier and Boring columns are the printed analogue (Boring column XP 175 matches the
+  CYBBEET2 CRE's xp 175). Mapping: acid cloud → **Acid Storm SPWI701** (PST does have an acid
+  spell — the earlier "no acid analogue" assumption was wrong; grep 2026-12-17 found Acid Storm
+  SPWI701 wizard 7); fire-cloud defense → dropped; burrow/tunnel → passive.
+- **Boar Arctic `0XE265`** → [mm-boar-wild](../dnd/creature_lore_database.json): the earlier
+  "NO MM entry: Boar" claim was wrong — the Mammal table (mm p241) has a **Boar, Wild** row (AC 7,
+  HD 3+3, xp 175; attack-to-the-death until -7 hp; the giant boar is an alothere). The family's
+  CREs (Boar Spirit CYBSPRIT hp 21 / ac 6 / xp 64 + dialog; Polar Bear POLARBE hp 80 / ac -1 /
+  xp 15k; Dire Wolf CYDIREW hp 43 / ac 5 / xp 2k) are recolors on the boar body (rule 3). Mapping:
+  passive animal; Boar Spirit = dialog-neutral scene.
+- **Rabbit `0X7F17`** → [mm-rabbit](../dnd/creature_lore_database.json): the Mammal table (p241)
+  has a **Rabbit** row (AC 7, HD 1/2, xp 15; earlier "no-source" claim corrected). The sprite also
+  carries quest CREs: Ghost CYGHOST (hp 60 / ac -6 / xp 8k; dialogs CYGHOST/CYGHOSTB), Shadow
+  Cavern SHADOWCA (hp 140 / ac -2 / xp 14k), Shadow Portal CYSHADPO (hp 110 / ac -3 / xp 10k;
+  scripts CYSHADPO + EFATKMEL) — sprite plays them (rule 3). Mapping: rabbit passive; the undead/
+  quest CREs = leave alone or rule-4 recolor; if ever ported, the undead part needs its own mm
+  Undead citation (future pass).
+- **Fiend Red `0X1104`** → [psmc1-pit-fiend](../dnd/creature_lore_database.json): the full entry is
+  on **psmc1 PDF p029 / printed 28** (the project's earlier "no stat block located" note had
+  checked p017-023 hierarchy prose only). Image-verified 2026-12-17. Mapping (same as the BG2
+  draft): fireball → Fiery Rain SPWI313; wall of fire → Conflagration SPWI902; produce flame →
+  Seeking Flames SPWI117; pyrotechnics → Blindness SPWI115 (weak); hold person → Horror SPWI213
+  (partial); symbol of pain → Litany of Curses SPIN101; fear aura → Horror SPWI213; dropped: wish,
+  gate/summon, detect/invis/polymorph (grep-verified absent), poison+disease bite, tail
+  constriction; passive: regeneration, +3-to-hit, MR 50%, fear aura. Game-file corroboration:
+  iwdee DEMPITSU (hp 80 / ac -5 / th 7) + REGHP2R item + DEMPITSU script.
+
+**Resolved by proxy / partial (3):**
+
+- **Greatcat Panther `0X7F0A`** → mm "Cat, Great" p36 Leopard column
+  ([mm-cat-great](../dnd/creature_lore_database.json)) as the nearest printed big-cat source (no
+  panther column); psmc1 p013-014 Cat Lord = unique Beastlands flavor, not a stat block; conflict
+  p089 Malar-as-great-cat = flavor. IWD CREs: Panther CATJAGSU (hp 33 / ac 6 / th 17 / xp 420) +
+  Panther Spirit BDSHA06B (hp 32 / ac 6; BDSUM00 summon script — a summonable spirit). Mapping:
+  passive big-cat melee; Panther Spirit = summon mechanic (game file).
+- **Deva Monadic Fallen `0X7F3C`-adjacent** → psmc1-deva record (base aasimon source) + game file:
+  5 CREs (FADEVA/FALENDEV/FALENDEV1/FALDEVA/FALLDEV, xp 32k / hp 140 / ac 2 / th 5) with priest
+  memorized lists (SPPR311;SPWI115;SPWI302;SPWI401;SPWI901;SPPR313;SPWI409;SPPR405;SPWI414),
+  items RINGDEMN/IMMUNE3/DEVAEVIL etc., scripts DEVAEVIL + WTASIGHT, dialog DEVAEVIL. The "fallen"
+  flip is IWD design (no book source for a fallen deva); owner: leave alone (story NPC) or recolor,
+  spell list → PST priest pool per-spell.
+- **Beetle Copper `0XE200`** → no copper column in the mm p18 table; the family is generic
+  "Beetle" CREs (CYBEET + CYBEET2..8: hp 12-15 / ac 6 / th 12 / xp 120 — game-customized). The mm
+  p18 Beetle, Giant table is the printed beetle source; nearest column by AC/THAC0/XP is Water
+  (AC 6, THAC0 12, XP 120) but its HD (9) differs — treat as a game-customized generic beetle
+  ported with the mm table's lore layer. Owner: port or drop.
+
+**No printed source — game-file-only owner flags (6):**
+
+- **Groundhog `0X7F20`** → absent from the mm Mammal table (no groundhog/ferret row; word-boundary
+  grep zero hits). Game file: trivial critters (CYGRDHO/CYFERRE/CYFERRE2/CYFERRE3: hp 4 / ac 7 /
+  th 20 / xp 15; race ANIMAL/FERRET). Owner: leave-alone quest flavor critters or drop; no spell
+  mapping (passive animal).
+- **Dancing Sword `0X7F19`** → "dancing sword" is an AD&D **magic item** (DMG — not held); only
+  held-book mention = psmc1 p106 molydeus-axe flavor. IWD game file: SWORD01 "Magical Sword"
+  (items MORSWORD + IPSION x50; scripts NONE / MORSWORD). Owner: drop, or game-file port with
+  abilities labeled INFERRED.
+- **Animated Plate Bronze/Green/Dark `0X7F15`-family** → no printed source (the psmc3 p090
+  "animated objects" prose is the Ravid narrative, not a stat block; word-boundary grep zero).
+  Game file is rich: golem-class armored CREs with IMMUNE2/SEEALL/BDCONSTR/PLAT items, op233
+  proficiency effects, EFSPAWN1 spawn scripts, and dialog bosses (Vexing Thoughts CDVEX xp 0 /
+  hp 800 / ac -10; Lethias LETHIAS/CYLETHI xp 12k / hp 90 / ac -5 — a Drow riding animated plate).
+  Owner: drop, or game-file port (PARTIALLY VERIFIED: game side verified, book side UNKNOWN).
+- **Golem Ice `0XE0F0`** → the mm Golem entry (pp164-171) has **no ice column** (word-boundary
+  grep: no ice-golem stat block in any held book). Game file: 5 CREs ("Ice Golem Sentry"
+  CYICEG/DLGOLEM/GOLEMIC/RNDIGOLM/SAGOLEM, hp 110-150 / ac -2 to -4 / th 4 / xp 14k; items
+  ICEGOLEM + SPAWN; scripts SWCLGWIT/EFSPAWN1/EFATKMEL). Owner: use the mm Golem entry as the
+  family-mechanics source with the ice variant labeled game-flavor (PARTIALLY VERIFIED), or drop.
+- **Hakeashar / Nishruu** — IWD side carries none (the CREs are BG2-only, on the Mist Creature
+  sprite 0x7F35); see the BG2 draft's resolution section for the game-file evidence (HAKSU/NISHRUSU
+  with wizard lists + NISHRUU item + NISHRU01 script) and the psmc3 p128 "hakeashar (MA2)"
+  cross-reference. Owner: supply the MA2 source, port game-file-only, or drop.
+- **Burning Man** — IWD side carries none (the CRE GOLBUR01 is BG2-only); see the BG2 draft.
+
 ## Remaining
 
-1. **Owner review** of the INFERRED choices — especially: Wight drain (PARTIAL), Imp stinger (Adder's Kiss vs PW:Kill), Yeti stare (Horror), Harpy song (Friends vs SPWI119/SPWI308), Air Elemental signature loss.
+1. **Owner review** of the INFERRED choices — especially: Wight drain (PARTIAL), Imp stinger (Adder's Kiss vs PW:Kill), Yeti stare (Horror), Harpy song (Friends vs SPWI119/SPWI308), Air Elemental signature loss, plus this pass's new choices (pit-fiend spell-like→PST; bombardier acid cloud→Acid Storm SPWI701; remorhaz no-spell-mapping).
 2. **Design-choice lists** for the three caster families (Troll chieftain, Yuan-ti, Efreeti, Marilith) — exact PST spell assignments.
-3. **14 NEEDS-LORE families** remain outside the table (the CSV's 17 needs-lore rows minus Greatcat Leopard, Wizard Eye and Fiend Green, which the manual draft covers): true gaps — Remorhaz, Golem Ice, Animated Plate ×3, Beetle Black + Beetle Copper (the mm Beetle, Giant table has no black/copper column — only Bombardier/Boring/Fire/Rhinoceros/Stag/Water), Boar Arctic, Groundhog, Rabbit, Deva Monadic Fallen, **Fiend Red** (CRE verified 2026-12-16 as DEMPITSU = Pit Fiend; prose mentions only in the cached books, psmc1 p017-023 baatezu hierarchy; no stat block located), Greatcat Panther, Dancing Sword. Round-18 moved Giant Frost, Giant Verbeeg, Beetle Fire and Beetle Rhinoceros onto the table (mm p140/p147/p18); round-16 moved Fiend Green (DEMNABSU = Nabassu). See family_report.md Remaining.
+3. ~~**14 NEEDS-LORE families** remain outside the table~~ — **DONE 2026-12-17**: all 14
+   dispositioned in the resolutions section above (5 with printed sources, 3 by proxy/partial,
+   6 game-file-only owner flags). Round-18 had moved Giant Frost, Giant Verbeeg, Beetle Fire and
+   Beetle Rhinoceros onto the table; round-16 moved Fiend Green (DEMNABSU = Nabassu).
 4. PST-native spell **effect verification** (Adder's Kiss, Submerge the Will, Tasha's Laughter) from spell descriptions before finalizing.
+5. Owner supply-source calls for the six game-file-only families (Groundhog, Dancing Sword,
+   Animated Plate ×3, Golem Ice) — drop vs port-from-game-file vs supply a held book.

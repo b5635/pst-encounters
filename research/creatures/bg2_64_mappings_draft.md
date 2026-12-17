@@ -1,7 +1,9 @@
 # BG2 family → PST-spell mappings (stage 6.4 draft)
 
-status: in progress
-date: 2026-12-16
+status: done (2026-12-17) — all 61 BG2 families dispositioned; the no-source families are resolved in
+the new section below (three got printed sources this pass, the rest are game-file-only or owner
+supply-source calls)
+date: 2026-12-16, updated 2026-12-17
 companion to [iwd_64_mappings_draft.md](iwd_64_mappings_draft.md) (the IWD half of the same pass)
 
 ## Method + relationship to the IWD draft
@@ -20,6 +22,16 @@ abilities; a BG2-specific caster variant would need its own check). Mapped so fa
 the mm stat-pass gaps** (Salamander Fire, Demilich, Giant Fire + Water Weird, Ettin, Shrieker, Shambling Mound, Greatcat Leopard, Snake) + **7 filled from the psmc stat pass**
 (Salamander Frost, Deva Monadic, Solar, Wizard Eye, Orog ×3 — see below). That leaves **4 needing
 a lore lookup first** (all with no cached book source — owner judgment), **6 animals**, and **4 rule-4 specials**.
+
+**Update 2026-12-17 (no-source pass):** those 4 families are now dispositioned — Golem Mini resolves
+onto the mm Golem entry's Clay column (the CRE is race GOLEM_CLAY, named "Lesser Clay Golem", record
+[mm-clay-golem](../dnd/creature_lore_database.json)); Greatcat Panther resolves onto mm "Cat, Great"
+p36 (Leopard column) + game-file CREs; Burning Man and Dancing Sword have **no printed source in any
+held book** (word-boundary grep of all 17 books, 2026-12-17) and are carried game-file-only with
+owner drop / supply-source options — see the new section. The grab-bag flags moved too: **Yochlol now
+has a printed source** ([psmc2-yochlol](../dnd/creature_lore_database.json), psmc2 p112-114,
+image-verified) and is mapped; Hakeashar/Nishruu stay no-source but carry rich game-file evidence
+(BG2 CREs HAKSU/NISHRUSU with wizard lists + the NISHRUU item + the NISHRU01 script).
 
 ## New BG2-only mappings (2)
 
@@ -267,18 +279,117 @@ Thassk Kun, Velithuu, Nilthiri, Borok-Tosst, Joolon. Mapping impact: carry-over 
 WITH caster members need the same spell-mapping pass as dedicated caster families; the family rows'
 ability columns missed these.
 
+## No-source family resolutions (2026-12-17 pass)
+
+Method note: absence claims were re-checked with `Select-String` over the cached page files
+(`research/.cache/books/<id>/p*.txt`) after `book_text.py grep` proved unreliable — it missed psmc2
+p113-114 ("yochlol") entirely. Word-boundary results below are ground truth. No web pass was made:
+the project's culture is book-first (CONVENTIONS: other editions add flavour, never stats; books not
+held are never cited as read), so every remaining gap is either resolved by a held-book proxy or left
+as an owner supply-source call.
+
+- **Fiend Red `0X1104` (Pit Fiend) — RESOLVED with a printed source.** The project's earlier "no
+  stat block located" note checked psmc1 p017-023 (baatezu hierarchy prose) only. The full entry is
+  on **psmc1 PDF p029 / printed 28** (footer "• 28 •"): stat block AC -5, HD 13, THAC0 7, 6 attacks,
+  MR 50%, XP 9,000 (the psmc1 text layer garbles the XP cell as "2 1,000"; the image shows 9,000),
+  plus COMBAT prose (wing buffets 1d4, claws 1d6, bite 2d6 + poison + disease whether or not the
+  poison save succeeds, tail 2d4 + constriction until a Strength check, club 1d6+1), nine
+  once-per-round spell-like powers (detect magic, detect invisibility, fireball, hold person,
+  improved invisibility, polymorph self, produce flame, pyrotechnics, wall of fire), wish 1/year,
+  gate in two lesser or one greater baatezu 1/round, symbol of pain 1/day (-4 attack, -2 Dex,
+  2d10 rounds), fear aura 20 ft, regeneration 2 hp/round, +3 weapons to hit. Image-verified
+  2026-12-17 ([psmc1-pit-fiend](../dnd/creature_lore_database.json), render
+  `research/.cache/books/render_stage7/psmc1_p029.png`). **Mapping:** fireball → Fiery Rain
+  SPWI313; wall of fire → Conflagration SPWI902; produce flame → Seeking Flames SPWI117;
+  pyrotechnics → Blindness SPWI115 (weak blinding-flash reading); hold person → Horror SPWI213
+  (partial — nearest freeze/control); symbol of pain → Litany of Curses SPIN101; fear aura → Horror
+  SPWI213. Dropped: wish; gate/summon (known PST gap); detect magic / detect invisibility / improved
+  invisibility / polymorph self (grep-verified absent from the 168-spell pool, 2026-12-17);
+  poison+disease bite; tail constriction (no grapple mechanic). Passive: regeneration, +3-to-hit,
+  MR 50%, fear aura. Game-file corroboration: iwdee DEMPITSU (hp 80 / ac -5 / th 7) with a REGHP2R
+  regenerate item + DEMPITSU script. [INFERRED choices await owner.]
+- **Golem Mini `0X7F40` — RESOLVED by proxy.** The single CRE is OHBGOL01 "Lesser Clay Golem",
+  race GOLEM / GOLEM_CLAY (hp 72 / ac 7 / th 11 / xp 0; items GOLFLE + OHBGOL01; scripts OHB_T302 +
+  OHBNONIN; op267 protection-from-display-string effect). The mm Golem entry (pp164-171) Clay
+  column therefore applies — record [mm-clay-golem](../dnd/creature_lore_database.json). "Mini"/
+  "Lesser" is game flavour (a smaller clay golem); the printed lore layer is the Clay column. No new
+  ability mapping beyond the Clay column's golem mechanics.
+- **Greatcat Panther `0X7F0A` — RESOLVED by proxy + game file.** mm "Cat, Great" p36 has no panther
+  column (Leopard column = nearest; record [mm-cat-great](../dnd/creature_lore_database.json));
+  psmc1 PDF p013-014 / printed 12-13 "Cat Lord" is a **unique** Beastlands entity (human form;
+  black-panther cat form with fiery red eyes) — flavour only, not a panther stat block; conflict
+  p089 mentions Malar appearing as a great cat — flavour. Game file: BG2 CREs on the sprite are
+  Panther (CATJAG01/CATJAGSU/CATJAGWP/CATPAN01: hp 33 / ac 6 / th 17 / xp 420), Jaguar (JAGUARSU:
+  hp 36 / ac 4 / th 16), **Guenhwyvar** (C6GUEN/C6GUEN2: hp 45 / ac 2-4 / th 13 / xp 1.4k — the
+  summonable figure-panther), **Faldorn** (CEFALD02 — story NPC riding a cat) and **Fell Cat**
+  (GORCAMB6/GORCAMB7/HGFEL01: hp 100 / ac -1 / th 7 / xp 9k; items P3-12M4 + RINGDEMN). Mapping:
+  Panther/Jaguar = passive big-cat melee (mm Cat, Great); Guenhwyvar/Faldorn/Fell Cat = unique story
+  bodies → leave behind or rule-4 recolor (owner). IWD side carries the same sprite with Panther +
+  Panther Spirit (BDSUM00 summon script).
+- **Burning Man `0X7314` — NO printed source; game-file-only.** Word-boundary grep of all 17 held
+  books: zero hits (the rl3 p057 "Burning mansion" line is an OCR artifact on the **hearth fiend**
+  entry — hearth fiends jump between fires — not a Burning Man entry). Game file: BG2 GOLBUR01
+  "Burning Man", race GOLEM / ELEMENTAL_FI (hp 120 / ac 0 / th 3 / xp 12k; items IMMUNE2 + GOLBUR01
+  ability item; script GOLBUR01). Because the CRE is golem-class elemental-fire, the **mm Elemental
+  entry (pp98-106) Fire column is the nearest printed proxy**; the GOLBUR01 item contents are
+  UNKNOWN (ITM not extracted this pass). Owner options: drop, or port as a fire-elemental variant
+  with game-file stats and the mm Elemental Fire lore layer (label PARTIALLY VERIFIED: game side
+  verified, book side proxy).
+- **Dancing Sword `0X7F19` — NO printed creature source.** "Dancing sword" is an AD&D **magic item**
+  (DMG — not held); the only held-book mention is psmc1 PDF p106 (the molydeus' enchanted axe "has
+  the powers of a vorpal weapon and a dancing sword") — flavour. Game file: the MDSW sprite carries
+  magic-item riders — SWORD01 "Magical Sword" (items MORSWORD + IPSION x50; script MORSWORD, or
+  BDSUM00 on the IWD side), SWORD02 "Ras" (SW1H33A), SWORD03 "Sword" (SW1H33A + WALLPASS + NOCIRC),
+  SWORD68 "Spectral Blade" (SW1H68A), BG2 BONEBLD "Bone Blade" (xp 2.5k / hp 50 / ac -10 /
+  **th 254** — a value that reads as "always hit"; items BONEDAG + SHALT01 + IMMUNE1; op101 + op292
+  backstab-protection effects; script CHALDIE). These are plot/items bodies, not beasts. Owner
+  options: drop the family, or port one animated-sword construct using game-file stats with
+  abilities labeled INFERRED (no book citation exists).
+- **Yochlol (Tanarri grab-bag member) — RESOLVED with a printed source.** psmc2 PDF p112-114 /
+  printed 111-113, entry "TANAR'RI, YOCHLOL (LESSER)", image-verified 2026-12-17
+  ([psmc2-yochlol](../dnd/creature_lore_database.json)): four body forms (amorphous slime with 8
+  tentacles + single red eye / giant black spider / humanoid / gaseous cloud), AC 10 (4 as spider),
+  HD 6+6, THAC0 15, 8 tentacles at 1d4+4, spider poison (save vs poison or die), spell-like at will
+  as 6th-level casters (charm person, spider climb, stone shape, web — p114) + modest psionics,
+  struck only by cold iron or +2, immune to nonmagical fire/poison/electricity, MR 50%, XP 11,000;
+  Handmaiden of Lolth, Queen of Spiders. hellbound p055/056/082/110/111/113 mention yochlol (Blood
+  War context). Game file: BG2 YOCHLO01 on 0x1100 (xp 11k / hp 84 / ac -3 / th 6; dialog YOCKLOL;
+  script YOCHLOL) + GORTAN3 on 0x7F29 (xp 19k / hp 54 / ac 0 / th 5; scripts GORTAN + DEMYOCH); the
+  allowed Yochlol sprite row (MOTY 0x7F43) carries no CRE in either game. Mapping: tentacles
+  passive; spider poison → Adder's Kiss SPWI201 (same precedent as the Imp stinger); charm person →
+  Friends SPWI114 (weak stand-in); dropped: spider climb / stone shape / web / gaseous form /
+  psionics; immunities passive. [INFERRED — owner.]
+- **Hakeashar / Nishruu (Mist Creature grab-bag members) — still no-source, but with game-file
+  evidence and a printed cross-reference.** psmc3 PDF p128 index prints "hakeashar (MA2)" — a
+  cross-reference to a source the project does not hold; Nishruu has no cross-reference in any held
+  book; word-boundary grep: zero stat-block hits for both. Game file (BG2, on the Mist Creature
+  sprite 0x7F35): HAKSU "Hakeashar" (MIST / OGRE_MAGE, hp 92 / ac 8 / th 9; known_spells SPWI112/
+  211/213/217/308/317; items NISHRUU + IMMUNE1; script NISHRU01) and NISHRUSU "Nishruu" (MIST /
+  OGRE_MAGE, hp 72 / ac 10 / th 11; same spell list; item NISHRUU; script NISHRU01) — i.e. the two
+  magic-eating mists exist in-game as OGRE_MAGE-class casters sharing a NISHRUU ability item and
+  script. Owner options: supply the MA2 source, port from game file with book-side UNKNOWN
+  (PARTIALLY VERIFIED), or drop. The rest of the Mist Creature family (Spellhaunt psmc2 p097,
+  Vampiric Mist mm p254) is already mapped.
+
 ## Remaining / owner items
 
-- Owner judgment on the 4 no-source families (Burning Man, Golem Mini, Greatcat Panther, Dancing Sword)
-  and on the flagged grab-bag members (Yochlol, Hakeashar, Nishruu — no cached book source). The Snake
-  family's column assignment was resolved 2026-12-16 via the mm p320 comparison; the SNAKEG01
-  ambiguity and Boalisk stat-bulking remain flagged for owner.
-- Spot-check carry-over families' representative CREs for hidden BG2 caster variants (6.3).
-  **DONE round 23**: `tools/caster_variants_check.py` → [caster_variants_bg2.csv](caster_variants_bg2.csv)
-  — 22/40 shared families hide BG2 casters (134 CREs); see the round-23 note above; named uniques
-  flagged for owner.
+- **No-source families: resolved 2026-12-17** (section above). What remains for owner: Burning Man
+  and Dancing Sword (no printed source — drop vs game-file port vs supply-source), Hakeashar/
+  Nishruu (same, plus the psmc3 p128 "MA2" cross-reference), and the Greatcat Panther unique bodies
+  (Guenhwyvar / Faldorn / Fell Cat: leave behind vs rule-4 recolor).
+- The Snake family's column assignment was resolved 2026-12-16 via the mm p320 comparison; the
+  SNAKEG01 ambiguity and Boalisk stat-bulking remain flagged for owner.
 - Owner judgment on the 4 specials + the Rabbit-family quest-object oddities.
-- The INFERRED choices above (Otyugh disease, Kuo-Toa priest variant, Water Weird drowning, Shambling
-  Mound entangle, Snake variant identification, Orog tier assignment, Observer eye-ray mapping,
-  frost-salamander aura-as-passive, deva/solar spell-like→PST per-spell verification) await owner
-  review, same as the IWD draft.
+- The INFERRED choices above (Otyugh disease, Kuo-Toa priest variant, Water Weird drowning,
+  Shambling Mound entangle, Snake variant identification, Orog tier assignment, Observer eye-ray
+  mapping, frost-salamander aura-as-passive, deva/solar spell-like→PST per-spell verification) plus
+  this pass's new INFERRED choices (pit-fiend spell-like→PST; yochlol poison→Adder's Kiss, charm→
+  Friends; bombardier acid cloud→Acid Storm SPWI701) await owner review, same as the IWD draft.
+- Spot-check carry-over families' hidden BG2 casters: **DONE round 23** —
+  [caster_variants_bg2.csv](caster_variants_bg2.csv), 22/40 shared families, 134 CREs; named uniques
+  (Sunnis, Zaaman Rul, Chan, Unseeing Eye, Dormamus, The Winged, Thassk Kun, Velithuu, Nilthiri,
+  Borok-Tosst, Joolon) flagged for owner.
+- **Stage-5 close-out (2026-12-17):** the BG2 keep pool (718 CREs) is fully dispositioned — family
+  mappings above + [s63_curation.csv](s63_curation.csv) + the round-16 humanoid-flag judgments (11
+  leave / 4 drop / 9 keep) + the round-23 caster check. Nothing further is stage work; what remains
+  is owner review (this list) and gate G1.
