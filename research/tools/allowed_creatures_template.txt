@@ -20,6 +20,10 @@ research it for porting, plan an encounter around it, or port it.
 5. Write down every reuse: the sprite, the creature it becomes, what changes, and the book page or game file that supports it.
    It goes in the creature's port spec. Until it has a source, its label is INFERRED.
 6. Spells still come from PST only ([pst_spells.csv](planescape/pst_spells.csv)).
+7. Recolour where the body allows it and it makes sense (owner, 2026-12-18). When the same body turns up more than
+   once, give each role its own colours: casters, priests and other bosses should look different from their followers,
+   and two groups that share a body should not look the same. PST bodies change colour through CRE bytes 0x2C-0x2F
+   (PAL32 rows); some bodies only have one or two ramps (the Dustman body only recolours its hair).
 
 To change the list, edit `WRONG_SIZE` and `REMOVED` in `tools/sprites.py` and run it again. Everything that was left out, with the
 reason, is in [sprite_index.csv](../../docs/sprite_gallery/sprite_index.csv).

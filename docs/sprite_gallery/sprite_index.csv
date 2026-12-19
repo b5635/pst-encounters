@@ -37,9 +37,9 @@ iwdee,0xE257,BELHIFET_PRIEST,Belhifet Priest,filtered out,Removed by the owner,M
 bg2ee,0x7802,BLACK_PUDDING,Black Pudding,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_BL,idle ready walk attack cast death,40,32
 bg2ee,0x7F39,BLOB_MIST_CREATURE,Blob Mist Creature,filtered out,Older sprite,Monsters,monster,MMST,,,,idle,55,49
 iwdee,0x7F39,BLOB_MIST_CREATURE,Blob Mist Creature,filtered out,Older sprite,Monsters,monster,MMST,,,,idle,55,49
-bg2ee,0xE265,BOAR_ARCTIC,Boar Arctic,main,,Monsters,monster_icewind,MBOA,,,,idle ready walk attack cast death,67,58
-iwdee,0xE265,BOAR_ARCTIC,Boar Arctic,main,,Monsters,monster_icewind,MBOA,,,,idle ready walk attack cast death,67,58
-bg2ee,0xE27F,BOAR_WILD,Boar Wild,main,,Monsters,monster_icewind,MBOA,,,MBOA_BR,idle ready walk attack cast death,67,58
+bg2ee,0xE265,BOAR_ARCTIC,Boar Arctic,filtered out,Opted out by the owner,Monsters,monster_icewind,MBOA,,,,idle ready walk attack cast death,67,58
+iwdee,0xE265,BOAR_ARCTIC,Boar Arctic,filtered out,Opted out by the owner,Monsters,monster_icewind,MBOA,,,,idle ready walk attack cast death,67,58
+bg2ee,0xE27F,BOAR_WILD,Boar Wild,filtered out,Opted out by the owner,Monsters,monster_icewind,MBOA,,,MBOA_BR,idle ready walk attack cast death,67,58
 bg2ee,0x7314,BURNING_MAN,Burning Man,main,,Monsters,monster,MFIE,,,MFIEG3B,idle ready walk attack cast death,93,106
 iwdee,0x7314,BURNING_MAN,Burning Man,main,,Monsters,monster,MFIE,,,MFIEG3B,idle ready walk attack cast death,93,106
 bg2ee,0xA100,CARRION_CRAWLER,Carrion Crawler,filtered out,Older sprite,Monsters,monster_large16,MCAR,,,,idle ready walk attack death,94,79
@@ -169,10 +169,10 @@ iwdee,0x7F07,GOLEM_CLAY,Golem Clay,main,,Monsters,monster,MGLC,,,,idle ready wal
 bg2ee,0xE0F0,GOLEM_ICE,Golem Ice,main,,Monsters,monster_icewind,MGIC,,,,idle ready walk attack cast death,100,118
 iwdee,0xE0F0,GOLEM_ICE,Golem Ice,main,,Monsters,monster_icewind,MGIC,,,,idle ready walk attack cast death,100,118
 iwdee,0xE250,GOLEM_IRON_IWD,Golem Iron,main,,Monsters,monster_icewind,MGIR,,,,idle ready walk attack cast death,98,138
-bg2ee,0x7F04,GOLEM_IRON,Golem Iron,main,,Monsters,monster,MIGO,,,,idle ready walk attack death,78,138
-iwdee,0x7F04,GOLEM_IRON,Golem Iron,main,,Monsters,monster,MIGO,,,,idle ready walk attack death,78,138
-bg2ee,0x7F40,GOLEM_MINI,Golem Mini,main,,Monsters,monster,MGLM,,,,idle ready walk attack cast death,24,50
-iwdee,0x7F40,GOLEM_MINI,Golem Mini,main,,Monsters,monster,MGLM,,,,idle ready walk attack cast death,24,50
+bg2ee,0x7F04,GOLEM_IRON,Golem Iron,filtered out,Opted out by the owner,Monsters,monster,MIGO,,,,idle ready walk attack death,78,138
+iwdee,0x7F04,GOLEM_IRON,Golem Iron,filtered out,Opted out by the owner,Monsters,monster,MIGO,,,,idle ready walk attack death,78,138
+bg2ee,0x7F40,GOLEM_MINI,Golem Mini,filtered out,Opted out by the owner,Monsters,monster,MGLM,,,,idle ready walk attack cast death,24,50
+iwdee,0x7F40,GOLEM_MINI,Golem Mini,filtered out,Opted out by the owner,Monsters,monster,MGLM,,,,idle ready walk attack cast death,24,50
 bg2ee,0x7904,GRAY_OOZE,Gray Ooze,filtered out,Older sprite,Monsters,monster_old,MSLI,,,,idle ready walk attack cast death,40,32
 iwdee,0x7904,GRAY_OOZE,Gray Ooze,filtered out,Older sprite,Monsters,monster_old,MSLI,,,,idle ready walk attack cast death,40,32
 bg2ee,0x7F0B,GREATCAT_LEOPARD,Greatcat Leopard,main,,Monsters,monster,MGCL,,,,idle ready walk attack cast death,95,71
@@ -257,8 +257,8 @@ bg2ee,0xE720,OROG_CHIEFTAIN,Orog Chieftain,main,,Monsters,monster_icewind,MNO3,,
 iwdee,0xE720,OROG_CHIEFTAIN,Orog Chieftain,main,,Monsters,monster_icewind,MNO3,,,,idle ready walk attack cast death,119,143
 bg2ee,0xE710,OROG_ELITE,Orog Elite,main,,Monsters,monster_icewind,MNO2,,,,idle ready walk attack cast death,95,102
 iwdee,0xE710,OROG_ELITE,Orog Elite,main,,Monsters,monster_icewind,MNO2,,,,idle ready walk attack cast death,95,102
-bg2ee,0x7F08,OTYUGH,Otyugh,main,,Monsters,monster,MOTY,,,,idle ready walk attack cast death,126,105
-iwdee,0x7F08,OTYUGH,Otyugh,main,,Monsters,monster,MOTY,,,,idle ready walk attack cast death,126,105
+bg2ee,0x7F08,OTYUGH,Otyugh,filtered out,Removed by the owner,Monsters,monster,MOTY,,,,idle ready walk attack cast death,126,105
+iwdee,0x7F08,OTYUGH,Otyugh,filtered out,Removed by the owner,Monsters,monster,MOTY,,,,idle ready walk attack cast death,126,105
 iwdee,0x7F4C,PLANETAR,Planetar,main,,Monsters,monster,MPLN,,,,idle ready walk attack cast death,69,108
 iwdee,0x7F4D,PLANETAR_FALLEN,Planetar Fallen,main,,Monsters,monster,MPLF,,,,idle ready walk attack cast death,59,98
 bg2ee,0x7F10,RAKSHASA,Rakshasa,wrong size,Too small,Monsters,monster,MRAK,,,,idle ready walk attack cast death,43,71
@@ -268,9 +268,9 @@ iwdee,0x7F2E,RAVER,Raver,main,,Monsters,monster,MRAV,,,,idle ready walk attack c
 iwdee,0xE253,REMORHAZ,Remorhaz,main,,Monsters,monster_icewind,MREM,,,,idle ready walk attack cast death,137,146
 bg2ee,0x7701,REVENANT,Revenant,filtered out,Older sprite,Monsters,monster_old,MGHL,,,MGHL_RE,idle ready walk attack death,39,58
 iwdee,0x7701,REVENANT,Revenant,filtered out,Older sprite,Monsters,monster_old,MGHL,,,MGHL_RE,idle ready walk attack death,39,58
-bg2ee,0x7F09,SAHUAGIN,Sahuagin,main,,Monsters,monster,MSAH,,,,idle ready walk attack cast death,56,86
-iwdee,0x7F09,SAHUAGIN,Sahuagin,main,,Monsters,monster,MSAH,,,,idle ready walk attack cast death,56,86
-iwdee,0xE261,SAHUAGIN_IWD,Sahuagin,main,,Monsters,monster_icewind,MSAH,,S,,idle ready walk attack cast death,69,89
+bg2ee,0x7F09,SAHUAGIN,Sahuagin,filtered out,Removed by the owner,Monsters,monster,MSAH,,,,idle ready walk attack cast death,56,86
+iwdee,0x7F09,SAHUAGIN,Sahuagin,filtered out,Removed by the owner,Monsters,monster,MSAH,,,,idle ready walk attack cast death,56,86
+iwdee,0xE261,SAHUAGIN_IWD,Sahuagin,filtered out,Removed by the owner,Monsters,monster_icewind,MSAH,,S,,idle ready walk attack cast death,69,89
 bg2ee,0x7F23,SAHUAGIN_LARGE,Sahuagin Large,main,,Monsters,monster,MSAT,,,,idle ready walk attack cast death,77,122
 iwdee,0x7F23,SAHUAGIN_LARGE,Sahuagin Large,main,,Monsters,monster,MSAT,,,,idle ready walk attack cast death,77,122
 iwdee,0xE262,SAHUAGIN_LARGE_IWD,Sahuagin Large,main,,Monsters,monster_icewind,MSAT,,S,,idle ready walk attack cast death,96,125
@@ -305,9 +305,9 @@ bg2ee,0x7903,SLIME_OCHRE,Slime Ochre,filtered out,Older sprite,Monsters,monster_
 iwdee,0x7903,SLIME_OCHRE,Slime Ochre,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_OC,idle ready walk attack cast death,40,32
 bg2ee,0x7901,SLIME_OLIVE,Slime Olive,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_OL,idle ready walk attack cast death,40,32
 iwdee,0x7901,SLIME_OLIVE,Slime Olive,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_OL,idle ready walk attack cast death,40,32
-bg2ee,0x7F13,SNAKE,Snake,main,,Monsters,monster,MSNK,,,,idle ready walk attack cast death,112,79
-iwdee,0x7F13,SNAKE,Snake,main,,Monsters,monster,MSNK,,,,idle ready walk attack cast death,112,79
-bg2ee,0x7F60,SNAKE_WATER,Snake Water,main,,Monsters,monster,MSNK,,,MSNK_W1,idle ready walk attack cast death,112,79
+bg2ee,0x7F13,SNAKE,Snake,filtered out,Opted out by the owner,Monsters,monster,MSNK,,,,idle ready walk attack cast death,112,79
+iwdee,0x7F13,SNAKE,Snake,filtered out,Opted out by the owner,Monsters,monster,MSNK,,,,idle ready walk attack cast death,112,79
+bg2ee,0x7F60,SNAKE_WATER,Snake Water,filtered out,Opted out by the owner,Monsters,monster,MSNK,,,MSNK_W1,idle ready walk attack cast death,112,79
 bg2ee,0x7F3B,SOLAR,Solar,main,,Monsters,monster,MSOG,,,,idle ready walk attack cast death,61,100
 iwdee,0x7F3B,SOLAR,Solar,main,,Monsters,monster,MSOL,,,,idle ready walk attack cast death,69,108
 bg2ee,0x7A00,SPIDER_GIANT,Spider Giant,filtered out,Older sprite,Monsters,monster_old,MSPI,,,MSPI_GI,idle ready walk attack death,70,66
@@ -342,8 +342,8 @@ iwdee,0x7F0F,TROLL_SMALL,Troll Small,wrong size,Too small,Monsters,monster,MTRS,
 iwdee,0xE0C0,TROLL_SNOW,Troll Snow,filtered out,Removed by the owner,Monsters,monster_icewind,MTSN,,,,idle ready walk attack cast death,91,90
 bg2ee,0xE28A,TROLL_SPECTRAL,Troll Spectral,wrong size,Too small,Monsters,monster_icewind,MTRO,,,MTRO_DK,idle ready walk attack death,72,75
 iwdee,0xE25D,TUNDRA_YETI,Tundra Yeti,main,,Monsters,monster_icewind,MYET,,,,idle ready walk attack cast death,83,94
-bg2ee,0x7F11,UMBER_HULK,Umber Hulk,main,,Monsters,monster,MUMB,,,,idle ready walk attack cast death,58,80
-iwdee,0x7F11,UMBER_HULK,Umber Hulk,main,,Monsters,monster,MUMB,,,,idle ready walk attack cast death,58,80
+bg2ee,0x7F11,UMBER_HULK,Umber Hulk,filtered out,Removed by the owner,Monsters,monster,MUMB,,,,idle ready walk attack cast death,58,80
+iwdee,0x7F11,UMBER_HULK,Umber Hulk,filtered out,Removed by the owner,Monsters,monster,MUMB,,,,idle ready walk attack cast death,58,80
 iwdee,0xE0D0,UMBER_HULK_ELDER,Umber Hulk Elder,main,,Monsters,monster_icewind,MUMB,,,,idle ready walk attack cast death,96,96
 iwdee,0xE25B,UMBER_HULK_VODYANOI,Umber Hulk Vodyanoi,main,,Monsters,monster_icewind,MUM2,,,,idle ready walk attack cast death,97,101
 bg2ee,0x7F12,VAMPIRE,Vampire,wrong size,Too small,Monsters,monster,MVAM,,,,idle ready walk attack cast death,28,58
@@ -389,8 +389,8 @@ bg2ee,0xA200,WYVERN_WHITE,Wyvern White,filtered out,Older sprite,Monsters,monste
 iwdee,0xA200,WYVERN_WHITE,Wyvern White,filtered out,Older sprite,Monsters,monster_large16,MWYV,,,MWYV_WS,idle ready walk attack death,96,88
 bg2ee,0x1003,WYVERN_WHITE_BIG,Wyvern White Big,filtered out,Older sprite,Monsters,monster_quadrant,MWYV,,,MWYV_WH,idle ready walk attack death,197,181
 iwdee,0x1003,WYVERN_WHITE_BIG,Wyvern White Big,filtered out,Older sprite,Monsters,monster_quadrant,MWYV,,,MWYV_WH,idle ready walk attack death,197,181
-bg2ee,0x7F43,YOCHLOL,Yochlol,main,,Monsters,monster,MOTY,,,MOTY_Y1,idle ready walk attack cast death,126,105
-iwdee,0x7F43,YOCHLOL,Yochlol,main,,Monsters,monster,MOTY,,,MOTY_Y1,idle ready walk attack cast death,126,105
+bg2ee,0x7F43,YOCHLOL,Yochlol,filtered out,Removed by the owner,Monsters,monster,MOTY,,,MOTY_Y1,idle ready walk attack cast death,126,105
+iwdee,0x7F43,YOCHLOL,Yochlol,filtered out,Removed by the owner,Monsters,monster,MOTY,,,MOTY_Y1,idle ready walk attack cast death,126,105
 bg2ee,0xED00,YUAN-TI,Yuan-Ti,main,,Monsters,monster_icewind,MYU1,,S,,idle ready walk attack cast death,90,88
 iwdee,0xED00,YUAN-TI,Yuan-Ti,main,,Monsters,monster_icewind,MYU1,,S,,idle ready walk attack cast death,90,88
 bg2ee,0xED10,YUAN-TI_ELITE,Yuan-Ti Elite,main,,Monsters,monster_icewind,MYU2,,S,,idle ready walk attack cast death,106,103
@@ -415,20 +415,20 @@ bg2ee,0xC200,CHICKEN,Chicken,filtered out,Older sprite,Animals,ambient,ACHK,,,,i
 iwdee,0xC200,CHICKEN,Chicken,filtered out,Older sprite,Animals,ambient,ACHK,,,,idle ready walk death,16,17
 bg2ee,0xB000,COW,Cow,filtered out,Older sprite,Animals,ambient_static,ACOW,,,,idle ready death,67,62
 iwdee,0xB000,COW,Cow,filtered out,Older sprite,Animals,ambient_static,ACOW,,,,idle ready death,67,62
-bg2ee,0x7F18,DEER,Deer,main,,Animals,monster,ADER,,,,idle ready walk attack cast death,41,51
-iwdee,0x7F18,DEER,Deer,main,,Animals,monster,ADER,,,,idle ready walk attack cast death,41,51
+bg2ee,0x7F18,DEER,Deer,filtered out,Opted out by the owner,Animals,monster,ADER,,,,idle ready walk attack cast death,41,51
+iwdee,0x7F18,DEER,Deer,filtered out,Opted out by the owner,Animals,monster,ADER,,,,idle ready walk attack cast death,41,51
 bg2ee,0xD000,EAGLE,Eagle,filtered out,Older sprite,Animals,flying,AEAGG1,,,,idle walk,56,33
 iwdee,0xD000,EAGLE,Eagle,filtered out,Older sprite,Animals,flying,AEAGG1,,,,idle walk,56,33
-bg2ee,0x7F20,GROUNDHOG,Groundhog,main,,Animals,monster,AGRO,,,,idle ready walk attack cast death,11,15
-iwdee,0x7F20,GROUNDHOG,Groundhog,main,,Animals,monster,AGRO,,,,idle ready walk attack cast death,11,15
+bg2ee,0x7F20,GROUNDHOG,Groundhog,filtered out,Opted out by the owner,Animals,monster,AGRO,,,,idle ready walk attack cast death,11,15
+iwdee,0x7F20,GROUNDHOG,Groundhog,filtered out,Opted out by the owner,Animals,monster,AGRO,,,,idle ready walk attack cast death,11,15
 bg2ee,0xB100,HORSE,Horse,filtered out,Older sprite,Animals,ambient_static,AHRS,,,,idle ready death,73,74
 iwdee,0xB100,HORSE,Horse,filtered out,Older sprite,Animals,ambient_static,AHRS,,,,idle ready death,73,74
-bg2ee,0x7F16,MOOSE,Moose,main,,Animals,monster,AMOO,,,,idle ready walk attack cast death,99,113
-iwdee,0x7F16,MOOSE,Moose,main,,Animals,monster,AMOO,,,,idle ready walk attack cast death,99,113
-bg2ee,0x7F21,PHEASANT,Pheasant,main,,Animals,monster,APHE,,,,idle ready walk attack cast death,25,29
-iwdee,0x7F21,PHEASANT,Pheasant,main,,Animals,monster,APHE,,,,idle ready walk attack cast death,25,29
-bg2ee,0x7F17,RABBIT,Rabbit,main,,Animals,monster,ARAB,,,,idle ready walk attack cast death,12,15
-iwdee,0x7F17,RABBIT,Rabbit,main,,Animals,monster,ARAB,,,,idle ready walk attack cast death,12,15
+bg2ee,0x7F16,MOOSE,Moose,filtered out,Opted out by the owner,Animals,monster,AMOO,,,,idle ready walk attack cast death,99,113
+iwdee,0x7F16,MOOSE,Moose,filtered out,Opted out by the owner,Animals,monster,AMOO,,,,idle ready walk attack cast death,99,113
+bg2ee,0x7F21,PHEASANT,Pheasant,filtered out,Opted out by the owner,Animals,monster,APHE,,,,idle ready walk attack cast death,25,29
+iwdee,0x7F21,PHEASANT,Pheasant,filtered out,Opted out by the owner,Animals,monster,APHE,,,,idle ready walk attack cast death,25,29
+bg2ee,0x7F17,RABBIT,Rabbit,filtered out,Opted out by the owner,Animals,monster,ARAB,,,,idle ready walk attack cast death,12,15
+iwdee,0x7F17,RABBIT,Rabbit,filtered out,Opted out by the owner,Animals,monster,ARAB,,,,idle ready walk attack cast death,12,15
 bg2ee,0xC300,RAT,Rat / Rat Outside,filtered out,Older sprite,Animals,ambient,ARAT,,,,idle ready walk death,16,12
 bg2ee,0xCC04,RAT_OUTSIDE,Rat / Rat Outside,filtered out,Older sprite,Animals,ambient,ARAT,,,,idle ready walk death,16,12
 iwdee,0xC300,RAT,Rat / Rat Outside,filtered out,Older sprite,Animals,ambient,ARAT,,,,idle ready walk death,16,12

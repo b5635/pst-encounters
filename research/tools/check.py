@@ -65,6 +65,13 @@ def main(a):
           for g, c in re.findall(r'"(pstee|pstee_clean|bg2ee|iwdee):([\w#!~-]{1,8})"', json.dumps(r)):
             if not game(g).where(c, "CRE"): bad.append(f"{who}: {g} has no {c}.CRE")
       print(f"{len(recs):6} records  {rel}")
+  # the ported creatures' shadow table must match the copy PST:EE Forever ships (CLAUDE.md, Forever sync rule)
+  ours = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters", "lib", "bamshadow.tsv")
+  theirs = "D:/pst-ee-forever/data/bamshadow_mods.tsv"
+  if os.path.exists(ours) and os.path.isdir("D:/pst-ee-forever/data"):
+    if not os.path.exists(theirs) or open(ours, "rb").read() != open(theirs, "rb").read():
+      bad.append("mod/pst_encounters/lib/bamshadow.tsv differs from Forever's data/bamshadow_mods.tsv: copy it there,"
+                 " then run Forever's sprite_depth.py shadows")
   n = {s: sum(v == s for v in state.values()) for s in ("done", "in progress", "skeleton")}
   print("documents:", ", ".join(f"{v} {k}" for k, v in n.items()))
   if "--todo" in a:

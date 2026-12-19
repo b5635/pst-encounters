@@ -1,0 +1,47 @@
+"""(Re)install mod/pst_encounters into the SANDBOX game with WeiDU, keeping WeiDU's backup folder so a reinstall can
+uninstall the previous copy first (deleting pst_encounters/backup stacks the world-script hook; seen 2026-12-17).
+
+  python -I sbinstall.py [COMPONENTS...]     default: 1 (normal); 4 = guaranteed, for tests
+  python -I sbinstall.py --uninstall
+"""
+import os, shutil, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+GAME = os.path.join(ROOT, 'sandbox', 'pstee')
+SRC = os.path.join(ROOT, 'mod', 'pst_encounters')
+WEIDU = 'E:/pst-mapgen/dl/weidu249/x/WeiDU-Windows/weidu.exe'
+
+
+def sync():
+    dst = os.path.join(GAME, 'pst_encounters')
+    for d in os.listdir(dst) if os.path.isdir(dst) else []:
+        if d != 'backup':
+            p = os.path.join(dst, d)
+            shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    shutil.copytree(SRC, dst, dirs_exist_ok=True)
+
+
+def run(args):
+    exe = os.path.join(GAME, 'setup-pst_encounters.exe')
+    if not os.path.exists(exe):
+        shutil.copy(WEIDU, exe)
+    if not os.path.exists(os.path.join(GAME, 'weidu.conf')):
+        open(os.path.join(GAME, 'weidu.conf'), 'w').write('lang_dir = en_US\n')
+    r = subprocess.run([exe, '--game', '.', '--language', '0', *args, '--no-exit-pause', '--noautoupdate',
+                        'pst_encounters/pst_encounters.tp2'], cwd=GAME, stdin=subprocess.DEVNULL,
+                       capture_output=True, text=True, timeout=900)
+    out = r.stdout + r.stderr
+    for l in out.splitlines():
+        if any(k in l for k in ('INSTALLED', 'REMOVED', 'ERROR', 'Error', 'WARNING', 'FAIL')):
+            print(l)
+    return r.returncode
+
+
+ALL = ['4', '3', '2', '1', '0']  # the frequencies share one SUBCOMPONENT group: WeiDU won't swap them in place
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['--uninstall']:
+        sys.exit(run(['--force-uninstall-list', *ALL]))
+    run(['--force-uninstall-list', *ALL])
+    sync()
+    sys.exit(run(['--force-install-list', *(sys.argv[1:] or ['1'])]))

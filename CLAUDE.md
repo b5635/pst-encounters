@@ -20,4 +20,9 @@ Hard rules:
 - Books, extracted book text, sounds and raw game files stay local. Decoded game data, area maps and the sprite
   galleries are committed (owner, 2026-12-16; see `.gitignore`). Notes are summaries in our own words.
 - Put repeated work in a script under `research/tools/`. Run `python -I research/tools/check.py` before ending a session.
-- `D:\pst-ee-forever` is a separate project: read it, do not change it.
+- `D:\pst-ee-forever` is a separate project: read it, do not change it. One exception (owner, 2026-12-18): Forever
+  ships this mod's ported-creature shadow table. Whenever `research/tools/mapgen/ports.py` changes
+  `mod/pst_encounters/lib/bamshadow.tsv` (new or dropped ports, a changed BAM, a different shadow entry), update Forever
+  in the same session: copy the file to `D:\pst-ee-forever\data\bamshadow_mods.tsv`, run
+  `python -I tools/sprite_depth/sprite_depth.py shadows` there, then `python -I -m pytest -q tests/tools/test_sprite_depth.py`.
+  Touch nothing else in that repo. `check.py` fails while the two copies differ.

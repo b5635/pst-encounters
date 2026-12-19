@@ -1,6 +1,7 @@
 # books and text extracted from them: never publish
 *.pdf
 # .cache: fully ignored (was: decoded game data allowlist, superseded 2026-12-16)
+.cache/
 research/.cache/
 # third-party copy, get it from https://github.com/Gibberlings3/iesdp
 research/iesdp-master/
@@ -9,3 +10,10 @@ sandbox/
 # local
 research/.venv/
 __pycache__/
+.agent_harnesses.json
+.check_for_update_done
+
+# sound files bundled in the mod stay out of git (CLAUDE.md: sounds stay local)
+mod/**/*.WAV
+mod/**/*.wav
+mod/**/ports/

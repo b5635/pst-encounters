@@ -44,13 +44,17 @@ WRONG_SIZE = {
                 "Troll Small", "Troll Ice", "Troll Blue", "Troll Spectral", "Djinni", "Djinni Legs", "Mdjc (Unused)"],
   "Too big": ["Dragon Aqua", "Dragon Black", "Dragon Blue", "Dragon Brown", "Dragon Green", "Dragon Multicolor", "Dragon Purple",
               "Dragon Red", "Dragon Silver", "Dragon White"]}
-# Taken off the main page by hand, by card name, with the reason.
+# Taken off the main page by hand, by card name, with the reason. "Name [PREFIX]" picks one card when two share a name.
 REMOVED = {
   "Removed by the owner": ["Shadow", "Shadow Small", "Zombie Blue", "Zombie Yellow", "Troll Scrag", "Troll Snow", "Svirfneblin Dark Axe",
                            "Svirfneblin Dark Noaxe", "Svirfneblin Pale Axe", "Svirfneblin Pale Noaxe", "Drowned Dead", "Belhifet",
                            "Belhifet Priest", "Creeping Doom", "Barbarian Icasaracht", "Barbarian Warrior Brown", "Barbarian Warrior Red",
                            "Barbarian Warrior Tan", "Barbarian Shaman Club", "Barbarian Shaman Hammer", "Barbarian Shaman Staff",
-                           "Goblin Axe", "Goblin Bow", "Goblin Captain", "Goblin Elite Axe", "Goblin Elite Bow"],
+                           "Goblin Axe", "Goblin Bow", "Goblin Captain", "Goblin Elite Axe", "Goblin Elite Bow",
+                           "Umber Hulk", "Otyugh", "Yochlol", "Sahuagin"],  # 2026-12-18: the Elder/Vodyanoi hulks and Sahuagin Large stay
+  # 2026-12-18. "Golem Iron [MIGO]" drops only the BG2 iron golem; the IWD one (MGIR) stays
+  "Opted out by the owner": ["Deer", "Groundhog", "Moose", "Pheasant", "Rabbit", "Boar Arctic", "Boar Wild", "Snake", "Snake Water",
+                             "Golem Mini", "Golem Iron [MIGO]"],
   "PST has its own": ["Cornugon", "Glabrezu"]}  # pstee_clean 0xF007 and 0xF01E, see pst_bodies.csv
 SPECIAL = {"Demogorgon", "Giant Yaga-Shura", "Melissan", "Raver", "Slayer"}  # made for one story character or plot in the source game
 LOOSE = ("MDJC", "NRWZ")  # complete creature BAM sets in the game files that no animation INI names
@@ -381,7 +385,7 @@ def main(rx=None):
   todo, missing = jobs(rx)
   key = lambda j: json.dumps(j, sort_keys=True)
   uniq = {key(j[0]): j[0] for j in todo}
-  with ProcessPoolExecutor(min(16, os.cpu_count() or 4)) as ex:
+  with ProcessPoolExecutor(int(os.environ.get("SPRITES_WORKERS", 0)) or min(16, os.cpu_count() or 4)) as ex:  # lower SPRITES_WORKERS on MemoryError
     done = dict(zip(uniq, ex.map(render, uniq.values(), chunksize=2)))
   cards, empty, near = [], [], []
   for j, a, title, names in todo:
@@ -416,7 +420,7 @@ def main(rx=None):
     title = names[0] if names[0].endswith("(unused)") else joined(names)
     sq = {s: [base64.b64encode(c["seqs"][s][0]).decode(), *c["seqs"][s][1:]] for s in SEQS if s in c["seqs"]}
     old = c["group"] == "Character bodies" or c["kind"] in OLDER_KINDS or c["res"][0] in OLDER_PREFIX
-    gone = next((k for k, v in REMOVED.items() if title in v), "")
+    gone = next((k for k, v in REMOVED.items() if title in v or f"{title} [{c['res'][0]}]" in v), "")
     size = "" if gone or old else next((k for k, v in WRONG_SIZE.items() if title in v), "")
     why = gone or ("Character body" if c["group"] == "Character bodies" else "Older sprite") * bool(gone or old) or size
     data.append(dict(o=1 if old or gone else 2 if size else 0, z=size, y=why, t=title, g=c["group"], r=" / ".join(c["res"]), a=" / ".join(map(str, sorted(c["arm"]))), k=c["kind"], w=c["weapon"], p=c["pal"], f=int(c["recolour"]), u=c["use"],
@@ -443,7 +447,7 @@ def main(rx=None):
     print(len(part), name, dict(collections.Counter(d["z"] if i == 2 else d["g"] for d in part)), f"{os.path.getsize(f) / 1e6:.1f} MB ->", f)
   if rx is None:
     for t, page_no in [(t, 2) for v in WRONG_SIZE.values() for t in v] + [(t, 1) for v in REMOVED.values() for t in v] + [(t, 0) for t in SPECIAL]:
-      if sum(d["t"] == t and d["o"] == page_no for d in data) != 1: sys.exit(f"WRONG_SIZE, REMOVED or SPECIAL name does not match one card: {t}")
+      if not any(t in (d["t"], f'{d["t"]} [{d["r"].split(" / ")[0]}]') and d["o"] == page_no for d in data): sys.exit(f"WRONG_SIZE, REMOVED or SPECIAL name matches no card: {t}")  # one name may cover a BG2 and an IWD card
     allowed([d for d in data if d["o"] == 0])
   if not rx:
     with open(os.path.join(out, "sprite_index.csv"), "w", newline="", encoding="utf-8") as h:

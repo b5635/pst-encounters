@@ -50,9 +50,18 @@ def klein(name, prompt, W, H, seed, refs=(), init=None, denoise=1.0, steps=4, lo
     init: input image for img2img (encoded as the starting latent, partial denoise).
     loras: [(file, strength)].
     """
+    # klein 9B pairs with Qwen3 8B, the 4B with Qwen3 4B. GGUF files (Q4 quants) load through ComfyUI-GGUF.
+    if unet.endswith('.gguf'):
+        u = n('UnetLoaderGGUF', unet_name=unet)
+    else:
+        u = n('UNETLoader', unet_name=unet, weight_dtype='default')
+    if '9b' in unet.lower():
+        c = n('CLIPLoaderGGUF', clip_name='Qwen3-8B-Q4_K_M.gguf', type='flux2')
+    else:
+        c = n('CLIPLoader', clip_name='qwen_3_4b.safetensors', type='flux2', device='default')
     g = {
-        'u': n('UNETLoader', unet_name=unet, weight_dtype='default'),
-        'c': n('CLIPLoader', clip_name='qwen_3_4b.safetensors', type='flux2', device='default'),
+        'u': u,
+        'c': c,
         'v': n('VAELoader', vae_name='flux2-vae.safetensors'),
         'p0': n('CLIPTextEncode', clip=['c', 0], text=prompt),
     }

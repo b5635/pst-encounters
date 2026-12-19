@@ -1,0 +1,226 @@
+IF
+  AreaCheck("AR0100")
+  Global("XQ_SEEN_AR0100","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SEEN_AR0100","GLOBAL",1)
+    SetGlobal("XQ_LAST","GLOBAL",1)
+END
+
+IF
+  AreaCheck("AR0100")
+  !Global("XQ_LAST","GLOBAL",1)
+  Global("XQ_ACTIVE","GLOBAL",0)
+THEN
+  RESPONSE #%xq_stay%
+    SetGlobal("XQ_LAST","GLOBAL",1)
+  RESPONSE #%xq_chance%
+    SetGlobal("XQ_LAST","GLOBAL",1)
+    SetGlobal("XQ_GO","GLOBAL",1)
+END
+IF
+  AreaCheck("AR0101")
+  Global("XQ_SEEN_AR0101","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SEEN_AR0101","GLOBAL",1)
+    SetGlobal("XQ_LAST","GLOBAL",2)
+END
+
+IF
+  AreaCheck("AR0101")
+  !Global("XQ_LAST","GLOBAL",2)
+  Global("XQ_ACTIVE","GLOBAL",0)
+THEN
+  RESPONSE #%xq_stay%
+    SetGlobal("XQ_LAST","GLOBAL",2)
+  RESPONSE #%xq_chance%
+    SetGlobal("XQ_LAST","GLOBAL",2)
+    SetGlobal("XQ_GO","GLOBAL",1)
+END
+IF
+  AreaCheck("AR0200")
+  Global("XQ_SEEN_AR0200","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SEEN_AR0200","GLOBAL",1)
+    SetGlobal("XQ_LAST","GLOBAL",3)
+END
+
+IF
+  AreaCheck("AR0200")
+  !Global("XQ_LAST","GLOBAL",3)
+  Global("XQ_ACTIVE","GLOBAL",0)
+THEN
+  RESPONSE #%xq_stay%
+    SetGlobal("XQ_LAST","GLOBAL",3)
+  RESPONSE #%xq_chance%
+    SetGlobal("XQ_LAST","GLOBAL",3)
+    SetGlobal("XQ_GO","GLOBAL",1)
+END
+IF
+  AreaCheck("AR0300")
+  Global("XQ_SEEN_AR0300","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SEEN_AR0300","GLOBAL",1)
+    SetGlobal("XQ_LAST","GLOBAL",4)
+END
+
+IF
+  AreaCheck("AR0300")
+  !Global("XQ_LAST","GLOBAL",4)
+  Global("XQ_ACTIVE","GLOBAL",0)
+THEN
+  RESPONSE #%xq_stay%
+    SetGlobal("XQ_LAST","GLOBAL",4)
+  RESPONSE #%xq_chance%
+    SetGlobal("XQ_LAST","GLOBAL",4)
+    SetGlobal("XQ_GO","GLOBAL",1)
+END
+IF
+  AreaCheck("AR0301")
+  Global("XQ_SEEN_AR0301","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SEEN_AR0301","GLOBAL",1)
+    SetGlobal("XQ_LAST","GLOBAL",5)
+END
+
+IF
+  AreaCheck("AR0301")
+  !Global("XQ_LAST","GLOBAL",5)
+  Global("XQ_ACTIVE","GLOBAL",0)
+THEN
+  RESPONSE #%xq_stay%
+    SetGlobal("XQ_LAST","GLOBAL",5)
+  RESPONSE #%xq_chance%
+    SetGlobal("XQ_LAST","GLOBAL",5)
+    SetGlobal("XQ_GO","GLOBAL",1)
+END
+IF
+  AreaCheck("AR0400")
+  Global("XQ_SEEN_AR0400","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SEEN_AR0400","GLOBAL",1)
+    SetGlobal("XQ_LAST","GLOBAL",6)
+END
+
+IF
+  AreaCheck("AR0400")
+  !Global("XQ_LAST","GLOBAL",6)
+  Global("XQ_ACTIVE","GLOBAL",0)
+THEN
+  RESPONSE #%xq_stay%
+    SetGlobal("XQ_LAST","GLOBAL",6)
+  RESPONSE #%xq_chance%
+    SetGlobal("XQ_LAST","GLOBAL",6)
+    SetGlobal("XQ_GO","GLOBAL",1)
+END
+IF
+  AreaCheck("AR0500")
+  Global("XQ_SEEN_AR0500","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SEEN_AR0500","GLOBAL",1)
+    SetGlobal("XQ_LAST","GLOBAL",7)
+END
+
+IF
+  AreaCheck("AR0500")
+  !Global("XQ_LAST","GLOBAL",7)
+  Global("XQ_ACTIVE","GLOBAL",0)
+THEN
+  RESPONSE #%xq_stay%
+    SetGlobal("XQ_LAST","GLOBAL",7)
+  RESPONSE #%xq_chance%
+    SetGlobal("XQ_LAST","GLOBAL",7)
+    SetGlobal("XQ_GO","GLOBAL",1)
+END
+IF
+  AreaCheck("AR0600")
+  Global("XQ_SEEN_AR0600","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SEEN_AR0600","GLOBAL",1)
+    SetGlobal("XQ_LAST","GLOBAL",8)
+END
+
+IF
+  AreaCheck("AR0600")
+  !Global("XQ_LAST","GLOBAL",8)
+  Global("XQ_ACTIVE","GLOBAL",0)
+THEN
+  RESPONSE #%xq_stay%
+    SetGlobal("XQ_LAST","GLOBAL",8)
+  RESPONSE #%xq_chance%
+    SetGlobal("XQ_LAST","GLOBAL",8)
+    SetGlobal("XQ_GO","GLOBAL",1)
+END
+IF
+  GlobalGT("XQ_GEN","GLOBAL",10)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_GEN","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("XQ_GO","GLOBAL",1)
+  CombatCounter(0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_GO","GLOBAL",0)
+    SetGlobal("XQ_ACTIVE","GLOBAL",1)
+    SetGlobal("XQ_SPAWN","GLOBAL",1)
+    IncrementGlobal("XQ_GEN","GLOBAL",1)
+    FadeToColor([1.0],0)
+    StorePartyLocations()
+    SetGlobal("XQ_MAP","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("XQ_GO","GLOBAL",1)
+  !CombatCounter(0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_GO","GLOBAL",0)
+END
+
+IF
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_MAP","GLOBAL",0)
+THEN
+  RESPONSE #10
+    SetGlobal("XQ_MAP","GLOBAL",1)
+    TeleportParty("AR9501",[648.486],0)
+  RESPONSE #10
+    SetGlobal("XQ_MAP","GLOBAL",2)
+    TeleportParty("AR9502",[648.486],0)
+  RESPONSE #10
+    SetGlobal("XQ_MAP","GLOBAL",3)
+    TeleportParty("AR9503",[648.486],0)
+  RESPONSE #10
+    SetGlobal("XQ_MAP","GLOBAL",4)
+    TeleportParty("AR9504",[680.438],0)
+  RESPONSE #10
+    SetGlobal("XQ_MAP","GLOBAL",5)
+    TeleportParty("AR9505",[648.486],0)
+  RESPONSE #10
+    SetGlobal("XQ_MAP","GLOBAL",6)
+    TeleportParty("AR9506",[648.486],0)
+  RESPONSE #10
+    SetGlobal("XQ_MAP","GLOBAL",7)
+    TeleportParty("AR9507",[648.486],0)
+  RESPONSE #10
+    SetGlobal("XQ_MAP","GLOBAL",8)
+    TeleportParty("AR9508",[536.522],0)
+  RESPONSE #10
+    SetGlobal("XQ_MAP","GLOBAL",9)
+    TeleportParty("AR9509",[648.486],0)
+  RESPONSE #10
+    SetGlobal("XQ_MAP","GLOBAL",10)
+    TeleportParty("AR9510",[648.486],0)
+END

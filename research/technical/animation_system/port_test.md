@@ -61,3 +61,30 @@ _To fill._
 ## Verdict
 
 _go, go with limits, no-go_
+
+## Results 2026-12-17 (automated sandbox runs)
+
+Run without the owner, through PST:EE Forever's dev autoload (`research/tools/mapgen/sbrun.py`: loads a save in the
+sandbox, runs a Lua test, reads `pst_forever/logs/pst_forever.log`, screenshots by `PSTF_SHOT_DIR`). Save: Forever's test
+save `000000202-PSTF-Load-Light` (AR0200), copied into the sandbox user folder. Test scripts in `E:/pst-mapgen/tests/`.
+
+| Sprite | Source | Result | Evidence |
+|---|---|---|---|
+| Goblin axe MGO1 `0xE400` (kit above) | iwdee | draws, stands, walks | `port_row.lua`, shot_004 (2026-12-17 10:55) |
+| Golem Clay MGLC `0x7F07` | bg2ee | draws, stands | same run |
+| Otyugh MOTY `0x7F08` | bg2ee | draws, stands; fights in the Planescape Torment Encounters sweep | same run; `sweep.lua` AR9511 |
+| Yuan-Ti MYU1 `0xED00`, Yuan-Ti Elite MYU2 `0xED10` | bg2ee | draw, fight | same run; `sweep.lua` AR9513 |
+| Imp MIMP `0x7F03` | bg2ee | **invisible**: selection circle and hostile marker, no sprite | `port_imp.lua` shot_004 |
+
+Q1 answer: yes, BG2/IWD creature sprites run in PST:EE with the INI + BAMs + ANIMATE.IDS line + a CRE whose 0x28 is the
+id (VERIFIED for 5 sprites; types 7000 and e000). The imp is the exception and is not understood yet (same INI layout
+and BAMC format as the otyugh, which works).
+
+Engine behaviour found on the way (VERIFIED in the same runs):
+- `LeaveAreaLUAPanic` (direct or by ActionOverride on Player1) does not move the party in PST:EE; `TeleportParty`
+  does, as PST's own cutscenes use it (0110CUT4 and others).
+- `StorePartyLocations()` in BALDUR.BCS and `RestorePartyLocations()` in a region script return the party to the spot.
+- Region scripts fire on `HarmlessEntered([PC])`; PST's regions use it (0400ABSH, 0200PRT1), not `Entered`.
+- `SetGlobalTimer(...,3)` did not expire within 10 s of game time; a per-pass counter works instead.
+- `NumCreatureGT([ENEMY],0)` from a region script sees whether hostiles are still alive.
+- `Kill("NAME")` kills only the first creature with that script name.

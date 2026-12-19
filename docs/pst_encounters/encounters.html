@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Encounters</title><style>body{background:#17171a;color:#e8e6e1;font:16px/1.55 "Segoe UI",system-ui,sans-serif;margin:0}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}a{color:#d9a24a}
+nav{background:#101012;border-bottom:1px solid #333;padding:10px 20px}nav a{margin-right:18px;text-decoration:none}
+nav a.on{color:#fff;font-weight:600}h1{margin:.2em 0 .3em}h2{margin-top:2em;border-bottom:1px solid #333;padding-bottom:4px}
+p,li{max-width:820px}img{max-width:100%;display:block;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.grid figure{margin:0}figcaption{font-size:14px;color:#aaa;margin-top:4px}
+.map{border:1px solid #333;border-radius:6px;padding:16px;margin:26px 0;background:#1d1d21}
+.map h3{margin:0 0 8px}.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.small{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+table{border-collapse:collapse;margin:10px 0;font-size:15px}td,th{border:1px solid #3a3a40;padding:4px 9px;text-align:left}
+th{background:#26262b}.tag{display:inline-block;background:#2c2c33;border-radius:3px;padding:0 6px;font-size:13px;margin-right:4px}
+code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}.cre{display:flex;gap:16px;align-items:flex-end;margin:0;padding:8px;background:#232328;border-radius:4px}
+.cre img.spr{image-rendering:pixelated;width:auto;max-height:230px;flex:none}.cre h4{margin:0 0 4px}.stats{margin:2px 0}
+@media(max-width:760px){.row,.small{grid-template-columns:1fr}}</style></head><body><nav><a href="../index.html">PST encounters</a><a href="index.html">Planescape Torment Encounters</a><a href="maps.html">Maps in the mod</a><a href="unused.html">Maps we left out</a><a href="process.html">How a map is made</a><a href="encounters.html" class=on>Encounters</a></nav><main><h1>Encounters</h1>
+<h2>How an ambush starts</h2>
+<ol>
+<li>Every time the party arrives in one of Sigil's street areas (the Hive, the Clerk's and Lower Wards, eight areas in
+all), the game rolls the dice. Not on the first visit to an area, not when you come back to the area you just left,
+and not while an ambush is already going.</li>
+<li>The chance is set when you install: about 1 in 20 trips, 1 in 10 or 1 in 5.</li>
+<li>If the roll hits and nobody is in combat, you hear the "waylaid" sound from Baldur's Gate II, the line "You have
+been waylaid by enemies and must defend yourself!" pops up over your main character, and the game remembers where
+everyone was standing.</li>
+<li>The party is moved to one of the 10 ambush maps, picked at random.</li>
+<li>The map picks one encounter group by its weight (the "chance" below), then one of that group's prepared rolls
+for the party leader's level. Some groups only show up at night or once the party leader is high enough level; if
+you roll one of those too early, you get the Cutthroats instead. Enemies appear on the map's spawn points around the
+street.</li>
+<li>Walking into an exit while enemies are alive just shows "You can't slip away while they're still after you."
+Once they're dead, the exit puts the party back exactly where it was.</li>
+</ol>
+<h2>The groups</h2>
+<p>A group isn't a fixed list. Each one has a boss (sometimes two once the party is stronger) and a pool of
+followers, and every ambush map has a few different rolls of each group baked in, so the same group won't look the
+same every time. It still always looks like itself: a hedge wizard comes with armour or elementals, not both.
+Each group lists who can show up, with the sprite the game draws for them. People use Planescape's own bodies, and
+Planescape gives many of those bodies their colours per creature (hair, clothes, skin), so the pictures use each
+creature's own colours. Bosses and casters get their own colours so you can pick them out. The yuan-ti, orogs,
+skeletons and elementals use Baldur's Gate II sprites, the animated armour Icewind Dale's. AC and THAC0 are the usual
+AD&amp;D numbers: lower is better. Melee damage includes the Strength bonus Planescape adds.
+Casters only use spells Planescape already has.</p>
+<p>11 groups. Most are Planescape's own kind of trouble: Hive knife gangs, Collectors, tieflings,
+Xaositects, wererats, a necromancer and his skeletons. A few are bigger threats that only turn up later.</p>
+<p>We picked groups that could plausibly be on a Hive street on any given night. Each one leans on
+something that's already in the game (Hive Thugs, Collectors, tieflings, skeletons, shadows) or on the
+<i>In the Cage</i> sourcebook's picture of Sigil. Every group below has a short note on why it belongs, plus where
+that comes from. "Our idea" means the sources set it up but don't spell it out.</p>
+<div class=map><h3>Cutthroats</h3>
+<p><span class=tag>chance 12/88</span><span class=tag>any time</span></p>
+<p><b>Why they&rsquo;re here:</b> The Hive runs on knives. The game already fills its streets with Hive Thugs, and angry thugs keep showing back up in the Marketplace spawns. The Sigil sourcebook says Hive buildings carry chalk marks for hired muscle. A gang that jumps strangers is about the most ordinary thing that can happen there.</p><p class=note>Sources: PST AR0100/AR0300 thugs and INI respawns (research/planescape/areas/hive.md), VERIFIED; In the Cage printed p. 114, Scratch Wall marks, VERIFIED</p><p><b>Led by one of:</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqknif.png" alt="Hive Boss"><div><h4>Hive Boss</h4>
+<p class=stats>Level 6 · HP 48 · AC 5 · THAC0 15 · 1 attack
+per round · blade 1d10+1 slashing (+1 to hit) · 270 XP · armour sound: leather</p>
+</div></div></div><p><b>With 3-4 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqcut.png" alt="Hive Cutthroat"><div><h4>Hive Cutthroat</h4>
+<p class=stats>Level 4 · HP 30 · AC 6 · THAC0 17 · 1 attack
+per round · dagger 1d8+1 piercing · 120 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqbrav.png" alt="Hired Thug"><div><h4>Hired Thug</h4>
+<p class=stats>Level 3 · HP 22 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d6 piercing · 65 XP · armour sound: leather</p>
+</div></div></div></div><div class=map><h3>Collectors</h3>
+<p><span class=tag>chance 8/88</span><span class=tag>any time</span></p>
+<p><b>Why they&rsquo;re here:</b> Collectors drag bodies to the Mortuary and the Dustmen pay them per corpse. You meet them in the Hive in the game. Someone who walks around with scars and looks half dead is easy money to them if they help him along. Hired thugs do the heavy lifting.</p><p class=note>Sources: In the Cage printed p. 13, Dustmen pay Collectors, VERIFIED; collector spawns in the Hive INIs, VERIFIED; the motive is our idea, INFERRED</p><p><b>Led by one of:</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqbrav.png" alt="Hired Thug"><div><h4>Hired Thug</h4>
+<p class=stats>Level 3 · HP 22 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d6 piercing · 65 XP · armour sound: leather</p>
+</div></div></div><p><b>With 3-4 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqcoll.png" alt="Corpse Collector"><div><h4>Corpse Collector</h4>
+<p class=stats>Level 3 · HP 24 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d6 piercing · 90 XP · armour sound: cloth</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqbrav.png" alt="Hired Thug"><div><h4>Hired Thug</h4>
+<p class=stats>Level 3 · HP 22 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d6 piercing · 65 XP · armour sound: leather</p>
+</div></div></div></div><div class=map><h3>Hedge wizard</h3>
+<p><span class=tag>chance 10/88</span><span class=tag>any time</span></p>
+<p><b>Why they&rsquo;re here:</b> Sigil is full of low-rent spellcasters, and the game has its own townie wizards. This one doesn&#x27;t bother much with hired help. He brings animated suits of armour, or a few elementals of one kind pulled through one of Sigil&#x27;s doors to the planes. At higher levels a more seasoned adept shows up instead, sometimes with an apprentice. No book names him.</p><p class=note>Sources: PST townie wizard body 0xF05C (research/creatures/planescape/humanoid_kit.md), VERIFIED; armour and elemental sprites from the allowed list (research/creatures/allowed_creatures.md), VERIFIED; the group itself is our idea, INFERRED</p><h4>Animated armour</h4><p><b>Led by one of:</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqhedg.png" alt="Hedge Wizard"><div><h4>Hedge Wizard <span class=tag>up to level 8</span></h4>
+<p class=stats>Level 6 · HP 24 · AC 8 · THAC0 19 · 1 attack
+per round · dagger 1d4 piercing · 400 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile, Blindness, Ice Knife, Horror. Opens with Armor</p></div></div><div class=cre><img class=spr src="img/cre_xqhedg2.png" alt="Hedge Wizard Adept"><div><h4>Hedge Wizard Adept <span class=tag>level 8+</span></h4>
+<p class=stats>Level 9 · HP 36 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d4 piercing · 900 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile, Ice Knife, Horror, Ball Lightning, Force Missiles. Opens with Armor</p></div></div></div><p><b>With 2-3 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqbrav.png" alt="Hired Thug"><div><h4>Hired Thug</h4>
+<p class=stats>Level 3 · HP 22 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d6 piercing · 65 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqplab.png" alt="Animated Armour"><div><h4>Animated Armour</h4>
+<p class=stats>Level 6 · HP 40 · AC 3 · THAC0 15 · 1 attack
+per round · blade 1d10+2 slashing (+1 to hit) · 450 XP · armour sound: plate</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqplad.png" alt="Animated Armour"><div><h4>Animated Armour</h4>
+<p class=stats>Level 6 · HP 40 · AC 3 · THAC0 15 · 1 attack
+per round · club 1d8+2 crushing (+1 to hit) · 450 XP · armour sound: plate</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqplag.png" alt="Tarnished Sentry"><div><h4>Tarnished Sentry <span class=tag>level 8+</span></h4>
+<p class=stats>Level 8 · HP 60 · AC 1 · THAC0 12 · 2 attacks
+per round · blade 1d10+7 slashing (+3 to hit) · 1200 XP · armour sound: plate</p>
+</div></div></div><h4>Earth</h4><p><b>Led by one of:</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqhedg.png" alt="Hedge Wizard"><div><h4>Hedge Wizard <span class=tag>up to level 8</span></h4>
+<p class=stats>Level 6 · HP 24 · AC 8 · THAC0 19 · 1 attack
+per round · dagger 1d4 piercing · 400 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile, Blindness, Ice Knife, Horror. Opens with Armor</p></div></div><div class=cre><img class=spr src="img/cre_xqhedg2.png" alt="Hedge Wizard Adept"><div><h4>Hedge Wizard Adept <span class=tag>level 8+</span></h4>
+<p class=stats>Level 9 · HP 36 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d4 piercing · 900 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile, Ice Knife, Horror, Ball Lightning, Force Missiles. Opens with Armor</p></div></div></div><p><b>With 2-3 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqbrav.png" alt="Hired Thug"><div><h4>Hired Thug</h4>
+<p class=stats>Level 3 · HP 22 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d6 piercing · 65 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqeles.png" alt="Lesser Earth Elemental"><div><h4>Lesser Earth Elemental</h4>
+<p class=stats>Level 5 · HP 42 · AC 3 · THAC0 15 · 1 attack
+per round · club 1d8+2 crushing (+1 to hit) · 400 XP · armour sound: stone</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqelel.png" alt="Earth Elemental"><div><h4>Earth Elemental <span class=tag>level 9+</span></h4>
+<p class=stats>Level 9 · HP 80 · AC 1 · THAC0 11 · 1 attack
+per round · club 2d10+8 crushing (+3 to hit) · 2000 XP · armour sound: stone</p>
+</div></div></div><h4>Air</h4><p><b>Led by one of:</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqhedg.png" alt="Hedge Wizard"><div><h4>Hedge Wizard <span class=tag>up to level 8</span></h4>
+<p class=stats>Level 6 · HP 24 · AC 8 · THAC0 19 · 1 attack
+per round · dagger 1d4 piercing · 400 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile, Blindness, Ice Knife, Horror. Opens with Armor</p></div></div><div class=cre><img class=spr src="img/cre_xqhedg2.png" alt="Hedge Wizard Adept"><div><h4>Hedge Wizard Adept <span class=tag>level 8+</span></h4>
+<p class=stats>Level 9 · HP 36 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d4 piercing · 900 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile, Ice Knife, Horror, Ball Lightning, Force Missiles. Opens with Armor</p></div></div></div><p><b>With 2-3 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqbrav.png" alt="Hired Thug"><div><h4>Hired Thug</h4>
+<p class=stats>Level 3 · HP 22 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d6 piercing · 65 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqelas.png" alt="Lesser Air Elemental"><div><h4>Lesser Air Elemental</h4>
+<p class=stats>Level 5 · HP 32 · AC 4 · THAC0 14 · 1 attack
+per round · club 1d6 crushing · 400 XP · armour sound: spirit</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqelal.png" alt="Air Elemental"><div><h4>Air Elemental <span class=tag>level 9+</span></h4>
+<p class=stats>Level 9 · HP 60 · AC 2 · THAC0 10 · 2 attacks
+per round · club 1d8+1 crushing · 2000 XP · armour sound: spirit</p>
+</div></div></div></div><div class=map><h3>Xaositects</h3>
+<p><span class=tag>chance 8/88</span><span class=tag>any time</span></p>
+<p><b>Why they&rsquo;re here:</b> The Xaositects have their headquarters in the Hive, spread over squats and empty tenements. They&#x27;re the faction of chaos. A street fight with them for no reason at all is just them being themselves. A chaos caster or a tiefling blade leads a mob of brawlers, Hive thugs who joined up and, later on, a big bruiser.</p><p class=note>Sources: In the Cage printed p. 100 and p. 113, Xaositects in the Hive, VERIFIED</p><p><b>Led by one of:</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqxmag.png" alt="Xaositect Chaos Caster"><div><h4>Xaositect Chaos Caster</h4>
+<p class=stats>Level 7 · HP 30 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d4 piercing · 600 XP · armour sound: cloth</p>
+<p class=stats>Spells: Reign of Anger, Confusion, Horror, Magic Missile. Opens with Blur</p></div></div><div class=cre><img class=spr src="img/cre_xqxtfm.png" alt="Xaositect Tiefling"><div><h4>Xaositect Tiefling</h4>
+<p class=stats>Level 6 · HP 40 · AC 5 · THAC0 15 · 1 attack
+per round · blade 1d10+1 slashing (+1 to hit) · 400 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqxtff.png" alt="Xaositect Tiefling"><div><h4>Xaositect Tiefling</h4>
+<p class=stats>Level 6 · HP 36 · AC 5 · THAC0 15 · 1 attack
+per round · blade 1d10+1 slashing · 400 XP · armour sound: cloth</p>
+</div></div></div><p><b>With 3-4 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqxbrw.png" alt="Xaositect Brawler"><div><h4>Xaositect Brawler</h4>
+<p class=stats>Level 4 · HP 30 · AC 7 · THAC0 17 · 1 attack
+per round · dagger 1d6+1 piercing · 120 XP · armour sound: cloth</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqxbrm.png" alt="Xaositect Brawler"><div><h4>Xaositect Brawler</h4>
+<p class=stats>Level 4 · HP 30 · AC 7 · THAC0 17 · 1 attack
+per round · club 1d8+1 crushing · 120 XP · armour sound: cloth</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqxthg.png" alt="Xaositect Thug"><div><h4>Xaositect Thug</h4>
+<p class=stats>Level 4 · HP 26 · AC 7 · THAC0 17 · 1 attack
+per round · dagger 1d6 piercing · 110 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqxbru.png" alt="Xaositect Bruiser"><div><h4>Xaositect Bruiser <span class=tag>level 7+</span></h4>
+<p class=stats>Level 5 · HP 40 · AC 6 · THAC0 16 · 1 attack
+per round · blade 1d10+2 slashing (+1 to hit) · 200 XP · armour sound: leather</p>
+</div></div></div></div><div class=map><h3>Rat swarm</h3>
+<p><span class=tag>chance 8/88</span><span class=tag>any time</span></p>
+<p><b>Why they&rsquo;re here:</b> Sigil has cranium rats. The city pays a bounty for them. The wererats live along the Ditch. Both are already in Planescape: Torment, and Thesik the wererat lives in a Hive cellar. A pack of cranium rats led by a wererat brings nothing new into the game. Later on a wererat priest in its own colours may lead them.</p><p class=note>Sources: In the Cage printed p. 6 (cranium rats) and p. 50 (wererats of the Ditch), VERIFIED; PST CREs RAT, WERERAT, THESIK, VERIFIED; the wererat priest is our idea, INFERRED</p><p><b>Led by one of:</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqwrat.png" alt="Wererat"><div><h4>Wererat</h4>
+<p class=stats>Level 4 · HP 30 · AC 6 · THAC0 16 · 1 attack
+per round · natural weapons 1d10 slashing · 175 XP · armour sound: cloth</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqwrcl.png" alt="Wererat Priest"><div><h4>Wererat Priest <span class=tag>level 7+</span></h4>
+<p class=stats>Level 6 · HP 34 · AC 5 · THAC0 16 · 1 attack
+per round · natural weapons 1d10 slashing · 450 XP · armour sound: cloth</p>
+<p class=stats>Spells: Curse, Spiritual Hammer. Opens with Blessing, heals itself with Cure Light Wounds</p></div></div></div><p><b>With 5-7 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqrat.png" alt="Cranium Rat"><div><h4>Cranium Rat</h4>
+<p class=stats>Level 1 · HP 6 · AC 7 · THAC0 19 · 1 attack
+per round · natural weapons 1d4 piercing · 15 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqwrat.png" alt="Wererat"><div><h4>Wererat <span class=tag>level 7+</span></h4>
+<p class=stats>Level 4 · HP 30 · AC 6 · THAC0 16 · 1 attack
+per round · natural weapons 1d10 slashing · 175 XP · armour sound: cloth</p>
+</div></div></div></div><div class=map><h3>Shadows</h3>
+<p><span class=tag>chance 8/88</span><span class=tag>only at night</span></p>
+<p><b>Why they&rsquo;re here:</b> The game already sends shadows after the party on the Lower Ward and Clerk&#x27;s Ward streets. Running into them after dark in other streets is a small step. They only come at night.</p><p class=note>Sources: PST AR0500 and AR0600 Spawn_Shadows (research/planescape/areas/lower_ward.md, clerks_ward_and_mazes.md), VERIFIED</p><p><b>With 3 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqshad.png" alt="Hive Shadow"><div><h4>Hive Shadow</h4>
+<p class=stats>Level 4 · HP 30 · AC 6 · THAC0 16 · 1 attack
+per round · natural weapons 2d4 slashing · 420 XP · armour sound: shadow</p>
+</div></div></div></div><div class=map><h3>Ghouls</h3>
+<p><span class=tag>chance 6/88</span><span class=tag>only at night</span></p>
+<p><b>Why they&rsquo;re here:</b> Sigil has no sewers. Under the streets are catacombs and crypts, and the game&#x27;s Catacombs and Dead Nations are full of ghouls, men and women both. Some climbing up at night to feed in the slums fits.</p><p class=note>Sources: In the Cage printed p. 7, catacombs under Sigil, VERIFIED; PST ghouls in AR1400-AR1700 (research/planescape/areas/catacombs_and_nations.md), VERIFIED; coming to the surface is our idea, INFERRED</p><p><b>With 3-4 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqghou.png" alt="Ghoul"><div><h4>Ghoul</h4>
+<p class=stats>Level 2 · HP 20 · AC 6 · THAC0 17 · 1 attack
+per round · natural weapons 1d10 slashing · 175 XP · armour sound: cloth</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqghof.png" alt="Ghoul"><div><h4>Ghoul</h4>
+<p class=stats>Level 2 · HP 20 · AC 6 · THAC0 17 · 1 attack
+per round · natural weapons 1d10 slashing · 175 XP · armour sound: cloth</p>
+</div></div></div></div><div class=map><h3>Yuan-ti flesh traders</h3>
+<p><span class=tag>chance 5/88</span><span class=tag>party leader level 7+</span></p>
+<p><b>Why they&rsquo;re here:</b> Sigil is a crossroads where anything is for sale, people included, and the Hive&#x27;s Night Market sells what nobody else will. Yuan-ti are planar-travelling snake people, and their sprites run in the game. We put them with hired cutthroats as flesh traders grabbing people off the street. The books we have don&#x27;t place yuan-ti in Sigil, so this group has the weakest lore of the lot.</p><p class=note>Sources: In the Cage printed p. 111, Night Market, VERIFIED; yuan-ti in Sigil, UNKNOWN; the group is our idea, INFERRED</p><p><b>Led by one of:</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqyuan.png" alt="Yuan-ti Flesh Trader"><div><h4>Yuan-ti Flesh Trader <span class=tag>level 7+</span></h4>
+<p class=stats>Level 7 · HP 48 · AC 2 · THAC0 13 · 2 attacks
+per round · blade 1d10+1 slashing (+1 to hit) · 1200 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqyuae.png" alt="Yuan-ti Abomination"><div><h4>Yuan-ti Abomination <span class=tag>level 9+</span></h4>
+<p class=stats>Level 10 · HP 90 · AC 0 · THAC0 9 · 2 attacks
+per round · blade 2d8+7 slashing (+3 to hit) · 3500 XP · armour sound: hide</p>
+</div></div></div><p><b>With 3 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqyuan.png" alt="Yuan-ti Flesh Trader"><div><h4>Yuan-ti Flesh Trader <span class=tag>level 7+</span></h4>
+<p class=stats>Level 7 · HP 48 · AC 2 · THAC0 13 · 2 attacks
+per round · blade 1d10+1 slashing (+1 to hit) · 1200 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqcut.png" alt="Hive Cutthroat"><div><h4>Hive Cutthroat <span class=tag>level 7+</span></h4>
+<p class=stats>Level 4 · HP 30 · AC 6 · THAC0 17 · 1 attack
+per round · dagger 1d8+1 piercing · 120 XP · armour sound: leather</p>
+</div></div></div></div><div class=map><h3>Tieflings</h3>
+<p><span class=tag>chance 8/88</span><span class=tag>any time</span></p>
+<p><b>Why they&rsquo;re here:</b> Tieflings are all over Planescape: Torment, from the Lower Ward to the Buried Village. A gang of them works the street like any other gang, with a sword-dancer or a hexer who throws Infernal Orbs in charge.</p><p class=note>Sources: PST CREs LWTIEFM, LWTIEFF, BVTIEFM, BVTIEFF, VERIFIED; the gang is our idea, INFERRED</p><p><b>Led by one of:</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqtifh.png" alt="Tiefling Hexer"><div><h4>Tiefling Hexer</h4>
+<p class=stats>Level 7 · HP 30 · AC 6 · THAC0 17 · 1 attack
+per round · dagger 1d4 piercing · 600 XP · armour sound: cloth</p>
+<p class=stats>Spells: Infernal Orb, Black-Barbed Curse, Adder&#x27;s Kiss, Horror. Opens with Black-Barbed Shield</p></div></div><div class=cre><img class=spr src="img/cre_xqtifb.png" alt="Tiefling Blademaster"><div><h4>Tiefling Blademaster</h4>
+<p class=stats>Level 7 · HP 48 · AC 4 · THAC0 14 · 2 attacks
+per round · blade 1d10+1 slashing (+1 to hit) · 700 XP · armour sound: leather</p>
+</div></div></div><p><b>With 3-4 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqtifm.png" alt="Tiefling Cutthroat"><div><h4>Tiefling Cutthroat</h4>
+<p class=stats>Level 4 · HP 28 · AC 6 · THAC0 16 · 1 attack
+per round · blade 1d6 slashing · 150 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqtiff.png" alt="Tiefling Cutthroat"><div><h4>Tiefling Cutthroat</h4>
+<p class=stats>Level 4 · HP 24 · AC 6 · THAC0 16 · 1 attack
+per round · blade 1d6 slashing · 150 XP · armour sound: cloth</p>
+</div></div></div></div><div class=map><h3>Necromancer</h3>
+<p><span class=tag>chance 7/88</span><span class=tag>any time</span></p>
+<p><b>Why they&rsquo;re here:</b> Not every death-obsessed caster in Sigil is a Dustman. This one raises skeletons of his own, from cheap bone workers up to armoured skeleton warriors and, later, a bone fiend. Sometimes a skeleton priest walks with him, an ordinary bone worker that learned a few prayers.</p><p class=note>Sources: PST bone workers DN_SKEL, VERIFIED; skeleton sprites from the allowed list, VERIFIED; the necromancer is our idea, INFERRED</p><p><b>Led by one of:</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqnecr.png" alt="Necromancer"><div><h4>Necromancer</h4>
+<p class=stats>Level 8 · HP 30 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d6 piercing · 750 XP · armour sound: cloth</p>
+<p class=stats>Spells: Vampiric Touch, Horror, Black-Barbed Curse, Blindness. Opens with Shroud of Shadows</p></div></div><div class=cre><img class=spr src="img/cre_xqskpr.png" alt="Skeleton Priest"><div><h4>Skeleton Priest <span class=tag>second boss, level 7+</span></h4>
+<p class=stats>Level 7 · HP 40 · AC 4 · THAC0 15 · 1 attack
+per round · club 1d8 crushing · 800 XP · armour sound: bone</p>
+<p class=stats>Spells: Curse, Spiritual Hammer, Call Lightning. Opens with Protection from Evil, heals itself with Cure Moderate Wounds</p></div></div></div><p><b>With 3-4 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqskm.png" alt="Skeleton"><div><h4>Skeleton</h4>
+<p class=stats>Level 2 · HP 18 · AC 7 · THAC0 18 · 1 attack
+per round · blade 1d6 slashing · 65 XP · armour sound: bone</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqskel.png" alt="Bone Worker"><div><h4>Bone Worker</h4>
+<p class=stats>Level 3 · HP 20 · AC 7 · THAC0 18 · 1 attack
+per round · club 1d6 crushing · 65 XP · armour sound: bone</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqskw.png" alt="Skeleton Warrior"><div><h4>Skeleton Warrior <span class=tag>level 7+</span></h4>
+<p class=stats>Level 5 · HP 36 · AC 4 · THAC0 15 · 1 attack
+per round · blade 1d10+1 slashing (+1 to hit) · 300 XP · armour sound: plate</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqskf.png" alt="Bone Fiend"><div><h4>Bone Fiend <span class=tag>level 8+</span></h4>
+<p class=stats>Level 8 · HP 60 · AC 2 · THAC0 12 · 2 attacks
+per round · club 1d8+2 crushing (+1 to hit) · 1500 XP · armour sound: bone</p>
+</div></div></div></div><div class=map><h3>Bounty hunters</h3>
+<p><span class=tag>chance 8/88</span><span class=tag>any time</span></p>
+<p><b>Why they&rsquo;re here:</b> Someone has put a price on a scarred man&#x27;s head, and Sigil has no shortage of people who&#x27;ll collect. Sometimes it&#x27;s just an orog band under its chieftain. Sometimes it&#x27;s a mixed crew: a well-dressed mage or priest from the upper wards paying orogs, a thokola, a bariaur or a githzerai sellsword to do the dirty work.</p><p class=note>Sources: PST thokola THKGRD, bariaur BARIA and githzerai CRSDSTL, VERIFIED; orog sprites from the allowed list, VERIFIED; the bounty is our idea, INFERRED</p><h4>Orog band</h4><p><b>Led by one of:</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqoroe.png" alt="Orog Elite"><div><h4>Orog Elite</h4>
+<p class=stats>Level 5 · HP 40 · AC 3 · THAC0 14 · 1 attack
+per round · blade 1d10+2 slashing (+1 to hit) · 300 XP · armour sound: plate</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqoroc.png" alt="Orog Chieftain"><div><h4>Orog Chieftain <span class=tag>level 7+</span></h4>
+<p class=stats>Level 8 · HP 60 · AC 2 · THAC0 12 · 2 attacks
+per round · blade 2d8+7 slashing (+3 to hit) · 1200 XP · armour sound: plate</p>
+</div></div></div><p><b>With 3-4 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqorog.png" alt="Orog"><div><h4>Orog</h4>
+<p class=stats>Level 4 · HP 30 · AC 4 · THAC0 15 · 1 attack
+per round · blade 1d10+1 slashing (+1 to hit) · 175 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqoroe.png" alt="Orog Elite"><div><h4>Orog Elite <span class=tag>level 7+</span></h4>
+<p class=stats>Level 5 · HP 40 · AC 3 · THAC0 14 · 1 attack
+per round · blade 1d10+2 slashing (+1 to hit) · 300 XP · armour sound: plate</p>
+</div></div></div><h4>Mixed company</h4><p><b>Led by one of:</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqbhmg.png" alt="Bounty Hunter Mage"><div><h4>Bounty Hunter Mage</h4>
+<p class=stats>Level 8 · HP 30 · AC 6 · THAC0 18 · 1 attack
+per round · dagger 1d4 piercing · 700 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile, Ice Knife, Blindness, Ball Lightning. Opens with Armor</p></div></div><div class=cre><img class=spr src="img/cre_xqbhcl.png" alt="Bounty Hunter Priest"><div><h4>Bounty Hunter Priest</h4>
+<p class=stats>Level 7 · HP 36 · AC 5 · THAC0 16 · 1 attack
+per round · blade 1d6 slashing · 600 XP · armour sound: cloth</p>
+<p class=stats>Spells: Call Lightning, Spiritual Hammer, Curse. Opens with Aid, heals itself with Cure Moderate Wounds</p></div></div><div class=cre><img class=spr src="img/cre_xqoroc.png" alt="Orog Chieftain"><div><h4>Orog Chieftain <span class=tag>level 8+</span></h4>
+<p class=stats>Level 8 · HP 60 · AC 2 · THAC0 12 · 2 attacks
+per round · blade 2d8+7 slashing (+3 to hit) · 1200 XP · armour sound: plate</p>
+</div></div></div><p><b>With 3-4 of these (more at higher
+levels):</b></p><div class=cards><div class=cre><img class=spr src="img/cre_xqorog.png" alt="Orog"><div><h4>Orog</h4>
+<p class=stats>Level 4 · HP 30 · AC 4 · THAC0 15 · 1 attack
+per round · blade 1d10+1 slashing (+1 to hit) · 175 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqoroe.png" alt="Orog Elite"><div><h4>Orog Elite <span class=tag>level 7+</span></h4>
+<p class=stats>Level 5 · HP 40 · AC 3 · THAC0 14 · 1 attack
+per round · blade 1d10+2 slashing (+1 to hit) · 300 XP · armour sound: plate</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqbhtk.png" alt="Thokola Bounty Hunter"><div><h4>Thokola Bounty Hunter</h4>
+<p class=stats>Level 5 · HP 34 · AC 4 · THAC0 15 · 1 attack
+per round · dagger 1d8+1 piercing (+1 to hit) · 300 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqbhba.png" alt="Bariaur Bounty Hunter"><div><h4>Bariaur Bounty Hunter</h4>
+<p class=stats>Level 6 · HP 44 · AC 5 · THAC0 14 · 1 attack
+per round · POLE 1d10+1 slashing · 450 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqbhgz.png" alt="Githzerai Sellsword"><div><h4>Githzerai Sellsword <span class=tag>level 7+</span></h4>
+<p class=stats>Level 5 · HP 36 · AC 3 · THAC0 15 · 1 attack
+per round · blade 1d10 slashing · 350 XP · armour sound: leather</p>
+</div></div></div></div>
+<p class=note>Source: <code>research/tools/mapgen/modgen.py</code>, which writes the installer. Stats of the ported
+monsters were scaled down from their BG2 versions to fit Planescape, where a Hive thug has 12 to 16 HP.</p></main></body></html>

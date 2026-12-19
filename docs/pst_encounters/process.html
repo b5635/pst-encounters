@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How a map is made</title><style>body{background:#17171a;color:#e8e6e1;font:16px/1.55 "Segoe UI",system-ui,sans-serif;margin:0}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}a{color:#d9a24a}
+nav{background:#101012;border-bottom:1px solid #333;padding:10px 20px}nav a{margin-right:18px;text-decoration:none}
+nav a.on{color:#fff;font-weight:600}h1{margin:.2em 0 .3em}h2{margin-top:2em;border-bottom:1px solid #333;padding-bottom:4px}
+p,li{max-width:820px}img{max-width:100%;display:block;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.grid figure{margin:0}figcaption{font-size:14px;color:#aaa;margin-top:4px}
+.map{border:1px solid #333;border-radius:6px;padding:16px;margin:26px 0;background:#1d1d21}
+.map h3{margin:0 0 8px}.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.small{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+table{border-collapse:collapse;margin:10px 0;font-size:15px}td,th{border:1px solid #3a3a40;padding:4px 9px;text-align:left}
+th{background:#26262b}.tag{display:inline-block;background:#2c2c33;border-radius:3px;padding:0 6px;font-size:13px;margin-right:4px}
+code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}.cre{display:flex;gap:16px;align-items:flex-end;margin:0;padding:8px;background:#232328;border-radius:4px}
+.cre img.spr{image-rendering:pixelated;width:auto;max-height:230px;flex:none}.cre h4{margin:0 0 4px}.stats{margin:2px 0}
+@media(max-width:760px){.row,.small{grid-template-columns:1fr}}</style></head><body><nav><a href="../index.html">PST encounters</a><a href="index.html">Planescape Torment Encounters</a><a href="maps.html">Maps in the mod</a><a href="unused.html">Maps we left out</a><a href="process.html" class=on>How a map is made</a><a href="encounters.html">Encounters</a></nav><main><h1>How a map is made</h1>
+<p>Short version: an image model draws the street, a script works out where you can walk, another script turns the
+picture into the files the game reads, and an upscaler makes the HD copy. Nothing in a map is hand-painted. The only
+hand work is picking the good ones and fixing the walkable area where the model put a building on the street.</p>
+
+<h2>1. Teach the model what Sigil looks like</h2>
+<p>The base model is FLUX.2 klein 9B (Black Forest Labs, non-commercial licence). Out of the box it draws generic
+fantasy towns: tan dirt and half-timbered houses. So we trained a LoRA, a small add-on that pulls it towards one
+style, on Planescape's own outdoor art: 244 crops of 1024 pixels cut from the Hive, the Lower Ward, the
+Clerk's Ward and Curst. Each crop has a one-line caption starting with the trigger word <code>pstsigil</code>.</p>
+<p>Training ran for 2000 steps on one RTX 4060 Ti (16 GB). The full 9B model doesn't fit in 32 GB of RAM, so it was
+first converted to 8-bit, and the text encoder was kept in system memory while the image model sat on the GPU. It
+took about seven hours.</p>
+<div class=grid><figure><a href="img/p_dataset.jpg"><img src="img/p_dataset.jpg" alt="One training crop (the Hive, AR0400)" loading=lazy></a><figcaption>One training crop (the Hive, AR0400)</figcaption></figure></div>
+<figure><a href="img/p_training.jpg"><img src="img/p_training.jpg" alt="Training samples at steps 500, 1000 and 1500: the spikes, ribs and domes come in as it trains" loading=lazy></a><figcaption>Training samples at steps 500, 1000 and 1500: the spikes, ribs and domes come in as it trains</figcaption></figure>
+
+<h2>2. Sketch the layout</h2>
+<p>Each map starts as a block sketch: flat grey boxes for buildings and a brown floor for the street. There are four
+layouts (open to the south, east to west, west to south, diagonal), each with a few random variations. The sketch
+decides where the street goes, so the exits end up where the game needs them.</p>
+<div class=grid><figure><a href="img/p_layout.jpg"><img src="img/p_layout.jpg" alt="Block layout" loading=lazy></a><figcaption>Block layout</figcaption></figure><figure><a href="img/p_mask.jpg"><img src="img/p_mask.jpg" alt="The street part of it" loading=lazy></a><figcaption>The street part of it</figcaption></figure></div>
+
+<h2>3. Paint it</h2>
+<p>The model gets the sketch, one real Planescape picture for style, and a prompt that asks for the Hive: riveted
+iron domes, blade spikes, plank heaps, no ordinary houses, smooth packed dirt. Each map takes about 36 seconds on
+the 16 GB card.</p>
+<div class=grid><figure><a href="img/p_layout.jpg"><img src="img/p_layout.jpg" alt="In: layout" loading=lazy></a><figcaption>In: layout</figcaption></figure><figure><a href="img/p_ref.jpg"><img src="img/p_ref.jpg" alt="In: style reference (a real Hive area)" loading=lazy></a><figcaption>In: style reference (a real Hive area)</figcaption></figure><figure><a href="img/p_result.jpg"><img src="img/p_result.jpg" alt="Out: the map (AR9501)" loading=lazy></a><figcaption>Out: the map (AR9501)</figcaption></figure></div>
+<p>The 9B model sometimes copies the style picture instead of following the sketch. It happened on the east-west
+layout every time with one reference, so that layout uses a different reference picture.</p>
+<figure><a href="img/p_refcopy.jpg"><img src="img/p_refcopy.jpg" alt="Top: the layout and the reference picture. Bottom left: the 9B copying the reference (note the cottage). Bottom right: the old 4B map. The fixed 9B version is AR9505 on the maps page." loading=lazy></a><figcaption>Top: the layout and the reference picture. Bottom left: the 9B copying the reference (note the cottage). Bottom right: the old 4B map. The fixed 9B version is AR9505 on the maps page.</figcaption></figure>
+
+<h2>3b. Or kitbash it</h2>
+<p>The K maps start from real Planescape pieces: buildings and props cut from the game's areas and dropped onto a
+layout. The model then repaints the whole thing at partial strength so the seams disappear. None of them made it into the mod.</p>
+<div class=grid><figure><a href="img/p_kitbash.jpg"><img src="img/p_kitbash.jpg" alt="Kitbash" loading=lazy></a><figcaption>Kitbash</figcaption></figure><figure><a href="img/p_kitbash_done.jpg"><img src="img/p_kitbash_done.jpg" alt="After the repaint" loading=lazy></a><figcaption>After the repaint</figcaption></figure></div>
+
+<h2>4. Work out where you can walk</h2>
+<p>The game needs a search map: a grid of 16 by 12 pixel cells that says which spots are walkable. A script looks
+at the colour and texture of the street in the sketch, then marks every cell nearby that looks like the same dirt.
+Buildings, metal and junk look different and stay blocked. Where it gets it wrong, usually a flat roof that looks
+like mud, we draw a blocker by hand.</p>
+<div class=grid><figure><a href="img/p_walk.jpg"><img src="img/p_walk.jpg" alt="Red = walkable" loading=lazy></a><figcaption>Red = walkable</figcaption></figure></div>
+
+<h2>5. Build the area files</h2>
+<p>A script turns each picture into a real Planescape area: the tiles (TIS and PVRZ texture pages), the tile layout
+and wall shapes (WED), the area file with its exits and the party's arrival point (ARE), the search, height and
+light maps, and a small overview picture for the map screen (MOS). Exits are trigger regions along the open edges.</p>
+
+<h2>6. HD for PST:EE Forever</h2>
+<p>The HD copy is made with the same recipe PST:EE Forever uses for the game's own areas: SeedVR2 7B at 4x, the map
+cut into overlapping pieces and put back together. The work was shared over three PCs on the home network.</p>
+
+<h2>7. Test it in the game</h2>
+<p>Everything is installed into a sandbox copy of the game (never the real install) and driven by test scripts:
+trigger an ambush, check the right group spawns, walk out of the exit.</p></main></body></html>

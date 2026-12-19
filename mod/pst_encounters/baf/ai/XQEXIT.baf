@@ -1,0 +1,19 @@
+IF
+  HarmlessEntered([PC])
+  Global("XQ_ACTIVE","GLOBAL",1)
+  NumCreatureGT([ENEMY],0)
+THEN
+  RESPONSE #100
+    DisplayStringHead(Player1,@2)
+END
+
+IF
+  HarmlessEntered([PC])
+  Global("XQ_ACTIVE","GLOBAL",1)
+  !NumCreatureGT([ENEMY],0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_ACTIVE","GLOBAL",0)
+    SetGlobal("XQ_MAP","GLOBAL",0)
+    RestorePartyLocations()
+END
