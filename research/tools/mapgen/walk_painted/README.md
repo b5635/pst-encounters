@@ -13,7 +13,7 @@ After saving a painting, press "Apply this map to the mod" in the painter (or ru
 rebuild that area, copy it into the mod and remake the maps page. "Apply all maps to the mod" rebuilds every map.
 
 Maps listed in `OPT_OUT` in `research/tools/mapgen/mapset.py` are left out of the mod for now but keep their area
-names, so their paintings stay matched and are used again if they go back in.
+names, so their paintings stay matched and are used again if they go back in. The painter hides them until then.
 
 To go back to the AI walk map: press "Delete my painting" in the painter (or move `<AREA>.png` out of this folder),
 then run `walkpaint_apply.bat AR95xx` again.

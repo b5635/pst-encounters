@@ -33,7 +33,8 @@ YELLOW = np.array([255, 220, 0], np.uint8)
 class App:
     def __init__(self, root, folder=core.PAINTED, start=None):
         self.root, self.folder = root, folder
-        self.areas = core.areas()
+        # maps opted out of the mod (mapset.OPT_OUT) are hidden until they are put back (owner, 2026-12-20)
+        self.areas = [a for a in core.areas() if not core.opted_out(a)]
         if not self.areas:
             messagebox.showerror('Walk paint', f'No maps found in {core.MOD_AREAS}')
             root.destroy()
