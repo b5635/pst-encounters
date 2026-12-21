@@ -32,7 +32,7 @@ bg2ee,0x7F02,BEHOLDER,Beholder,main,,Monsters,monster,MBEH,,,,idle ready walk at
 iwdee,0x7F02,BEHOLDER,Beholder,main,,Monsters,monster,MBEH,,,,idle ready walk attack cast death,101,178
 bg2ee,0x7F15,BEHOLDER_SMALL,Beholder Small,main,,Monsters,monster,MBES,,,,idle ready walk attack cast death,50,90
 iwdee,0x7F15,BEHOLDER_SMALL,Beholder Small,main,,Monsters,monster,MBES,,,,idle ready walk attack cast death,50,90
-iwdee,0xE256,BELHIFET,Belhifet,filtered out,Removed by the owner,Monsters,monster_icewind,MBE1,,,,idle ready walk attack cast death,159,166
+iwdee,0xE256,BELHIFET,Belhifet,main,,Monsters,monster_icewind,MBE1,,,,idle ready walk attack cast death,159,166
 iwdee,0xE257,BELHIFET_PRIEST,Belhifet Priest,filtered out,Removed by the owner,Monsters,monster_icewind,MBE2,,,,idle ready walk attack cast death,52,75
 bg2ee,0x7802,BLACK_PUDDING,Black Pudding,filtered out,Older sprite,Monsters,monster_old,MSLI,,,MSLI_BL,idle ready walk attack cast death,40,32
 bg2ee,0x7F39,BLOB_MIST_CREATURE,Blob Mist Creature,filtered out,Older sprite,Monsters,monster,MMST,,,,idle,55,49
@@ -61,10 +61,10 @@ iwdee,0x1300,DEMOGORGON,Demogorgon,main,,Monsters,multi_new,MDEM,,,,idle ready w
 bg2ee,0x7F3C,DEVA_MONADIC,Deva Monadic,main,,Monsters,monster,MASG,,,,idle ready walk attack cast death,61,102
 iwdee,0x7F3C,DEVA_MONADIC,Deva Monadic,main,,Monsters,monster,MASL,,,,idle ready walk attack cast death,69,109
 iwdee,0x7F49,DEVA_MONADIC_FALLEN,Deva Monadic Fallen,main,,Monsters,monster,MDMF,,,,idle ready walk attack cast death,59,98
-bg2ee,0x7F05,DJINNI,Djinni,wrong size,Too small,Monsters,monster,MDJI,,,,idle ready walk attack cast death,56,91
-iwdee,0x7F05,DJINNI,Djinni,wrong size,Too small,Monsters,monster,MDJI,,,,idle ready walk attack cast death,56,91
-bg2ee,0x7F06,DJINNI_LEGS,Djinni Legs,wrong size,Too small,Monsters,monster,MDJL,,,,idle ready walk attack cast death,58,97
-iwdee,0x7F06,DJINNI_LEGS,Djinni Legs,wrong size,Too small,Monsters,monster,MDJL,,,,idle ready walk attack cast death,58,97
+bg2ee,0x7F05,DJINNI,Djinni,main,,Monsters,monster,MDJI,,,,idle ready walk attack cast death,56,91
+iwdee,0x7F05,DJINNI,Djinni,main,,Monsters,monster,MDJI,,,,idle ready walk attack cast death,56,91
+bg2ee,0x7F06,DJINNI_LEGS,Djinni Legs,main,,Monsters,monster,MDJL,,,,idle ready walk attack cast death,58,97
+iwdee,0x7F06,DJINNI_LEGS,Djinni Legs,main,,Monsters,monster,MDJL,,,,idle ready walk attack cast death,58,97
 bg2ee,0x7603,DOG_GRAY,Dog Gray,filtered out,Older sprite,Monsters,monster_old,MDOG,,,MDOG_GR,idle ready walk attack death,36,31
 bg2ee,0x7402,DOG_MOON,Dog Moon,filtered out,Older sprite,Monsters,monster_old,MDOG,,,MDOG_MO,idle ready walk attack death,36,31
 iwdee,0x7402,DOG_MOON,Dog Moon,filtered out,Older sprite,Monsters,monster_old,MDOG,,,MDOG_MO,idle ready walk attack death,36,31
@@ -217,7 +217,7 @@ iwdee,0xE020,DONOT_USE,Marilith,main,,Monsters,monster_icewind,MTAN,,,,idle read
 iwdee,0xE090,MARILITH,Marilith,main,,Monsters,monster_icewind,MTAN,,,,idle ready walk attack cast death,129,146
 bg2ee,0x7601,MAUREZHI,Maurezhi,filtered out,Older sprite,Monsters,monster_old,MGHL,,,MGHL_MA,idle ready walk attack death,39,58
 iwdee,0x7601,MAUREZHI,Maurezhi,filtered out,Older sprite,Monsters,monster_old,MGHL,,,MGHL_MA,idle ready walk attack death,39,58
-bg2ee,none,MDJC (unused),Mdjc (Unused),wrong size,Too small,Monsters,monster,MDJC,,,,idle ready walk attack cast death,58,97
+bg2ee,none,MDJC (unused),Mdjc (Unused),main,,Monsters,monster,MDJC,,,,idle ready walk attack cast death,58,97
 bg2ee,0x7F3D,MELISSAN,Melissan,main,,Monsters,monster,MMEL,,,,idle ready walk attack cast death,116,105
 iwdee,0x7F3D,MELISSAN,Melissan,main,,Monsters,monster,MMEL,,,,idle ready walk attack cast death,116,105
 bg2ee,0x7F01,MINDFLAYER,Mindflayer,wrong size,Too small,Monsters,monster,MMIN,,,,idle ready walk attack cast death,35,72

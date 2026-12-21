@@ -41,17 +41,17 @@ WRONG_SIZE = {
                 "Jon Irenicus", "Shadow Thief", "Mindflayer", "Githyanki", "Ghost", "Wailing Virgin", "Yuan-Ti Priest", "Kuo-Toa", "Rakshasa", "Amnian Soldier",
                 "Crusader Soldier", "Sailor Dark", "Sailor Green", "Sailor Man", "Sailor Red",
                 # should tower over a man
-                "Troll Small", "Troll Ice", "Troll Blue", "Troll Spectral", "Djinni", "Djinni Legs", "Mdjc (Unused)"],
+                "Troll Small", "Troll Ice", "Troll Blue", "Troll Spectral"],  # Djinni, Djinni Legs, Mdjc: back on the list (owner, 2026-12-19)
   "Too big": ["Dragon Aqua", "Dragon Black", "Dragon Blue", "Dragon Brown", "Dragon Green", "Dragon Multicolor", "Dragon Purple",
               "Dragon Red", "Dragon Silver", "Dragon White"]}
 # Taken off the main page by hand, by card name, with the reason. "Name [PREFIX]" picks one card when two share a name.
 REMOVED = {
   "Removed by the owner": ["Shadow", "Shadow Small", "Zombie Blue", "Zombie Yellow", "Troll Scrag", "Troll Snow", "Svirfneblin Dark Axe",
-                           "Svirfneblin Dark Noaxe", "Svirfneblin Pale Axe", "Svirfneblin Pale Noaxe", "Drowned Dead", "Belhifet",
+                           "Svirfneblin Dark Noaxe", "Svirfneblin Pale Axe", "Svirfneblin Pale Noaxe", "Drowned Dead",
                            "Belhifet Priest", "Creeping Doom", "Barbarian Icasaracht", "Barbarian Warrior Brown", "Barbarian Warrior Red",
                            "Barbarian Warrior Tan", "Barbarian Shaman Club", "Barbarian Shaman Hammer", "Barbarian Shaman Staff",
                            "Goblin Axe", "Goblin Bow", "Goblin Captain", "Goblin Elite Axe", "Goblin Elite Bow",
-                           "Umber Hulk", "Otyugh", "Yochlol", "Sahuagin"],  # 2026-12-18: the Elder/Vodyanoi hulks and Sahuagin Large stay
+                           "Umber Hulk", "Otyugh", "Yochlol", "Sahuagin"],  # 2026-12-18: the Elder/Vodyanoi hulks and Sahuagin Large stay; 2026-12-19: Belhifet back
   # 2026-12-18. "Golem Iron [MIGO]" drops only the BG2 iron golem; the IWD one (MGIR) stays
   "Opted out by the owner": ["Deer", "Groundhog", "Moose", "Pheasant", "Rabbit", "Boar Arctic", "Boar Wild", "Snake", "Snake Water",
                              "Golem Mini", "Golem Iron [MIGO]"],

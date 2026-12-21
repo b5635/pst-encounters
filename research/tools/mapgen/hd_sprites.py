@@ -102,24 +102,70 @@ def up(a):
               f'(eta {el / k * (len(left) - k) / 60:.0f} min)', flush=True)
 
 
+POOL_INIT = None  # set by a caller that patches this module (launch.py --all): run again in every build worker
+
+
+def _free_ram_gb():
+    if os.name != 'nt':
+        return 0
+    import ctypes
+
+    class MS(ctypes.Structure):
+        _fields_ = [('len', ctypes.c_ulong), ('load', ctypes.c_ulong)] + [(k, ctypes.c_ulonglong) for k in
+                    ('total', 'avail', 'ptotal', 'pavail', 'vtotal', 'vavail', 'xavail')]
+    m = MS()
+    m.len = ctypes.sizeof(MS)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return m.avail / 2 ** 30
+
+
+def build_workers():
+    """BUILD_CPU_PCT (default 60) of the CPU's threads, and no more than one per 1.5 GB of free memory."""
+    n = max(1, int((os.cpu_count() or 2) * float(os.environ.get('BUILD_CPU_PCT') or 60) / 100))
+    ram = _free_ram_gb()
+    return max(1, min(n, int(ram / 1.5))) if ram else n
+
+
+def _worker_init(hook):
+    if os.name == 'nt':  # below normal priority: the PC stays usable while the build runs
+        import ctypes
+        k = ctypes.windll.kernel32
+        k.GetCurrentProcess.restype = ctypes.c_void_p
+        k.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+        k.SetPriorityClass(k.GetCurrentProcess(), 0x4000)
+    if hook:
+        hook()
+
+
+def _st_job(base, force):
+    return base, st_build(base, force)
+
+
 def build(a):
+    from concurrent.futures import ProcessPoolExecutor, as_completed
     os.makedirs(SP.OUT, exist_ok=True)
-    made = 0
+    made = missing = bad = 0
     fams = families()
-    for base in fams:
-        if not a.only or re.search(a.only, base, re.I):
-            print(st_build(base), flush=True)
     split = {n for f in fams.values() for n in f}
-    for n in names(a.only):
-        if n in split:
-            continue
-        name, msg = SP.build_one((n, os.path.join(SP.OUT, n + '.HDS'), a.force))
-        if msg == 'missing':
-            print(n, 'not upscaled yet')
-        elif msg:
-            made += 1
-            print(msg, flush=True)
-    print(f'build: {made} .HDS written to {SP.OUT}')
+    n = build_workers()
+    print(f'build: {n} worker processes', flush=True)
+    with ProcessPoolExecutor(n, initializer=_worker_init, initargs=(POOL_INIT,)) as ex:
+        fs = [ex.submit(_st_job, b, a.force) for b in fams if not a.only or re.search(a.only, b, re.I)]  # biggest first
+        fs += [ex.submit(SP.build_one, (b, os.path.join(SP.OUT, b + '.HDS'), a.force)) for b in names(a.only) if b not in split]
+        for f in as_completed(fs):
+            try:
+                name, msg = f.result()
+            except Exception as e:  # noqa: BLE001  one bad BAM does not stop the others
+                bad += 1
+                print(f'FAILED {e!r}', flush=True)
+                continue
+            if msg == 'missing' or msg.endswith('not upscaled yet'):
+                missing += 1
+                print(name, 'not upscaled yet', flush=True)
+            elif msg:
+                made += 1
+                print(msg, flush=True)
+    print(f'build: {made} written, {missing} not upscaled yet, {bad} failed, to {SP.OUT}')
 
 
 # ---------------------------------------------------------------- split creatures (split_bams=1)
@@ -207,26 +253,40 @@ def st_up(a):
             print(f'  {base} clip {c}/{len(cl)}: {len(fr)} frames of {cell[0]}x{cell[1]}, {time.time() - t:.0f} s', flush=True)
 
 
-def st_build(base):
-    """Cut the stitched upscale back into the base and piece .HDS files."""
+def st_build(base, force=False):
+    """Cut the stitched upscale back into the base and piece .HDS files ('' when they are newer than the clips)."""
     from scipy import ndimage as ndi
     cb, parts, bams = stitched(base)
     files = [st_file(base, c) for c in range(len(SP.clips(cb, SP.clip_cap(SP.cell_of(cb)))))]
     if not all(os.path.exists(f) for f in files):
         return f'{base}: not upscaled yet'
-    hd = {}
+    outs = [os.path.join(SP.OUT, n + '.HDS') for n in bams]
+    if not force and all(os.path.exists(o) for o in outs) and \
+            min(map(os.path.getmtime, outs)) >= max(map(os.path.getmtime, files)):
+        return ''
+    where = {}  # composite frame -> (clip file, row); clips are read one at a time when a frame needs them
     for fn in files:
-        z = np.load(fn)
-        for j, i in enumerate(z['frame']):
-            hd[int(i)] = z['rgb'][j], tuple(int(v) for v in z['cell'])
+        with np.load(fn) as z:
+            for j, i in enumerate(z['frame']):
+                where[int(i)] = fn, j
+    clip = {}
+
+    def hd_of(i):
+        fn, j = where[i]
+        if fn not in clip:
+            clip.clear()
+            with np.load(fn) as z:
+                clip[fn] = z['rgb'], tuple(int(v) for v in z['cell'])
+        rgb, cell = clip[fn]
+        return rgb[j], cell
     M, K = SP.MARGIN, SP.SCALE
     pal, reg = SP.guide_palette(cb), SP.used_regions(cb)
     out = {n: [None] * len(b.frames) for n, b in bams.items()}
     for j, pk in enumerate(parts):
-        if j not in hd or all(out[n][i] is not None for n, i in pk):
+        if j not in where or all(out[n][i] is not None for n, i in pk):
             continue
         F = cb.frames[j]
-        rgba = SP.hd_frame(F, *hd[j], pal, reg)[0]  # (F.h + 2M) * K x (F.w + 2M) * K
+        rgba = SP.hd_frame(F, *hd_of(j), pal, reg)[0]  # (F.h + 2M) * K x (F.w + 2M) * K
         # which pieces own each x1 pixel of the composite (with margin): the owners of the nearest body pixel
         h, w = F.h + 2 * M, F.w + 2 * M
         own = np.zeros((len(pk), h, w), bool)
@@ -249,7 +309,7 @@ def st_build(base):
             out[n][i] = (cut, SP.low_pass(cut), None)
     msgs = []
     for n, b in bams.items():
-        raw = open(os.path.join(PORTS, n + '.BAM'), 'rb').read()
+        raw = load_bam(n)[1]  # the ports file, or the game's BAM for a sprite the mod doesn't port
         size = SP.write_hds(os.path.join(SP.OUT, n + '.HDS'), b, raw, out[n], False)
         msgs.append(f'{n} {sum(x is not None for x in out[n])}/{len(b.frames)} {size / 1048576:.1f} MB')
     return ', '.join(msgs)
@@ -281,6 +341,7 @@ def farm(a):
     def work(server):
         comfy = U.Comfy(server)
         cap, skipped, fails = CAP.get(server.split('//')[1].split(':')[0], 1 << 40), 0, 0
+        U.wait_for(comfy, lambda m: print(m, flush=True))  # a sleeping ComfyUI takes a few minutes to boot
         while True:
             try:
                 kind, n, c, cb, fr, px = jobs.get_nowait()
@@ -306,6 +367,11 @@ def farm(a):
                     SP.make(comfy, n, c)
             except Exception as e:  # noqa: BLE001  the clip goes back; a helper's ComfyUI may still be starting
                 jobs.put((kind, n, c, cb, fr, px))
+                if U.lost_server(e):  # off, asleep or restarting: wait for it instead of counting a failure
+                    with lock:
+                        print(f'{server}: {n} clip {c} FAILED (server went away), waiting for it', flush=True)
+                    U.wait_for(comfy, lambda m: print(m, flush=True))
+                    continue
                 fails += 1
                 with lock:
                     print(f'{server}: {n} clip {c} FAILED ({str(e)[:120]}), try {fails} of 6', flush=True)
