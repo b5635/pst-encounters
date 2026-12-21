@@ -118,7 +118,8 @@ the size of a small Planescape area). Click any picture to see it full size.</p>
 <ul>
 <li><b>The map</b> as the game draws it.</li>
 <li><b>Walkable</b>: red is where the party and enemies can walk. Everything else (buildings, junk piles, walls) is
-blocked. The game stores this as the search map.</li>
+blocked. The game stores this as the search map. Most are worked out automatically from the art; the ones marked
+hand-painted were painted by hand.</li>
 <li><b>Height map</b> and <b>light map</b>: two small files every area needs. The height map is flat here (the
 street is level). The light map tells the game how bright a creature standing on each spot should look, so they
 get darker in the shade of a building.</li>
@@ -153,7 +154,7 @@ reliably.</li>
 <span class=tag>{st} {kind} {seed}</span></h3>
 <p class=note>{made}. Exits: {exits}. The party arrives at {tuple(meta["start"])}; enemies appear on
 {len(meta["spawns"])} spawn points spread over the street. Walkable cells: {meta["walk_cells"]}.</p>
-<div class=row>{fig(p_art, 'The map')}{fig(p_walk, 'Walkable (red)')}</div>
+<div class=row>{fig(p_art, 'The map')}{fig(p_walk, 'Walkable (red, hand-painted)' if meta.get('walk_source') == 'painted' else 'Walkable (red)')}</div>
 <div class=small>{fig(p_ht, 'Height map')}{fig(p_lm, 'Light map')}{fig(p_hd, 'Normal (left) and HD x4 (right), same spot')}</div>
 {f'<div class=small>{fig(p_day, "In the game, noon")}{fig(p_night, "In the game, midnight")}</div>' if p_day and p_night else ''}</div>''')
     page('maps.html', 'Maps in the mod', '\n'.join(parts))

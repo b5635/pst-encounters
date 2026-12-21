@@ -5,6 +5,8 @@ ground colour and texture are measured inside the prior; every cell that looks l
 prior is walkable. Then holes and specks are cleaned and only the part connected to the main street is kept.
 
   walk(img, prior) -> bool array (rows, cols) on the 16x12 search-map grid
+
+A hand-painted walk map (walkpaint.py, walk_painted/<AREA>.png) replaces this guess in areagen.layout().
 """
 import numpy as np
 from PIL import Image

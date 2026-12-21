@@ -5,3 +5,6 @@
 # never line-ending-convert them (owner, 2026-12-20: they are version-controlled with the mod).
 mod/pst_encounters/ports/** -text -diff
 mod/pst_encounters/sounds/** -text -diff
+
+# Windows batch files need CRLF line endings (labels and goto break with LF)
+*.bat text eol=crlf

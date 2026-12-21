@@ -13,6 +13,9 @@ For each area writes to E:/pst-mapgen/mod_build/<AREA>/:
                            one entrance; actors are spawned by the area script, not placed here
   AREA.json                walk grid, party start, enemy spawn points, exit regions (for the script generator)
 
+The walk grid is walkcells.py's guess, unless the owner painted one with walkpaint.py: walk_painted/<AREA>.png
+(one pixel per cell, 255 = walkable) then replaces it whole (layout(), painted_walk()).
+
 Formats cite iesdp-master/file_formats/ie_formats/{tis_v1,wed_v1.3,are_v1,mos_v1}.htm and research/tools/are.py.
 """
 import io, json, os, struct, sys, zlib
@@ -396,8 +399,23 @@ def party_start(walk):
     return (int(sx * CW + CW // 2), int(sy * CH + CH // 2))
 
 
-def layout(m):
-    """Walk mask of a map (the same one build() uses)."""
+PAINTED = os.path.join(HERE, 'walk_painted')  # hand-painted walk maps (walkpaint.py)
+
+
+def painted_walk(ar, shape, folder=None):
+    """The owner's hand-painted walk grid for an area (walk_painted/<AREA>.png, 255 = walkable), or None."""
+    p = os.path.join(folder or PAINTED, f'{ar}.png')
+    if not os.path.exists(p):
+        return None
+    a = np.asarray(Image.open(p).convert('L'))
+    if a.shape != tuple(shape):
+        raise ValueError(f'{p}: the painted walk map is {a.shape[1]}x{a.shape[0]} cells (columns x rows), '
+                         f'but {ar} needs {shape[1]}x{shape[0]}')
+    return a > 127
+
+
+def layout(m, use_painted=True):
+    """Walk mask of a map (the same one build() uses). A hand-painted walk map replaces the generated one."""
     ar, st, kind, seed, art, prior = m
     img = Image.open(art).convert('RGB')
     walk = walkcells.walk(img, Image.open(prior), reach=5 if st[0] == 'G' else 0,
@@ -407,6 +425,11 @@ def layout(m):
         if side == 'N': walk[:3] |= walk[3]
         if side == 'W': walk[:, :3] |= walk[:, 3:4]
         if side == 'E': walk[:, -3:] |= walk[:, -4:-3]
+    if use_painted:
+        pw = painted_walk(ar, walk.shape)
+        if pw is not None:
+            print(f'{ar}: using hand-painted walk map')
+            walk = pw
     return img, walk
 
 
@@ -456,7 +479,8 @@ def build(m):
     meta = {'area': ar, 'set': st, 'kind': kind, 'seed': seed, 'art': art, 'size': [W, H],
             'start': start, 'spawns': spawn_points(walk, start, seed=int(ar[-2:])),
             'exits': [{'side': s, 'poly': p} for s, p in ex], 'wall_polygons': len(polys),
-            'walk_cells': int(walk.sum())}
+            'walk_cells': int(walk.sum()),
+            'walk_source': 'painted' if os.path.exists(os.path.join(PAINTED, f'{ar}.png')) else 'ai'}
     files[f'{ar}.json'] = json.dumps(meta, indent=1, default=int).encode()
     for k, v in files.items():
         open(os.path.join(out, k), 'wb').write(v)
