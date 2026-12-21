@@ -70,12 +70,19 @@ foreach ($g in $Game) {
   Write-Host "== $g"
   if (-not (Test-Path (Join-Path $g 'chitin.key'))) { Write-Host "  not a game folder (no chitin.key), skipped"; $failed = $true; continue }
 
-  # 1. sync the mod folder (keep WeiDU's backup\)
+  # 1. sync the mod folder (keep WeiDU's backup\). Copy the CONTENTS of $src into $dst:
+  # Copy-Item $src $dst would copy $src INTO the existing $dst (nested pst_encounters\pst_encounters),
+  # which is exactly how the first deploy broke the sandbox on 2026-12-21.
   $dst = Join-Path $g 'pst_encounters'
-  Get-ChildItem $dst -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'backup' } | ForEach-Object {
-    Remove-Item $_.FullName -Recurse -Force -Confirm:$false
+  if (Test-Path $dst) {
+    Get-ChildItem $dst -Force | Where-Object { $_.Name -ne 'backup' } | ForEach-Object {
+      Remove-Item $_.FullName -Recurse -Force -Confirm:$false
+    }
+  } else {
+    New-Item -ItemType Directory -Force $dst | Out-Null
   }
-  Copy-Item $src $dst -Recurse -Force
+  Copy-Item (Join-Path $src '*') $dst -Recurse -Force
+  if (-not (Test-Path (Join-Path $dst 'pst_encounters.tp2'))) { Write-Host "  sync broken: no tp2 in $dst"; $failed = $true; continue }
 
   # 2. setup binary + weidu.conf
   $exe = Join-Path $g 'setup-pst_encounters.exe'
