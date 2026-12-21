@@ -1,0 +1,95 @@
+# Install the pst_encounters WeiDU mod into one or more game folders.
+#
+# Modeled on research/tools/mapgen/sbinstall.py (the sandbox installer) and D:\pst-ee-forever's
+# tools/deploy.ps1 wrapper. For each target folder it:
+#   1. closes a running Torment (file locks),
+#   2. syncs mod/pst_encounters/ into <game>\pst_encounters (WeiDU's backup\ folder is kept,
+#      so a reinstall can uninstall the previous copy first - deleting it stacks the world hook),
+#   3. force-uninstalls every frequency component (they share one SUBCOMPONENT group; WeiDU
+#      will not swap them in place), then force-installs the chosen one.
+#
+# Usage:
+#   research\tools\deploy.ps1                          # sandbox + the owner's GOG install, component 4
+#   research\tools\deploy.ps1 -Component 1            # a different frequency (0 rare .. 4 guaranteed)
+#   research\tools\deploy.ps1 -Game 'D:\some\game'    # deploy to one folder only (repeatable)
+#   research\tools\deploy.ps1 -Remove                 # uninstall the mod from the targets
+#
+# WeiDU is pinned to 2.49 (owner decision 2026-12-20). The pinned binary lives at
+# E:\pst-mapgen\dl\weidu249\...; if it is missing, an existing setup-pst_encounters.exe
+# (a renamed WeiDU 2.49) from a target folder is used instead.
+
+param(
+  [string[]]$Game = @(
+    'D:\pst-encounters\sandbox\pstee',
+    'C:\GOG Games\Planescape Torment - Enhanced Edition'
+  ),
+  [ValidatePattern('^[0-4]$')]
+  [string]$Component = '4',   # tp2 component: 0 rare, 1 normal, 2 frequent, 3 very frequent, 4 guaranteed
+  [switch]$Remove
+)
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # D:\pst-encounters
+$src  = Join-Path $root 'mod\pst_encounters'
+$all  = @('4', '3', '2', '1', '0')   # uninstall order: every component
+
+if (-not (Test-Path (Join-Path $src 'pst_encounters.tp2'))) { Write-Host "missing mod source: $src"; exit 1 }
+
+# --- WeiDU 2.49 binary -------------------------------------------------------
+$weidu = 'E:\pst-mapgen\dl\weidu249\x\WeiDU-Windows\weidu.exe'
+if (-not (Test-Path $weidu)) {
+  foreach ($g in $Game) {
+    $p = Join-Path $g 'setup-pst_encounters.exe'
+    if (Test-Path $p) { $weidu = $p; break }
+  }
+}
+if (-not (Test-Path $weidu)) { Write-Host 'no WeiDU 2.49 binary found (E:\pst-mapgen\dl\weidu249 or a setup-pst_encounters.exe)'; exit 1 }
+
+# --- close the game (any folder may hold it) ---------------------------------
+Get-Process -Name Torment -ErrorAction SilentlyContinue | ForEach-Object {
+  Write-Host "closing Torment (pid $($_.Id))"
+  Stop-Process -Id $_.Id -Confirm:$false -ErrorAction SilentlyContinue
+  $_.WaitForExit(10000) | Out-Null
+}
+
+function Invoke-WeiDU([string]$game, [string[]]$args_) {
+  Push-Location $game
+  try {
+    $out = & (Join-Path $game 'setup-pst_encounters.exe') --game . --language 0 --no-exit-pause --noautoupdate `
+           pst_encounters/pst_encounters.tp2 @args_ 2>&1 | Out-String
+    $code = $LASTEXITCODE
+  } finally { Pop-Location }
+  foreach ($l in ($out -split "`r?`n")) {
+    if ($l -match 'INSTALLED|REMOVED|ERROR|WARNING|FAIL') { Write-Host "  $l" }
+  }
+  return $code
+}
+
+$failed = $false
+foreach ($g in $Game) {
+  Write-Host "== $g"
+  if (-not (Test-Path (Join-Path $g 'chitin.key'))) { Write-Host "  not a game folder (no chitin.key), skipped"; $failed = $true; continue }
+
+  # 1. sync the mod folder (keep WeiDU's backup\)
+  $dst = Join-Path $g 'pst_encounters'
+  Get-ChildItem $dst -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'backup' } | ForEach-Object {
+    Remove-Item $_.FullName -Recurse -Force -Confirm:$false
+  }
+  Copy-Item $src $dst -Recurse -Force
+
+  # 2. setup binary + weidu.conf
+  $exe = Join-Path $g 'setup-pst_encounters.exe'
+  if (-not (Test-Path $exe)) { Copy-Item $weidu $exe -Force }
+  if (-not (Test-Path (Join-Path $g 'weidu.conf'))) { Set-Content (Join-Path $g 'weidu.conf') 'lang_dir = en_US' }
+
+  # 3. uninstall the previous copy, then install
+  $code = Invoke-WeiDU $g @('--force-uninstall-list', $all)
+  if ($code -ne 0) { Write-Host "  uninstall failed (exit $code)"; $failed = $true; continue }
+  if ($Remove) { Write-Host '  removed'; continue }
+  $code = Invoke-WeiDU $g @('--force-install-list', $Component)
+  if ($code -ne 0) { Write-Host "  install failed (exit $code)"; $failed = $true; continue }
+  Write-Host "  ok (component $Component)"
+}
+
+if ($failed) { Write-Host 'deploy: FAILED (see above)'; exit 1 }
+Write-Host 'deploy: ok'
