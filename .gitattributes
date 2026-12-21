@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Game files bundled with the mod (ported sprites, sounds, animation INI) are raw binary:
+# never line-ending-convert them (owner, 2026-12-20: they are version-controlled with the mod).
+mod/pst_encounters/ports/** -text -diff
+mod/pst_encounters/sounds/** -text -diff

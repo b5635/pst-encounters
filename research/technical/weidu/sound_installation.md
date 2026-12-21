@@ -36,12 +36,16 @@
 
 ## Taking them from the player's own game
 
-- Project policy (CLAUDE.md): raw game files stay local — the mod ships no game art or sounds.
-  Ported-creature sounds (BG2:EE / IWD:EE attack, pain, death lines) are extracted **at install
-  time** from the player's own installs (`E:\Baldur's Gate II - Enhanced Edition`,
-  `E:\Icewind Dale Enhanced Edition` — game_versions.md) via WeiDU COPY from an absolute source
-  path, with the component skipped (REQUIRE_PREDICATE FILE_EXISTS pattern) when a source install
-  is missing. WeiDU-docs-level semantics; example not run (no binary).
-- Same pattern covers BAMs for genuinely new animation types (animation_installation.md).
+- Project policy (owner, 2026-12-20 — struck the earlier rule): the mod ships the BG2/IWD art and
+  sounds it needs: `mod/pst_encounters/ports/` (509 BAMs, 15 INI, 114 WAVs) and
+  `mod/pst_encounters/sounds/XQWAYLAY.WAV`, version-controlled in the repo and packaged by
+  `.github/workflows/weidu-package.yml` with WeiDU pinned to 2.49. The earlier policy ("raw game
+  files stay local — the mod ships no game art or sounds") is struck.
+- Superseded note (never used): ported-creature sounds extracted **at install time** from the
+  player's own installs (`E:\Baldur's Gate II - Enhanced Edition`, `E:\Icewind Dale Enhanced
+  Edition` — game_versions.md) via WeiDU COPY from an absolute source path, component skipped
+  (REQUIRE_PREDICATE FILE_EXISTS) when a source install is missing; the same idea covers BAMs of
+  genuinely new animation types (animation_installation.md). WeiDU-docs-level semantics; the
+  example was never run (no binary), and the mod bundles its own copies instead.
 - Note: PST Revoiced's 18k WAVs mean the live install's override is ~99% sound files — our diff
   tooling must separate bulk voice copies from real content changes (inst_diff.py does).

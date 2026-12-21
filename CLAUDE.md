@@ -17,8 +17,10 @@ Hard rules:
   creature are fine. Only the owner adds to or removes from the list.
 - **Never invent** stats, coordinates, page numbers or resource names. Every fact cites its file or book page and
   carries a label: VERIFIED, PARTIALLY VERIFIED, INFERRED, UNKNOWN, NOT APPLICABLE.
-- Books, extracted book text, sounds and raw game files stay local. Decoded game data, area maps and the sprite
-  galleries are committed (owner, 2026-12-16; see `.gitignore`). Notes are summaries in our own words.
+- Books and extracted book text stay local. Decoded game data, area maps, the sprite galleries and the mod's
+  bundled ports and sounds (`mod/pst_encounters/ports/`, `mod/pst_encounters/sounds/`) are committed
+  (owner, 2026-12-16 and 2026-12-20, who struck the "sounds and raw game files stay local" clause for the mod;
+  see `.gitignore`). Notes are summaries in our own words.
 - Put repeated work in a script under `research/tools/`. Run `python -I research/tools/check.py` before ending a session.
 - `D:\pst-ee-forever` is a separate project: read it, do not change it. One exception (owner, 2026-12-18): Forever
   ships this mod's ported-creature shadow table. Whenever `research/tools/mapgen/ports.py` changes

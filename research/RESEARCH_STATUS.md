@@ -118,6 +118,17 @@ invasion chain), [story_timeline.md](planescape/story/story_timeline.md) (Q57-Q5
    question the whole project depends on.
 
 ## Log
+- 2026-12-20: owner decision (in chat): the mod's bundled ports and sounds are required by the tp2 (`lib/main.tpa`
+  COPYs `ports/` and `sounds/`, every area BAF plays `XQWAYLAY`), so they are version-controlled: the `.gitignore`
+  rules that kept `mod/**/ports/` and `mod/**/*.WAV` out are removed, CLAUDE.md's "sounds and raw game files stay
+  local" clause struck for the mod (echo in [sound_installation.md](technical/weidu/sound_installation.md) too),
+  `.gitattributes` marks the two folders binary, and 638 ports files + `XQWAYLAY.WAV` (44 MB) are committed. Added
+  `.github/workflows/weidu-package.yml`: on release publish (and manual dispatch) it builds the mod packages with
+  WeiDU pinned to **2.49** (owner: only 2.49) — `pst_encounters-<ver>.iemod` plus win/lin/mac zips carrying
+  `setup-pst_encounters.exe` — and attaches them to the release. Modeled on InfinityTools/WeiduModPackager, adapted
+  because that packager only finds tp2 files up to two folder levels deep and the mod lives in
+  `mod/pst_encounters/`. First release tagged v0.1 (matches the tp2 VERSION string).
+
 - 2026-12-18: encounter roster reworked (owner, in chat): groups are themed pools (boss, sometimes a second, plus rank and file; 3 seeded rolls per group per level band per map, modgen.roll). Aoskar group dropped; Xaositects get male brawlers, thugs, a bruiser; new Tieflings, Necromancer (BG2 skeletons + skeleton priest on DN_SKEL), Bounty hunters (orogs + UC mage/priest, thokola, bariaur, githzerai); female ghouls; wererat rat-priest (plain wererat body, own colours; no Mantuok or Hargrimm bodies); hedge-wizard with animated armour (IWD) or earth/air elementals (fire left out for now). 16 ported sprites draw and fight in the sandbox (E:/pst-mapgen/tests/newcre.lua). ports.py no longer copies WAVs PST already has. Found: THUGV1/fighter templates get a CON hp bonus at spawn (XQOROC 60 -> 92, XQGOLM too), so pages understate their hp. Bosses, casters and repeated bodies now get PAL32 recolours (rule 7, allowed_creatures.md), checked in game. Encounter page shows melee dice + STRMOD damage (every roster weapon has the add-Strength flag) and the body's RESDATA armour code; Str 19+ adds +7..+8 damage (XQOROC, XQPLAG, XQGOLM, XQYUAE). Ported sprites: weapon layers now drawn (mod copies of PST generic weapons with BG2 ITM animation codes S0/AX; axes seen in game) and armour hit sounds added as RESDATA.INI sections [anim-0xF000] (Torment.exe RVA 0x2503F0 formats that number, reads `armor`, plays nothing without a section). Not yet heard in game. Forever's gore module looks ported ids up by low byte, which gives them unrelated materials (Forever's issue). Later the same day (owner): Dustman renegade, Fiend broker and Foundry golem groups dropped (11 groups, 46 creatures; golem port gone); Knife-Boss -> Hive Boss, Hired Bravo -> Hired Thug; Xaositects can be led by tiefling blades; skeleton warrior armour code 2 (plate). PST's own RESDATA gives Hive thug bodies 0xF006/0xF054 armour 1 (leather), not 2.
 
 - 2026-12-17: Planescape Torment Encounters mod built under the owner's scoped G2 (mod/pst_encounters, generator research/tools/mapgen/modgen.py): 22 generated maps with SR/HT/LM/WED/MOS and HD tiles, 23 creatures, 13 groups; tested in the sandbox end to end (roll on travel, waylay sound, spawn, fight, exit gate, return). Q1 answered. Not yet: HD creature sprites, the imp.

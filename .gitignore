@@ -12,8 +12,3 @@ research/.venv/
 __pycache__/
 .agent_harnesses.json
 .check_for_update_done
-
-# sound files bundled in the mod stay out of git (CLAUDE.md: sounds stay local)
-mod/**/*.WAV
-mod/**/*.wav
-mod/**/ports/
