@@ -1,0 +1,138 @@
+# Build the WeiDU mod packages for a release.
+#
+# Modeled on InfinityTools/WeiduModPackager (https://github.com/InfinityTools/WeiduModPackager),
+# adapted to this repo: the mod lives in mod/pst_encounters/, and the upstream packager's
+# find_tp2() only accepts tp2 files up to two folder levels deep (it would skip ours), while
+# its reusable workflow checks out the repository itself, so nothing can be staged for it.
+# Everything below reproduces what that packager builds (package layout, setup binary = a
+# renamed WeiDU, name = tp2 VERSION suffix), with two differences:
+#   - WeiDU is pinned to 2.49 (owner decision, 2026-12-20: "only using weidu 2.49").
+#     To bump WeiDU later, update the tag and asset names in the download step.
+#   - Packages are built for all four types the official template builds (iemod, windows,
+#     linux, macos) in one job.
+#
+# Triggers: publishing a release (packages are attached to it), or manual dispatch
+# (packages are kept as workflow artifacts instead).
+
+name: WeiDU mod packages (WeiDU 2.49)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    env:
+      MOD_DIR: mod/pst_encounters
+      TP2: mod/pst_encounters/pst_encounters.tp2
+      WEIDU_TAG: v249.00 # pinned WeiDU release; asset names below carry the "249" version
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+
+      - name: Read the mod version from the tp2
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          # VERSION ~v0.1~  ->  v0.1 (the string the tp2 declares; trailing words are dropped)
+          v=$(grep -m1 -E '^[[:blank:]]*VERSION' "$TP2" \
+              | sed -E 's/^[[:blank:]]*VERSION[[:blank:]]*~([^~]*)~.*$/\1/' \
+              | sed -E 's/[[:space:]].*$//')
+          if [ -z "$v" ]; then echo "no VERSION string found in $TP2" >&2; exit 1; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Mod version: $v"
+
+      - name: Sanity-check the mod tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in "$TP2" "$MOD_DIR/readme.md" "$MOD_DIR/lib/main.tpa" "$MOD_DIR/tra/english/setup.tra"; do
+            [ -f "$f" ] || { echo "missing: $f" >&2; exit 1; }
+          done
+          # The ported sprites and the waylay sound are required by the tp2: lib/main.tpa COPYs
+          # ports/ and sounds/ into the game, and every baf/areas BAF calls
+          # PlaySoundNotRanged("XQWAYLAY"). They have been version-controlled since owner
+          # decision 2026-12-20; a checkout without them would install broken, so stop here
+          # (this also catches a regression that re-ignores the folders).
+          [ -d "$MOD_DIR/ports" ] || { echo "missing: $MOD_DIR/ports (ported sprites, sounds, animation INI)" >&2; exit 1; }
+          [ -f "$MOD_DIR/sounds/XQWAYLAY.WAV" ] || { echo "missing: $MOD_DIR/sounds/XQWAYLAY.WAV" >&2; exit 1; }
+          echo "mod tree ok"
+
+      - name: Download WeiDU 2.49 binaries (pinned)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p weidu
+          base="https://github.com/WeiDUorg/weidu/releases/download/$WEIDU_TAG"
+          curl -fsSL --retry 3 "$base/WeiDU-Windows-249-amd64.zip" -o weidu/win.zip
+          curl -fsSL --retry 3 "$base/WeiDU-Linux-249-amd64.zip"   -o weidu/lin.zip
+          curl -fsSL --retry 3 "$base/WeiDU-Mac-249.zip"           -o weidu/mac.zip
+          for z in win lin mac; do
+            mkdir -p "weidu/$z"
+            # the binary may sit at the archive root or under an arch subfolder
+            entry=$(unzip -Z1 "weidu/$z.zip" | grep -Ei '(^|/)weidu(\.exe)?$' | head -n1)
+            [ -n "$entry" ] || { echo "no weidu binary found in weidu/$z.zip" >&2; exit 1; }
+            unzip -joq "weidu/$z.zip" "$entry" -d "weidu/$z"
+          done
+          ls -l weidu/win weidu/lin weidu/mac
+
+      - name: Build the packages
+        id: pkg
+        shell: bash
+        run: |
+          set -euo pipefail
+          ver='${{ steps.meta.outputs.version }}'
+          mkdir -p dist stage
+          # --- Project Infinity package (.iemod; no setup binary) ---
+          mkdir -p stage/iemod
+          cp -r "$MOD_DIR" stage/iemod/pst_encounters
+          ( cd stage/iemod && zip -rq "../../dist/pst_encounters-$ver.iemod" pst_encounters \
+              -x '*/.*' '*.bak' '*/backup/*' )
+          # --- per-platform zips: mod folder + WeiDU renamed to setup-pst_encounters[.exe] ---
+          for plat in win lin mac; do
+            case $plat in
+              win) exe=setup-pst_encounters.exe; weidu=weidu.exe;;
+              lin) exe=setup-pst_encounters;     weidu=weidu;;
+              mac) exe=setup-pst_encounters;     weidu=weidu;;
+            esac
+            mkdir -p "stage/$plat"
+            cp -r "$MOD_DIR" "stage/$plat/pst_encounters"
+            cp "weidu/$plat/$weidu" "stage/$plat/$exe"
+            chmod 755 "stage/$plat/$exe"
+            extra=""
+            if [ "$plat" = "mac" ]; then
+              # macOS launcher script, same as the official packager's
+              printf '%s\n' 'cd "${0%/*}"' 'ScriptName="${0##*/}"' '"./${ScriptName%.*}"' \
+                > "stage/$plat/setup-pst_encounters.command"
+              chmod 755 "stage/$plat/setup-pst_encounters.command"
+              extra="setup-pst_encounters.command"
+            fi
+            ( cd "stage/$plat" && zip -rq "../../dist/$plat-pst_encounters-$ver.zip" \
+                pst_encounters "$exe" $extra -x '*/.*' '*.bak' '*/backup/*' )
+          done
+          ls -l dist
+          { echo "names<<EOF"; ( cd dist && ls ); echo "EOF"; } >> "$GITHUB_OUTPUT"
+
+      - name: Attach the packages to the release
+        if: github.event_name == 'release'
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: dist/*
+          file_glob: true
+          tag: ${{ github.event.release.tag_name }}
+          overwrite: true
+
+      - name: Keep the packages as artifacts (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pst_encounters-packages-${{ github.ref_name }}
+          path: dist/
