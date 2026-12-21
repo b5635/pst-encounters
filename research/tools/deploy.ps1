@@ -52,13 +52,20 @@ Get-Process -Name Torment -ErrorAction SilentlyContinue | ForEach-Object {
   $_.WaitForExit(10000) | Out-Null
 }
 
-function Invoke-WeiDU([string]$game, [string[]]$args_) {
+function Invoke-WeiDU([string]$game, [string[]]$weiduArgs) {
   Push-Location $game
+  $prev = $ErrorActionPreference
   try {
+    # native-command stderr must not stop the script; WeiDU's own exit code decides
+    $ErrorActionPreference = 'Continue'
     $out = & (Join-Path $game 'setup-pst_encounters.exe') --game . --language 0 --no-exit-pause --noautoupdate `
-           pst_encounters/pst_encounters.tp2 @args_ 2>&1 | Out-String
+           pst_encounters/pst_encounters.tp2 @weiduArgs 2>&1 | Out-String
     $code = $LASTEXITCODE
-  } finally { Pop-Location }
+    $ErrorActionPreference = $prev
+  } catch {
+    $code = 1
+    Write-Host "  weidu call failed: $_"
+  } finally { $ErrorActionPreference = $prev; Pop-Location }
   foreach ($l in ($out -split "`r?`n")) {
     if ($l -match 'INSTALLED|REMOVED|ERROR|WARNING|FAIL') { Write-Host "  $l" }
   }
@@ -90,7 +97,7 @@ foreach ($g in $Game) {
   if (-not (Test-Path (Join-Path $g 'weidu.conf'))) { Set-Content (Join-Path $g 'weidu.conf') 'lang_dir = en_US' }
 
   # 3. uninstall the previous copy, then install
-  $code = Invoke-WeiDU $g @('--force-uninstall-list', $all)
+  $code = Invoke-WeiDU $g (@('--force-uninstall-list') + $all)
   if ($code -ne 0) { Write-Host "  uninstall failed (exit $code)"; $failed = $true; continue }
   if ($Remove) { Write-Host '  removed'; continue }
   $code = Invoke-WeiDU $g @('--force-install-list', $Component)
