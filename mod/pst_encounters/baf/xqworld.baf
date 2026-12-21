@@ -204,23 +204,17 @@ THEN
     TeleportParty("AR9503",[648.486],0)
   RESPONSE #10
     SetGlobal("XQ_MAP","GLOBAL",4)
-    TeleportParty("AR9504",[680.438],0)
-  RESPONSE #10
-    SetGlobal("XQ_MAP","GLOBAL",5)
     TeleportParty("AR9505",[648.486],0)
   RESPONSE #10
+    SetGlobal("XQ_MAP","GLOBAL",5)
+    TeleportParty("AR9506",[632.450],0)
+  RESPONSE #10
     SetGlobal("XQ_MAP","GLOBAL",6)
-    TeleportParty("AR9506",[648.486],0)
+    TeleportParty("AR9507",[616.498],0)
   RESPONSE #10
     SetGlobal("XQ_MAP","GLOBAL",7)
-    TeleportParty("AR9507",[648.486],0)
-  RESPONSE #10
-    SetGlobal("XQ_MAP","GLOBAL",8)
-    TeleportParty("AR9508",[536.522],0)
-  RESPONSE #10
-    SetGlobal("XQ_MAP","GLOBAL",9)
     TeleportParty("AR9509",[648.486],0)
   RESPONSE #10
-    SetGlobal("XQ_MAP","GLOBAL",10)
+    SetGlobal("XQ_MAP","GLOBAL",8)
     TeleportParty("AR9510",[648.486],0)
 END
