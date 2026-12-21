@@ -3,8 +3,9 @@
   walkpaint.bat                     (repo root) or: python -I research/tools/mapgen/walkpaint.py [AREA]
   python -I walkpaint.py --selftest open the window, paint and undo one stroke in memory, close; saves nothing
 
-Left mouse paints walkable, right mouse erases. Fill tool: left click fills walkable, right click fills blocked.
-Keys: B brush, F fill, [ ] brush size, H red overlay on/off, G grid, A AI original as a yellow outline,
+Brush: left mouse paints walkable, right mouse erases. Eraser: left mouse erases (right mouse paints).
+Fill tool: left click fills walkable, right click fills blocked.
+Keys: B brush, E eraser, F fill, [ ] brush size, H red overlay on/off, G grid, A AI original as a yellow outline,
 Ctrl+Z undo, Ctrl+Y redo, Ctrl+S save.
 
 Saving writes walk_painted/<AREA>.png only (walkpaint_core.py says what each file is); the AI-generated walk map and
@@ -74,8 +75,10 @@ class App:
         side.pack(side='right', fill='y')
         ttk.Label(side, text='Tool').pack(anchor='w')
         ttk.Radiobutton(side, text='Brush (B)', variable=self.tool, value='brush').pack(anchor='w')
+        ttk.Radiobutton(side, text='Eraser (E)', variable=self.tool, value='eraser').pack(anchor='w')
         ttk.Radiobutton(side, text='Fill (F)', variable=self.tool, value='fill').pack(anchor='w')
-        ttk.Label(side, text='Left = walkable, right = blocked', foreground='#666').pack(anchor='w', pady=(0, 8))
+        ttk.Label(side, text='Brush and fill: left = walkable,\nright = blocked. Eraser: left erases.',
+                  foreground='#666').pack(anchor='w', pady=(0, 8))
         ttk.Label(side, text='Brush size (cells, [ ])').pack(anchor='w')
         tk.Scale(side, from_=1, to=15, orient='horizontal', variable=self.size, length=180).pack(anchor='w')
         ttk.Separator(side).pack(fill='x', pady=8)
@@ -116,7 +119,8 @@ class App:
         c.bind('<Shift-MouseWheel>', lambda e: c.xview_scroll(-1 if e.delta > 0 else 1, 'units'))
         keys = {'<Control-z>': self.undo, '<Control-Z>': self.undo, '<Control-y>': self.redo,
                 '<Control-Y>': self.redo, '<Control-s>': self.save, '<Control-S>': self.save,
-                'b': lambda: self.tool.set('brush'), 'f': lambda: self.tool.set('fill'),
+                'b': lambda: self.tool.set('brush'), 'e': lambda: self.tool.set('eraser'),
+                'f': lambda: self.tool.set('fill'),
                 'h': lambda: self._toggle(self.show_overlay), 'g': lambda: self._toggle(self.show_grid),
                 'a': lambda: self._toggle(self.show_ai),
                 '<bracketleft>': lambda: self.size.set(max(1, self.size.get() - 1)),
@@ -242,14 +246,17 @@ class App:
     def _draw_brush(self, r, c):
         cv = self.canvas
         cv.delete('brush')
-        if self.tool.get() != 'brush':
+        if self.tool.get() == 'fill':
             return
         s, h, z = self.size.get(), self.size.get() // 2, self.zoom
         x0, y0 = (c - h) * CW * z, (r - h) * CH * z
-        cv.create_rectangle(x0, y0, x0 + s * CW * z, y0 + s * CH * z, outline='white', tags='brush')
+        colour = '#4df0ff' if self.tool.get() == 'eraser' else 'white'
+        cv.create_rectangle(x0, y0, x0 + s * CW * z, y0 + s * CH * z, outline=colour, width=2, tags='brush')
 
     def _press(self, e, value):
         r, c, _, _ = self._cell(e)
+        if self.tool.get() == 'eraser':  # left button erases, right paints
+            value = not value
         if self.tool.get() == 'fill':
             if self.doc.fill(r, c, value):
                 self.redraw()
@@ -262,6 +269,7 @@ class App:
     def _drag(self, e, value):
         if self._last is None:
             return
+        value = self._value  # the value chosen at the press (the eraser flips it there)
         r, c, _, _ = self._cell(e)
         if self.doc.line(self._last[0], self._last[1], r, c, self.size.get(), value):
             self.schedule()
