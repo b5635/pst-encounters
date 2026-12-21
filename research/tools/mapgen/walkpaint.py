@@ -9,11 +9,11 @@ Keys: B brush, E eraser, F fill, [ ] brush size, H red overlay on/off, G grid, A
 Ctrl+Z undo, Ctrl+Y redo, Ctrl+S save.
 
 Saving writes walk_painted/<AREA>.png only (walkpaint_core.py says what each file is); the AI-generated walk map and
-the mod's files are never touched. Then run walkpaint_apply.bat <AREA> to rebuild the area, the mod copy and the
-maps page with the painting. To go back to the AI version, press "Delete my painting" (it moves the file to
+the mod's files are never touched. Then press "Apply this map" (or run walkpaint_apply.bat <AREA>) to rebuild the
+area, the mod copy and the maps page with the painting; "Apply all maps" rebuilds every map in the mod. To go back to the AI version, press "Delete my painting" (it moves the file to
 walk_painted/_trash/) and run walkpaint_apply.bat again.
 """
-import os, sys, tempfile
+import os, queue, subprocess, sys, tempfile, threading
 import tkinter as tk
 from tkinter import ttk, messagebox
 import numpy as np
@@ -93,6 +93,11 @@ class App:
         self.btn_ai = ttk.Button(side, text='Start from AI original', command=self.start_from_ai)
         self.btn_ai.pack(fill='x', pady=1)
         ttk.Button(side, text='Delete my painting\n(go back to AI)', command=self.delete_painting).pack(fill='x', pady=1)
+        ttk.Separator(side).pack(fill='x', pady=8)
+        self.btn_apply = ttk.Button(side, text='Apply this map to the mod', command=lambda: self.apply(False))
+        self.btn_apply.pack(fill='x', pady=1)
+        self.btn_apply_all = ttk.Button(side, text='Apply all maps to the mod', command=lambda: self.apply(True))
+        self.btn_apply_all.pack(fill='x', pady=1)
         ttk.Label(side, text='Exit edges are drawn in blue.', foreground='#666', wraplength=180).pack(anchor='w',
                                                                                                     pady=(14, 0))
 
@@ -178,7 +183,8 @@ class App:
             m = self._px(ai)
             self.ai_edge = m & ~ndi.binary_erosion(m, iterations=2)
         kind = self.kind or 'kind unknown, no exit check'
-        self.kind_label.config(text=f'{kind}' + ('' if art else '   (no map art found)'))
+        self.kind_label.config(text=f'{kind}' + ('' if art else '   (no map art found)')
+                               + ('   (opted out of the mod for now)' if core.opted_out(area) else ''))
         self.redraw()
 
     def _px(self, grid):
@@ -295,17 +301,102 @@ class App:
         if self.doc.redo():
             self.redraw()
 
-    def save(self):
+    def save(self, quiet=False):
         d = self.doc
         core.save_painted(d.area, d.grid, self.folder)
         d.dirty, d.source = False, 'painted'
         self.redraw()
         warn = d.exit_warnings(self.kind)
+        if quiet and not warn:
+            return True
         msg = (f'Saved {core.painted_path(d.area, self.folder)}.\n\n'
                + (''.join(w + '\n' for w in warn) + '\n' if warn else '')
-               + f'To use it in the mod and on the maps page, run:\n    walkpaint_apply.bat {d.area}')
+               + ('' if quiet else 'To use it in the mod and on the maps page, press "Apply this map to the mod".'))
         (messagebox.showwarning if warn else messagebox.showinfo)('Walk paint', msg)
         return True
+
+    # ------------------------------------------------------------ apply
+    def apply(self, all_maps):
+        """Rebuild with the saved paintings: areagen.py (this map, or every map in the mod), modgen.py, pages.py,
+        check.py, the same steps as walkpaint_apply.bat. Output goes to a log window."""
+        if getattr(self, '_running', False):
+            return
+        d = self.doc
+        if not all_maps and core.opted_out(d.area):
+            messagebox.showinfo('Walk paint', f'{d.area} is opted out of the mod for now (OPT_OUT in mapset.py), so '
+                                              f'it is not rebuilt. Your painting is kept and is used if the map is '
+                                              f'put back.')
+            return
+        if d.dirty:
+            ans = messagebox.askyesnocancel('Walk paint', f'Save your changes to {d.area} first? Apply uses the '
+                                                          f'saved painting.')
+            if ans is None:
+                return
+            if ans:
+                self.save(quiet=True)
+        what = 'every map in the mod' if all_maps else d.area
+        if not messagebox.askokcancel('Walk paint', f'Rebuild {what} in E:/pst-mapgen/mod_build, rewrite the mod '
+                                                    f'files in mod/pst_encounters and the maps pages in docs/, then '
+                                                    f'run check.py?\n\nNothing is committed or pushed.'):
+            return
+        self.run_steps(core.apply_steps(None if all_maps else d.area), title=f'Apply {what}')
+
+    def run_steps(self, steps, title='Apply'):
+        """Run commands one after another from the repo root, showing their output; stop at the first failure."""
+        self._running = True
+        for b in (self.btn_apply, self.btn_apply_all):
+            b.state(['disabled'])
+        win = tk.Toplevel(self.root)
+        win.title(title)
+        win.geometry('900x500')
+        txt = tk.Text(win, wrap='none', font=('Consolas', 10), background='#111', foreground='#ddd')
+        sb = ttk.Scrollbar(win, command=txt.yview)
+        txt.configure(yscrollcommand=sb.set)
+        sb.pack(side='right', fill='y')
+        txt.pack(fill='both', expand=True)
+        q = queue.Queue()
+        self.log_text, self.apply_result = txt, None
+
+        def work():
+            flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
+            for cmd in steps:
+                q.put('> ' + ' '.join(os.path.relpath(c, core.ROOT) if os.path.isabs(c) and c.endswith('.py') else c
+                                      for c in cmd[1:]) + '\n')
+                try:
+                    p = subprocess.Popen(cmd, cwd=core.ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                         text=True, errors='replace', creationflags=flags)
+                    for line in p.stdout:
+                        q.put(line)
+                    code = p.wait()
+                except OSError as e:
+                    q.put(f'{e}\n')
+                    code = -1
+                if code != 0:
+                    q.put(('done', False))
+                    return
+            q.put(('done', True))
+
+        def poll():
+            try:
+                while True:
+                    item = q.get_nowait()
+                    if isinstance(item, tuple):
+                        ok = item[1]
+                        self._running, self.apply_result = False, ok
+                        for b in (self.btn_apply, self.btn_apply_all):
+                            b.state(['!disabled'])
+                        txt.insert('end', '\nDone. Nothing was committed or pushed.\n' if ok
+                                   else '\nStopped: the step above failed.\n')
+                        txt.see('end')
+                        return
+                    txt.insert('end', item)
+                    txt.see('end')
+            except queue.Empty:
+                pass
+            self.root.after(100, poll)
+
+        threading.Thread(target=work, daemon=True).start()
+        poll()
 
     def start_from_ai(self):
         if self.doc.ai is not None and self.doc.revert_to_ai():
@@ -337,6 +428,9 @@ class App:
         return True
 
     def quit(self):
+        if getattr(self, '_running', False):
+            messagebox.showinfo('Walk paint', 'The apply steps are still running. Close the window once they finish.')
+            return
         if self.confirm_leave():
             self.root.destroy()
 

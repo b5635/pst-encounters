@@ -201,10 +201,48 @@ def test_repo_maps():
     names = core.areas()
     assert names and all(n.startswith('AR95') for n in names), names
     for n in names:
-        g = core.read_sr(n)
-        assert g.shape == (80, 80) and 0 < g.sum() < g.size, n
+        if os.path.exists(os.path.join(core.MOD_AREAS, f'{n}SR.BMP')):
+            g = core.read_sr(n)
+            assert g.shape == (80, 80) and 0 < g.sum() < g.size, n
         art, kind = core.map_info(n)
         assert os.path.exists(art), art
+
+
+def test_areas_include_painted_and_snapshots():
+    d, m = tmpdir(), tmpdir()
+    try:
+        open(os.path.join(m, 'AR9501SR.BMP'), 'wb').close()
+        core.save_painted('AR9504', np.ones((80, 80), bool), d)
+        os.makedirs(os.path.join(d, '_ai'))
+        core.grid_to_img(np.ones((80, 80), bool)).save(os.path.join(d, '_ai', 'AR9508.png'))
+        assert core.areas(m, d) == ['AR9501', 'AR9504', 'AR9508']
+    finally:
+        shutil.rmtree(d)
+        shutil.rmtree(m)
+
+
+def test_opt_out_keeps_area_names():
+    """Opting a map out must not renumber the others, or paintings would land on the wrong map."""
+    import mapset
+    old = mapset._street
+    mapset._street = lambda key, size=(1280, 960): 'street.png'  # the real one writes on E:
+    try:
+        every = mapset.maps(include_opted_out=True)
+        used = mapset.maps()
+        assert [m[0] for m in every] == [f'AR95{i:02d}' for i in range(1, len(every) + 1)]
+        assert {m[0] for m in every} - {m[0] for m in used} == mapset.OPT_OUT
+        assert all(m in every for m in used)
+        assert {'AR9504', 'AR9508'} <= mapset.OPT_OUT
+        assert core.opted_out('AR9504') and not core.opted_out('AR9501')
+    finally:
+        mapset._street = old
+
+
+def test_apply_steps():
+    steps = core.apply_steps('AR9501', python='py')
+    assert [os.path.basename(s[-1]) for s in steps] == ['AR9501', 'modgen.py', 'pages.py', 'check.py']
+    assert all(s[:3] == ['py', '-I', '-u'] for s in steps)
+    assert os.path.basename(core.apply_steps(None, python='py')[0][-1]) == 'areagen.py'
 
 
 if __name__ == '__main__':

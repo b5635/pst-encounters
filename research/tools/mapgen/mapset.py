@@ -12,6 +12,10 @@ KINDS = ['south_open', 'east_west', 'west_south', 'diagonal']
 # in for a while, then opted out too: no K maps.
 DROP = {('G', 'east_west', 2), ('G', 'diagonal', 2)}
 KEEP_K = set()
+# Areas left out of the mod for now (owner, 2026-12-20: "opt out areas 9504, 9508 for now they shouldnt be in the
+# mod"). Unlike DROP this keeps every other map's area name: AR9505 stays AR9505, so painted walk maps
+# (walk_painted/<AREA>.png) and built files still match. Take a name out of this set to put the map back.
+OPT_OUT = {'AR9504', 'AR9508'}
 
 
 # Hand-drawn blockers (art pixels) where the generator put a building or wall on the planned street and the
@@ -48,8 +52,9 @@ def _street(key, size=(1280, 960)):
     return path
 
 
-def maps():
-    """[(area resref, set, kind, seed, art path, prior path)] in a fixed order: AR9501, AR9502, ..."""
+def maps(include_opted_out=False):
+    """[(area resref, set, kind, seed, art path, prior path)] in a fixed order: AR9501, AR9502, ...
+    Maps in OPT_OUT are left out (their numbers stay unused) unless include_opted_out."""
     out = []
     for st, seeds in ((G, (1, 2, 3)), (K, (1, 2, 3, 4))):
         for kind in KINDS:
@@ -66,9 +71,9 @@ def maps():
                 out.append([None, st, kind, s, art, prior])
     for i, m in enumerate(out, 1):
         m[0] = f'AR95{i:02d}'
-    return [tuple(m) for m in out]
+    return [tuple(m) for m in out if include_opted_out or m[0] not in OPT_OUT]
 
 
 if __name__ == '__main__':
-    for m in maps():
-        print(*m[:4])
+    for m in maps(include_opted_out=True):
+        print(*m[:4], '(opted out)' if m[0] in OPT_OUT else '')

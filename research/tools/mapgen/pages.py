@@ -166,6 +166,9 @@ def unused_page(maps):
     why = {('G9', 'east_west', 2): 'Owner left it out. The model copied the style reference picture here instead of '
                                    'drawing the street layout.',
            ('G9', 'diagonal', 2): 'Owner left it out.'}
+    for m in mapset.maps(include_opted_out=True):
+        if m[0] in mapset.OPT_OUT:
+            why[m[1:4]] = f'Was {m[0]}. Owner took it out of the mod for now (2026-12-20).'
     items = []
     for st, seeds in ((mapset.G, (1, 2, 3)), (mapset.K, (1, 2, 3, 4))):
         for kind in mapset.KINDS:

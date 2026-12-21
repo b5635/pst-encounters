@@ -28,9 +28,34 @@ SIDE = {'N': 'north', 'S': 'south', 'W': 'west', 'E': 'east'}
 
 
 # ---------------------------------------------------------------- files
-def areas(mod_areas=MOD_AREAS):
-    """Area names of the maps in the mod (AR9501, ...), from mod/pst_encounters/areas/<AREA>SR.BMP."""
-    return sorted(os.path.basename(p)[:-6].upper() for p in glob.glob(os.path.join(mod_areas, 'AR95??SR.BMP')))
+def areas(mod_areas=MOD_AREAS, folder=PAINTED):
+    """Area names to paint (AR9501, ...): the mod's search maps (mod/pst_encounters/areas/<AREA>SR.BMP) plus any map
+    with a painting or an AI snapshot, so a map opted out of the mod (mapset.OPT_OUT) can still be painted."""
+    names = {os.path.basename(p)[:-6].upper() for p in glob.glob(os.path.join(mod_areas, 'AR95??SR.BMP'))}
+    for pat in ('AR95??.png', os.path.join('_ai', 'AR95??.png')):
+        names |= {os.path.basename(p)[:-4].upper() for p in glob.glob(os.path.join(folder, pat))}
+    return sorted(names)
+
+
+def opted_out(area):
+    """True if the map is left out of the mod for now (mapset.OPT_OUT)."""
+    try:
+        sys.path.insert(0, HERE)
+        import mapset
+        return area in mapset.OPT_OUT
+    except Exception:
+        return False
+
+
+def apply_steps(area=None, python=None):
+    """The commands that put paintings into the mod, as walkpaint_apply.bat runs them: rebuild the area (every map
+    in the mod when area is None), copy the mod files, remake the pages, check the library. Run from the repo root."""
+    py = python or sys.executable
+    build = [py, '-I', '-u', os.path.join(HERE, 'areagen.py')] + ([area] if area else [])
+    return [build,
+            [py, '-I', '-u', os.path.join(HERE, 'modgen.py')],
+            [py, '-I', '-u', os.path.join(HERE, 'pages.py')],
+            [py, '-I', '-u', os.path.join(ROOT, 'research', 'tools', 'check.py')]]
 
 
 def grid_to_img(grid):
@@ -88,7 +113,7 @@ def trash_painted(area, folder=PAINTED):
 def _mapset_entry(area):
     sys.path.insert(0, HERE)
     import mapset
-    for m in mapset.maps():
+    for m in mapset.maps(include_opted_out=True):
         if m[0] == area:
             return m
     raise KeyError(area)
