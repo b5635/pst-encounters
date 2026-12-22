@@ -230,9 +230,11 @@ IF
   Global("XQ_BUFF","LOCALS",0)
 THEN
   RESPONSE #100
+    SetInterrupt(FALSE)
     SetGlobal("XQ_BUFF","LOCALS",1)
     PlaySequence(2)
     ReallyForceSpell(Myself,2102)
+    SetInterrupt(TRUE)
 END
 
 IF
@@ -240,30 +242,40 @@ IF
   !TimerActive(1)
 THEN
   RESPONSE #100
+    SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
     PlaySequence(2)
     ReallyForceSpell(NearestEnemyOf(Myself),2107)
+    SetInterrupt(TRUE)
   RESPONSE #100
+    SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
     PlaySequence(2)
     ReallyForceSpell(NearestEnemyOf(Myself),2207)
+    SetInterrupt(TRUE)
   RESPONSE #100
+    SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
     PlaySequence(2)
     ReallyForceSpell(NearestEnemyOf(Myself),2213)
+    SetInterrupt(TRUE)
   RESPONSE #100
+    SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
     PlaySequence(2)
     ReallyForceSpell(NearestEnemyOf(Myself),2301)
+    SetInterrupt(TRUE)
   RESPONSE #100
+    SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
     PlaySequence(2)
     ReallyForceSpell(NearestEnemyOf(Myself),2405)
+    SetInterrupt(TRUE)
 END
 
 IF

@@ -53,6 +53,10 @@ tests are blocked on the owner's port-test run (stage 2.1); nothing below was ve
   level (Ax 5, Cloudkill and Cone of Cold 9); `ReallyForceSpellLevel` casts at a given level. Our
   SPL derivation confirms the gate lives at ext header level_required@0x10 (SPWI501/502 = 9,
   SPWI310 "Ax of Torment" = 5 — spl_effects.py check anchors MATCH). VERIFIED (both sides).
+- A script is read again every 15 ticks while an action runs, and a different matching block replaces the queue
+  (`CGameAIBase::ProcessAI`). A cast block that sets its own timer first and then plays `PlaySequence(2)` stops matching, so
+  its spell is dropped. Put `SetInterrupt(FALSE)` before the timer and `SetInterrupt(TRUE)` after the spell. In a 45 s test
+  the nine mod casters went from 8 spells to 24. VERIFIED (Forever's runtime log, 2026-12-22).
 - Cloudkill/Ax/CoC hit only enemies of the caster (PST hardcoded projectiles — TBC §10.2).
   VERIFIED there.
 - Projectile classes found by TBC runtime RE: Swarm Curse = CPsSpellSwarmCurse; clouds/Pacify/

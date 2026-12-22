@@ -496,6 +496,9 @@ END
 
 
 def baf_caster(c):
+    # SetInterrupt(FALSE) .. (TRUE) round every cast: the engine re-reads the script every 15 ticks while an action runs.
+    # The timer (or XQ_BUFF) is already set by then, so during PlaySequence the cast block no longer matched, the attack
+    # block won and the queued spell was dropped: most casts were lost and the casters just fought hand to hand.
     s = BAF_COMMON
     s += f'''
 IF
@@ -503,9 +506,11 @@ IF
   Global("XQ_BUFF","LOCALS",0)
 THEN
   RESPONSE #100
+    SetInterrupt(FALSE)
     SetGlobal("XQ_BUFF","LOCALS",1)
     PlaySequence(2)
     ReallyForceSpell(Myself,{c["buff"]})
+    SetInterrupt(TRUE)
 END
 '''
     if c['heal']:
@@ -515,9 +520,11 @@ IF
   !TimerActive(2)
 THEN
   RESPONSE #100
+    SetInterrupt(FALSE)
     StartTimer(2,30)
     PlaySequence(2)
     ReallyForceSpell(Myself,{c["heal"]})
+    SetInterrupt(TRUE)
 END
 '''
     s += '''
@@ -528,10 +535,12 @@ THEN
 '''
     for sp in c['spells']:
         s += f'''  RESPONSE #100
+    SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
     PlaySequence(2)
     ReallyForceSpell(NearestEnemyOf(Myself),{sp})
+    SetInterrupt(TRUE)
 '''
     # AttackReevaluate (PST:EE ACTION.IDS 134), not Attack: Attack runs until the target dies and the script never
     # gets back to the spell block. This one hands control back after 30 ticks so timer 1 can fire again.
