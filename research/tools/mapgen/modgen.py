@@ -109,7 +109,11 @@ cre('XQTIFH', 'Tiefling Hexer', 'BVTIEFF', hp=30, ac=6, th=17, lvl=7, st=10, dx=
     ai='XQTIFH', loot=2, colors=[7, 70, 41, 78])
 cre('XQSKEL', 'Bone Worker', 'DN_SKEL', hp=20, ac=7, th=18, lvl=3, st=14, dx=12, xp=65, wpn='IMAC1D6',
     loot=1)
-cre('XQRAT', 'Cranium Rat', 'RAT', hp=6, ac=7, th=19, lvl=1, xp=15, keep=True)
+cre('XQRAT', 'Cranium Rat', 'RAT', hp=6, ac=7, th=19, lvl=1, xp=15, keep=True, ai='XQRAT')
+# the pack's caster, PST's SPELRAT (hp 3, level 5, thac0 14, 65 xp; same sprite and name as the others): a small one
+# with its level 1 and 2 spells up to party leader level 7, then one with its whole list
+cre('XQRATL', 'Cranium Rat', 'SPELRAT', hp=6, ac=6, th=16, lvl=3, xp=65, keep=True, ai='XQRATL')
+cre('XQRATH', 'Cranium Rat', 'SPELRAT', hp=12, ac=6, th=14, lvl=5, xp=120, keep=True, ai='XQRATH')
 cre('XQWRAT', 'Wererat', 'WERERAT', hp=30, ac=6, th=16, lvl=4, xp=175, keep=True)
 # the wererat priest is the plain wererat body (0xF048, no casting art) in its own colours; not Mantuok (owner, 2026-12-18)
 cre('XQWRCL', 'Wererat Priest', 'WERERAT', hp=34, ac=5, th=16, lvl=6, xp=450, keep=True, ai='XQWRCL', loot=1,
@@ -185,6 +189,8 @@ CASTERS = {
     'XQXMAG': dict(attack={2121: 2, 2402: 1, 2213: 2, 2107: 2}, buff={2216: 1}, heal={}),   # Reign of Anger, Confusion, Horror
     'XQTIFH': dict(attack={2218: 2, 2202: 1, 2201: 1, 2213: 1}, buff={2203: 1}, heal={}),   # Infernal Orb, Black-Barbed Curse
     'XQWRCL': dict(attack={1103: 2, 1204: 3}, buff={1101: 1}, heal={1102: 2}),              # Curse, Sp. Hammer, Cure Light
+    'XQRATL': dict(attack={2101: 1, 2107: 2, 2115: 1, 2207: 1}, buff={}, heal={}, pack=True),  # Chromatic Orb, MM, Blindness
+    'XQRATH': dict(attack={2101: 1, 2107: 2, 2115: 1, 2207: 2, 2212: 1, 2301: 2}, buff={}, heal={}, pack=True),  # SPELRAT's own
     'XQNECR': dict(attack={2309: 2, 2213: 2, 2202: 1, 2115: 2}, buff={2408: 1}, heal={}),   # Vampiric Touch, Horror, Shroud
     'XQSKPR': dict(attack={1103: 2, 1204: 3, 1301: 2}, buff={1106: 1}, heal={1202: 1}),     # Call Lightning, Prot. from Evil
     'XQBHMG': dict(attack={2107: 2, 2207: 2, 2115: 1, 2301: 2}, buff={2102: 1}, heal={}),   # MM, Ice Knife, Ball Lightning
@@ -218,10 +224,11 @@ ONLY9 = {6: 0, 7: 0, 8: 0, 9: 1}            # big single monsters: one more only
 MAXN = 10                                     # 12 spawn points per map (areagen); keep a margin
 
 
-def fl(boss=(), pool=(), size=(3, 3), second=None, name='', grow=None):
-    """One flavour of a group. second: None = same pool as boss, () = never a second boss. grow: GROW override."""
+def fl(boss=(), pool=(), size=(3, 3), second=None, name='', grow=None, always=()):
+    """One flavour of a group. second: None = same pool as boss, () = never a second boss. grow: GROW override.
+    always: pool that gives exactly one creature on top of the rest."""
     return dict(boss=list(boss), pool=list(pool), size=size, second=list(boss if second is None else second),
-                name=name, grow=grow or GROW)
+                name=name, grow=grow or GROW, always=list(always))
 
 
 def grp(gid, name, w, gate, *flavours):
@@ -251,7 +258,7 @@ G = [
     # Xaositects squat in the Hive [VERIFIED: In the Cage p. 100, p. 113]; led by a chaos caster or a tiefling blade
     grp(6, 'Rat swarm', 8, None,
         fl([('XQWRAT', 3, 6), ('XQWRCL', 1, 7)], [('XQRAT', 6, 6), ('XQWRAT', 1, 7)], (5, 7),
-           second=[('XQWRCL', 1, 6), ('XQWRAT', 1, 6)])),
+           second=[('XQWRCL', 1, 6), ('XQWRAT', 1, 6)], always=[('XQRATL', 1, 6, 7), ('XQRATH', 1, 8)])),
     # cranium rats and wererats of the Hive [VERIFIED: PST CREs RAT, WERERAT]; the wererat priest is our idea [INFERRED]
     # 7 (Dustman renegade), 10 (Fiend broker), 12 (Foundry golem) dropped by the owner 2026-12-18
     grp(8, 'Shadows', 8, 'night', fl([], [('XQSHAD', 1, 6)], (3, 3))),
@@ -284,7 +291,7 @@ FALLBACK = 1  # gated group not available -> cutthroats
 
 def members(g):
     """Every CRE a group can field."""
-    return list(dict.fromkeys(r for f in g['flavours'] for r, *_ in f['boss'] + f['second'] + f['pool']))
+    return list(dict.fromkeys(r for f in g['flavours'] for r, *_ in f['boss'] + f['second'] + f['always'] + f['pool']))
 
 
 def force_codes():
@@ -308,6 +315,7 @@ def roll(g, band, rng, flavours=None):
         s = pick(f['second'])
         if s:
             out.append(s)
+    out.append(pick(f['always']))
     n = rng.randint(*f['size']) + f['grow'][band]
     out += [pick(f['pool']) for _ in range(n)]
     return [r for r in out if r][:MAXN]
@@ -474,7 +482,8 @@ THEN
 
 ''')
     def response(weight, gid, crs):
-        cmds = ''.join(f'    CreateCreature("{c}",[{p[0]}.{p[1]}],{face(p, m["start"])})\n' for c, p in zip(crs, sp))
+        cmds = f'    SetGlobal("XQ_RATS","GLOBAL",{int(any(CASTERS.get(c, {}).get("pack") for c in crs))})\n'
+        cmds += ''.join(f'    CreateCreature("{c}",[{p[0]}.{p[1]}],{face(p, m["start"])})\n' for c, p in zip(crs, sp))
         return f'''  RESPONSE #{weight}
     SetGlobal("XQ_SPAWN","GLOBAL",5)
     SetGlobal("XQ_CLEAN","GLOBAL",0)
@@ -610,12 +619,74 @@ THEN
 END
 '''
 
+# Cranium rats, as in PST's packs (0108SRAT / 0108GRAT, 1500RATL / 1500RAT, 1600T2LD): one rat casts, the others keep back and
+# only bite who comes close, then all rush in once the caster is dead or has to fight by hand. XQ_RATS is 1 while they
+# wait; the area script sets it. The timer is for a caster that can do neither (stunned, charmed): nobody waits longer.
+RAT_WAIT = 90  # seconds
+BAF_RAT = BAF_COMMON + f'''
+IF
+  Global("XQ_RATS","GLOBAL",0)
+{SEES_BAF}
+THEN
+  RESPONSE #100
+    Attack(NearestEnemyOf(Myself))
+END
+
+IF
+  Global("XQ_RATS","GLOBAL",1)
+{SEES_BAF}
+  Range(NearestEnemyOf(Myself),{REACH})
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),30)
+END
+
+IF
+  Global("XQ_RATS","GLOBAL",1)
+  Global("XQ_WAIT","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_WAIT","LOCALS",1)
+    StartTimer(3,{RAT_WAIT})
+END
+
+IF
+  Global("XQ_RATS","GLOBAL",1)
+  !TimerActive(3)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_RATS","GLOBAL",0)
+END
+
+IF
+  Global("XQ_RATS","GLOBAL",1)
+THEN
+  RESPONSE #100
+    FaceObject(NearestEnemyOf(Myself))
+END
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    MoveToObject(Player1)
+END
+'''
+RATS_DIE = '''IF
+  Die()
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_RATS","GLOBAL",0)
+END
+
+'''
+
 
 def baf_caster(c):
     # SetInterrupt(FALSE) .. (TRUE) round every cast: the engine may re-read the script while an action runs.
     # XQ_BUFF (or a timer) is already set by then, so during the casting time the cast block no longer matched, the attack
     # block won and the queued spell was dropped: most casts were lost and the casters just fought hand to hand.
-    s = BAF_COMMON
+    s = (RATS_DIE if c.get('pack') else '') + BAF_COMMON
 
     def block(triggers, before, target, sp):
         first = f'    {before}\n' if before else ''
@@ -648,6 +719,7 @@ END
             if pick:
                 t.append(f'RandomNum({n},{i})')
             s += block(t, None, foe, sp)
+    rush = '    SetGlobal("XQ_RATS","GLOBAL",0)\n' if c.get('pack') else ''
     # AttackReevaluate (PST:EE ACTION.IDS 134), not Attack: Attack runs until the target dies and the script never
     # gets back to the spell blocks. This one hands control back after 30 ticks so a spell that needs room or reach gets its chance. The same for
     # walking up to a party out of sight: MoveToObject would not stop when a foe comes into view.
@@ -656,7 +728,7 @@ IF
 {SEES_BAF}
 THEN
   RESPONSE #100
-    AttackReevaluate(NearestEnemyOf(Myself),30)
+{rush}    AttackReevaluate(NearestEnemyOf(Myself),30)
 END
 
 IF
@@ -751,7 +823,7 @@ def tp2(maps):
 // Generated by research/tools/mapgen/modgen.py; edit that, not this file.
 BACKUP ~pst_encounters/backup~
 AUTHOR ~pst-encounters~
-VERSION ~v0.2.1~
+VERSION ~v0.2.3~
 README ~pst_encounters/readme.md~
 
 ALWAYS
@@ -828,6 +900,7 @@ def main():
         open(os.path.join(MOD, 'baf', 'areas', m['area'] + '.baf'), 'w').write(baf_area(m))
     open(os.path.join(MOD, 'baf', 'ai', 'XQEXIT.baf'), 'w').write(BAF_EXIT)
     open(os.path.join(MOD, 'baf', 'ai', 'XQMELEE.baf'), 'w').write(BAF_MELEE)
+    open(os.path.join(MOD, 'baf', 'ai', 'XQRAT.baf'), 'w').write(BAF_RAT)
     for k, c in CASTERS.items():
         open(os.path.join(MOD, 'baf', 'ai', k + '.baf'), 'w').write(baf_caster(c))
     src = os.path.join(MOD, 'ports', 'animate_ids.txt')

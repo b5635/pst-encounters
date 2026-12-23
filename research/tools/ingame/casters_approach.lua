@@ -1,4 +1,4 @@
--- Do the casters stay back and cast, or run up and fight by hand? All nine on their own scripts, 330 px from the party, held
+-- Do the casters stay back and cast, or run up and fight by hand? All of them on their own scripts, 330 px from the party, held
 -- by XQ_HOLD until all stand there, as in an ambush.
 -- From D:\pst-ee-forever, real time (party held):
 --   tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\casters_approach.lua -Timeout 150
@@ -6,8 +6,8 @@
 -- Turn-based (three hedge wizards): PSTF_TBC_AUTOPARTY='1' in place of PSTF_TBC_NOFIGHT, and a copy of this file with
 -- PSTF_CombatMode(1) as its first line (the game starts in the mode it was left in); every turn is in combat.log.
 -- Fails when one casts nothing, or walks or attacks before its first spell.
-local LIST = {'XQHEDG', 'XQHEDG2', 'XQXMAG', 'XQTIFH', 'XQWRCL', 'XQNECR', 'XQSKPR', 'XQBHMG', 'XQBHCL'}
-local END, HP, GO = 700, 3000, 60  -- GO: the attackers are let go
+local LIST = {'XQHEDG', 'XQHEDG2', 'XQXMAG', 'XQTIFH', 'XQWRCL', 'XQNECR', 'XQSKPR', 'XQBHMG', 'XQBHCL', 'XQRATL', 'XQRATH'}
+local END, HP, GO = 700, 3000, 68  -- GO: the attackers are let go
 local n, tno, X, Y, before, C, tb = 0, nil, 0, 0, {}, {}, false
 local function note(s) PSTF_Note('casters_approach: ' .. s) end
 local function ids()

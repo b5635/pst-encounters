@@ -14,6 +14,7 @@ local LISTS = {  -- modgen.py CASTERS, buffs and heals last (cast on itself)
   {'XQWRCL', {1103, 1204}, {1102, 1101}}, {'XQNECR', {2309, 2213, 2202, 2115}, {2408}},
   {'XQSKPR', {1103, 1204, 1301}, {1202, 1106}}, {'XQBHMG', {2107, 2207, 2115, 2301}, {2102}},
   {'XQBHCL', {1301, 1204, 1103}, {1202, 1201}},
+  {'XQRATL', {2101, 2107, 2115, 2207}, {}}, {'XQRATH', {2101, 2107, 2115, 2207, 2212, 2301}, {}},
 }
 local STEP, CLOSE, FAR = 100, 900, 700
 local AGAIN = 250  -- a second try: Spell walks into range first (Vampiric Touch is a touch)

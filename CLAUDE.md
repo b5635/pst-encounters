@@ -33,7 +33,7 @@ Hard rules:
     spells: `Spell` waits for the caster's round by itself.
   - A CRE's gender must fit its body, not its template: the casting voice goes by it. A new female body goes into
     `FEMALE_BODIES` in `modgen.py`.
-  - After any change to caster scripts or spells, run `research/tools/ingame/casters.lua`, `casters_own.lua` and `casters_approach.lua` (real time and
+  - After any change to caster scripts or spells, run `research/tools/ingame/casters.lua`, `casters_own.lua`, `casters_approach.lua` and `rats.lua` (real time and
     turn-based; run lines in their headers).
 - Put repeated work in a script under `research/tools/`. Run `python -I research/tools/check.py` before ending a session.
 - `D:\pst-ee-forever` is a separate project: read it, do not change it. One exception (owner, 2026-12-18): Forever

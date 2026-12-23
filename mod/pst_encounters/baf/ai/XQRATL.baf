@@ -1,0 +1,347 @@
+IF
+  Die()
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_RATS","GLOBAL",0)
+END
+
+IF
+  Global("XQ_CLEAN","GLOBAL",1)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_HOLD","GLOBAL",1)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_GEN","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",99)
+    Enemy()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_GEN","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",1)
+    Enemy()
+END
+
+IF
+  Global("XQ_GEN","GLOBAL",1)
+  GlobalGT("XQ_IN","LOCALS",0)
+  !Global("XQ_IN","LOCALS",1)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_GEN","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",2)
+    Enemy()
+END
+
+IF
+  Global("XQ_GEN","GLOBAL",2)
+  GlobalGT("XQ_IN","LOCALS",0)
+  !Global("XQ_IN","LOCALS",2)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_GEN","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",3)
+    Enemy()
+END
+
+IF
+  Global("XQ_GEN","GLOBAL",3)
+  GlobalGT("XQ_IN","LOCALS",0)
+  !Global("XQ_IN","LOCALS",3)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_GEN","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",4)
+    Enemy()
+END
+
+IF
+  Global("XQ_GEN","GLOBAL",4)
+  GlobalGT("XQ_IN","LOCALS",0)
+  !Global("XQ_IN","LOCALS",4)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_GEN","GLOBAL",5)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",5)
+    Enemy()
+END
+
+IF
+  Global("XQ_GEN","GLOBAL",5)
+  GlobalGT("XQ_IN","LOCALS",0)
+  !Global("XQ_IN","LOCALS",5)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_GEN","GLOBAL",6)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",6)
+    Enemy()
+END
+
+IF
+  Global("XQ_GEN","GLOBAL",6)
+  GlobalGT("XQ_IN","LOCALS",0)
+  !Global("XQ_IN","LOCALS",6)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_GEN","GLOBAL",7)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",7)
+    Enemy()
+END
+
+IF
+  Global("XQ_GEN","GLOBAL",7)
+  GlobalGT("XQ_IN","LOCALS",0)
+  !Global("XQ_IN","LOCALS",7)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_GEN","GLOBAL",8)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",8)
+    Enemy()
+END
+
+IF
+  Global("XQ_GEN","GLOBAL",8)
+  GlobalGT("XQ_IN","LOCALS",0)
+  !Global("XQ_IN","LOCALS",8)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_GEN","GLOBAL",9)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",9)
+    Enemy()
+END
+
+IF
+  Global("XQ_GEN","GLOBAL",9)
+  GlobalGT("XQ_IN","LOCALS",0)
+  !Global("XQ_IN","LOCALS",9)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_GEN","GLOBAL",10)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",10)
+    Enemy()
+END
+
+IF
+  Global("XQ_GEN","GLOBAL",10)
+  GlobalGT("XQ_IN","LOCALS",0)
+  !Global("XQ_IN","LOCALS",10)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_GEN","GLOBAL",11)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",11)
+    Enemy()
+END
+
+IF
+  Global("XQ_GEN","GLOBAL",11)
+  GlobalGT("XQ_IN","LOCALS",0)
+  !Global("XQ_IN","LOCALS",11)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+
+IF
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  RandomNum(4,1)
+  HaveSpell(2101)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2101)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  RandomNum(4,2)
+  HaveSpell(2107)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2107)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  RandomNum(4,3)
+  HaveSpell(2115)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2115)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  !Range(NearestEnemyOf(Myself),8)
+  RandomNum(4,4)
+  HaveSpell(2207)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2207)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  HaveSpell(2101)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2101)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  HaveSpell(2107)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2107)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  HaveSpell(2115)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2115)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  !Range(NearestEnemyOf(Myself),8)
+  HaveSpell(2207)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2207)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_RATS","GLOBAL",0)
+    AttackReevaluate(NearestEnemyOf(Myself),30)
+END
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    AttackReevaluate(Player1,30)
+END

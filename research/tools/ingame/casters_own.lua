@@ -1,4 +1,4 @@
--- The nine encounter casters on their own scripts, all at once: how many spells they start and how many go off.
+-- All encounter casters on their own scripts, all at once: how many spells they start and how many go off.
 -- Real time (party held), from D:\pst-ee-forever:
 --   tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\casters_own.lua -Timeout 200
 --     -Env @{PSTF_TEST_TICK='1'; PSTF_TBC_NOFIGHT='1'; PSTF_FEEDBACK_LOG='1'} -Until 'casters_own: ok|TEST FAIL'
@@ -6,9 +6,9 @@
 -- Other casters in turn-based mode: change the three in LIST below.
 -- Fails when a caster casts nothing or more than it has memorised, or when a spell goes off with no casting time.
 -- modgen.py CASTERS: all memorised spells of each
-local MAX = {XQHEDG = 6, XQHEDG2 = 11, XQXMAG = 8, XQTIFH = 6, XQWRCL = 8, XQNECR = 8, XQSKPR = 9, XQBHMG = 8, XQBHCL = 8}
-local ALL_NINE = false  -- true for the real-time run: all nine (else three when Forever's turn-based switch is on)
-local LIST = {'XQHEDG', 'XQHEDG2', 'XQXMAG', 'XQTIFH', 'XQWRCL', 'XQNECR', 'XQSKPR', 'XQBHMG', 'XQBHCL'}
+local MAX = {XQHEDG = 6, XQHEDG2 = 11, XQXMAG = 8, XQTIFH = 6, XQWRCL = 8, XQNECR = 8, XQSKPR = 9, XQBHMG = 8, XQBHCL = 8, XQRATL = 5, XQRATH = 9}
+local ALL_NINE = false  -- true for the real-time run: all of them (else three when Forever's turn-based switch is on)
+local LIST = {'XQHEDG', 'XQHEDG2', 'XQXMAG', 'XQTIFH', 'XQWRCL', 'XQNECR', 'XQSKPR', 'XQBHMG', 'XQBHCL', 'XQRATL', 'XQRATH'}
 local END = 1300
 local n, tno, X, Y, before, C, mode = 0, nil, 0, 0, {}, {}, 0
 local function note(s) PSTF_Note('casters_own: ' .. s) end

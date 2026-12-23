@@ -268,10 +268,10 @@ trigger an ambush, check the right group spawns, walk out of the exit.</p>'''
 
 # ---------------------------------------------------------------- encounters
 SPELLS = {1101: 'Blessing', 1102: 'Cure Light Wounds', 1103: 'Curse', 1106: 'Protection from Evil', 1201: 'Aid',
-          1202: 'Cure Moderate Wounds', 1204: 'Spiritual Hammer', 1301: 'Call Lightning', 2102: 'Armor',
+          1202: 'Cure Moderate Wounds', 1204: 'Spiritual Hammer', 1301: 'Call Lightning', 2101: 'Chromatic Orb', 2102: 'Armor',
           2103: 'Minor Embalming', 2107: 'Magic Missile', 2115: 'Blindness', 2121: 'Reign of Anger',
           2201: "Adder's Kiss", 2202: 'Black-Barbed Curse', 2203: 'Black-Barbed Shield', 2207: 'Ice Knife',
-          2213: 'Horror', 2216: 'Blur', 2218: 'Infernal Orb', 2301: 'Ball Lightning', 2309: 'Vampiric Touch',
+          2212: 'Swarm Curse', 2213: 'Horror', 2216: 'Blur', 2218: 'Infernal Orb', 2301: 'Ball Lightning', 2309: 'Vampiric Touch',
           2402: 'Confusion', 2405: 'Force Missiles', 2408: 'Shroud of Shadows'}
 # names from PST:EE's SPL files (spell_text.py, 2026-12-18; research/creatures/planescape/pst_spells.csv)
 WPN = {'IDAG': 'dagger', 'IMAC': 'club', 'ISWD': 'blade'}
@@ -302,9 +302,10 @@ WHY = {
         "In the Cage printed p. 100 and p. 113, Xaositects in the Hive, VERIFIED"),
     6: ("Sigil has cranium rats. The city pays a bounty for them. The wererats live along the Ditch. Both are "
         "already in Planescape: Torment, and Thesik the wererat lives in a Hive cellar. A pack of cranium rats led by a "
-        "wererat brings nothing new into the game. Later on a wererat priest in its own colours may lead them.",
+        "wererat brings nothing new into the game. Later on a wererat priest in its own colours may lead them. As in the "
+        "game's own packs, one rat casts spells while the others keep back. They rush you when it dies or runs out.",
         "In the Cage printed p. 6 (cranium rats) and p. 50 (wererats of the Ditch), VERIFIED; PST CREs RAT, "
-        "WERERAT, THESIK, VERIFIED; the wererat priest is our idea, INFERRED"),
+        "SPELRAT, WERERAT, THESIK and scripts 0108SRAT, 1500RATL, VERIFIED; the wererat priest is our idea, INFERRED"),
     8: ("The game already sends shadows after the party on the Lower Ward and Clerk's Ward streets. Running into "
         "them after dark in other streets is a small step. They only come at night.",
         "PST AR0500 and AR0600 Spawn_Shadows (research/planescape/areas/lower_ward.md, clerks_ward_and_mazes.md), "
@@ -464,6 +465,9 @@ def encounters_page():
             pool = ''.join(creature_card(e[0], band(e), info) for e in f['pool'])
             head = f'<h4>{E(f["name"].capitalize())}</h4>' if len(g['flavours']) > 1 else ''
             lead = f'<p><b>Led by one of:</b></p><div class=cards>{boss}</div>' if boss else ''
+            if f['always']:
+                lead += ('<p><b>Always with one of:</b></p><div class=cards>'
+                         + ''.join(creature_card(e[0], ('casts spells, ' + band(e)).rstrip(', '), info) for e in f['always']) + '</div>')
             lo, hi = f['size']
             parts.append(f'''{head}{lead}<p><b>With {lo}{f"-{hi}" if hi > lo else ""} of these (more at higher
 levels):</b></p><div class=cards>{pool}</div>''')

@@ -15,6 +15,7 @@ where you were.
   different from one fight to the next.
 - People are PST's own bodies with new stats. The yuan-ti, orogs, skeletons and elementals use sprites from
   BG2:EE, the animated armour from IWD:EE.
+- One cranium rat in each swarm casts spells while the rest keep back. When it dies or runs out, they all rush you.
 - Casters only use spells PST already has. They have a set number memorised, and once those are gone they fight by hand.
 - The tougher groups only show up once the Nameless One is high enough level, and some only come out at night.
 
