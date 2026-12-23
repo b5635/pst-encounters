@@ -399,6 +399,25 @@ def party_start(walk):
     return (int(sx * CW + CW // 2), int(sy * CH + CH // 2))
 
 
+# Where the six party members stand, as px offsets from the start point: a loose, slightly uneven group.
+PARTY = [(0, 0), (-64, 12), (64, -12), (28, 60), (-28, -60), (-40, 72)]
+
+
+def party_spots(walk, start):
+    """One spot per party slot around the start: the walkable cell nearest each PARTY offset that has a clear line to
+    the start, a cell of room on every side, and at least 56 px to the spots already taken."""
+    ys, xs = np.nonzero(ndi.binary_erosion(walk))
+    cells = [(int(x * CW + CW // 2), int(y * CH + CH // 2)) for y, x in zip(ys, xs)]
+    cells = [c for c in cells if np.hypot(c[0] - start[0], c[1] - start[1]) < 160 and _clear_line(walk, start, c)]
+    out = [tuple(start)]
+    for dx, dy in PARTY[1:]:
+        free = [c for c in cells if all(np.hypot(c[0] - q[0], c[1] - q[1]) >= 56 for q in out)]
+        if not free:
+            raise ValueError(f'no room for the party around {start}')
+        out.append(min(free, key=lambda c: np.hypot(c[0] - start[0] - dx, c[1] - start[1] - dy)))
+    return out
+
+
 PAINTED = os.path.join(HERE, 'walk_painted')  # hand-painted walk maps (walkpaint.py)
 
 

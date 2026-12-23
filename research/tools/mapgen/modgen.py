@@ -14,10 +14,12 @@ Facts used (all from this repo's research or the game files, see the notes besid
   Spell numbers: 1xxx priest SPPRxxx, 2xxx wizard SPWIxxx (0900MAGE: 2107 = SPWI107 Magic Missile, 2207 = Ice Knife).
 """
 import json, math, os, random, shutil, sys
+import numpy as np
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import mapset  # noqa: E402
+import areagen, mapset  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MOD = os.path.join(ROOT, 'mod', 'pst_encounters')
@@ -381,7 +383,10 @@ def face(p, to):
 
 
 def baf_area(m):
-    """Area script: in the first script pass after the party lands, stop the party, pick a group, spawn it on the map's
+    """Area script. The first script pass after the party lands (XQ_SPAWN 1) stops the party and moves each member to
+    their own spot, because TeleportParty drops everyone in a tight clump (areagen.party_spots). The next pass (6) moves
+    them again, before any enemy exists: a jump queued in the same pass as the clear or the spawn sometimes got lost
+    (in-game test, 2026-12-22). The screen is still black. The pass after that (7) picks a group, spawns it on the map's
     enemy points (in sight of the party, areagen.spawn_points), then the waylaid sound (not ranged: an area script has no place on the map) and line (over the
     party's landing point, and in the message log; DisplayStringHead from an area script lands on the area object). One block per
     day/night and level band holds every group, each as VARIANTS fixed rolls (roll()); a group the band can't have
@@ -389,11 +394,21 @@ def baf_area(m):
     sp = m['spawns'] * 3
     byid = {g['id']: g for g in G}
     stop = ''.join(f'    ActionOverride(Player{i},ClearActions(Myself))\n' for i in range(1, 7))
+    place = ''.join(f'    ActionOverride(Player{i},JumpToPoint([{x}.{y}]))\n' for i, (x, y) in enumerate(m['party'], 1))
     out = []
+    for now, then, acts in ((1, 6, stop + place), (6, 7, place)):
+        out.append(f'''IF
+  Global("XQ_SPAWN","GLOBAL",{now})
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SPAWN","GLOBAL",{then})
+{acts}END
+
+''')
     for night, ncond in ((True, '  TimeOfDay(NIGHT)\n'), (False, '  !TimeOfDay(NIGHT)\n')):
         for lcond, lvl in BANDS:
             out.append(f'''IF
-  Global("XQ_SPAWN","GLOBAL",1)
+  Global("XQ_SPAWN","GLOBAL",7)
 {ncond}{lcond}THEN
 ''')
             for g in G:
@@ -409,7 +424,7 @@ def baf_area(m):
     SetGlobal("XQ_SPAWN","GLOBAL",5)
     SetGlobal("XQ_CLEAN","GLOBAL",0)
     SetGlobal("XQ_GROUP","GLOBAL",{use['id']})
-{stop}{cmds}    FadeFromColor([15.0],0)
+{cmds}    FadeFromColor([15.0],0)
     PlaySoundNotRanged("XQWAYLAY")
     DisplayStringPointLog(@1,[{m['start'][0]}.{m['start'][1] - 70}])
 ''')
@@ -689,6 +704,8 @@ def main():
     maps = []
     for m in mapset.maps():
         meta = json.load(open(f'{BUILD}/{m[0]}/{m[0]}.json'))
+        walk = np.asarray(Image.open(f'{BUILD}/{m[0]}/{m[0]}SR.BMP')) == 1  # the walk grid the game uses
+        meta['party'] = areagen.party_spots(walk, meta['start'])
         maps.append(meta)
     t = tra()
     for d in ('tra/english', 'baf/areas', 'baf/ai', 'areas', 'lib'):
