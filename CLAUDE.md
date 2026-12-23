@@ -21,6 +21,16 @@ Hard rules:
   bundled ports and sounds (`mod/pst_encounters/ports/`, `mod/pst_encounters/sounds/`) are committed
   (owner, 2026-12-16 and 2026-12-20, who struck the "sounds and raw game files stay local" clause for the mod;
   see `.gitignore`). Notes are summaries in our own words.
+- **Creature rules** (bugs players hit in v0.2; `check.py` fails on the first three):
+  - Casters use `ForceSpell`, never `ReallyForceSpell`: that one ignores the casting time and fires at once. Vanilla's Crazy Mage
+    does it, so do not copy his script. Keep `SetInterrupt(FALSE)` / `(TRUE)` round every cast.
+  - A spell whose blast hits everyone (Call Lightning, Ice Knife, Force Missiles) gets a row in `SELF_HIT` in `modgen.py`, so it
+    is cast only when the target is too far away for the blast to reach the caster. Before giving a caster a new
+    spell, look it up in `D:\pst-ee-forever\docs\SPELL_AREAS.md`: "everyone" in the Takes column = needs a row.
+  - A CRE's gender must fit its body, not its template: the casting voice goes by it. A new female body goes into
+    `FEMALE_BODIES` in `modgen.py`.
+  - After any change to caster scripts or spells, run `research/tools/ingame/casters.lua` and `casters_own.lua` (real time and
+    turn-based; run lines in their headers).
 - Put repeated work in a script under `research/tools/`. Run `python -I research/tools/check.py` before ending a session.
 - `D:\pst-ee-forever` is a separate project: read it, do not change it. One exception (owner, 2026-12-18): Forever
   ships this mod's ported-creature shadow table. Whenever `research/tools/mapgen/ports.py` changes

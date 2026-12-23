@@ -57,6 +57,14 @@ tests are blocked on the owner's port-test run (stage 2.1); nothing below was ve
   (`CGameAIBase::ProcessAI`). A cast block that sets its own timer first and then plays `PlaySequence(2)` stops matching, so
   its spell is dropped. Put `SetInterrupt(FALSE)` before the timer and `SetInterrupt(TRUE)` after the spell. In a 45 s test
   the nine mod casters went from 8 spells to 24. VERIFIED (Forever's runtime log, 2026-12-22).
+- `ReallyForceSpell` (181) skips the casting time: `CGameAIBase::ForceSpellPST` goes straight to the projectile for it, while
+  `ForceSpell` (113) waits ROUND_LENGTH * speed / 8 ticks and plays the casting animation itself, so no `PlaySequence(2)` before
+  it. Neither needs the spell memorised. In game: 0 ticks against 14 for a priest's speed 1 spell. VERIFIED (2026-12-22).
+- Call Lightning (radius 120 px), Ice Knife (60) and Force Missiles (72) hit everyone round the target, the caster too
+  (Forever's `docs/SPELL_AREAS.md`). A Bounty Hunter Priest (36 HP) next to its target took 43 from its own bolt. `Range(O,N)`
+  counts 16x12 px cells and is true up to N + 1. VERIFIED (2026-12-22).
+- The casting voice (Forever's chants) goes by the CRE's GENDER.IDS byte at 0x275. A new body on a template keeps the
+  template's gender. VERIFIED (2026-12-22, XQNECR on the Dustman female body).
 - Cloudkill/Ax/CoC hit only enemies of the caster (PST hardcoded projectiles — TBC §10.2).
   VERIFIED there.
 - Projectile classes found by TBC runtime RE: Swarm Curse = CPsSpellSwarmCurse; clouds/Pacify/

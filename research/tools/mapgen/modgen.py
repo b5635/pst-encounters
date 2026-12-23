@@ -10,7 +10,8 @@ Reads E:/pst-mapgen/mod_build/<AREA>/ (areagen.py) and writes:
   (HD areas and creatures for PST:EE Forever are separate optional zips: hd_pack.py)
 Facts used (all from this repo's research or the game files, see the notes beside each table):
   CRE offsets: research/tools/cre.py. Script actions/triggers: PST:EE ACTION.IDS / TRIGGER.IDS (checked 2026-12-17).
-  Caster pattern (FaceObject, PlaySequence(2), ReallyForceSpell with the spell number): 0900MAGE.BCS, the Crazy Mage.
+  Caster pattern (FaceObject, ForceSpell with the spell number): ForceSpell takes the spell's own casting time and plays the
+  casting animation. ReallyForceSpell (0900MAGE.BCS, the Crazy Mage) fires at once: never use it for a caster.
   Spell numbers: 1xxx priest SPPRxxx, 2xxx wizard SPWIxxx (0900MAGE: 2107 = SPWI107 Magic Missile, 2207 = Ice Knife).
 """
 import json, math, os, random, shutil, sys
@@ -49,6 +50,11 @@ def cre(res, name, tpl, anim=None, hp=20, ac=7, th=18, att=1, lvl=3, st=15, dx=1
     C[res] = dict(name=name, tpl=tpl, anim=anim, hp=hp, ac=ac, th=th, att=att, lvl=lvl, st=st, dx=dx, co=co, xp=xp,
                   wpn=wpn, ai=ai, keep=keep, race=race, gen=gen, port=port, loot=loot, colors=colors, wanim=wanim)
 
+
+# Female PST bodies (ANIMATE.IDS / RESDATA.INI names). Putting one on a male template leaves the template's gender in the
+# CRE, and the casting voice goes by it: tp2_creature writes the gender of every body it swaps in (GENDER.IDS 1 / 2 at
+# 0x275, and the sex byte 0x237).
+FEMALE_BODIES = {0xF00A, 0xF013, 0xF019, 0xF03D, 0xF03F, 0xF04B, 0xF053, 0xF059}
 
 # Armour hit sound of the ported sprites. PST:EE's CPlanescape::EffectDamageDecodeHitSound (Torment.exe RVA 0x2503F0,
 # disassembled 2026-12-18) formats the target's animation id - 0xF000 with "%d", reads key "armor" from that RESDATA.INI
@@ -179,6 +185,11 @@ CASTERS = {
     'XQBHMG': dict(spells=[2107, 2207, 2115, 2301], heal=None, buff=2102),         # MM, Ice Knife, Ball Lightning
     'XQBHCL': dict(spells=[1301, 1204, 1103, 1301], heal=1202, buff=1201),         # Call Lightning, Aid
 }
+
+# Spells whose blast hits everyone near the target, the caster too: the smallest Range() at which it is cast. Blast radius
+# in 16x12 px search cells (PST:EE Forever docs/SPELL_AREAS.md: 120, 60 and 72 px), plus room for a target that walks up
+# during the cast. Every other spell in CASTERS takes one target or only foes. A new area spell needs a row here.
+SELF_HIT = {1301: 12, 2207: 8, 2405: 8}  # Call Lightning 7.5 cells, Ice Knife 3.75, Force Missiles 4.5
 
 # colors: PAL32 rows for the body's key ramps 4-7 (CRE 0x2C-0x2F). Bosses get their own look so they stand out from
 # their followers and from other creatures on the same body; each Xaositect kind wears one odd colour (a mismatched
@@ -586,7 +597,7 @@ END
 
 def baf_caster(c):
     # SetInterrupt(FALSE) .. (TRUE) round every cast: the engine re-reads the script every 15 ticks while an action runs.
-    # The timer (or XQ_BUFF) is already set by then, so during PlaySequence the cast block no longer matched, the attack
+    # The timer (or XQ_BUFF) is already set by then, so during the casting time the cast block no longer matched, the attack
     # block won and the queued spell was dropped: most casts were lost and the casters just fought hand to hand.
     s = BAF_COMMON
     s += f'''
@@ -597,8 +608,7 @@ THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     SetGlobal("XQ_BUFF","LOCALS",1)
-    PlaySequence(2)
-    ReallyForceSpell(Myself,{c["buff"]})
+    ForceSpell(Myself,{c["buff"]})
     SetInterrupt(TRUE)
 END
 '''
@@ -611,30 +621,35 @@ THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     StartTimer(2,30)
-    PlaySequence(2)
-    ReallyForceSpell(Myself,{c["heal"]})
+    ForceSpell(Myself,{c["heal"]})
     SetInterrupt(TRUE)
 END
 '''
-    s += '''
+    # Two attack blocks: far from the target every spell, close to it only those that cannot hit the caster (SELF_HIT).
+    near = [sp for sp in c['spells'] if sp not in SELF_HIT]
+    blocks = [('', near)]
+    if len(near) < len(c['spells']):
+        far = max(SELF_HIT.get(sp, 0) for sp in c['spells'])
+        blocks.insert(0, (f'  !Range(NearestEnemyOf(Myself),{far})\n', c['spells']))
+    for cond, spells in blocks:
+        s += f'''
 IF
   See(NearestEnemyOf(Myself))
-  !TimerActive(1)
+{cond}  !TimerActive(1)
 THEN
 '''
-    for sp in c['spells']:
-        s += f'''  RESPONSE #100
+        for sp in spells:
+            s += f'''  RESPONSE #100
     SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
-    PlaySequence(2)
-    ReallyForceSpell(NearestEnemyOf(Myself),{sp})
+    ForceSpell(NearestEnemyOf(Myself),{sp})
     SetInterrupt(TRUE)
 '''
+        s += 'END\n'
     # AttackReevaluate (PST:EE ACTION.IDS 134), not Attack: Attack runs until the target dies and the script never
     # gets back to the spell block. This one hands control back after 30 ticks so timer 1 can fire again.
-    s += '''END
-
+    s += '''
 IF
   See(NearestEnemyOf(Myself))
 THEN
@@ -679,6 +694,9 @@ def tp2_creature(res, c):
             p.append(f'  ADD_CRE_ITEM ~RNDTRE0{c["loot"]}~ #0 #0 #0 ~NONE~ ~INV5~')
     if c['anim']:
         p.append(f'  WRITE_LONG 0x28 0x{c["anim"]:04X}')
+        if not c['port']:  # ported monsters keep the template's
+            sex = 2 if c['anim'] in FEMALE_BODIES else 1
+            p += [f'  WRITE_BYTE 0x237 {sex}', f'  WRITE_BYTE 0x275 {sex}']
     if c['colors']:
         # PST recolours a body's key ramps 4-7 from PAL32 rows named by CRE bytes 0x2C-0x2F (cresprites.render)
         p += [f'  WRITE_BYTE 0x{0x2C + i:X} {v}' for i, v in enumerate(c['colors'])]
@@ -718,7 +736,7 @@ def tp2(maps):
 // Generated by research/tools/mapgen/modgen.py; edit that, not this file.
 BACKUP ~pst_encounters/backup~
 AUTHOR ~pst-encounters~
-VERSION ~v0.2~
+VERSION ~v0.2.1~
 README ~pst_encounters/readme.md~
 
 ALWAYS

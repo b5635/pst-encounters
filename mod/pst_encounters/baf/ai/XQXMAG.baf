@@ -240,8 +240,7 @@ THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     SetGlobal("XQ_BUFF","LOCALS",1)
-    PlaySequence(2)
-    ReallyForceSpell(Myself,2216)
+    ForceSpell(Myself,2216)
     SetInterrupt(TRUE)
 END
 
@@ -253,29 +252,25 @@ THEN
     SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
-    PlaySequence(2)
-    ReallyForceSpell(NearestEnemyOf(Myself),2121)
+    ForceSpell(NearestEnemyOf(Myself),2121)
     SetInterrupt(TRUE)
   RESPONSE #100
     SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
-    PlaySequence(2)
-    ReallyForceSpell(NearestEnemyOf(Myself),2402)
+    ForceSpell(NearestEnemyOf(Myself),2402)
     SetInterrupt(TRUE)
   RESPONSE #100
     SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
-    PlaySequence(2)
-    ReallyForceSpell(NearestEnemyOf(Myself),2213)
+    ForceSpell(NearestEnemyOf(Myself),2213)
     SetInterrupt(TRUE)
   RESPONSE #100
     SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
-    PlaySequence(2)
-    ReallyForceSpell(NearestEnemyOf(Myself),2107)
+    ForceSpell(NearestEnemyOf(Myself),2107)
     SetInterrupt(TRUE)
 END
 

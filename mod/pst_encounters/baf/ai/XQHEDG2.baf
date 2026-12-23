@@ -240,8 +240,44 @@ THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     SetGlobal("XQ_BUFF","LOCALS",1)
-    PlaySequence(2)
-    ReallyForceSpell(Myself,2102)
+    ForceSpell(Myself,2102)
+    SetInterrupt(TRUE)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  !Range(NearestEnemyOf(Myself),8)
+  !TimerActive(1)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    StartTimer(1,7)
+    FaceObject(NearestEnemyOf(Myself))
+    ForceSpell(NearestEnemyOf(Myself),2107)
+    SetInterrupt(TRUE)
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    StartTimer(1,7)
+    FaceObject(NearestEnemyOf(Myself))
+    ForceSpell(NearestEnemyOf(Myself),2207)
+    SetInterrupt(TRUE)
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    StartTimer(1,7)
+    FaceObject(NearestEnemyOf(Myself))
+    ForceSpell(NearestEnemyOf(Myself),2213)
+    SetInterrupt(TRUE)
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    StartTimer(1,7)
+    FaceObject(NearestEnemyOf(Myself))
+    ForceSpell(NearestEnemyOf(Myself),2301)
+    SetInterrupt(TRUE)
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    StartTimer(1,7)
+    FaceObject(NearestEnemyOf(Myself))
+    ForceSpell(NearestEnemyOf(Myself),2405)
     SetInterrupt(TRUE)
 END
 
@@ -253,36 +289,19 @@ THEN
     SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
-    PlaySequence(2)
-    ReallyForceSpell(NearestEnemyOf(Myself),2107)
+    ForceSpell(NearestEnemyOf(Myself),2107)
     SetInterrupt(TRUE)
   RESPONSE #100
     SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
-    PlaySequence(2)
-    ReallyForceSpell(NearestEnemyOf(Myself),2207)
+    ForceSpell(NearestEnemyOf(Myself),2213)
     SetInterrupt(TRUE)
   RESPONSE #100
     SetInterrupt(FALSE)
     StartTimer(1,7)
     FaceObject(NearestEnemyOf(Myself))
-    PlaySequence(2)
-    ReallyForceSpell(NearestEnemyOf(Myself),2213)
-    SetInterrupt(TRUE)
-  RESPONSE #100
-    SetInterrupt(FALSE)
-    StartTimer(1,7)
-    FaceObject(NearestEnemyOf(Myself))
-    PlaySequence(2)
-    ReallyForceSpell(NearestEnemyOf(Myself),2301)
-    SetInterrupt(TRUE)
-  RESPONSE #100
-    SetInterrupt(FALSE)
-    StartTimer(1,7)
-    FaceObject(NearestEnemyOf(Myself))
-    PlaySequence(2)
-    ReallyForceSpell(NearestEnemyOf(Myself),2405)
+    ForceSpell(NearestEnemyOf(Myself),2301)
     SetInterrupt(TRUE)
 END
 

@@ -20,6 +20,27 @@ def docs():
       if f.endswith(".md"): yield os.path.join(d, f)
 
 
+def caster_problems():
+  """Rules for the mod's creature scripts and CREs (CLAUDE.md, "Creature rules")"""
+  mod, out = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters"), []
+  src = open(os.path.join(HERE, "mapgen", "modgen.py"), encoding="utf-8").read()
+  self_hit = {int(k): int(v) for k, v in re.findall(r"(\d+): (\d+)", re.search(r"^SELF_HIT = \{(.*?)\}", src, re.M | re.S)[1])}
+  for f in sorted(glob.glob(os.path.join(mod, "baf", "ai", "*.baf"))):
+    name = os.path.basename(f)
+    for block in re.split(r"^END\s*$", open(f, encoding="utf-8").read(), flags=re.M):
+      if "ReallyForceSpell" in block: out.append(f"{name}: ReallyForceSpell has no casting time, use ForceSpell")
+      far = re.search(r"!Range\(NearestEnemyOf\(Myself\),(\d+)\)", block)
+      for sp in {int(s) for s in re.findall(r"ForceSpell\(NearestEnemyOf\(Myself\),(\d+)\)", block)}:
+        if sp in self_hit and (not far or int(far[1]) < self_hit[sp]):
+          out.append(f"{name}: spell {sp} hits its caster too, it needs !Range(..,{self_hit[sp]})")
+  female = {int(x, 16) for x in re.findall(r"0x(\w+)", re.search(r"^FEMALE_BODIES = \{(.*?)\}", src, re.M)[1])}
+  for part in open(os.path.join(mod, "lib", "main.tpa"), encoding="utf-8").read().split("COPY_EXISTING ")[1:]:
+    anim, sex = re.search(r"WRITE_LONG 0x28 0x(\w+)", part), re.search(r"WRITE_BYTE 0x275 (\d+)", part)
+    if anim and int(anim[1], 16) in female and (not sex or sex[1] != "2"):
+      out.append(f"{part.split()[0]}: female body 0x{anim[1]} without gender 2 at 0x275: it chants in a male voice")
+  return out
+
+
 def main(a):
   bad, state = [], {}
   for p in docs():
@@ -72,6 +93,7 @@ def main(a):
     if not os.path.exists(theirs) or open(ours, "rb").read() != open(theirs, "rb").read():
       bad.append("mod/pst_encounters/lib/bamshadow.tsv differs from Forever's data/bamshadow_mods.tsv: copy it there,"
                  " then run Forever's sprite_depth.py shadows")
+  bad += caster_problems()
   n = {s: sum(v == s for v in state.values()) for s in ("done", "in progress", "skeleton")}
   print("documents:", ", ".join(f"{v} {k}" for k, v in n.items()))
   if "--todo" in a:
