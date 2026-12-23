@@ -267,12 +267,22 @@ def members(g):
     return list(dict.fromkeys(r for f in g['flavours'] for r, *_ in f['boss'] + f['second'] + f['pool']))
 
 
-def roll(g, band, rng):
+def force_codes():
+    """XQ_FORCE values: group id * 10 = any flavour of the group, + n = its nth flavour. -> {code: (group, flavours)}"""
+    out = {}
+    for g in G:
+        out[g['id'] * 10] = (g, g['flavours'])
+        if len(g['flavours']) > 1:
+            out.update({g['id'] * 10 + n: (g, [f]) for n, f in enumerate(g['flavours'], 1)})
+    return out
+
+
+def roll(g, band, rng, flavours=None):
     """One composition of group g for a level band: a flavour, its boss (maybe two), then the rank and file."""
     def pick(pool):
         ok = [(r, w) for r, w, b, *top in pool if b <= band <= (top[0] if top else 9)]
         return rng.choices([r for r, _ in ok], [w for _, w in ok])[0] if ok else None
-    f = rng.choice(g['flavours'])
+    f = rng.choice(flavours or g['flavours'])
     out = [b for b in [pick(f['boss'])] if b]
     if out and f['second'] and rng.random() < SECOND[band]:
         s = pick(f['second'])
@@ -286,7 +296,7 @@ def roll(g, band, rng):
 # ------------------------------------------------------------------ strings
 def tra():
     t = {0: 'This mod needs Planescape: Torment: Enhanced Edition.',
-         1: 'You have been waylaid by enemies and must defend yourself!',
+         1: '^0xffffffffYou have been waylaid by enemies and must defend yourself!^-',
          2: "You can't slip away while they're still after you.",
          10: 'Planescape Torment Encounters: random ambushes on the streets of Sigil',
          11: 'Rare ambushes (about 1 in 20 trips)', 12: 'Normal ambushes (about 1 in 10 trips)',
@@ -325,6 +335,18 @@ THEN
     SetGlobal("XQ_GO","GLOBAL",1)
 END
 ''')
+    # XQ_FORCE (force_codes) set in the console: one ambush by that group, right away
+    out.append('''IF
+  GlobalGT("XQ_FORCE","GLOBAL",0)
+  Global("XQ_ACTIVE","GLOBAL",0)
+  Global("XQ_GO","GLOBAL",0)
+  CombatCounter(0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_GO","GLOBAL",1)
+END
+
+''')
     out.append(f'''IF
   GlobalGT("XQ_GEN","GLOBAL",{GENS})
 THEN
@@ -343,7 +365,6 @@ THEN
     SetGlobal("XQ_ACTIVE","GLOBAL",1)
     SetGlobal("XQ_SPAWN","GLOBAL",1)
     IncrementGlobal("XQ_GEN","GLOBAL",1)
-    FadeToColor([1.0],0)
     StorePartyLocations()
     SetGlobal("XQ_MAP","GLOBAL",0)
     Continue()
@@ -357,7 +378,22 @@ THEN
     SetGlobal("XQ_GO","GLOBAL",0)
 END
 
-IF
+''')
+    for i, m in enumerate(maps, 1):  # XQ_FORCEMAP = the number of the map (9501 = AR9501), used once
+        x, y = m['start']
+        out.append(f'''IF
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_MAP","GLOBAL",0)
+  Global("XQ_FORCEMAP","GLOBAL",{m["area"][2:]})
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FORCEMAP","GLOBAL",0)
+    SetGlobal("XQ_MAP","GLOBAL",{i})
+    TeleportParty("{m["area"]}",[{x}.{y}],0)
+END
+
+''')
+    out.append('''IF
   Global("XQ_ACTIVE","GLOBAL",1)
   Global("XQ_MAP","GLOBAL",0)
 THEN
@@ -386,16 +422,28 @@ def baf_area(m):
     """Area script. The first script pass after the party lands (XQ_SPAWN 1) stops the party and moves each member to
     their own spot, because TeleportParty drops everyone in a tight clump (areagen.party_spots). The next pass (6) moves
     them again, before any enemy exists: a jump queued in the same pass as the clear or the spawn sometimes got lost
-    (in-game test, 2026-12-22). The screen is still black. The pass after that (7) picks a group, spawns it on the map's
-    enemy points (in sight of the party, areagen.spawn_points), then the waylaid sound (not ranged: an area script has no place on the map) and line (over the
-    party's landing point, and in the message log; DisplayStringHead from an area script lands on the area object). One block per
+    (in-game test, 2026-12-22). TeleportParty brings its own fade, so the scripts add none (a second one showed the map, went black and faded in again). The pass after that (7) picks a group, spawns it on the map's
+    enemy points (in sight of the party, areagen.spawn_points), centres the view on Player1's spot, then the waylaid sound (not ranged: an area script has no place on the map) and line (over the
+    party's landing point). FloatMessageFixed shows it once; DisplayStringPointLog showed it twice. PST floats text in pink, so
+    the string carries a white colour code. Player1 shows the line: the game reads a creature field from whoever owns the
+    text, and with the area as owner it crashed at Torment.exe+161F0A. One block per
     day/night and level band holds every group, each as VARIANTS fixed rolls (roll()); a group the band can't have
     spawns the fallback group instead."""
     sp = m['spawns'] * 3
     byid = {g['id']: g for g in G}
     stop = ''.join(f'    ActionOverride(Player{i},ClearActions(Myself))\n' for i in range(1, 7))
     place = ''.join(f'    ActionOverride(Player{i},JumpToPoint([{x}.{y}]))\n' for i, (x, y) in enumerate(m['party'], 1))
-    out = []
+    # a game saved during the hold loads without the waiting area actions: let the attackers go
+    out = ['''IF
+  OnCreation()
+  Global("XQ_HOLD","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_HOLD","GLOBAL",0)
+    Continue()
+END
+
+''']
     for now, then, acts in ((1, 6, stop + place), (6, 7, place)):
         out.append(f'''IF
   Global("XQ_SPAWN","GLOBAL",{now})
@@ -405,6 +453,31 @@ THEN
 {acts}END
 
 ''')
+    def response(weight, gid, crs):
+        cmds = ''.join(f'    CreateCreature("{c}",[{p[0]}.{p[1]}],{face(p, m["start"])})\n' for c, p in zip(crs, sp))
+        return f'''  RESPONSE #{weight}
+    SetGlobal("XQ_SPAWN","GLOBAL",5)
+    SetGlobal("XQ_CLEAN","GLOBAL",0)
+    SetGlobal("XQ_GROUP","GLOBAL",{gid})
+    SetGlobal("XQ_HOLD","GLOBAL",1)
+{cmds}    MoveViewPoint([{m["start"][0]}.{m["start"][1]}],INSTANT)
+    PlaySoundNotRanged("XQWAYLAY")
+    ActionOverride(Player1,FloatMessageFixed([{m['start'][0]}.{m['start'][1] - 110}],@1))
+    Wait(3)
+    SetGlobal("XQ_HOLD","GLOBAL",0)
+'''
+    # a forced group (XQ_FORCE) comes at any hour and level; it is cleared before the random blocks can see it
+    for code, (g, flavours) in force_codes().items():
+        for lcond, lvl in BANDS:
+            rng = random.Random(f'{m["area"]}/force{code}/{lvl}')
+            band = max(lvl, g['gate']) if isinstance(g['gate'], int) else lvl
+            out.append(f'''IF
+  Global("XQ_SPAWN","GLOBAL",7)
+  Global("XQ_FORCE","GLOBAL",{code})
+{lcond}THEN
+''' + ''.join(response(10, g['id'], roll(g, band, rng, flavours)).replace(
+                '    SetGlobal("XQ_CLEAN"', '    SetGlobal("XQ_FORCE","GLOBAL",0)\n    SetGlobal("XQ_CLEAN"')
+                for _ in range(VARIANTS)) + 'END\n\n')
     for night, ncond in ((True, '  TimeOfDay(NIGHT)\n'), (False, '  !TimeOfDay(NIGHT)\n')):
         for lcond, lvl in BANDS:
             out.append(f'''IF
@@ -417,17 +490,7 @@ THEN
                 use = g if ok else byid[FALLBACK]
                 rng = random.Random(f'{m["area"]}/{g["id"]}/{lvl}/{int(night)}')
                 for _ in range(VARIANTS):
-                    crs = roll(use, lvl, rng)
-                    cmds = ''.join(f'    CreateCreature("{c}",[{p[0]}.{p[1]}],{face(p, m["start"])})\n'
-                                   for c, p in zip(crs, sp))
-                    out.append(f'''  RESPONSE #{g['w']}
-    SetGlobal("XQ_SPAWN","GLOBAL",5)
-    SetGlobal("XQ_CLEAN","GLOBAL",0)
-    SetGlobal("XQ_GROUP","GLOBAL",{use['id']})
-{cmds}    FadeFromColor([15.0],0)
-    PlaySoundNotRanged("XQWAYLAY")
-    DisplayStringPointLog(@1,[{m['start'][0]}.{m['start'][1] - 70}])
-''')
+                    out.append(response(g['w'], use['id'], roll(use, lvl, rng)))
             out.append('END\n\n')
     return ''.join(out)
 
@@ -444,6 +507,7 @@ END
 IF
   HarmlessEntered([PC])
   Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_HOLD","GLOBAL",0)
   !NumCreatureGT([ENEMY],0)
 THEN
   RESPONSE #100
@@ -458,6 +522,14 @@ BAF_COMMON = '''IF
 THEN
   RESPONSE #100
     DestroySelf()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
+  Global("XQ_HOLD","GLOBAL",1)
+THEN
+  RESPONSE #100
+    NoAction()
 END
 
 IF
@@ -490,6 +562,8 @@ THEN
 END
 
 ''' for g in range(1, GENS + 2))
+# XQ_HOLD: the attackers stand for the 3 s of the waylaid line before they turn hostile, so the player can read it (PST:EE
+# Forever's turn-based camera leaves for the first enemy the moment a fight starts).
 # XQ_CLEAN=1 still destroys every XQ creature (tests use it). Otherwise a creature left from an older ambush (another
 # XQ_GEN) removes itself when its map loads again, so a new group never has to wait for the old one to go.
 
@@ -591,7 +665,7 @@ def tp2_creature(res, c):
          f'  WRITE_BYTE 0x52 {c["th"]}', f'  WRITE_BYTE 0x53 {c["att"]}',
          f'  FOR (i = 0x54; i < 0x59; ++i) BEGIN WRITE_BYTE i {sv} END',
          f'  WRITE_BYTE 0x234 {c["lvl"]}',
-         f'  WRITE_BYTE 0x270 255',
+         f'  WRITE_BYTE 0x270 128',  # neutral until the script's Enemy() (XQ_HOLD)
          f'  WRITE_ASCII 0x248 ~{c["ai"]}~ #8',
          '  FOR (i = 0x250; i < 0x270; i += 8) BEGIN WRITE_ASCII i ~~ #8 END',
          '  WRITE_ASCII 0x2CC ~~ #8',
@@ -644,7 +718,7 @@ def tp2(maps):
 // Generated by research/tools/mapgen/modgen.py; edit that, not this file.
 BACKUP ~pst_encounters/backup~
 AUTHOR ~pst-encounters~
-VERSION ~v0.1~
+VERSION ~v0.2~
 README ~pst_encounters/readme.md~
 
 ALWAYS
@@ -736,6 +810,8 @@ def main():
             p = f'{BUILD}/{a}/{f}'
             if os.path.isfile(p) and not f.endswith('.json'):
                 shutil.copy(p, os.path.join(MOD, 'areas', f))
+    for code, (g, fs) in force_codes().items():
+        print(f'  XQ_FORCE {code}: {g["name"]}' + (f' ({fs[0]["name"]})' if len(fs) == 1 and fs[0]['name'] else ''))
     print(f'{len(maps)} areas, {len(C)} creatures, {len(G)} encounter groups -> {MOD}')
 
 

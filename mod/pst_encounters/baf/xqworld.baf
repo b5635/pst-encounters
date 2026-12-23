@@ -159,6 +159,16 @@ THEN
     SetGlobal("XQ_GO","GLOBAL",1)
 END
 IF
+  GlobalGT("XQ_FORCE","GLOBAL",0)
+  Global("XQ_ACTIVE","GLOBAL",0)
+  Global("XQ_GO","GLOBAL",0)
+  CombatCounter(0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_GO","GLOBAL",1)
+END
+
+IF
   GlobalGT("XQ_GEN","GLOBAL",10)
 THEN
   RESPONSE #100
@@ -175,7 +185,6 @@ THEN
     SetGlobal("XQ_ACTIVE","GLOBAL",1)
     SetGlobal("XQ_SPAWN","GLOBAL",1)
     IncrementGlobal("XQ_GEN","GLOBAL",1)
-    FadeToColor([1.0],0)
     StorePartyLocations()
     SetGlobal("XQ_MAP","GLOBAL",0)
     Continue()
@@ -187,6 +196,94 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("XQ_GO","GLOBAL",0)
+END
+
+IF
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_MAP","GLOBAL",0)
+  Global("XQ_FORCEMAP","GLOBAL",9501)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FORCEMAP","GLOBAL",0)
+    SetGlobal("XQ_MAP","GLOBAL",1)
+    TeleportParty("AR9501",[648.486],0)
+END
+
+IF
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_MAP","GLOBAL",0)
+  Global("XQ_FORCEMAP","GLOBAL",9502)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FORCEMAP","GLOBAL",0)
+    SetGlobal("XQ_MAP","GLOBAL",2)
+    TeleportParty("AR9502",[648.486],0)
+END
+
+IF
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_MAP","GLOBAL",0)
+  Global("XQ_FORCEMAP","GLOBAL",9503)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FORCEMAP","GLOBAL",0)
+    SetGlobal("XQ_MAP","GLOBAL",3)
+    TeleportParty("AR9503",[648.486],0)
+END
+
+IF
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_MAP","GLOBAL",0)
+  Global("XQ_FORCEMAP","GLOBAL",9505)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FORCEMAP","GLOBAL",0)
+    SetGlobal("XQ_MAP","GLOBAL",4)
+    TeleportParty("AR9505",[648.486],0)
+END
+
+IF
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_MAP","GLOBAL",0)
+  Global("XQ_FORCEMAP","GLOBAL",9506)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FORCEMAP","GLOBAL",0)
+    SetGlobal("XQ_MAP","GLOBAL",5)
+    TeleportParty("AR9506",[632.450],0)
+END
+
+IF
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_MAP","GLOBAL",0)
+  Global("XQ_FORCEMAP","GLOBAL",9507)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FORCEMAP","GLOBAL",0)
+    SetGlobal("XQ_MAP","GLOBAL",6)
+    TeleportParty("AR9507",[616.498],0)
+END
+
+IF
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_MAP","GLOBAL",0)
+  Global("XQ_FORCEMAP","GLOBAL",9509)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FORCEMAP","GLOBAL",0)
+    SetGlobal("XQ_MAP","GLOBAL",7)
+    TeleportParty("AR9509",[648.486],0)
+END
+
+IF
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_MAP","GLOBAL",0)
+  Global("XQ_FORCEMAP","GLOBAL",9510)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FORCEMAP","GLOBAL",0)
+    SetGlobal("XQ_MAP","GLOBAL",8)
+    TeleportParty("AR9510",[648.486],0)
 END
 
 IF

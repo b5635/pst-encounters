@@ -42,6 +42,16 @@ of the Luremaster (INFERRED from the area lists, check in stage 6).
 `Documents\PST Encounters Sandbox` and never near the owner's folder (verified by a 3,377-file before/after diff).
 Launch test passed 2026-12-16. `ie.py` id: `pstee_sandbox`. This is the only game copy we may change.
 
+**Since 2026-12-22 the sandbox is vanilla plus this mod**, to test what players without Forever get:
+
+- The 31 Forever UI files in `override`, the old goblin port test and the Sigil Ambush logs are out. `dialog.tlk` is the clean copy's.
+  The mod is installed on top (component 4).
+- Forever's DLL (2026-12-20 build) is there only for logs, crash reports and scripted runs. Every feature is 0 in
+  `pst_forever.ini`, and no Forever art is installed. This build is older than Forever's ambush crash fix (`1b35fd7`), so the crash still shows.
+- `sbrun.py` turns on the two settings its test functions need for the run, then puts the ini back.
+- Do not run `sb_forever.py` here: it installs the current Forever with its fix and UI files.
+- The old setup is in `sandbox/parked_forever_2026-12-22`, with a copy of the sandbox saves in `documents_backup`.
+
 ## Other copies, not used
 
 | Path | What |

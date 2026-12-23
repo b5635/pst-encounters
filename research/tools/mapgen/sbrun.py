@@ -3,6 +3,9 @@ tools/launch.ps1 but pointed at the sandbox: Baldur.lua 'Last Save PST' = the sa
 then wait for the Lua test to print '<tag>: ok' or 'TEST FAIL' in pst_forever/logs/pst_forever.log, close the game we
 started (by PID) and print the dev/lua lines.
 
+The sandbox keeps every Forever feature off. The PSTF_* test functions and the test timer only load with [tbc] enabled
+and [dialogue] rolls, so those two are switched on for the run and the ini is put back afterwards. Turn-based stays off.
+
   python -I sbrun.py SAVE_PREFIX TEST.lua [--until REGEX] [--timeout 180] [--env K=V ...]
 """
 import argparse, os, re, subprocess, sys, time
@@ -10,6 +13,19 @@ import argparse, os, re, subprocess, sys, time
 GAME = r'D:\pst-encounters\sandbox\pstee'
 DOCS = os.path.join(os.path.expanduser('~'), 'Documents', 'PST Encounters Sandbox')
 LOG = os.path.join(GAME, 'pst_forever', 'logs', 'pst_forever.log')
+INI = os.path.join(GAME, 'pst_forever', 'pst_forever.ini')
+TEST_KEYS = {('tbc', 'enabled'), ('dialogue', 'rolls')}
+
+
+def with_test_keys(text):
+    out, sec = [], ''
+    for l in text.splitlines(keepends=True):
+        m = re.match(r'\[(\w+)\]', l)
+        if m:
+            sec = m[1]
+        m = re.match(r'(\w+)(\s*=\s*)0(\s*)$', l)
+        out.append(f'{m[1]}{m[2]}1{m[3]}' if m and (sec, m[1]) in TEST_KEYS else l)
+    return ''.join(out)
 
 
 def main():
@@ -33,8 +49,17 @@ def main():
     for kv in a.env:
         k, v = kv.split('=', 1)
         env[k] = v
+    ini_before = open(INI, 'rb').read()
+    open(INI, 'wb').write(with_test_keys(ini_before.decode('utf-8')).encode('utf-8'))
+    try:
+        run(a, env, saves[0])
+    finally:
+        open(INI, 'wb').write(ini_before)
+
+
+def run(a, env, save):
     p = subprocess.Popen([os.path.join(GAME, 'Torment.exe')], cwd=GAME, env=env)
-    print(f'sbrun: pid {p.pid}, save {saves[0]}', flush=True)
+    print(f'sbrun: pid {p.pid}, save {save}', flush=True)
     state, t0 = 'timeout', time.time()
     try:
         while time.time() - t0 < a.timeout:

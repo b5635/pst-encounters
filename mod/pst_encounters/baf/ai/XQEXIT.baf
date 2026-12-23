@@ -10,6 +10,7 @@ END
 IF
   HarmlessEntered([PC])
   Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_HOLD","GLOBAL",0)
   !NumCreatureGT([ENEMY],0)
 THEN
   RESPONSE #100

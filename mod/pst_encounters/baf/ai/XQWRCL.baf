@@ -7,6 +7,14 @@ END
 
 IF
   Global("XQ_IN","LOCALS",0)
+  Global("XQ_HOLD","GLOBAL",1)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  Global("XQ_IN","LOCALS",0)
   Global("XQ_GEN","GLOBAL",0)
 THEN
   RESPONSE #100
