@@ -431,6 +431,10 @@ per round · {E(weapon)} · {c["xp"]} XP{f' · armour sound: {E(arm)}' if arm el
 {f'<p class=stats>Spells: {E(spells)}</p>' if spells else ''}</div></div>'''
 
 
+def force_cmd(code):
+    return f"<pre>C:Eval('SetGlobal(\"XQ_FORCE\",\"GLOBAL\",{code})')</pre>"
+
+
 def encounters_page():
     sys.path.insert(0, HERE)
     import cresprites
@@ -463,9 +467,14 @@ def encounters_page():
 levels):</b></p><div class=cards>{pool}</div>''')
         reason, src = WHY.get(g['id'], ('', ''))
         why = (f'<p><b>Why they&rsquo;re here:</b> {E(reason)}</p><p class=note>Sources: {E(src)}</p>' if reason else '')
+        code = g['id'] * 10
+        test = f'<p>Test it (console):</p>{force_cmd(code)}'
+        if len(g['flavours']) > 1:
+            test += ''.join(f'<p>{E(f["name"].capitalize())} only:</p>{force_cmd(code + n)}'
+                            for n, f in enumerate(g['flavours'], 1))
         rows.append(f'''<div class=map><h3>{E(g["name"])}</h3>
 <p><span class=tag>chance {g["w"]}/{total}</span><span class=tag>{when}</span></p>
-{why}{''.join(parts)}</div>''')
+{why}{test}{''.join(parts)}</div>''')
     maps = len(mapset.maps())
     body = f'''<h1>Encounters</h1>
 <h2>How an ambush starts</h2>
@@ -485,6 +494,13 @@ street.</li>
 <li>Walking into an exit while enemies are alive just shows "You can't slip away while they're still after you."
 Once they're dead, the exit puts the party back exactly where it was.</li>
 </ol>
+<h2>Testing an encounter</h2>
+<p>This needs v0.2 or later. Load a game, stand on any map outside a fight, open the console with Ctrl+Space and paste the line shown under the
+group you want. You get one ambush by that group, at any hour and any level. If the console doesn't open, add
+<code>SetPrivateProfileString('Program Options','Debug Mode','1')</code> to <code>Baldur.lua</code> in your game's
+documents folder and restart.</p>
+<p>To pick the map too, enter this first. The maps are 9501, 9502, 9503, 9505, 9506, 9507, 9509 and 9510.</p>
+<pre>C:Eval('SetGlobal("XQ_FORCEMAP","GLOBAL",9501)')</pre>
 <h2>The groups</h2>
 <p>A group isn't a fixed list. Each one has a boss (sometimes two once the party is stronger) and a pool of
 followers, and every ambush map has a few different rolls of each group baked in, so the same group won't look the

@@ -39,29 +39,116 @@ first so this mod can tell it which shadows to hide, or those creatures get two 
 
 ## Forcing an ambush
 
-For testing, screenshots or videos. Stand on any map outside a fight, open the console and enter:
+To test a certain encounter (v0.2 and later):
+
+1. Load a game and stand on any map, outside a fight.
+2. Open the console with Ctrl+Space. If nothing happens, add `SetPrivateProfileString('Program Options','Debug Mode','1')`
+   to `Baldur.lua` in your Planescape: Torment documents folder and restart the game.
+3. Paste one of these lines and press Enter.
+
+You get one ambush by that group, at any hour and any level, and then things go back to normal.
+
+Cutthroats:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",10)')
+```
+
+Collectors:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",20)')
+```
+
+Hedge wizard, any kind:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",30)')
+```
+
+Hedge wizard with animated armour:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",31)')
+```
+
+Hedge wizard with earth elementals:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",32)')
+```
+
+Hedge wizard with air elementals:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",33)')
+```
+
+Xaositects:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",50)')
+```
+
+Rat swarm:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",60)')
+```
+
+Shadows:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",80)')
+```
+
+Ghouls:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",90)')
+```
+
+Yuan-ti flesh traders:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",130)')
+```
+
+Tieflings:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",140)')
+```
+
+Necromancer:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",150)')
+```
+
+Bounty hunters, either kind:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",160)')
+```
+
+Bounty hunters, orog band:
 
 ```
 C:Eval('SetGlobal("XQ_FORCE","GLOBAL",161)')
 ```
 
-You get one ambush by that group, at any hour and any level, and then things go back to normal.
+Bounty hunters, mixed company:
 
-| Code | Group |
-|---|---|
-| 10 | Cutthroats |
-| 20 | Collectors |
-| 30 | Hedge wizard (31 animated armour, 32 earth elementals, 33 air elementals) |
-| 50 | Xaositects |
-| 60 | Rat swarm |
-| 80 | Shadows |
-| 90 | Ghouls |
-| 130 | Yuan-ti flesh traders |
-| 140 | Tieflings |
-| 150 | Necromancer |
-| 160 | Bounty hunters (161 orogs, 162 mixed company) |
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",162)')
+```
 
-To pick the map too, set `XQ_FORCEMAP` first, for example to 9501 for AR9501.
+To pick the map too, enter this first. The maps are 9501, 9502, 9503, 9505, 9506, 9507, 9509 and 9510.
+
+```
+C:Eval('SetGlobal("XQ_FORCEMAP","GLOBAL",9501)')
+```
 
 ## Notes
 
