@@ -34,9 +34,7 @@ If you play with PST:EE Forever's HD art, there are two optional downloads:
 Install this mod first, then unzip them into the game folder (next to `Torment.exe`). Forever picks them up on its own.
 Without them, or without Forever, you get the normal maps and sprites.
 
-The ported creatures have their floor shadows with or without Forever. Forever's lighting swaps them for its own
-shadows, same as PST's creatures. New Forever builds already know about this mod. With an older one, install Forever
-first so this mod can tell it which shadows to hide, or those creatures get two shadows.
+If you have an older Forever build, install Forever before this mod.
 
 ## Forcing an ambush
 

@@ -1,18 +1,123 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PST encounters</title>
-<style>body{background:#1b1c1f;color:#ecebe7;font:16px/1.5 "Segoe UI",system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px}a{color:#d9a24a}</style></head>
-<body><h1>PST encounters</h1>
-<p>Research for a creature and encounter mod for Planescape: Torment EE.</p>
-<h2>Planescape Torment Encounters</h2>
-<p><a href="pst_encounters/index.html">Planescape Torment Encounters</a>: random street ambushes in Sigil, with the maps, how they
-were made and the encounters.</p>
-<h2>Sprite galleries</h2>
-<p>These are big pages, so give them a moment to load.</p>
-<ul>
-<li><a href="sprite_gallery/sprite_gallery.html">Sprites the mod may use</a> (36 MB)</li>
-<li><a href="sprite_gallery/sprite_gallery_older.html">Filtered-out sprites</a> (25 MB)</li>
-<li><a href="sprite_gallery/sprite_gallery_wrong_size.html">Wrong-size sprites</a> (16 MB)</li>
-</ul>
-<p>Sprites belong to the owners of Baldur's Gate II and Icewind Dale.</p>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planescape Torment Encounters</title>
+<meta name="description" content="Random ambushes on the streets of Sigil for Planescape: Torment: Enhanced Edition.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141312;color:#e6dfd2;font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+a{color:#e0a54e}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:#f3ead9}
+.hero{position:relative;padding:90px 24px 70px;text-align:center;
+  background:linear-gradient(rgba(20,19,18,.55),#141312 96%),url(pst_encounters/img/ar9505.jpg) center/cover}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 14px;letter-spacing:.5px}
+.hero p{font-size:20px;margin:0 auto 30px;max-width:620px;color:#d8cfbf}
+.btn{display:inline-block;padding:12px 26px;margin:6px;border-radius:4px;text-decoration:none;font-weight:600}
+.btn.main{background:#c8842e;color:#1a1511}
+.btn.main:hover{background:#e0a54e}
+.btn.alt{border:1px solid #6b5a43;color:#e6dfd2}
+.btn.alt:hover{border-color:#e0a54e}
+main{max-width:980px;margin:0 auto;padding:0 24px 60px}
+section{margin-top:56px}
+h2{font-size:30px;margin:0 0 16px;border-bottom:1px solid #3a342c;padding-bottom:8px}
+ul.facts{padding-left:20px}ul.facts li{margin:6px 0}
+.maps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.maps img{width:100%;display:block;border-radius:4px;border:1px solid #2c2822}
+.crew{display:flex;flex-wrap:wrap;gap:18px 22px;align-items:flex-end;justify-content:center;
+  background:#1b1a18;border:1px solid #2c2822;border-radius:6px;padding:26px 18px 18px}
+.crew figure{margin:0;text-align:center;width:104px}
+.crew img{height:150px;width:auto;max-width:104px;object-fit:contain;image-rendering:pixelated}
+.crew figcaption{font-size:13px;color:#b5ab99;line-height:1.3;margin-top:6px}
+ol li{margin:6px 0}
+code{background:#24211d;padding:1px 6px;border-radius:3px;font-size:15px}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.more a{display:block;padding:14px 16px;background:#1b1a18;border:1px solid #2c2822;border-radius:6px;text-decoration:none;color:#e6dfd2}
+.more a:hover{border-color:#e0a54e}
+.more b{display:block;color:#e0a54e;font-weight:600}
+.more span{font-size:14px;color:#a89f8f}
+footer{max-width:980px;margin:0 auto;padding:24px;border-top:1px solid #2c2822;font-size:14px;color:#8f8676}
+@media(max-width:640px){.maps{grid-template-columns:1fr}.hero{padding-top:60px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Planescape Torment Encounters</h1>
+  <p>Random ambushes on the streets of Sigil, for Planescape: Torment: Enhanced Edition.</p>
+  <a class="btn main" href="https://github.com/b5635/pst-encounters/releases/latest">Download</a>
+  <a class="btn alt" href="https://github.com/b5635/pst-encounters">GitHub</a>
+</header>
+
+<main>
+
+<section>
+  <p>Walk from one street area to another and sometimes you get jumped on the way, like in Baldur's Gate II.
+  You end up in a Hive back alley and have to fight your way out. Once they're all dead, walk off the edge of
+  the map and you're back where you were.</p>
+  <ul class="facts">
+    <li>11 ambush groups, from knife gangs and Collectors to yuan-ti flesh traders and a necromancer with skeletons</li>
+    <li>8 new back-alley maps</li>
+    <li>Tougher groups show up as you level, and some only come out at night</li>
+    <li>You pick how often it happens: rare, normal, frequent or very frequent</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Where it happens</h2>
+  <div class="maps">
+    <a href="pst_encounters/maps.html"><img src="pst_encounters/img/ar9501.jpg" alt="Hive back alley" loading="lazy"></a>
+    <a href="pst_encounters/maps.html"><img src="pst_encounters/img/ar9503.jpg" alt="Hive back alley" loading="lazy"></a>
+    <a href="pst_encounters/maps.html"><img src="pst_encounters/img/ar9507.jpg" alt="Hive back alley" loading="lazy"></a>
+    <a href="pst_encounters/maps.html"><img src="pst_encounters/img/ar9510.jpg" alt="Hive back alley" loading="lazy"></a>
+  </div>
+</section>
+
+<section>
+  <h2>Who jumps you</h2>
+  <div class="crew">
+    <figure><img src="pst_encounters/img/cre_xqcut.png" alt="" loading="lazy"><figcaption>Hive Cutthroat</figcaption></figure>
+    <figure><img src="pst_encounters/img/cre_xqcoll.png" alt="" loading="lazy"><figcaption>Corpse Collector</figcaption></figure>
+    <figure><img src="pst_encounters/img/cre_xqhedg.png" alt="" loading="lazy"><figcaption>Hedge Wizard</figcaption></figure>
+    <figure><img src="pst_encounters/img/cre_xqxbrm.png" alt="" loading="lazy"><figcaption>Xaositect Brawler</figcaption></figure>
+    <figure><img src="pst_encounters/img/cre_xqtifb.png" alt="" loading="lazy"><figcaption>Tiefling Blademaster</figcaption></figure>
+    <figure><img src="pst_encounters/img/cre_xqwrcl.png" alt="" loading="lazy"><figcaption>Wererat Priest</figcaption></figure>
+    <figure><img src="pst_encounters/img/cre_xqnecr.png" alt="" loading="lazy"><figcaption>Necromancer</figcaption></figure>
+    <figure><img src="pst_encounters/img/cre_xqoroc.png" alt="" loading="lazy"><figcaption>Orog Chieftain</figcaption></figure>
+    <figure><img src="pst_encounters/img/cre_xqshad.png" alt="" loading="lazy"><figcaption>Hive Shadow</figcaption></figure>
+    <figure><img src="pst_encounters/img/cre_xqyuan.png" alt="" loading="lazy"><figcaption>Yuan-ti Flesh Trader</figcaption></figure>
+  </div>
+  <p><a href="pst_encounters/encounters.html">Every group, with stats and spells</a></p>
+</section>
+
+<section>
+  <h2>Install</h2>
+  <ol>
+    <li>Download the zip for your system from the <a href="https://github.com/b5635/pst-encounters/releases/latest">latest release</a>.</li>
+    <li>Unzip it into your game folder, next to <code>Torment.exe</code>.</li>
+    <li>Run <code>setup-pst_encounters</code> and pick how often you want ambushes.</li>
+  </ol>
+  <p>Needs the Enhanced Edition. Works with PST:EE Forever. To uninstall, run the setup again.</p>
+</section>
+
+<section>
+  <h2>More</h2>
+  <div class="more">
+    <a href="pst_encounters/maps.html"><b>The maps</b><span>All 8 ambush maps</span></a>
+    <a href="pst_encounters/encounters.html"><b>Encounters</b><span>Groups, stats and spells</span></a>
+    <a href="pst_encounters/process.html"><b>How the maps were made</b><span>Step by step</span></a>
+    <a href="pst_encounters/unused.html"><b>Maps we left out</b><span>And why</span></a>
+    <a href="sprite_gallery/sprite_gallery.html"><b>Sprite gallery</b><span>For modders, big page (36 MB)</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  The "waylaid" sound and the Baldur's Gate II and Icewind Dale sprites belong to Beamdog and Wizards of the Coast.
+  Report bugs on <a href="https://github.com/b5635/pst-encounters/issues">GitHub</a>.
+</footer>
+
+</body>
+</html>
