@@ -11,12 +11,15 @@
 #   - Packages are built for all four types the official template builds (iemod, windows,
 #     linux, macos) in one job.
 #
-# Triggers: publishing a release (packages are attached to it), or manual dispatch
-# (packages are kept as workflow artifacts instead).
+# Triggers: pushing a v* tag (creates the release, with the tag message as its notes, and
+# attaches the packages), publishing a release by hand (packages are attached to it), or
+# manual dispatch (packages are kept as workflow artifacts instead).
 
 name: WeiDU mod packages (WeiDU 2.49)
 
 on:
+  push:
+    tags: ['v*']
   release:
     types: [published]
   workflow_dispatch:
@@ -46,6 +49,9 @@ jobs:
               | sed -E 's/^[[:blank:]]*VERSION[[:blank:]]*~([^~]*)~.*$/\1/' \
               | sed -E 's/[[:space:]].*$//')
           if [ -z "$v" ]; then echo "no VERSION string found in $TP2" >&2; exit 1; fi
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$v" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME does not match tp2 VERSION $v" >&2; exit 1
+          fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
           echo "Mod version: $v"
 
@@ -120,14 +126,26 @@ jobs:
           ls -l dist
           { echo "names<<EOF"; ( cd dist && ls ); echo "EOF"; } >> "$GITHUB_OUTPUT"
 
+      - name: Read the release notes from the tag message
+        id: notes
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # checkout leaves a lightweight ref behind; fetch the annotated tag itself
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          { echo "body<<NOTES_EOF"; git tag -l --format='%(contents)' "$GITHUB_REF_NAME"; echo "NOTES_EOF"; } >> "$GITHUB_OUTPUT"
+
       - name: Attach the packages to the release
-        if: github.event_name == 'release'
+        if: github.event_name != 'workflow_dispatch'
         uses: svenstaro/upload-release-action@v2
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           file: dist/*
           file_glob: true
-          tag: ${{ github.event.release.tag_name }}
+          tag: ${{ github.event.release.tag_name || github.ref_name }}
+          release_name: ${{ github.event.release.name || github.ref_name }}
+          body: ${{ steps.notes.outputs.body }}
           overwrite: true
 
       - name: Keep the packages as artifacts (manual dispatch)
