@@ -7,7 +7,7 @@ where you were.
 
 ## What's in it
 
-- 10 new back-street maps, generated to look like PST's own Hive art.
+- 8 new back-street maps, generated to look like PST's own Hive art.
 - 11 ambush groups: knife gangs, Collectors who'd rather not wait for you to die, a hedge wizard with animated
   armour or elementals, Xaositect mobs, tiefling gangs, cranium rats and wererats led by a priest, a necromancer
   with skeletons, orog and planar bounty hunters, shadows and ghouls at night, and yuan-ti flesh traders.
@@ -28,7 +28,7 @@ where you were.
 
 If you play with PST:EE Forever's HD art, there are two optional downloads:
 
-- `pst_encounters-hd-areas.zip`: HD versions of the 10 ambush maps.
+- `pst_encounters-hd-areas.zip`: HD versions of the 8 ambush maps.
 - `pst_encounters-hd-creatures.zip`: HD sprites for the golem and the yuan-ti.
 
 Install this mod first, then unzip them into the game folder (next to `Torment.exe`). Forever picks them up on its own.

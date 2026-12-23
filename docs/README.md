@@ -1,14 +1,12 @@
-# PST encounters
+# Website
 
-Research for a creature and encounter expansion for Planescape: Torment EE. New monsters come from
-Baldur's Gate II:EE and Icewind Dale:EE with their sprites, sounds and stats. Humans and other humanoids
-are new CREs on Planescape's own bodies. No spell is ported: every creature casts spells Planescape:
-Torment already has. There is no mod code yet.
+This folder is the mod's website, served by GitHub Pages at https://b5635.github.io/pst-encounters/.
 
-This `docs/` folder is what GitHub Pages serves. [index.html](index.html) is the landing page; the
-[sprite galleries](sprite_gallery/) show every BG2:EE and IWD:EE creature sprite the mod may use,
-with the ones filtered out and the wrong-sized ones. Sprites belong to the owners of Baldur's Gate II
-and Icewind Dale.
+- [index.html](index.html) is the landing page.
+- [pst_encounters/](pst_encounters/) covers the mod itself: the ambush maps, the maps that were left out, how a
+  map is made, and the encounters.
+- The [sprite galleries](sprite_gallery/) show every Baldur's Gate II: EE and Icewind Dale: EE creature sprite
+  the mod could use, plus the ones that were filtered out or are the wrong size. The sprites belong to the owners
+  of those games.
 
-The research library itself lives in `research/` and is local working material: do not publish it.
-Start with [research/HANDOFF.md](../research/HANDOFF.md) to pick the work up.
+For the mod and how to install it, see the [main readme](../README.md).
