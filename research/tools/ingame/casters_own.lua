@@ -3,7 +3,10 @@
 --   tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\casters_own.lua -Timeout 200
 --     -Env @{PSTF_TEST_TICK='1'; PSTF_TBC_NOFIGHT='1'; PSTF_FEEDBACK_LOG='1'} -Until 'casters_own: ok|TEST FAIL'
 -- Turn-based (three of them): the same with PSTF_TBC_AUTOPARTY='1' in place of PSTF_TBC_NOFIGHT.
--- Fails when a caster casts nothing, or when a spell goes off with no casting time.
+-- Other casters in turn-based mode: change the three in LIST below.
+-- Fails when a caster casts nothing or more than it has memorised, or when a spell goes off with no casting time.
+-- modgen.py CASTERS: all memorised spells of each
+local MAX = {XQHEDG = 6, XQHEDG2 = 11, XQXMAG = 8, XQTIFH = 6, XQWRCL = 8, XQNECR = 8, XQSKPR = 9, XQBHMG = 8, XQBHCL = 8}
 local ALL_NINE = false  -- true for the real-time run: all nine (else three when Forever's turn-based switch is on)
 local LIST = {'XQHEDG', 'XQHEDG2', 'XQXMAG', 'XQTIFH', 'XQWRCL', 'XQNECR', 'XQSKPR', 'XQBHMG', 'XQBHCL'}
 local END = 1300
@@ -53,7 +56,7 @@ function pstfTestTick()
   for _, c in ipairs(C) do
     local a, k = PSTF_Action(c.id, 1), PSTF_Casts(c.id)
     local _, _, h = PSTF_SpritePos(c.id, 1)
-    local casting = a == 113 or a == 181
+    local casting = a == 31
     if casting then c.t = c.t + 1 end
     if k > c.casts then
       c.done = c.done + k - c.casts
@@ -71,6 +74,7 @@ function pstfTestTick()
     for _, c in ipairs(C) do
       note(string.format('%s: %d went off, %d cut, %d instant', c.name, c.done, c.cut, c.instant))
       done, cut = done + c.done, cut + c.cut
+      if c.done > MAX[c.name] then bad = bad .. ' ' .. c.name .. ' over its spells' end
       if c.done == 0 then bad = bad .. ' ' .. c.name .. ' cast nothing' end
       if c.instant > 0 then bad = bad .. ' ' .. c.name .. ' instant' end
     end

@@ -10,8 +10,9 @@ Reads E:/pst-mapgen/mod_build/<AREA>/ (areagen.py) and writes:
   (HD areas and creatures for PST:EE Forever are separate optional zips: hd_pack.py)
 Facts used (all from this repo's research or the game files, see the notes beside each table):
   CRE offsets: research/tools/cre.py. Script actions/triggers: PST:EE ACTION.IDS / TRIGGER.IDS (checked 2026-12-17).
-  Caster pattern (FaceObject, ForceSpell with the spell number): ForceSpell takes the spell's own casting time and plays the
-  casting animation. ReallyForceSpell (0900MAGE.BCS, the Crazy Mage) fires at once: never use it for a caster.
+  Caster pattern: PST's own Hargrimm (1500HARG.BCS: HaveSpell(1204), Spell(..)), without his timers, with the
+  spells memorised in the CRE, as 59 of PST's CREs have them. Spell takes the casting time, plays the casting animation and
+  uses the memorised spell up. ForceSpell never runs out and ReallyForceSpell fires at once: use neither for a caster.
   Spell numbers: 1xxx priest SPPRxxx, 2xxx wizard SPWIxxx (0900MAGE: 2107 = SPWI107 Magic Missile, 2207 = Ice Knife).
 """
 import json, math, os, random, shutil, sys
@@ -173,23 +174,31 @@ cre('XQYUAN', 'Yuan-ti Flesh Trader', 'THUGV1', anim=0xED00, hp=48, ac=2, th=13,
 cre('XQYUAE', 'Yuan-ti Abomination', 'THUGV1', anim=0xED10, hp=90, ac=0, th=9, att=2, lvl=10, st=19, dx=16,
     co=17, xp=3500, wpn='ISWD2D8', race=47, gen=255, port=True, loot=4, wanim='AX')
 
-# caster AI: spells cast in rotation (1xxx priest, 2xxx wizard), heal = spell cast on itself under half hp
+# caster AI: what each caster has memorised, {spell: times} (1xxx priest, 2xxx wizard; the hundreds digit is the spell level).
+# attack = cast at the nearest enemy in random order until used up, then it fights by hand; buff = once at the start of
+# the fight; heal = on itself under half hp. Counts follow the 2nd edition slots for the CRE's level (mage 6: 4/2/2, 7:
+# 4/3/2/1, 8: 4/3/3/2, 9: 4/3/3/2/1; priest 6: 3/3/2, 7: 3/3/2/1 plus up to 2/2 for Wisdom), mostly not all of them. The
+# Hexer only knows level 2 spells and gets 6 of those in place of her 10 slots of levels 1 to 4.
 CASTERS = {
-    'XQHEDG': dict(spells=[2107, 2115, 2207, 2213], heal=None, buff=2102),        # MM, Blindness, Ice Knife, Horror
-    'XQHEDG2': dict(spells=[2107, 2207, 2213, 2301, 2405], heal=None, buff=2102),  # + Ball Lightning, Force Missiles
-    'XQXMAG': dict(spells=[2121, 2402, 2213, 2107], heal=None, buff=2216),         # Reign of Anger, Confusion, Horror
-    'XQTIFH': dict(spells=[2218, 2202, 2201, 2213], heal=None, buff=2203),         # + Black-Barbed Curse / Shield
-    'XQWRCL': dict(spells=[1103, 1204, 1103, 1204], heal=1102, buff=1101),         # Curse, Sp. Hammer, Cure Light
-    'XQNECR': dict(spells=[2309, 2213, 2202, 2115], heal=None, buff=2408),         # Vampiric Touch, Horror, Shroud
-    'XQSKPR': dict(spells=[1103, 1204, 1301, 1204], heal=1202, buff=1106),         # Call Lightning, Prot. from Evil
-    'XQBHMG': dict(spells=[2107, 2207, 2115, 2301], heal=None, buff=2102),         # MM, Ice Knife, Ball Lightning
-    'XQBHCL': dict(spells=[1301, 1204, 1103, 1301], heal=1202, buff=1201),         # Call Lightning, Aid
+    'XQHEDG': dict(attack={2107: 2, 2115: 1, 2207: 1, 2213: 1}, buff={2102: 1}, heal={}),   # MM, Blindness, Ice Knife, Horror
+    'XQHEDG2': dict(attack={2107: 3, 2207: 2, 2213: 1, 2301: 2, 2405: 2}, buff={2102: 1}, heal={}),  # + Ball L., Force M.
+    'XQXMAG': dict(attack={2121: 2, 2402: 1, 2213: 2, 2107: 2}, buff={2216: 1}, heal={}),   # Reign of Anger, Confusion, Horror
+    'XQTIFH': dict(attack={2218: 2, 2202: 1, 2201: 1, 2213: 1}, buff={2203: 1}, heal={}),   # Infernal Orb, Black-Barbed Curse
+    'XQWRCL': dict(attack={1103: 2, 1204: 3}, buff={1101: 1}, heal={1102: 2}),              # Curse, Sp. Hammer, Cure Light
+    'XQNECR': dict(attack={2309: 2, 2213: 2, 2202: 1, 2115: 2}, buff={2408: 1}, heal={}),   # Vampiric Touch, Horror, Shroud
+    'XQSKPR': dict(attack={1103: 2, 1204: 3, 1301: 2}, buff={1106: 1}, heal={1202: 1}),     # Call Lightning, Prot. from Evil
+    'XQBHMG': dict(attack={2107: 2, 2207: 2, 2115: 1, 2301: 2}, buff={2102: 1}, heal={}),   # MM, Ice Knife, Ball Lightning
+    'XQBHCL': dict(attack={1301: 2, 1204: 2, 1103: 2}, buff={1201: 1}, heal={1202: 1}),     # Call Lightning, Aid
 }
 
 # Spells whose blast hits everyone near the target, the caster too: the smallest Range() at which it is cast. Blast radius
 # in 16x12 px search cells (PST:EE Forever docs/SPELL_AREAS.md: 120, 60 and 72 px), plus room for a target that walks up
 # during the cast. Every other spell in CASTERS takes one target or only foes. A new area spell needs a row here.
 SELF_HIT = {1301: 12, 2207: 8, 2405: 8}  # Call Lightning 7.5 cells, Ice Knife 3.75, Force Missiles 4.5
+
+# Touch spells (range 1 in pst_spells.csv): Spell walks up to the target first, so they wait until a foe is this close.
+REACH = 3  # Range() of a foe in melee reach
+TOUCH = {2309}  # Vampiric Touch
 
 # colors: PAL32 rows for the body's key ramps 4-7 (CRE 0x2C-0x2F). Bosses get their own look so they stand out from
 # their followers and from other creatures on the same body; each Xaositect kind wears one odd colour (a mismatched
@@ -550,7 +559,6 @@ THEN
   RESPONSE #100
     SetGlobal("XQ_IN","LOCALS",99)
     Enemy()
-    Continue()
 END
 
 ''' + ''.join(f'''IF
@@ -560,7 +568,6 @@ THEN
   RESPONSE #100
     SetGlobal("XQ_IN","LOCALS",{g})
     Enemy()
-    Continue()
 END
 
 IF
@@ -575,12 +582,21 @@ END
 ''' for g in range(1, GENS + 2))
 # XQ_HOLD: the attackers stand for the 3 s of the waylaid line before they turn hostile, so the player can read it (PST:EE
 # Forever's turn-based camera leaves for the first enemy the moment a fight starts).
+# No Continue() after Enemy(): it only takes hold once the pass is over, so in the same pass the creature is still neutral,
+# has no enemy to See and fell through to MoveToObject. The engine leaves a running action alone for up to 256 ticks
+# (CGameAIBase::ProcessAI), so casters walked all the way into melee before their first spell (2026-12-22).
 # XQ_CLEAN=1 still destroys every XQ creature (tests use it). Otherwise a creature left from an older ambush (another
 # XQ_GEN) removes itself when its map loads again, so a new group never has to wait for the old one to go.
 
-BAF_MELEE = BAF_COMMON + '''
+# Not See: a PST creature only sees what is in front of it (CGameSprite::EvaluateStatusTrigger asks CVision::InView), so
+# with the party behind or beside it See fails, and casters with spells left ran up to Player1. LOS does not care which way
+# it faces, nor whether the target is invisible, so that is asked for too.
+SEES = ['LOS(NearestEnemyOf(Myself),40)', '!StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)']
+SEES_BAF = '\n'.join('  ' + t for t in SEES)
+
+BAF_MELEE = BAF_COMMON + f'''
 IF
-  See(NearestEnemyOf(Myself))
+{SEES_BAF}
 THEN
   RESPONSE #100
     Attack(NearestEnemyOf(Myself))
@@ -596,62 +612,48 @@ END
 
 
 def baf_caster(c):
-    # SetInterrupt(FALSE) .. (TRUE) round every cast: the engine re-reads the script every 15 ticks while an action runs.
-    # The timer (or XQ_BUFF) is already set by then, so during the casting time the cast block no longer matched, the attack
+    # SetInterrupt(FALSE) .. (TRUE) round every cast: the engine may re-read the script while an action runs.
+    # XQ_BUFF (or a timer) is already set by then, so during the casting time the cast block no longer matched, the attack
     # block won and the queued spell was dropped: most casts were lost and the casters just fought hand to hand.
     s = BAF_COMMON
+
+    def block(triggers, before, target, sp):
+        first = f'    {before}\n' if before else ''
+        face = '    FaceObject(NearestEnemyOf(Myself))\n' if target != 'Myself' else ''
+        return ('\nIF\n' + ''.join(f'  {t}\n' for t in triggers) + f'''  HaveSpell({sp})
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+{first}{face}    Spell({target},{sp})
+    SetInterrupt(TRUE)
+END
+''')
+    foe = 'NearestEnemyOf(Myself)'
+    for sp in c['buff']:
+        s += block(SEES + ['Global("XQ_BUFF","LOCALS",0)'], 'SetGlobal("XQ_BUFF","LOCALS",1)', 'Myself', sp)
+    for sp in c['heal']:
+        s += block(['HPPercentLT(Myself,50)', '!TimerActive(2)'], 'StartTimer(2,30)', 'Myself', sp)
+    # First a random pick (one block a spell), then whatever is left in order: the picked spell may be used up or, for one
+    # that would hit the caster too (SELF_HIT), the target too close.
+    # No timer between two spells: Spell itself waits until the caster's round is up (its casting aura), standing still. With
+    # a timer the blocks below won in the meantime and it ran up to fight by hand (hedge wizard, 2026-12-22).
+    n = len(c['attack'])
+
+    def gap(sp):
+        """How far the target must be for this spell."""
+        return ([f'!Range({foe},{SELF_HIT[sp]})'] if sp in SELF_HIT else []) + ([f'Range({foe},{REACH})'] if sp in TOUCH else [])
+    for pick in (True, False):
+        for i, sp in enumerate(c['attack'], 1):
+            t = SEES + gap(sp)
+            if pick:
+                t.append(f'RandomNum({n},{i})')
+            s += block(t, None, foe, sp)
+    # AttackReevaluate (PST:EE ACTION.IDS 134), not Attack: Attack runs until the target dies and the script never
+    # gets back to the spell blocks. This one hands control back after 30 ticks so a spell that needs room or reach gets its chance. The same for
+    # walking up to a party out of sight: MoveToObject would not stop when a foe comes into view.
     s += f'''
 IF
-  See(NearestEnemyOf(Myself))
-  Global("XQ_BUFF","LOCALS",0)
-THEN
-  RESPONSE #100
-    SetInterrupt(FALSE)
-    SetGlobal("XQ_BUFF","LOCALS",1)
-    ForceSpell(Myself,{c["buff"]})
-    SetInterrupt(TRUE)
-END
-'''
-    if c['heal']:
-        s += f'''
-IF
-  HPPercentLT(Myself,50)
-  !TimerActive(2)
-THEN
-  RESPONSE #100
-    SetInterrupt(FALSE)
-    StartTimer(2,30)
-    ForceSpell(Myself,{c["heal"]})
-    SetInterrupt(TRUE)
-END
-'''
-    # Two attack blocks: far from the target every spell, close to it only those that cannot hit the caster (SELF_HIT).
-    near = [sp for sp in c['spells'] if sp not in SELF_HIT]
-    blocks = [('', near)]
-    if len(near) < len(c['spells']):
-        far = max(SELF_HIT.get(sp, 0) for sp in c['spells'])
-        blocks.insert(0, (f'  !Range(NearestEnemyOf(Myself),{far})\n', c['spells']))
-    for cond, spells in blocks:
-        s += f'''
-IF
-  See(NearestEnemyOf(Myself))
-{cond}  !TimerActive(1)
-THEN
-'''
-        for sp in spells:
-            s += f'''  RESPONSE #100
-    SetInterrupt(FALSE)
-    StartTimer(1,7)
-    FaceObject(NearestEnemyOf(Myself))
-    ForceSpell(NearestEnemyOf(Myself),{sp})
-    SetInterrupt(TRUE)
-'''
-        s += 'END\n'
-    # AttackReevaluate (PST:EE ACTION.IDS 134), not Attack: Attack runs until the target dies and the script never
-    # gets back to the spell block. This one hands control back after 30 ticks so timer 1 can fire again.
-    s += '''
-IF
-  See(NearestEnemyOf(Myself))
+{SEES_BAF}
 THEN
   RESPONSE #100
     AttackReevaluate(NearestEnemyOf(Myself),30)
@@ -661,10 +663,21 @@ IF
   True()
 THEN
   RESPONSE #100
-    MoveToObject(Player1)
+    AttackReevaluate(Player1,30)
 END
 '''
     return s
+
+
+def tp2_spells(c):
+    '''The caster's memorised spells, in place of the template's.'''
+    out = ['  REMOVE_KNOWN_SPELLS', '  REMOVE_MEMORIZED_SPELLS']
+    for sp, n in sorted({**c['attack'], **c['buff'], **c['heal']}.items()):
+        kind, res = ('priest', 'SPPR') if sp < 2000 else ('wizard', 'SPWI')
+        lvl = sp // 100 % 10 - 1
+        out += [f'  ADD_KNOWN_SPELL ~{res}{sp % 1000}~ #{lvl} ~{kind}~',
+                f'  ADD_MEMORIZED_SPELL ~{res}{sp % 1000}~ #{lvl} ~{kind}~ ({n})']
+    return out
 
 
 # ------------------------------------------------------------------ tp2
@@ -707,6 +720,8 @@ def tp2_creature(res, c):
     if c['port']:
         # PST voice lines of the thug template do not belong to a golem or a yuan-ti
         p.append('  FOR (i = 0xA4; i < 0x234; i += 4) BEGIN WRITE_LONG i (0 - 1) END')
+    if c['ai'] in CASTERS:
+        p += tp2_spells(CASTERS[c['ai']])
     return '\n'.join(p) + '\n'
 
 

@@ -420,11 +420,13 @@ def creature_card(res, label, info):
     cast = modgen.CASTERS.get(res)
     spells = ''
     if cast:
-        spells = ', '.join(dict.fromkeys(SPELLS.get(x, str(x)) for x in cast['spells']))
-        if cast.get('buff'):
-            spells += f'. Opens with {SPELLS.get(cast["buff"], cast["buff"])}'
-        if cast.get('heal'):
-            spells += f', heals itself with {SPELLS.get(cast["heal"], cast["heal"])}'
+        def listed(kind):
+            return ', '.join(SPELLS.get(x, str(x)) + (f' x{n}' if n > 1 else '') for x, n in cast[kind].items())
+        spells = listed('attack')
+        if cast['buff']:
+            spells += f'. Opens with {listed("buff")}'
+        if cast['heal']:
+            spells += f', heals itself with {listed("heal")}'
     return f'''<div class=cre>{img}<div><h4>{E(c["name"])}{f' <span class=tag>{E(label)}</span>' if label else ''}</h4>
 <p class=stats>Level {c["lvl"]} · HP {c["hp"]} · AC {c["ac"]} · THAC0 {c["th"]} · {c["att"]} attack{"s" if c["att"] > 1 else ""}
 per round · {E(weapon)} · {c["xp"]} XP{f' · armour sound: {E(arm)}' if arm else ''}</p>

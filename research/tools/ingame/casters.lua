@@ -1,9 +1,10 @@
 -- Encounter casters in the real game. Needs PST:EE Forever ([dev] lua=1) and this mod installed. From D:\pst-ee-forever:
 --   tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\casters.lua -Timeout 300
 --     -Env @{PSTF_TEST_TICK='1'; PSTF_TBC_NOFIGHT='1'; PSTF_FEEDBACK_LOG='1'} -Until 'casters: ok|TEST FAIL'
--- 1. Every caster casts each of its spells with ForceSpell: the engine must accept all of them (it refuses silently).
+-- 1. Every caster casts each of its spells once with Spell: the engine must accept all of them (it refuses silently, and
+--    refuses one that is not memorised).
 --    Nine at once cut a few long casts short (orders from the console, not from a script: casters_own.lua has no cut), so
---    a spell that did not go off gets a second try with nobody else casting.
+--    a spell that did not go off gets a second try by a new caster with nobody else casting.
 -- 2. Three Bounty Hunter Priests next to the Nameless One, on their own script: no spell without a casting time, and
 --    nothing they cast may hurt them (the party is held, so every HP they lose is their own Call Lightning).
 -- 3. Three of them far away: Call Lightning must still be used. Forever's log says so: "casts SPPR301".
@@ -15,6 +16,7 @@ local LISTS = {  -- modgen.py CASTERS, buffs and heals last (cast on itself)
   {'XQBHCL', {1301, 1204, 1103}, {1202, 1201}},
 }
 local STEP, CLOSE, FAR = 100, 900, 700
+local AGAIN = 250  -- a second try: Spell walks into range first (Vampiric Touch is a touch)
 local NEAR_AT = {{45, 25}, {-45, 25}, {0, -35}}
 local FAR_AT = {{-300, 60}, {-280, 110}, {-260, 160}}
 local n, phase, t0, tno, X, Y = 0, 0, 0, nil, 0, 0
@@ -37,7 +39,7 @@ end
 local function watch(p, name)  -- one priest on its own script
   local a, c = PSTF_Action(p.id, 1), PSTF_Casts(p.id)
   local x, y, h = PSTF_SpritePos(p.id, 1)
-  if a == 113 or a == 181 then p.ticks = p.ticks + 1 end
+  if a == 31 then p.ticks = p.ticks + 1 end
   if c > p.casts then
     p.casts, p.n = c, p.n + 1
     note(string.format('%s %X cast %d: %d ticks of casting, %.0f px from the Nameless One', name, p.id, p.n, p.ticks,
@@ -101,7 +103,8 @@ function pstfTestTick()
       PSTF_SetHp(id, 3000, 3000)
     end
   elseif phase == 1 then
-    local s, r = math.floor(k / STEP) + 1, k % STEP
+    local step = again and AGAIN or STEP
+    local s, r = math.floor(k / step) + 1, k % step
     local any = false
     for i, L in ipairs(again and {} or LISTS) do
       local all = #L[2] + #L[3]
@@ -111,7 +114,7 @@ function pstfTestTick()
         local sp = own and L[3][s - #L[2]] or L[2][s]
         if r == 1 then
           L.c = PSTF_Casts(who[i])
-          PSTF_EvalAs(who[i], string.format('ForceSpell(%s,%d)', own and 'Myself' or 'Player1', sp), 1)
+          PSTF_EvalAs(who[i], string.format('Spell(%s,%d)', own and 'Myself' or 'Player1', sp), 1)
         elseif r == STEP - 1 and PSTF_Casts(who[i]) ~= L.c + 1 then
           bad[#bad + 1] = {i = i, sp = sp, own = own, name = L[1] .. ':' .. sp}
           note(string.format('%s did not cast %d: action %d, state %X', L[1], sp, (PSTF_Action(who[i], 1)), (PSTF_State(who[i], 1))))
@@ -122,13 +125,21 @@ function pstfTestTick()
     if again then
       local e, q = again[s], r
       any = e ~= nil
+      -- a cut spell is used up: the second try gets a new caster
       if e and q == 1 then
+        PSTF_EvalAs(who[e.i], 'DestroySelf()', 1)
+        spawn(LISTS[e.i][1], math.floor(X - 420 + 25 * e.i), math.floor(Y + 20 * e.i))
+      elseif e and q == 4 then
+        who[e.i] = fresh()
+        PSTF_EvalAs(who[e.i], 'ChangeAIScript("",0)', 1)
+        PSTF_SetHp(who[e.i], 3000, 3000)
+      elseif e and q == 6 then
         e.c = PSTF_Casts(who[e.i])
-        PSTF_EvalAs(who[e.i], string.format('ForceSpell(%s,%d)', e.own and 'Myself' or 'Player1', e.sp), 1)
-      elseif e and q == STEP - 1 and PSTF_Casts(who[e.i]) ~= e.c + 1 then bad[#bad + 1] = e end
+        PSTF_EvalAs(who[e.i], string.format('Spell(%s,%d)', e.own and 'Myself' or 'Player1', e.sp), 1)
+      elseif e and q == step - 1 and PSTF_Casts(who[e.i]) ~= e.c + 1 then bad[#bad + 1] = e end
     end
     if not any then
-      for _, e in ipairs(bad) do note('ForceSpell refused: ' .. e.name) end
+      for _, e in ipairs(bad) do note('Spell refused: ' .. e.name) end
       for _, id in ipairs(who) do PSTF_EvalAs(id, 'DestroySelf()', 1) end
       phase, t0 = 2, n
     end
@@ -141,7 +152,7 @@ function pstfTestTick()
     if priests(k, FAR_AT) then
       for _, p in ipairs(P) do
         local x, y, a = watch(p, 'far')
-        if a ~= 113 and a ~= 181 and (x - p.x) ^ 2 + (y - p.y) ^ 2 > 900 then
+        if a ~= 31 and (x - p.x) ^ 2 + (y - p.y) ^ 2 > 900 then
           PSTF_EvalAs(p.id, string.format('JumpToPoint([%d.%d])', p.x, p.y), 1)
         end
       end

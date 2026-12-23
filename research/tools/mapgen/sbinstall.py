@@ -7,7 +7,7 @@ uninstall the previous copy first (deleting pst_encounters/backup stacks the wor
 import os, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-GAME = os.path.join(ROOT, 'sandbox', 'pstee')
+GAME = os.environ.get('XQ_GAME') or os.path.join(ROOT, 'sandbox', 'pstee')  # XQ_GAME: another install to test in
 SRC = os.path.join(ROOT, 'mod', 'pst_encounters')
 WEIDU = 'E:/pst-mapgen/dl/weidu249/x/WeiDU-Windows/weidu.exe'
 

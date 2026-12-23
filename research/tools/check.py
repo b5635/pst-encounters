@@ -28,11 +28,23 @@ def caster_problems():
   for f in sorted(glob.glob(os.path.join(mod, "baf", "ai", "*.baf"))):
     name = os.path.basename(f)
     for block in re.split(r"^END\s*$", open(f, encoding="utf-8").read(), flags=re.M):
-      if "ReallyForceSpell" in block: out.append(f"{name}: ReallyForceSpell has no casting time, use ForceSpell")
+      if re.search(r"\bSee\(", block): out.append(f"{name}: See fails when the target is not in front of the creature, use LOS (SEES in modgen.py)")
+      if "Enemy()" in block and "Continue()" in block: out.append(f"{name}: no Continue() after Enemy(), it is not hostile yet in that pass")
+      if "ForceSpell" in block: out.append(f"{name}: casters use Spell with memorised spells, not ForceSpell or ReallyForceSpell")
       far = re.search(r"!Range\(NearestEnemyOf\(Myself\),(\d+)\)", block)
-      for sp in {int(s) for s in re.findall(r"ForceSpell\(NearestEnemyOf\(Myself\),(\d+)\)", block)}:
+      for sp in {int(s) for s in re.findall(r"\bSpell\(NearestEnemyOf\(Myself\),(\d+)\)", block)}:
         if sp in self_hit and (not far or int(far[1]) < self_hit[sp]):
           out.append(f"{name}: spell {sp} hits its caster too, it needs !Range(..,{self_hit[sp]})")
+  tpa = open(os.path.join(mod, "lib", "main.tpa"), encoding="utf-8").read()
+  for part in tpa.split("COPY_EXISTING ")[1:]:  # every spell a script casts is memorised by its CRE, and asked for first
+    ai = re.search(r"WRITE_ASCII 0x248 ~(\w+)~", part)
+    f = os.path.join(mod, "baf", "ai", (ai[1] if ai else "") + ".baf")
+    if not ai or not os.path.exists(f): continue
+    has = {(1000 if k == "SPPR" else 2000) + int(n) for k, n in re.findall(r"ADD_MEMORIZED_SPELL ~(SPPR|SPWI)(\d+)~", part)}
+    for block in re.split(r"^END\s*$", open(f, encoding="utf-8").read(), flags=re.M):
+      for sp in {int(s) for s in re.findall(r"\bSpell\([^\n]*,(\d+)\)", block)}:
+        if sp not in has: out.append(f"{ai[1]}: casts {sp} but has not memorised it")
+        if f"  HaveSpell({sp})" not in block: out.append(f"{ai[1]}: casts {sp} without HaveSpell({sp})")
   female = {int(x, 16) for x in re.findall(r"0x(\w+)", re.search(r"^FEMALE_BODIES = \{(.*?)\}", src, re.M)[1])}
   for part in open(os.path.join(mod, "lib", "main.tpa"), encoding="utf-8").read().split("COPY_EXISTING ")[1:]:
     anim, sex = re.search(r"WRITE_LONG 0x28 0x(\w+)", part), re.search(r"WRITE_BYTE 0x275 (\d+)", part)

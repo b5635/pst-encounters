@@ -60,6 +60,16 @@ tests are blocked on the owner's port-test run (stage 2.1); nothing below was ve
 - `ReallyForceSpell` (181) skips the casting time: `CGameAIBase::ForceSpellPST` goes straight to the projectile for it, while
   `ForceSpell` (113) waits ROUND_LENGTH * speed / 8 ticks and plays the casting animation itself, so no `PlaySequence(2)` before
   it. Neither needs the spell memorised. In game: 0 ticks against 14 for a priest's speed 1 spell. VERIFIED (2026-12-22).
+- `Spell` (31) uses up a memorised spell, also when the cast is cut short, and first walks into the spell's range (a necromancer
+  420 px away needed over 100 ticks to start Vampiric Touch, a touch spell). VERIFIED in game (2026-12-22).
+- `See(O)` is false when the target is not in the creature's field of view, beyond about 3 cells: `CGameSprite::EvaluateStatusTrigger`
+  (lin 4F6690) asks `CVision::InView` with its facing. `LOS(O,N)` has no such check and ignores invisibility. VERIFIED in the
+  code; in game, the trigger without that check saw party members that `See` in a script did not (2026-12-23).
+- `Enemy()` takes hold after the script pass, so with `Continue()` behind it the later blocks still see a neutral creature with no
+  enemies. An idle creature gets a pass every 16 ticks; while an action runs the next one can be 256 ticks away
+  (`CGameAIBase::ProcessAI`, lin 191D80), so a `MoveToObject` picked by mistake goes all the way. VERIFIED (2026-12-23).
+- `Spell` waits for the caster's round (casting aura) by itself, standing still: no timer is needed between spells. VERIFIED in
+  game (2026-12-23).
 - Call Lightning (radius 120 px), Ice Knife (60) and Force Missiles (72) hit everyone round the target, the caster too
   (Forever's `docs/SPELL_AREAS.md`). A Bounty Hunter Priest (36 HP) next to its target took 43 from its own bolt. `Range(O,N)`
   counts 16x12 px cells and is true up to N + 1. VERIFIED (2026-12-22).
