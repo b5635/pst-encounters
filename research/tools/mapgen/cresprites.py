@@ -18,7 +18,9 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
-sys.path.insert(0, 'D:/pst-ee-forever/tools/sprite_depth')
+# PST:EE Forever's checkout (github.com/b5635/pst-ee-forever): PST_FOREVER_DIR, or a folder next to this repo
+FOREVER = os.environ.get('PST_FOREVER_DIR') or os.path.join(os.path.dirname(os.path.abspath(os.path.join(HERE, '..', '..', '..'))), 'pst-ee-forever')
+sys.path.insert(0, os.path.join(FOREVER, 'tools', 'sprite_depth'))
 import ie, cre, modgen  # noqa: E402
 import sprite_depth as SD  # noqa: E402
 
@@ -40,7 +42,7 @@ _pal32 = None
 def resdata():
     global _resdata
     if _resdata is None:
-        txt = G.text('RESDATA', '0x802') if False else SD.read_res('RESDATA', '0x802').decode('latin-1')
+        txt = G.read('RESDATA', 'INI').decode('latin-1')
         _resdata, cur = {}, None
         for line in txt.splitlines():
             m = re.match(r'\s*\[(\d+)\]', line)

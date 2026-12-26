@@ -2,6 +2,8 @@
 
   python -I modgen.py
 
+The owner's changes from the editor (editor.bat -> mod/editor_changes.json) go on top of the tables below: apply_changes().
+
 Reads E:/pst-mapgen/mod_build/<AREA>/ (areagen.py) and writes:
   mod/pst_encounters/pst_encounters.tp2        WeiDU installer (one component at 3 frequencies)
   mod/pst_encounters/tra/english/setup.tra   every player-visible string
@@ -15,7 +17,7 @@ Facts used (all from this repo's research or the game files, see the notes besid
   uses the memorised spell up. ForceSpell never runs out and ReallyForceSpell fires at once: use neither for a caster.
   Spell numbers: 1xxx priest SPPRxxx, 2xxx wizard SPWIxxx (0900MAGE: 2107 = SPWI107 Magic Missile, 2207 = Ice Knife).
 """
-import json, math, os, random, shutil, sys
+import copy, csv, json, math, os, random, re, shutil, sys
 import numpy as np
 from PIL import Image
 
@@ -200,7 +202,8 @@ CASTERS = {
 # Spells whose blast hits everyone near the target, the caster too: the smallest Range() at which it is cast. Blast radius
 # in 16x12 px search cells (PST:EE Forever docs/SPELL_AREAS.md: 120, 60 and 72 px), plus room for a target that walks up
 # during the cast. Every other spell in CASTERS takes one target or only foes. A new area spell needs a row here.
-SELF_HIT = {1301: 12, 2207: 8, 2405: 8}  # Call Lightning 7.5 cells, Ice Knife 3.75, Force Missiles 4.5
+SELF_HIT = {1301: 12, 2207: 8, 2405: 8, 2410: 8, 2902: 12}  # Call Lightning 7.5 cells, Ice Knife 3.75, Force Missiles 4.5,
+#                                                             Elemental Strike 4.5, Conflagration 7.5
 
 # Touch spells (range 1 in pst_spells.csv): Spell walks up to the target first, so they wait until a foe is this close.
 REACH = 3  # Range() of a foe in melee reach
@@ -321,6 +324,134 @@ def roll(g, band, rng, flavours=None):
     return [r for r in out if r][:MAXN]
 
 
+# ------------------------------------------------------------------ changes made in the editor
+# mod/editor_changes.json (the editor writes it) holds only what differs from the tables above:
+#   creatures  {CRE: {field: value, "spells": {"attack": {"2107": 2}, "buff": {}, "heal": {}}}}   fields: STATS + EXTRA
+#   last_id    the highest placement id ever used: saved games remember ids, so none is used twice
+#   placements [{"id": 1, "area": "AR0400", "cre": "XQCUT", "x": .., "y": .., "dir": 0-15}]      new enemies in the game's areas
+# With no changes the mod comes out exactly as the tables say, so deleting an entry (or the file) is a full reset.
+CHANGES = os.path.join(ROOT, 'mod', 'editor_changes.json')
+SPELL_CSV = os.path.join(ROOT, 'research', 'creatures', 'planescape', 'pst_spells.csv')
+STATS = {'hp': (1, 999), 'ac': (-20, 20), 'th': (-20, 25), 'att': (1, 5), 'lvl': (1, 30), 'st': (1, 25), 'dx': (1, 25),
+         'co': (1, 25), 'xp': (0, 1000000)}
+# one byte each, not in the tables: written only when changed. {field: (CRE offset, lowest, highest)} (research/tools/cre.py)
+EXTRA = {'save_death': (0x54, 0, 20), 'save_wands': (0x55, 0, 20), 'save_poly': (0x56, 0, 20), 'save_breath': (0x57, 0, 20),
+         'save_spells': (0x58, 0, 20), 'res_fire': (0x59, -100, 100), 'res_cold': (0x5A, -100, 100),
+         'res_elec': (0x5B, -100, 100), 'res_acid': (0x5C, -100, 100), 'res_magic': (0x5D, -100, 100),
+         'res_slash': (0x60, -100, 100), 'res_crush': (0x61, -100, 100), 'res_pierce': (0x62, -100, 100),
+         'res_missile': (0x63, -100, 100)}
+SPELL_USE = ('attack', 'buff', 'heal')
+BASE_C, BASE_CASTERS = copy.deepcopy(C), copy.deepcopy(CASTERS)
+PLACED = []
+
+
+def spell_table():
+    """PST's own priest and wizard spells: {number: {name, level, kind, range}} (numbers as in CASTERS)."""
+    out = {}
+    for r in csv.DictReader(open(SPELL_CSV, encoding='utf-8')):
+        kind, n = r['spl'][:4], r['spl'][4:]
+        if kind in ('SPPR', 'SPWI') and n.isdigit() and n[0] != '0' and r['name']:
+            out[(1000 if kind == 'SPPR' else 2000) + int(n)] = dict(
+                name=r['name'], level=int(n[0]), kind=r['type'], range=int(r['range_raw'] or 0))
+    return out
+
+
+def weapons(res):
+    """Weapons a creature can be given: PST's generic damage items. A sprite with its own weapon layer keeps its damage type
+    (the mod's copy of the item is named by layer and dice only)."""
+    c = BASE_C[res]
+    if c['keep']:
+        return []
+    dice = ['1D4', '1D6', '1D7', '1D8', '1D10', '1D12', '2D8', '2D10', '3D6', '3D8', '3D10', '4D10']
+    out = [f + d for f in ([c['wpn'][:4]] if c['wanim'] else ['IDAG', 'IMAC', 'ISWD']) for d in dice]
+    return out if c['wpn'] in out else [c['wpn']] + out
+
+
+def check_changes(ch):
+    """Everything wrong with a changes file, as text. The editor refuses to save these; the build stops on them."""
+    bad, table = [], spell_table()
+
+    def number(who, v, lo, hi):
+        if type(v) is not int or not lo <= v <= hi:
+            bad.append(f'{who} must be a whole number from {lo} to {hi}')
+    for res, e in ch.get('creatures', {}).items():
+        if res not in BASE_C:
+            bad.append(f'{res} is not a creature of this mod')
+            continue
+        for k, v in e.items():
+            if k in STATS:
+                number(f'{res} {k}', v, *STATS[k])
+            elif k in EXTRA:
+                number(f'{res} {k}', v, *EXTRA[k][1:])
+            elif k == 'wpn':
+                if v not in weapons(res):
+                    bad.append(f'{res} cannot use weapon {v}')
+            elif k == 'spells':
+                seen = set()
+                for use, sp in v.items():
+                    if use not in SPELL_USE:
+                        bad.append(f'{res}: unknown spell use {use}')
+                    for n, times in sp.items():
+                        if not n.isdigit() or int(n) not in table:
+                            bad.append(f'{res}: PST has no spell {n}')
+                        elif n in seen:
+                            bad.append(f'{res}: {table[int(n)]["name"]} is listed twice')
+                        seen.add(n)
+                        number(f'{res} spell {n}: times', times, 1, 20)
+            else:
+                bad.append(f'{res}: unknown field {k}')
+    ids = set()
+    for p in ch.get('placements', []):
+        who = f'placed enemy {p.get("id")}'
+        if set(p) != {'id', 'area', 'cre', 'x', 'y', 'dir'}:
+            bad.append(f'{who}: needs id, area, cre, x, y and dir')
+            continue
+        number(f'{who} id', p['id'], 1, 999999)
+        if p['id'] in ids:
+            bad.append(f'{who}: id used twice')
+        ids.add(p['id'])
+        if p['cre'] not in BASE_C:
+            bad.append(f'{who}: {p["cre"]} is not a creature of this mod')
+        if not re.fullmatch(r'AR\w{4,6}', str(p['area'])):
+            bad.append(f'{who}: bad area {p["area"]}')
+        for k, hi in (('x', 32767), ('y', 32767), ('dir', 15)):
+            number(f'{who} {k}', p[k], 0, hi)
+    return bad
+
+
+def read_changes():
+    if not os.path.exists(CHANGES):
+        return {}
+    return json.load(open(CHANGES, encoding='utf-8'))
+
+
+def apply_changes(ch):
+    """C, CASTERS and PLACED = the tables above with these changes on top."""
+    bad = check_changes(ch)
+    if bad:
+        raise SystemExit(f'{CHANGES}:\n  ' + '\n  '.join(bad))
+    C.clear(); C.update(copy.deepcopy(BASE_C))
+    CASTERS.clear(); CASTERS.update(copy.deepcopy(BASE_CASTERS))
+    PLACED[:] = ch.get('placements', [])
+    if any('spells' in e for e in ch.get('creatures', {}).values()):
+        TOUCH.update(n for n, s in spell_table().items() if s['range'] == 1)
+    for res, e in ch.get('creatures', {}).items():
+        c = C[res]
+        c.update({k: v for k, v in e.items() if k in STATS or k == 'wpn'})
+        c['extra'] = {k: v for k, v in e.items() if k in EXTRA}
+        if c['keep']:  # these keep the template's abilities unless changed here
+            c['own'] = [k for k in ('st', 'dx', 'co') if k in e]
+        if 'spells' in e:
+            sp = {u: {int(n): t for n, t in e['spells'].get(u, {}).items()} for u in SPELL_USE}
+            if any(sp.values()) or res in BASE_CASTERS:
+                # every caster has its own script, named after the creature; one that had no spells before gets one here
+                CASTERS[res] = {**BASE_CASTERS.get(res, {}), **sp}
+                c['ai'] = res
+
+
+apply_changes(read_changes())
+
+
 # ------------------------------------------------------------------ strings
 def tra():
     t = {0: 'This mod needs Planescape: Torment: Enhanced Edition.',
@@ -337,10 +468,61 @@ def tra():
 
 
 # ------------------------------------------------------------------ scripts
+# Enemies placed in the game's own areas with the editor. Each comes once, the first time the party is in the area (its
+# global is set with it), so they also turn up in games already under way. They are copies of the mod's creatures (XP..
+# for XQ..) that differ in two bytes: hostile from the start, and SPECIFIC 250, by which the shared AI scripts know
+# them (PST's SPECIFIC.IDS ends at 197).
+PLACED_ID = 250
+
+
+def placed_cre(res):
+    return 'XP' + res[2:]
+
+
+def baf_placed():
+    return ''.join(f'''IF
+  AreaCheck("{p["area"]}")
+  Global("XQ_PLACED_{p["id"]}","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_PLACED_{p["id"]}","GLOBAL",1)
+    CreateCreature("{placed_cre(p["cre"])}",[{p["x"]}.{p["y"]}],{p["dir"]})
+    Continue()
+END
+
+''' for p in PLACED)
+
+
+def with_placed(baf):
+    """An AI script with the placed enemies' own blocks in front. XQ_IN -1 keeps them out of the ambush clean-up (BAF_COMMON
+    removes creatures of older ambushes); and they stand guard until they see somebody, where an ambusher runs for Player1."""
+    if not PLACED:
+        return baf
+    return f'''IF
+  Specifics(Myself,{PLACED_ID})
+  Global("XQ_IN","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_IN","LOCALS",-1)
+END
+
+IF
+  Specifics(Myself,{PLACED_ID})
+  OR(2)
+    !LOS(NearestEnemyOf(Myself),40)
+    StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+''' + baf
+
+
 def baf_world(maps):
     """EXTEND_TOP of BALDUR.BCS: roll once per arrival in a Sigil street area (not on the first visit), then jump the
     party into one of the ambush maps, remembering where it stood (StorePartyLocations)."""
-    out = []
+    out = [baf_placed()]
     for n, a in enumerate(SIGIL, 1):
         out.append(f'''IF
   AreaCheck("{a}")
@@ -761,8 +943,8 @@ def tp2_creature(res, c):
     p = [f'COPY_EXISTING ~{c["tpl"]}.CRE~ ~override/{res}.CRE~',
          f'  SAY NAME1 @{c["tra"]}', f'  SAY NAME2 @{c["tra"]}',
          f'  WRITE_LONG 0x14 {c["xp"]}', f'  WRITE_SHORT 0x24 {c["hp"]}', f'  WRITE_SHORT 0x26 {c["hp"]}',
-         f'  WRITE_SHORT 0x46 {c["ac"]}', f'  WRITE_SHORT 0x48 {c["ac"]}',
-         f'  WRITE_BYTE 0x52 {c["th"]}', f'  WRITE_BYTE 0x53 {c["att"]}',
+         f'  WRITE_SHORT 0x46 {c["ac"] & 65535}', f'  WRITE_SHORT 0x48 {c["ac"] & 65535}',
+         f'  WRITE_BYTE 0x52 {c["th"] & 255}', f'  WRITE_BYTE 0x53 {c["att"]}',
          f'  FOR (i = 0x54; i < 0x59; ++i) BEGIN WRITE_BYTE i {sv} END',
          f'  WRITE_BYTE 0x234 {c["lvl"]}',
          f'  WRITE_BYTE 0x270 128',  # neutral until the script's Enemy() (XQ_HOLD)
@@ -777,6 +959,10 @@ def tp2_creature(res, c):
         if c['loot']:
             # PST's own random treasure: the engine swaps RNDTRE0n for a d20 pick from row n of RNDTREAS.2DA
             p.append(f'  ADD_CRE_ITEM ~RNDTRE0{c["loot"]}~ #0 #0 #0 ~NONE~ ~INV5~')
+    for k in c.get('own', []):
+        p.append(f'  WRITE_BYTE 0x{dict(st=0x238, dx=0x23C, co=0x23D)[k]:X} {c[k]}')
+    for k, v in c.get('extra', {}).items():
+        p.append(f'  WRITE_BYTE 0x{EXTRA[k][0]:X} {v & 255}')
     if c['anim']:
         p.append(f'  WRITE_LONG 0x28 0x{c["anim"]:04X}')
         if not c['port']:  # ported monsters keep the template's
@@ -806,6 +992,8 @@ def tp2(maps):
     armor = ''.join(f'APPEND ~RESDATA.INI~ ~[{a - 0xF000}]%LNL%armor={PORT_ARMOR[a]}~ UNLESS ~^\\[{a - 0xF000}\\]~\n'
                     for a in used)
     creatures = items + armor + ''.join(tp2_creature(r, c) for r, c in sorted(C.items()))
+    creatures += ''.join(f'COPY_EXISTING ~{r}.CRE~ ~override/{placed_cre(r)}.CRE~\n  WRITE_BYTE 0x270 255\n'
+                         f'  WRITE_BYTE 0x274 {PLACED_ID}\n' for r in sorted({p['cre'] for p in PLACED}))
     anim = open(os.path.join(MOD, 'lib', 'animate_ids.txt')).read().split('\n')
     appends = ''.join(f'APPEND ~ANIMATE.IDS~ ~{l}~ UNLESS ~{l.split()[0]}~\n' for l in anim if l.strip())
     # PST:EE Forever's lighting hides the baked floor shadows and draws its own; ports.py moved the ported creatures'
@@ -899,10 +1087,10 @@ def main():
     for m in maps:
         open(os.path.join(MOD, 'baf', 'areas', m['area'] + '.baf'), 'w').write(baf_area(m))
     open(os.path.join(MOD, 'baf', 'ai', 'XQEXIT.baf'), 'w').write(BAF_EXIT)
-    open(os.path.join(MOD, 'baf', 'ai', 'XQMELEE.baf'), 'w').write(BAF_MELEE)
-    open(os.path.join(MOD, 'baf', 'ai', 'XQRAT.baf'), 'w').write(BAF_RAT)
+    open(os.path.join(MOD, 'baf', 'ai', 'XQMELEE.baf'), 'w').write(with_placed(BAF_MELEE))
+    open(os.path.join(MOD, 'baf', 'ai', 'XQRAT.baf'), 'w').write(with_placed(BAF_RAT))
     for k, c in CASTERS.items():
-        open(os.path.join(MOD, 'baf', 'ai', k + '.baf'), 'w').write(baf_caster(c))
+        open(os.path.join(MOD, 'baf', 'ai', k + '.baf'), 'w').write(with_placed(baf_caster(c)))
     src = os.path.join(MOD, 'ports', 'animate_ids.txt')
     if os.path.exists(src):
         shutil.move(src, os.path.join(MOD, 'lib', 'animate_ids.txt'))
@@ -918,7 +1106,7 @@ def main():
                 shutil.copy(p, os.path.join(MOD, 'areas', f))
     for code, (g, fs) in force_codes().items():
         print(f'  XQ_FORCE {code}: {g["name"]}' + (f' ({fs[0]["name"]})' if len(fs) == 1 and fs[0]['name'] else ''))
-    print(f'{len(maps)} areas, {len(C)} creatures, {len(G)} encounter groups -> {MOD}')
+    print(f'{len(maps)} areas, {len(C)} creatures, {len(G)} encounter groups, {len(PLACED)} placed enemies -> {MOD}')
 
 
 if __name__ == '__main__':

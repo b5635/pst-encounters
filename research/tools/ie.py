@@ -21,6 +21,8 @@ GAMES = {
   "bg2ee": r"E:\Baldur's Gate II - Enhanced Edition",
   "iwdee": r"E:\Icewind Dale Enhanced Edition",
 }
+# On another PC: set PSTEE_DIR to a Planescape: Torment EE folder without mods. The editor needs only that one.
+GAMES["pstee_clean"] = os.environ.get("PSTEE_DIR") or GAMES["pstee_clean"]
 # KEY resource type codes: IESDP file_formats/general.htm
 TYPES = {0x001: "BMP", 0x002: "MVE", 0x004: "WAV", 0x006: "PLT", 0x3e8: "BAM", 0x3e9: "WED", 0x3ea: "CHU",
          0x3eb: "TIS", 0x3ec: "MOS", 0x3ed: "ITM", 0x3ee: "SPL", 0x3ef: "BCS", 0x3f0: "IDS", 0x3f1: "CRE",

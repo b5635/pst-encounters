@@ -25,6 +25,27 @@ you're back where you were.
 
 Needs the Enhanced Edition. Works with PST:EE Forever. To uninstall, run the setup again and choose uninstall.
 
+## The editor
+
+![The Buried Village in the editor, with spawn zones on the map](docs/editor/img/area.jpg)
+
+The repo comes with the tool we use to work on the mod. It shows every area of the game and where its enemies spawn, and
+you can place the mod's creatures or change their stats and spells.
+
+| Place enemies | Change stats and spells |
+| --- | --- |
+| ![Placing a Hive Cutthroat](docs/editor/img/place.jpg) | ![Editing the Hedge Wizard](docs/editor/img/edit.jpg) |
+| Look up any creature | See who spawns where |
+| ![Fhjull's stats and items](docs/editor/img/game.jpg) | ![Dustman Guard spawn points](docs/editor/img/spotlight.jpg) |
+
+[More screenshots and how to run it](https://b5635.github.io/pst-encounters/editor/)
+
+## Contribute
+
+Make your change in the editor and send a pull request with `mod/editor_changes.json`, or open an
+[issue](https://github.com/b5635/pst-encounters/issues) with your idea. The
+[editor page](https://b5635.github.io/pst-encounters/editor/#contribute) has the details.
+
 ## Bugs
 
 Open an [issue](https://github.com/b5635/pst-encounters/issues). The [mod's readme](mod/pst_encounters/readme.md)
