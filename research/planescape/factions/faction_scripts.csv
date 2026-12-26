@@ -1,0 +1,12 @@
+faction,script,keyword_hits,contexts
+Believers of the Source,AR0500,2,"GlobalGT(""GLOBALKilled_Godsman"") Global(""GLOBALJoin_Godsmen"",6) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_God || men"",6) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Godsmen"",7) END IF Global(""AR0500Siege_Tower_Portal"",1) !N"
+Believers of the Source,AR0502,1,"Global(""GLOBALAR0503_Visited"",1) Global(""GLOBALJoin_Godsmen"",3) Global(""AR0502Foundry_Death_CutScene"") THEN RE"
+Society of Sensation,0600SEN1,2,"// 0600SEN1.BCS IF Die() Global(""GLOBALJoin_Sensates"",1) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Sen || tes"",1) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Sensates"",2) END IF See(NearestEnemyOf(Myself)) THEN RESPON"
+Society of Sensation,0600SEN2,2,"// 0600SEN2.BCS IF Die() Global(""GLOBALJoin_Sensates"",1) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Sen || tes"",1) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Sensates"",2) END IF See(NearestEnemyOf(Myself)) THEN RESPON"
+Society of Sensation,0600SEN3,2,"// 0600SEN3.BCS IF Die() Global(""GLOBALJoin_Sensates"",1) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Sen || tes"",1) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Sensates"",2) END IF See(NearestEnemyOf(Myself)) THEN RESPON"
+Society of Sensation,0600SEN4,2,"// 0600SEN4.BCS IF Die() Global(""GLOBALJoin_Sensates"",1) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Sen || tes"",1) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Sensates"",2) END IF See(NearestEnemyOf(Myself)) THEN RESPON"
+Society of Sensation,0600SEN5,2,"// 0600SEN5.BCS IF Die() Global(""GLOBALJoin_Sensates"",1) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Sen || tes"",1) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Sensates"",2) END IF See(NearestEnemyOf(Myself)) THEN RESPON"
+Society of Sensation,0600SEN6,2,"// 0600SEN6.BCS IF Die() Global(""GLOBALJoin_Sensates"",1) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Sen || tes"",1) THEN RESPONSE #100 SetGlobal(""GLOBALJoin_Sensates"",2) END IF See(NearestEnemyOf(Myself)) THEN RESPON"
+Society of Sensation,ACHIEVEM,1,"D IF Global(""GLOBALBD_ACH_019"") Global(""GLOBALJoin_Sensates"",1) THEN RESPONSE #100 SetGlobal(""GLOBALBD_ACH_0"
+Xaositects,0510ANAR,2,"// 0510ANAR.BCS IF Global(""GLOBALKnow_Anarchists"",2) THEN RESPONSE #100 DestroySelf() END IF Gl || NSE #100 DestroySelf() END IF Global(""GLOBALJoin_Anarchists"",2) THEN RESPONSE #100 DestroySelf() END IF Se"
+Xaositects,ACHIEVEM,1,"D IF Global(""GLOBALBD_ACH_017"") Global(""GLOBALJoin_Anarchists"",1) THEN RESPONSE #100 SetGlobal(""GLOBALBD_ACH_0"

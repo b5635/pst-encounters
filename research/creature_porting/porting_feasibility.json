@@ -1,1 +1,1339 @@
-[]
+[
+  {
+    "family": "fam-elemental-earth",
+    "best_source": "iwdee:BDSHA18C",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "elemental-plane natives (mm pp98-106); Sigil has doors to every plane (Planes-of-Law notes via stage-7 log); note: owner left fire elementals out of the hedge-wizard group (modgen.py comment, 2026-12-18)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-elemental-earth-small",
+    "best_source": "iwdee:BDSHA12C",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "elemental-plane natives (mm pp98-106); Sigil has doors to every plane (Planes-of-Law notes via stage-7 log); note: owner left fire elementals out of the hedge-wizard group (modgen.py comment, 2026-12-18)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-shambling-mound",
+    "best_source": "iwdee:CYSHAMB",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 9 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "underdark/forest fungus (mm pdf p293); no Sigil analogue - dungeons/Rubikon only with a reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-elemental-fire",
+    "best_source": "iwdee:BDSHA18A",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "elemental-plane natives (mm pp98-106); Sigil has doors to every plane (Planes-of-Law notes via stage-7 log); note: owner left fire elementals out of the hedge-wizard group (modgen.py comment, 2026-12-18)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-elemental-fire-small",
+    "best_source": "iwdee:BDSHA12A",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "elemental-plane natives (mm pp98-106); Sigil has doors to every plane (Planes-of-Law notes via stage-7 log); note: owner left fire elementals out of the hedge-wizard group (modgen.py comment, 2026-12-18)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-elemental-air",
+    "best_source": "iwdee:BDSHA18B",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "elemental-plane natives (mm pp98-106); Sigil has doors to every plane (Planes-of-Law notes via stage-7 log); note: owner left fire elementals out of the hedge-wizard group (modgen.py comment, 2026-12-18)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-elemental-air-small",
+    "best_source": "iwdee:BDSHA12B",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "elemental-plane natives (mm pp98-106); Sigil has doors to every plane (Planes-of-Law notes via stage-7 log); note: owner left fire elementals out of the hedge-wizard group (modgen.py comment, 2026-12-18)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-troll",
+    "best_source": "iwdee:CDTROLL1",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 11 sound id(s) in INI; spells: chieftain variant -> priest pool e.g. SPPR303 Prayer (iwd_64_mappings_draft.md)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p349)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-beholder",
+    "best_source": "iwdee:BEHOLDER",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 5 sound id(s) in INI; spells: Deathbolt/Horror/Antimagic Shell mapped, rays mostly dropped (bg2_64_mappings_draft.md)",
+    "lore_fit": "needs_justification",
+    "lore_why": "wilds-only predator (mm p21); weak Sigil fit; signature rays mostly have no PST analogue (bg2_64_mappings_draft.md)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-imp",
+    "best_source": "iwdee:FAMDUST",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 6 sound id(s) in INI; spells: fire mephit breath -> Fiery Rain SPWI313 (family_report.md proof of concept)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p201)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-golem-iron",
+    "best_source": "iwdee:GOLADA01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; spells: poison gas breath -> Cloudkill SPWI501 (iwd_64_mappings_draft.md)",
+    "lore_fit": "needs_justification",
+    "lore_why": "constructs need a maker - Godsmen forges fit Sigil (Factol's Manifesto notes); wizard eye = planar spy (psmc2 Observer) (mm pdf p166)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-golem-clay",
+    "best_source": "iwdee:GOLJUG01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "constructs need a maker - Godsmen forges fit Sigil (Factol's Manifesto notes); wizard eye = planar spy (psmc2 Observer) (mm pdf p167)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-greatcat-panther",
+    "best_source": "iwdee:CATJAGSU",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna (mm Cat, Great Leopard column (2026-12-17)); fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-greatcat-leopard",
+    "best_source": "iwdee:CATLIOSU",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna (mm Cat, Great Leopard column (2026-12-17)); fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-snake",
+    "best_source": "iwdee:BDSHA01B",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 7 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna (mm pdf p320); fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-rabbit",
+    "best_source": "iwdee:FAMRAB",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 5 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna (mm p241 Rabbit row (2026-12-17)); fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-dancing-sword",
+    "best_source": "iwdee:SWORD01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "constructs need a maker - Godsmen forges fit Sigil (Factol's Manifesto notes); wizard eye = planar spy (psmc2 Observer)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-groundhog",
+    "best_source": "iwdee:FAMFER",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 7 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna; fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-wizard-eye",
+    "best_source": "iwdee:WIZEYE",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 3 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "constructs need a maker - Godsmen forges fit Sigil (Factol's Manifesto notes); wizard eye = planar spy (psmc2 Observer)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-deva-monadic",
+    "best_source": "iwdee:DEVAGOOD",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; spells: caster mapping in the drafts (psmc stat pass 2026-12-16/17)",
+    "lore_fit": "needs_justification",
+    "lore_why": "good-aligned planars (psmc1 p7/p10); rare in Sigil; PST has TRIAS (deva-like, PARTIALLY VERIFIED match, uncaged notes)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-efreeti-noble",
+    "best_source": "iwdee:EFREETSU",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 8 sound id(s) in INI; spells: caster variant - design choice (iwd_64_mappings_draft.md owner list)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p126)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-ettin",
+    "best_source": "iwdee:ETTIN",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 17 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p135)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-minotaur",
+    "best_source": "iwdee:MIN8005",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 15 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p252)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-golem-ice",
+    "best_source": "iwdee:CYICEG",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 9 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "constructs need a maker - Godsmen forges fit Sigil (Factol's Manifesto notes); wizard eye = planar spy (psmc2 Observer)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-boar-arctic",
+    "best_source": "iwdee:BDSHA06C",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 13 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna (mm p241 Boar, Wild (2026-12-17)); fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-lizard-man-elite",
+    "best_source": "iwdee:LM2HWLA",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 18 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p227)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-myconid-red",
+    "best_source": "iwdee:CYMYCON",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 16 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "underdark/forest fungus (mm pdf p264); no Sigil analogue - dungeons/Rubikon only with a reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-myconid-blue",
+    "best_source": "iwdee:MYCONIDB",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 16 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "underdark/forest fungus (mm pdf p264); no Sigil analogue - dungeons/Rubikon only with a reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-orog",
+    "best_source": "iwdee:KAOROG",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 19 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p281)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-orog-elite",
+    "best_source": "iwdee:KAOROGE",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 19 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p281)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-orog-chieftain",
+    "best_source": "iwdee:NEOOROGC",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 19 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p281)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-salamander-fire",
+    "best_source": "iwdee:MS6SALF",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 20 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p103)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-salamander-frost",
+    "best_source": "iwdee:FROSTSAL",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 20 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (psmc3 pdf p45)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-shrieker",
+    "best_source": "iwdee:SHRIEKER",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 13 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "underdark/forest fungus (mm pdf p120); no Sigil analogue - dungeons/Rubikon only with a reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-skeleton-monster",
+    "best_source": "iwdee:KTSKT1",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 15 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "strong",
+    "lore_why": "PST's Mortuary and Catacombs are undead ground (stage-3 area docs); Dead Truce - undead spare Dustmen (factol p.50 via RESEARCH_STATUS stage-7 log) (mm pdf p315)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-skeleton-warrior",
+    "best_source": "iwdee:LSKARMMS",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 15 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "strong",
+    "lore_why": "PST's Mortuary and Catacombs are undead ground (stage-3 area docs); Dead Truce - undead spare Dustmen (factol p.50 via RESEARCH_STATUS stage-7 log) (mm pdf p317)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-skeleton-fiend",
+    "best_source": "iwdee:BON8005",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 18 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "strong",
+    "lore_why": "PST's Mortuary and Catacombs are undead ground (stage-3 area docs); Dead Truce - undead spare Dustmen (factol p.50 via RESEARCH_STATUS stage-7 log) (mm pdf p315)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-yuan-ti",
+    "best_source": "iwdee:OHYTRND",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 24 sound id(s) in INI; spells: caster variant - design choice (iwd_64_mappings_draft.md owner list)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p369)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-yuan-ti-elite",
+    "best_source": "iwdee:CDYUCHAM",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 23 sound id(s) in INI; spells: caster variant - design choice (iwd_64_mappings_draft.md owner list)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p369)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-water-weird",
+    "best_source": "iwdee:DLWATER",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv + bg2ee_families.csv; 12 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "aquatic (mm pdf p104); Sigil has no fitting water - needs a portal/spill reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-fiend-green",
+    "best_source": "iwdee:DEMNABSU",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 7 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "Abyss/Baator natives (psmc1; mm) (psmc1 p107 Nabassu, CRE-name verified (2026-12-17)); owner dropped the Fiend broker group 2026-12-18 - any fiend needs an owner-approved reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-fiend-red",
+    "best_source": "iwdee:DEMPITSU",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 7 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "Abyss/Baator natives (psmc1; mm) (psmc1 p029 Pit Fiend (2026-12-17)); owner dropped the Fiend broker group 2026-12-18 - any fiend needs an owner-approved reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-deva-monadic-fallen",
+    "best_source": "iwdee:DEVAEVIL",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 8 sound id(s) in INI; spells: caster mapping in the drafts (psmc stat pass 2026-12-16/17)",
+    "lore_fit": "needs_justification",
+    "lore_why": "good-aligned planars (psmc1 p7/p10); rare in Sigil; PST has TRIAS (deva-like, PARTIALLY VERIFIED match, uncaged notes)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-planetar",
+    "best_source": "iwdee:PLANGOOD",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 8 sound id(s) in INI; spells: caster mapping in the drafts (psmc stat pass 2026-12-16/17)",
+    "lore_fit": "needs_justification",
+    "lore_why": "good-aligned planars (psmc1 p7/p10); rare in Sigil; PST has TRIAS (deva-like, PARTIALLY VERIFIED match, uncaged notes)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-planetar-fallen",
+    "best_source": "iwdee:PLANEVIL",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 8 sound id(s) in INI; spells: caster mapping in the drafts (psmc stat pass 2026-12-16/17)",
+    "lore_fit": "needs_justification",
+    "lore_why": "good-aligned planars (psmc1 p7/p10); rare in Sigil; PST has TRIAS (deva-like, PARTIALLY VERIFIED match, uncaged notes)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-cyclops",
+    "best_source": "iwdee:CYCLOPS",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 16 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p133)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-histachii",
+    "best_source": "iwdee:HISTACH",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 16 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p370)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-umber-hulk-elder",
+    "best_source": "iwdee:CDUH8004",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 17 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p352)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-beetle-copper",
+    "best_source": "iwdee:BEETLED",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 14 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna (mm p18 generic beetle source (2026-12-17)); fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-beetle-fire",
+    "best_source": "iwdee:EHBEETLE",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 1 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna (mm pdf p18); fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-beetle-black",
+    "best_source": "iwdee:BEETBOMB",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 15 sound id(s) in INI; spells: Bombardier acid cloud -> Acid Storm SPWI701 (family_report.md proof of concept)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna (mm p18 Bombardier/Boring columns (2026-12-17)); fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-beetle-rhinoceros",
+    "best_source": "iwdee:BEETRHIN",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 19 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna (mm pdf p18); fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-animated-plate-bronze",
+    "best_source": "iwdee:BRONSEN",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 14 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "constructs need a maker - Godsmen forges fit Sigil (Factol's Manifesto notes); wizard eye = planar spy (psmc2 Observer)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-animated-plate-dark",
+    "best_source": "iwdee:CYANIMP2",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 14 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "constructs need a maker - Godsmen forges fit Sigil (Factol's Manifesto notes); wizard eye = planar spy (psmc2 Observer)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-animated-plate-green",
+    "best_source": "iwdee:CYANIMP3",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 14 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "constructs need a maker - Godsmen forges fit Sigil (Factol's Manifesto notes); wizard eye = planar spy (psmc2 Observer)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-elemental-earth",
+    "best_source": "iwdee:CYEARTHE",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 13 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "elemental-plane natives (mm pp98-106); Sigil has doors to every plane (Planes-of-Law notes via stage-7 log); note: owner left fire elementals out of the hedge-wizard group (modgen.py comment, 2026-12-18)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-elemental-fire",
+    "best_source": "iwdee:CYFIREE",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 22 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "elemental-plane natives (mm pp98-106); Sigil has doors to every plane (Planes-of-Law notes via stage-7 log); note: owner left fire elementals out of the hedge-wizard group (modgen.py comment, 2026-12-18)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-elemental-water",
+    "best_source": "iwdee:CDSHWELE",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 13 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "elemental-plane natives (mm pp98-106); Sigil has doors to every plane (Planes-of-Law notes via stage-7 log); note: owner left fire elementals out of the hedge-wizard group (modgen.py comment, 2026-12-18)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-giant-fire",
+    "best_source": "iwdee:GIANTFI2",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 15 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p137)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-giant-frost",
+    "best_source": "iwdee:GIANTFG",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 18 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p140)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-golem-iron",
+    "best_source": "iwdee:CDIGOLEM",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 18 sound id(s) in INI; spells: poison gas breath -> Cloudkill SPWI501 (iwd_64_mappings_draft.md)",
+    "lore_fit": "needs_justification",
+    "lore_why": "constructs need a maker - Godsmen forges fit Sigil (Factol's Manifesto notes); wizard eye = planar spy (psmc2 Observer) (mm pdf p166)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-giant-verbeeg",
+    "best_source": "iwdee:RTFGVERB",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 14 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p147)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-harpy",
+    "best_source": "iwdee:HRPCAT",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 9 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p184)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-remorhaz",
+    "best_source": "iwdee:REMORHA",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm p301 (2026-12-17))",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-umber-hulk-vodyanoi",
+    "best_source": "iwdee:SAUMBER",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 9 sound id(s) in INI; spells: confusion gaze -> Confusion SPWI402 (umber hulk type; bg2_64_mappings_draft.md)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p352)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-marilith",
+    "best_source": "iwdee:TANARRI",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 20 sound id(s) in INI; spells: caster variant - design choice (iwd_64_mappings_draft.md owner list)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p337)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-tundra-yeti",
+    "best_source": "iwdee:DLYETI",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 15 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p368)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-sahuagin",
+    "best_source": "iwdee:RNDSAWAR",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 11 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "aquatic (mm pdf p306); Sigil has no fitting water - needs a portal/spill reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-sahuagin-large",
+    "best_source": "iwdee:SAGRDM",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 11 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "aquatic (mm pdf p306); Sigil has no fitting water - needs a portal/spill reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-lizard-man",
+    "best_source": "iwdee:LIZDEAD",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 18 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p227)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-lizard-king",
+    "best_source": "iwdee:LIZKING",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 18 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p227)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-shadow-large",
+    "best_source": "iwdee:MYRKULS",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 8 sound id(s) in INI; spells: strength drain -> Vampiric Touch SPWI309 (iwd_64_mappings_draft.md)",
+    "lore_fit": "strong",
+    "lore_why": "PST's Mortuary and Catacombs are undead ground (stage-3 area docs); Dead Truce - undead spare Dustmen (factol p.50 via RESEARCH_STATUS stage-7 log) (mm pdf p312)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-wight-yellow",
+    "best_source": "iwdee:KTWGTI1",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row iwdee_families.csv; 18 sound id(s) in INI; spells: energy drain -> Vampiric Touch SPWI309, PARTIAL - no exact level-drain in PST (iwd_64_mappings_draft.md)",
+    "lore_fit": "strong",
+    "lore_why": "PST's Mortuary and Catacombs are undead ground (stage-3 area docs); Dead Truce - undead spare Dustmen (factol p.50 via RESEARCH_STATUS stage-7 log) (mm pdf p360)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-tanarri",
+    "best_source": "bg2ee:ABYDEM01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 7 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "Abyss/Baator natives (psmc1; mm); owner dropped the Fiend broker group 2026-12-18 - any fiend needs an owner-approved reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-demogorgon-special",
+    "best_source": "bg2ee:DEMOGOR2",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 10 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "Abyss/Baator natives (psmc1; mm); owner dropped the Fiend broker group 2026-12-18 - any fiend needs an owner-approved reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-elemental-fire-purple",
+    "best_source": "bg2ee:GOLMAG01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "elemental-plane natives (mm pp98-106); Sigil has doors to every plane (Planes-of-Law notes via stage-7 log); note: owner left fire elementals out of the hedge-wizard group (modgen.py comment, 2026-12-18)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-burning-man",
+    "best_source": "bg2ee:GOLBUR01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "elemental-plane natives (mm pp98-106); Sigil has doors to every plane (Planes-of-Law notes via stage-7 log); note: owner left fire elementals out of the hedge-wizard group (modgen.py comment, 2026-12-18)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-otyugh",
+    "best_source": "bg2ee:ELEOTY01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite NOT on the allowed list - owner dropped the Otyugh group 2026-12-18 (modgen.py comment); rejected despite the port mechanism working (port test verified the otyugh sprite in game, Q1 2026-12-17)",
+    "lore_fit": "specific_environments",
+    "lore_why": "underdark filth-feeder (mm pdf p283); REJECTED: sprite off the allowed list (owner dropped group 11, 2026-12-18)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16); REJECTED: sprite off the allowed list (owner, 2026-12-18)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-sahuagin",
+    "best_source": "bg2ee:CHEVIL04",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "aquatic (mm pdf p306); Sigil has no fitting water - needs a portal/spill reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-demilich",
+    "best_source": "bg2ee:DEMILICH",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 5 sound id(s) in INI; spells: howl -> Power Word, Kill SPWI909 (family_report.md)",
+    "lore_fit": "strong",
+    "lore_why": "PST's Mortuary and Catacombs are undead ground (stage-3 area docs); Dead Truce - undead spare Dustmen (factol p.50 via RESEARCH_STATUS stage-7 log) (mm pdf p222)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-umber-hulk",
+    "best_source": "bg2ee:AMUMBER",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 8 sound id(s) in INI; spells: confusion gaze -> Confusion SPWI402 (bg2_64_mappings_draft.md carry-over table)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p352)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-beholder-small",
+    "best_source": "bg2ee:BAZGAU01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 6 sound id(s) in INI; spells: Deathbolt/Horror/Antimagic Shell mapped, rays mostly dropped (bg2_64_mappings_draft.md)",
+    "lore_fit": "needs_justification",
+    "lore_why": "wilds-only predator (mm p21); weak Sigil fit; signature rays mostly have no PST analogue (bg2_64_mappings_draft.md)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-moose",
+    "best_source": "bg2ee:MOOSE",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 4 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna; fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-deer",
+    "best_source": "bg2ee:DEER01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 5 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna; fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-pheasant",
+    "best_source": "bg2ee:PHEAS01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 5 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "wilds/underdark fauna; fits Rubikon and outdoor areas; Sigil streets need justification",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-sahuagin-large",
+    "best_source": "bg2ee:OHBSAH01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "specific_environments",
+    "lore_why": "aquatic (mm pdf p306); Sigil has no fitting water - needs a portal/spill reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-kuo-toa-large",
+    "best_source": "bg2ee:GORKUO04",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p215)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-raver-special",
+    "best_source": "bg2ee:CHALRV01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "Abyss/Baator natives (psmc1; mm); owner dropped the Fiend broker group 2026-12-18 - any fiend needs an owner-approved reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-slayer-special",
+    "best_source": "bg2ee:BHAAL01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "Abyss/Baator natives (psmc1; mm); owner dropped the Fiend broker group 2026-12-18 - any fiend needs an owner-approved reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-mist-creature",
+    "best_source": "bg2ee:DRSHCH01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 7 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm Vampiric Mist p254 (2026-12-17))",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-solar",
+    "best_source": "bg2ee:DEVAGOOD",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion",
+      "spell_mapping"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 8 sound id(s) in INI; spells: caster mapping in the drafts (psmc stat pass 2026-12-16/17)",
+    "lore_fit": "needs_justification",
+    "lore_why": "good-aligned planars (psmc1 p7/p10); rare in Sigil; PST has TRIAS (deva-like, PARTIALLY VERIFIED match, uncaged notes)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-melissan-special",
+    "best_source": "bg2ee:FINMEL01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "Abyss/Baator natives (psmc1; mm); owner dropped the Fiend broker group 2026-12-18 - any fiend needs an owner-approved reason",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16); named story NPC - leave behind",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-giant-fire",
+    "best_source": "bg2ee:GIAFIR01",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 11 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "planar_visitor",
+    "lore_why": "multiverse mercenary/exile/refugee - fits Sigil's doors-to-every-plane premise (In-the-Cage notes) (mm pdf p137)",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  },
+  {
+    "family": "fam-golem-mini",
+    "best_source": "bg2ee:OHBGOL03",
+    "feasibility": [
+      "animation_remap",
+      "cre_conversion",
+      "sound_conversion"
+    ],
+    "feasibility_why": "sprite+anim INI+BAMs on the allowed list (allowed_creatures.md); port mechanism per PLAN fact 2 (PARTIALLY VERIFIED); port test verified 5 sprite types in game incl. clay golem + yuan-ti x2 (Q1 answered 2026-12-17); family row bg2ee_families.csv; 8 sound id(s) in INI; no spell mapping needed or none found (abilities passive/dropped)",
+    "lore_fit": "needs_justification",
+    "lore_why": "constructs need a maker - Godsmen forges fit Sigil (Factol's Manifesto notes); wizard eye = planar spy (psmc2 Observer) (mm-clay-golem proxy (2026-12-17))",
+    "missing": "search-map positions; in-game test of this exact sprite (port test covered goblin/clay golem/otyugh/yuan-ti only); representative-CRE choice provisional (owner queue: porting_triage.md round 16)",
+    "label": "PARTIALLY VERIFIED"
+  }
+]
