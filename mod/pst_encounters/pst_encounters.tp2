@@ -50,3 +50,7 @@ BEGIN @20 DESIGNATED 10
 LABEL ~pst_encounters_mausoleum~
 INCLUDE ~pst_encounters/lib/mausoleum.tpa~
 
+BEGIN @21 DESIGNATED 11
+LABEL ~pst_encounters_hive_casters~
+INCLUDE ~pst_encounters/lib/hive.tpa~
+

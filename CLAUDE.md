@@ -11,7 +11,11 @@ Hard rules:
 - **Phase lock.** Do the phase named in `research/RESEARCH_STATUS.md` and nothing later. No mod code before the owner
   passes gate G2 in writing. Throwaway tests in the sandbox copy are allowed (PLAN.md stage 2).
 - **Never write inside a game folder** (paths in `research/00_environment/game_versions.md`). The only game copy that
-  may change is `sandbox/`.
+  may change is `sandbox/`. Exception: installing this mod in the owner's GOG install, next rule.
+- **Always install after a change to the mod** (owner, 2026-12-26), without asking: run `modgen.py` and `check.py`, then
+  `powershell -File research/tools/deploy.ps1 -Game 'C:\GOG Games\Planescape Torment - Enhanced Edition' -Component N`. N is the
+  ambush frequency already in that folder's `WeiDU.log`; pass `-NoMausoleum` / `-NoHiveCasters` if 10 / 11 are not in it.
+  The script closes a running game: if Torment is running, ask first. Check `WeiDU.log` afterwards.
 - **Only listed creatures.** BG2 and IWD creatures come only from
   [research/creatures/allowed_creatures.md](research/creatures/allowed_creatures.md). Recolors and using a sprite as another
   creature are fine. Only the owner adds to or removes from the list.
@@ -33,12 +37,14 @@ Hard rules:
   - No `See` in creature scripts: PST creatures only see what is in front of them, and casters whose target stood beside them ran up
     to melee. Use `SEES` in `modgen.py` (`LOS` + not invisible). No `Continue()` after `Enemy()`, and no timer between attack
     spells: `Spell` waits for the caster's round by itself.
+  - A block that only does bookkeeping while the caster is hostile (`SetGlobal`, `Help`) ends in `Continue()`, or it costs the caster a script
+    pass (16 ticks) before its first spell. Turn-based Forever took that for "chose nothing" and had the Hive casters hit first.
   - A CRE's gender must fit its body, not its template: the casting voice goes by it. A new female body goes into
     `FEMALE_BODIES` in `modgen.py`.
   - A creature that replaces one of the game's own faces the way the original did (the `:n` of its `spawn_point`, or the ARE
     actor's orientation; owner, 2026-12-26). `check.py` compares the Mausoleum's with the game. Pictures of it must show that facing too.
   - After any change to caster scripts or spells, run `research/tools/ingame/casters.lua`, `casters_own.lua`, `casters_approach.lua` and `rats.lua` (real time and
-    turn-based; run lines in their headers).
+    turn-based; run lines in their headers), for the Hive casters also `hive_casters.lua` and `hive_casters_tb.lua`.
 - Put repeated work in a script under `research/tools/`. Run `python -I research/tools/check.py` before ending a session.
 - `D:\pst-ee-forever` is a separate project: read it, do not change it. One exception (owner, 2026-12-18): Forever
   ships this mod's ported-creature shadow table. Whenever `research/tools/mapgen/ports.py` changes

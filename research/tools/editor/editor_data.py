@@ -538,6 +538,8 @@ def mod_creatures():
         for e in [e for _, g in t['groups'] for e in g] + t['trap']:
             if e[0] in modgen.BASE_C and 'Mausoleum' not in groups.get(e[0], []):
                 groups.setdefault(e[0], []).append('Mausoleum')
+    for r in modgen.HIVE_CRE:
+        groups[r] = ['Hive Thugs']
     out = []
     for res, c in modgen.BASE_C.items():
         e = ch.get(res, {})
@@ -575,6 +577,8 @@ def place(p):
         raise ValueError(f'{p.get("cre")} is not an enemy that can be placed')
     if modgen.BASE_C.get(p['cre'], {}).get('tomb'):
         raise ValueError('This one belongs to the optional Mausoleum component and cannot be placed elsewhere.')
+    if modgen.BASE_C.get(p['cre'], {}).get('hive'):
+        raise ValueError('This one belongs to the optional Hive casters component and cannot be placed elsewhere.')
     if not walkable(p['area'], p['x'], p['y']):
         raise ValueError('Nobody can stand there. Pick a spot outside the red (turn on "Blocked ground").')
     ch = changes()

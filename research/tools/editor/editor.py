@@ -953,7 +953,7 @@ class Editor(QMainWindow):
 
     def refresh(self):
         self.creatures, self.placed = D.mod_creatures(), D.placed()
-        self.picker.set_creatures([c for c in self.creatures if not D.modgen.BASE_C[c['res']]['tomb']] + D.game_enemies())
+        self.picker.set_creatures([c for c in self.creatures if not (D.modgen.BASE_C[c['res']]['tomb'] or D.modgen.BASE_C[c['res']]['hive'])] + D.game_enemies())
 
     def creature(self, res):
         return next(c for c in self.creatures if c['res'] == res)
@@ -1471,7 +1471,7 @@ class Editor(QMainWindow):
         else:
             weapon = text('Fights with its own natural weapon.', dim=True)
         top = [save, reset]
-        if self.area and not S.BASE_C[self.draft['res']]['tomb']:
+        if self.area and not (S.BASE_C[self.draft['res']]['tomb'] or S.BASE_C[self.draft['res']]['hive']):
             top.append(button(f'Place in {self.area["area"]}', self.place_draft))
         extra = {k: r[1:] for k, r in S.EXTRA.items()}
         self.set_panel(

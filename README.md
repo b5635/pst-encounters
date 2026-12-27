@@ -18,13 +18,14 @@ you're back where you were.
 - Groups mix up their members, so the same gang isn't identical every time
 - Optional: a tougher Mausoleum, with skeleton guardians, a skeleton priest and mage, a ghast, a necromancer, and two Bone Fiends at
   Strahan's side ([before and after](https://b5635.github.io/pst-encounters/pst_encounters/mausoleum.html))
+- Optional: about one in three of the Hive Thugs that respawn in the streets is a level 3 priest or wizard instead
 
 ## Install
 
 1. Download the zip for your system from the [latest release](https://github.com/b5635/pst-encounters/releases/latest).
 2. Unzip it into your game folder, next to `Torment.exe`.
 3. Run `setup-pst_encounters` and pick how often you want ambushes: rare, normal, frequent or very frequent.
-4. It also asks about the Mausoleum. Say yes or no, it works with or without the ambushes.
+4. It also asks about the Mausoleum and the Hive casters. Say yes or no to each, they work with or without the ambushes.
 
 Needs the Enhanced Edition. Works with PST:EE Forever. To uninstall, run the setup again and choose uninstall.
 

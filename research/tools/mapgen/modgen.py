@@ -8,7 +8,7 @@ Reads E:/pst-mapgen/mod_build/<AREA>/ (areagen.py) and writes:
   mod/pst_encounters/pst_encounters.tp2        WeiDU installer (one component at 3 frequencies)
   mod/pst_encounters/tra/english/setup.tra   every player-visible string
   mod/pst_encounters/baf/*.baf               world hook, area scripts, exit script, creature AI
-  mod/pst_encounters/lib/*.tpa               main (ambushes), mausoleum (optional component), ports (sprites both need)
+  mod/pst_encounters/lib/*.tpa               main (ambushes), mausoleum and hive (optional components), ports (sprites both need)
   mod/pst_encounters/areas/                  ARE/WED/TIS/PVRZ/SR/HT/LM/MOS per area (copied from mod_build)
   (HD areas and creatures for PST:EE Forever are separate optional zips: hd_pack.py)
 Facts used (all from this repo's research or the game files, see the notes beside each table):
@@ -47,13 +47,21 @@ SIGIL = ['AR0100', 'AR0101', 'AR0200', 'AR0300', 'AR0301', 'AR0400', 'AR0500', '
 # BG2 references for the ported ones (research/creatures/baldurs_gate_2/cre_full.csv): GOLCLA01 clay golem hp 50 ac 7
 # thac0 6-9; IOTYUGH hp 42 ac 3 thac0 15 3 attacks; ICYUAN01 yuan-ti hp 48 ac 0 thac0 11 2 attacks; ICYUAN04 yuan-ti
 # elite hp 132 ac -2 thac0 5. PST numbers are lower: a Hive thug has 12-16 hp (THUGV1, THUGB1A).
+# Toned down 2026-12-26 (owner: too strong), measured against PST's own people in creatures/planescape/cre_full.csv
+# (hp/ac/thac0): Hive Thug THUGB1A 16/8/19, Trash Warrens Thug TWTHUG1A 22/5/17, Rotten William RWILL 22/7/17, Clerk's Ward
+# Thug GANGER 30/5/16, Thug Boss GANGLDR 60/5/13. Hired hands are plain Hive Thugs, a Cutthroat is one step up, and the
+# Hive Boss sits between Rotten William and the Thug Boss. Everything that can come at leader level 6 or 7 went down with them,
+# except the casters (only the wererat priest did) and the githzerai, who has the stats of PST's own CRSDSTL. What is held
+# back for level 8 and up stayed.
 C = {}
 
 
 def cre(res, name, tpl, anim=None, hp=20, ac=7, th=18, att=1, lvl=3, st=15, dx=14, co=14, xp=100, wpn='IDAG1D6',
-        ai='XQMELEE', keep=False, race=None, gen=None, port=False, loot=None, colors=None, wanim=None, tomb=False, hold=0):
+        ai='XQMELEE', keep=False, race=None, gen=None, port=False, loot=None, colors=None, wanim=None, tomb=False, hold=0,
+        hive=None):
     C[res] = dict(name=name, tpl=tpl, anim=anim, hp=hp, ac=ac, th=th, att=att, lvl=lvl, st=st, dx=dx, co=co, xp=xp,
-                  wpn=wpn, ai=ai, keep=keep, race=race, gen=gen, port=port, loot=loot, colors=colors, wanim=wanim, tomb=tomb, hold=hold)
+                  wpn=wpn, ai=ai, keep=keep, race=race, gen=gen, port=port, loot=loot, colors=colors, wanim=wanim, tomb=tomb, hold=hold,
+                  hive=hive)
 
 
 # Female PST bodies (ANIMATE.IDS / RESDATA.INI names). Putting one on a male template leaves the template's gender in the
@@ -79,12 +87,12 @@ def weapon(c):
     return f'XQ{c["wanim"]}{c["wpn"][4:]}' if c['wanim'] else c['wpn']
 
 
-cre('XQCUT', 'Hive Cutthroat', 'THUGV1', anim=0xF006, hp=30, ac=6, th=17, lvl=4, st=16, dx=16, xp=120, wpn='IDAG1D8',
+cre('XQCUT', 'Hive Cutthroat', 'THUGV1', anim=0xF006, hp=20, ac=7, th=18, lvl=3, st=15, dx=16, xp=85, wpn='IDAG1D6',
     loot=1)
-cre('XQKNIF', 'Hive Boss', 'CRSTTHG', anim=0xF054, hp=48, ac=5, th=15, lvl=6, st=17, dx=15, co=16, xp=270, wpn='ISWD1D10',
+cre('XQKNIF', 'Hive Boss', 'CRSTTHG', anim=0xF054, hp=36, ac=6, th=16, lvl=5, st=17, dx=15, co=16, xp=200, wpn='ISWD1D8',
     loot=2, colors=[202, 65, 40, 16])
-cre('XQCOLL', 'Corpse Collector', 'COLLECT', hp=24, ac=7, th=18, lvl=3, st=15, xp=90, wpn='IDAG1D6', loot=1)
-cre('XQBRAV', 'Hired Thug', 'THUGV1', anim=0xF006, hp=22, ac=7, th=18, lvl=3, st=15, xp=65, wpn='IDAG1D6',
+cre('XQCOLL', 'Corpse Collector', 'COLLECT', hp=16, ac=8, th=19, lvl=2, st=15, xp=65, wpn='IDAG1D6', loot=1)
+cre('XQBRAV', 'Hired Thug', 'THUGV1', anim=0xF006, hp=16, ac=8, th=19, lvl=2, st=15, xp=65, wpn='IDAG1D6',
     loot=1)
 cre('XQHEDG', 'Hedge Wizard', 'CHOSMAGE', hp=24, ac=8, th=19, lvl=6, st=9, dx=14, co=12, xp=400, wpn='IDAG1D4',
     ai='XQHEDG', loot=2)
@@ -92,41 +100,41 @@ cre('XQHEDG2', 'Hedge Wizard Adept', 'CHOSMAGE', hp=36, ac=7, th=18, lvl=9, st=9
     wpn='IDAG1D4', ai='XQHEDG2', loot=3, colors=[7, 78, 40, 68])
 cre('XQXMAG', 'Xaositect Chaos Caster', 'CHOSMAGE', hp=30, ac=7, th=18, lvl=7, st=10, dx=15, co=12, xp=600,
     wpn='IDAG1D4', ai='XQXMAG', loot=2, colors=[7, 78, 40, 73])
-cre('XQXBRW', 'Xaositect Brawler', 'THUGV1', anim=0xF03D, hp=30, ac=7, th=17, lvl=4, st=16, xp=120, wpn='IDAG1D6',
+cre('XQXBRW', 'Xaositect Brawler', 'THUGV1', anim=0xF03D, hp=22, ac=8, th=18, lvl=3, st=16, xp=90, wpn='IDAG1D6',
     loot=1, colors=[41, 77, 40, 74])
-cre('XQXBRM', 'Xaositect Brawler', 'THUGV1', anim=0xF03E, hp=30, ac=7, th=17, lvl=4, st=16, xp=120, wpn='IMAC1D8',
+cre('XQXBRM', 'Xaositect Brawler', 'THUGV1', anim=0xF03E, hp=22, ac=8, th=18, lvl=3, st=16, xp=90, wpn='IMAC1D6',
     loot=1, colors=[41, 77, 40, 14])
-cre('XQXTHG', 'Xaositect Thug', 'THUGV1', anim=0xF006, hp=26, ac=7, th=17, lvl=4, st=15, dx=15, xp=110,
+cre('XQXTHG', 'Xaositect Thug', 'THUGV1', anim=0xF006, hp=20, ac=8, th=18, lvl=3, st=15, dx=15, xp=85,
     wpn='IDAG1D6', loot=1, colors=[41, 77, 40, 15])
-cre('XQXBRU', 'Xaositect Bruiser', 'CRSTTHG', anim=0xF054, hp=40, ac=6, th=16, lvl=5, st=18, dx=12, co=16, xp=200,
-    wpn='ISWD1D10', loot=1, colors=[202, 128, 40, 13])
-cre('XQXTFM', 'Xaositect Tiefling', 'BVTIEFM', hp=40, ac=5, th=15, lvl=6, st=17, dx=17, co=15, xp=400,
-    wpn='ISWD1D10', loot=2, colors=[6, 74, 40, 78])
-cre('XQXTFF', 'Xaositect Tiefling', 'BVTIEFF', hp=36, ac=5, th=15, lvl=6, st=16, dx=18, co=14, xp=400,
-    wpn='ISWD1D10', loot=2, colors=[7, 15, 41, 78])
+cre('XQXBRU', 'Xaositect Bruiser', 'CRSTTHG', anim=0xF054, hp=32, ac=6, th=17, lvl=4, st=18, dx=12, co=16, xp=150,
+    wpn='ISWD1D8', loot=1, colors=[202, 128, 40, 13])
+cre('XQXTFM', 'Xaositect Tiefling', 'BVTIEFM', hp=32, ac=6, th=16, lvl=5, st=17, dx=17, co=15, xp=300,
+    wpn='ISWD1D8', loot=2, colors=[6, 74, 40, 78])
+cre('XQXTFF', 'Xaositect Tiefling', 'BVTIEFF', hp=28, ac=6, th=16, lvl=5, st=16, dx=18, co=14, xp=300,
+    wpn='ISWD1D8', loot=2, colors=[7, 15, 41, 78])
 # tieflings: PST's own BVTIEFM (0xF055, sword ISWD1D10) and BVTIEFF (0xF053, sword ISWD1D10, own casting art)
-cre('XQTIFM', 'Tiefling Cutthroat', 'BVTIEFM', hp=28, ac=6, th=16, lvl=4, st=15, dx=17, xp=150, wpn='ISWD1D6',
+cre('XQTIFM', 'Tiefling Cutthroat', 'BVTIEFM', hp=22, ac=7, th=17, lvl=3, st=15, dx=17, xp=120, wpn='ISWD1D6',
     loot=1)
-cre('XQTIFF', 'Tiefling Cutthroat', 'BVTIEFF', hp=24, ac=6, th=16, lvl=4, st=13, dx=18, xp=150, wpn='ISWD1D6',
+cre('XQTIFF', 'Tiefling Cutthroat', 'BVTIEFF', hp=20, ac=7, th=17, lvl=3, st=13, dx=18, xp=120, wpn='ISWD1D6',
     loot=1)
-cre('XQTIFB', 'Tiefling Blademaster', 'BVTIEFM', hp=48, ac=4, th=14, att=2, lvl=7, st=17, dx=18, co=15, xp=700,
-    wpn='ISWD1D10', loot=2, colors=[6, 65, 40, 5])
+cre('XQTIFB', 'Tiefling Blademaster', 'BVTIEFM', hp=38, ac=5, th=15, att=2, lvl=6, st=17, dx=18, co=15, xp=500,
+    wpn='ISWD1D8', loot=2, colors=[6, 65, 40, 5])
 cre('XQTIFH', 'Tiefling Hexer', 'BVTIEFF', hp=30, ac=6, th=17, lvl=7, st=10, dx=16, co=13, xp=600, wpn='IDAG1D4',
     ai='XQTIFH', loot=2, colors=[7, 70, 41, 78])
-cre('XQSKEL', 'Bone Worker', 'DN_SKEL', hp=20, ac=7, th=18, lvl=3, st=14, dx=12, xp=65, wpn='IMAC1D6',
+cre('XQSKEL', 'Bone Worker', 'DN_SKEL', hp=16, ac=7, th=18, lvl=3, st=14, dx=12, xp=65, wpn='IMAC1D6',
     loot=1)
 cre('XQRAT', 'Cranium Rat', 'RAT', hp=6, ac=7, th=19, lvl=1, xp=15, keep=True, ai='XQRAT')
 # the pack's caster, PST's SPELRAT (hp 3, level 5, thac0 14, 65 xp; same sprite and name as the others): a small one
 # with its level 1 and 2 spells up to party leader level 7, then one with its whole list
 cre('XQRATL', 'Cranium Rat', 'SPELRAT', hp=6, ac=6, th=16, lvl=3, xp=65, keep=True, ai='XQRATL')
 cre('XQRATH', 'Cranium Rat', 'SPELRAT', hp=12, ac=6, th=14, lvl=5, xp=120, keep=True, ai='XQRATH')
-cre('XQWRAT', 'Wererat', 'WERERAT', hp=30, ac=6, th=16, lvl=4, xp=175, keep=True)
+cre('XQWRAT', 'Wererat', 'WERERAT', hp=25, ac=6, th=17, lvl=4, xp=175, keep=True)
 # the wererat priest is the plain wererat body (0xF048, no casting art) in its own colours; not Mantuok (owner, 2026-12-18)
-cre('XQWRCL', 'Wererat Priest', 'WERERAT', hp=34, ac=5, th=16, lvl=6, xp=450, keep=True, ai='XQWRCL', loot=1,
+cre('XQWRCL', 'Wererat Priest', 'WERERAT', hp=30, ac=6, th=17, lvl=6, xp=450, keep=True, ai='XQWRCL', loot=1,
     colors=[77, 31, 31, 70])
-cre('XQSHAD', 'Hive Shadow', 'SHADOW', hp=30, ac=6, th=16, lvl=4, xp=420, keep=True)
-cre('XQGHOU', 'Ghoul', 'GHOUL2', hp=20, ac=6, th=17, lvl=2, xp=175, keep=True)
-cre('XQGHOF', 'Ghoul', 'GHOULF', hp=20, ac=6, th=17, lvl=2, xp=175, keep=True)
+cre('XQSHAD', 'Hive Shadow', 'SHADOW', hp=27, ac=6, th=16, lvl=4, xp=420, keep=True)
+cre('XQGHOU', 'Ghoul', 'GHOUL2', hp=20, ac=6, th=18, lvl=2, xp=175, keep=True)
+cre('XQGHOF', 'Ghoul', 'GHOULF', hp=20, ac=6, th=18, lvl=2, xp=175, keep=True)
 # necromancer: CHOSMAGE on the Dustman female body (0xF013, own casting art, knife DAT1DTMB family); the skeleton
 # priest is a cleric on PST's regular skeleton body (DN_SKEL, 0xF03C, no casting art), not Hargrimm's (owner, 2026-12-18)
 cre('XQNECR', 'Necromancer', 'CHOSMAGE', anim=0xF013, hp=30, ac=7, th=18, lvl=8, st=10, dx=13, co=13, xp=750,
@@ -138,22 +146,22 @@ cre('XQSKPR', 'Skeleton Priest', 'DN_SKEL', hp=40, ac=4, th=15, lvl=7, st=14, dx
 # BG2 DBONEF01 Bone Fiend hp 96 ac -4 thac0 4
 cre('XQSKM', 'Skeleton', 'DN_SKEL', anim=0xEB00, hp=18, ac=7, th=18, lvl=2, st=13, dx=13, xp=65, wpn='ISWD1D6',
     port=True, wanim='S0')
-cre('XQSKW', 'Skeleton Warrior', 'DN_SKEL', anim=0xEB10, hp=36, ac=4, th=15, lvl=5, st=17, dx=13, co=16, xp=300,
-    wpn='ISWD1D10', port=True, wanim='AX')
+cre('XQSKW', 'Skeleton Warrior', 'DN_SKEL', anim=0xEB10, hp=30, ac=5, th=16, lvl=4, st=17, dx=13, co=16, xp=225,
+    wpn='ISWD1D8', port=True, wanim='AX')
 cre('XQSKF', 'Bone Fiend', 'DN_SKEL', anim=0xEB20, hp=60, ac=2, th=12, att=2, lvl=8, st=18, dx=14, co=18, xp=1500,
     wpn='IMAC1D8', port=True)
 # hedge wizard servants. References: IWD SPKNIGHT (0xE240) hp 40 ac 7 thac0 15, CYANIMP1 Animated Plate hp 60 ac -3
 # thac0 10, TARNSEN (0xE242) hp 60 ac -3 thac0 10; BG2 ELEFEL01 / ELEARL01 / ELAIRL01 lesser elementals hp 64 ac 2
 # thac0 13; BG2 ELFIRPR fire elemental hp 96 ac 2 thac0 9
-cre('XQPLAB', 'Animated Armour', 'THUGV1', anim=0xE240, hp=40, ac=3, th=15, lvl=6, st=18, dx=9, co=18, xp=450,
-    wpn='ISWD1D10', race=47, gen=255, port=True)
-cre('XQPLAD', 'Animated Armour', 'THUGV1', anim=0xE241, hp=40, ac=3, th=15, lvl=6, st=18, dx=9, co=18, xp=450,
+cre('XQPLAB', 'Animated Armour', 'THUGV1', anim=0xE240, hp=30, ac=4, th=16, lvl=5, st=18, dx=9, co=18, xp=300,
+    wpn='ISWD1D8', race=47, gen=255, port=True)
+cre('XQPLAD', 'Animated Armour', 'THUGV1', anim=0xE241, hp=30, ac=4, th=16, lvl=5, st=18, dx=9, co=18, xp=300,
     wpn='IMAC1D8', race=47, gen=255, port=True)
 cre('XQPLAG', 'Tarnished Sentry', 'THUGV1', anim=0xE242, hp=60, ac=1, th=12, att=2, lvl=8, st=19, dx=9, co=18,
     xp=1200, wpn='ISWD1D10', race=47, gen=255, port=True)
-cre('XQELES', 'Lesser Earth Elemental', 'THUGV1', anim=0x7301, hp=42, ac=3, th=15, lvl=5, st=18, dx=8, xp=400,
+cre('XQELES', 'Lesser Earth Elemental', 'THUGV1', anim=0x7301, hp=32, ac=4, th=16, lvl=4, st=18, dx=8, xp=300,
     wpn='IMAC1D8', race=47, gen=255, port=True)
-cre('XQELAS', 'Lesser Air Elemental', 'THUGV1', anim=0x7321, hp=32, ac=4, th=14, lvl=5, st=14, dx=18, xp=400,
+cre('XQELAS', 'Lesser Air Elemental', 'THUGV1', anim=0x7321, hp=26, ac=5, th=16, lvl=4, st=14, dx=18, xp=300,
     wpn='IMAC1D6', race=47, gen=255, port=True)
 cre('XQELEL', 'Earth Elemental', 'THUGV1', anim=0x7300, hp=80, ac=1, th=11, lvl=9, st=20, dx=8, xp=2000,
     wpn='IMAC2D10', race=47, gen=255, port=True)
@@ -163,23 +171,23 @@ cre('XQELAL', 'Air Elemental', 'THUGV1', anim=0x7320, hp=60, ac=2, th=10, lvl=9,
 # Leader hp 60 ac 2 thac0 15; IWD KAOROG hp 31 ac 2 thac0 12, KAOROGE hp 42 ac 1 thac0 12, NEOOROGC (0xE720) hp 85 ac 2
 # thac0 13. PST people: THKGRD Thokola Guard hp 36 ac 3 thac0 15 IDAG1D8; BARIA Bariaur hp 56 ac 6 thac0 13 POLEARM;
 # CRSDSTL githzerai fighter hp 36 ac 3 thac0 15 ISWD1D12; CWFEM upper-class woman IDAG1D4; UC male sword (DAT1HUMB)
-cre('XQOROG', 'Orog', 'THUGV1', anim=0xE700, hp=30, ac=4, th=15, lvl=4, st=17, dx=12, co=16, xp=175,
+cre('XQOROG', 'Orog', 'THUGV1', anim=0xE700, hp=26, ac=5, th=16, lvl=3, st=17, dx=12, co=16, xp=150,
+    wpn='ISWD1D8', race=47, gen=255, port=True, loot=1)
+cre('XQOROE', 'Orog Elite', 'THUGV1', anim=0xE710, hp=34, ac=4, th=15, lvl=4, st=18, dx=12, co=17, xp=250,
     wpn='ISWD1D10', race=47, gen=255, port=True, loot=1)
-cre('XQOROE', 'Orog Elite', 'THUGV1', anim=0xE710, hp=40, ac=3, th=14, lvl=5, st=18, dx=12, co=17, xp=300,
-    wpn='ISWD1D10', race=47, gen=255, port=True, loot=1)
-cre('XQOROC', 'Orog Chieftain', 'THUGV1', anim=0xE720, hp=60, ac=2, th=12, att=2, lvl=8, st=19, dx=12, co=18,
+cre('XQOROC', 'Orog Chieftain', 'THUGV1', anim=0xE720, hp=50, ac=3, th=13, att=2, lvl=7, st=19, dx=12, co=18,
     xp=1200, wpn='ISWD2D8', race=47, gen=255, port=True, loot=3)
 cre('XQBHMG', 'Bounty Hunter Mage', 'CHOSMAGE', anim=0xF03F, hp=30, ac=6, th=18, lvl=8, st=9, dx=15, co=12, xp=700,
     wpn='IDAG1D4', ai='XQBHMG', loot=3, colors=[37, 68, 40, 33])
 cre('XQBHCL', 'Bounty Hunter Priest', 'AOLA', anim=0xF040, hp=36, ac=5, th=16, lvl=7, st=13, dx=12, co=14, xp=600,
     wpn='ISWD1D6', ai='XQBHCL', loot=3, colors=[9, 33, 41, 85])
-cre('XQBHTK', 'Thokola Bounty Hunter', 'THKGRD', hp=34, ac=4, th=15, lvl=5, st=17, dx=14, co=15, xp=300,
+cre('XQBHTK', 'Thokola Bounty Hunter', 'THKGRD', hp=30, ac=5, th=16, lvl=4, st=17, dx=14, co=15, xp=250,
     wpn='IDAG1D8', loot=1)
-cre('XQBHBA', 'Bariaur Bounty Hunter', 'BARIA', hp=44, ac=5, th=14, lvl=6, st=16, dx=11, co=16, xp=450,
+cre('XQBHBA', 'Bariaur Bounty Hunter', 'BARIA', hp=36, ac=6, th=15, lvl=5, st=16, dx=11, co=16, xp=350,
     wpn='POLEARM', loot=1)
 cre('XQBHGZ', 'Githzerai Sellsword', 'CRSDSTL', hp=36, ac=3, th=15, lvl=5, st=15, dx=17, co=14, xp=350,
     wpn='ISWD1D10', loot=1)
-cre('XQYUAN', 'Yuan-ti Flesh Trader', 'THUGV1', anim=0xED00, hp=48, ac=2, th=13, att=2, lvl=7, st=17, dx=16,
+cre('XQYUAN', 'Yuan-ti Flesh Trader', 'THUGV1', anim=0xED00, hp=40, ac=3, th=14, att=2, lvl=6, st=17, dx=16,
     co=15, xp=1200, wpn='ISWD1D10', race=47, gen=255, port=True, loot=2, wanim='S0')
 cre('XQYUAE', 'Yuan-ti Abomination', 'THUGV1', anim=0xED10, hp=90, ac=0, th=9, att=2, lvl=10, st=19, dx=16,
     co=17, xp=3500, wpn='ISWD2D8', race=47, gen=255, port=True, loot=4, wanim='AX')
@@ -211,6 +219,17 @@ cre('XQTFND', 'Bone Fiend', 'DN_SKEL', anim=0xEB20, hp=45, ac=3, th=15, att=2, l
 cre('XQTNEC', 'Necromancer', 'CHOSMAGE', anim=0xF013, hp=30, ac=7, th=18, lvl=7, st=10, dx=13, co=13, xp=500,
     wpn='IDAG1D6', ai='XQTNEC', loot=2, colors=[7, 78, 40, 200], tomb=True)
 
+# Hive casters, an optional component of its own (see HIVE below): one in three of the respawning Hive Thugs is one of these. They
+# are the thug's own CRE (THUGB1A: hp 16, ac 8, thac0 19, 65 xp, dialogue DTHUGB1, team THUGS) made into a level 3 priest or mage,
+# thac0 20 as in 2nd edition. hive = bytes the thug has otherwise (class: CLASS.IDS 1 mage, 3 cleric). The priest is a male Hive
+# dweller in brown and black, with his own skin and hair: the Collector's robe has no colour ramps, and a recoloured copy would
+# lose Forever's HD sprite, which goes by
+# BAM name (owner, 2026-12-26). Both bodies have their own casting art.
+cre('XQHPRI', 'Hive Priest', 'THUGB1A', anim=0xF03E, hp=18, ac=8, th=20, lvl=3, st=12, dx=10, co=12, xp=120, wpn='IMAC1D6',
+    ai='XQHPRI', loot=1, colors=[6, 5, 41, 8], hive=dict(cls=3, wis=16))
+cre('XQHWIZ', 'Hive Wizard', 'THUGB1A', anim=0xF05C, hp=12, ac=8, th=20, lvl=3, st=9, dx=14, co=10, xp=120, wpn='IDAG1D4',
+    ai='XQHWIZ', loot=1, colors=[7, 5, 40, 8], hive=dict(cls=1, int=16))
+
 # caster AI: what each caster has memorised, {spell: times} (1xxx priest, 2xxx wizard; the hundreds digit is the spell level).
 # attack = cast at the nearest enemy in random order until used up, then it fights by hand; buff = once at the start of
 # the fight; heal = on itself under half hp. Counts follow the 2nd edition slots for the CRE's level (mage 6: 4/2/2, 7:
@@ -229,6 +248,8 @@ CASTERS = {
     'XQBHMG': dict(attack={2107: 2, 2207: 2, 2115: 1, 2301: 2}, buff={2216: 1}, heal={}),   # MM, Ice Knife, Ball Lightning
     'XQBHCL': dict(attack={1301: 2, 1204: 3, 1103: 1}, buff={1201: 1}, heal={1202: 1}),     # Call Lightning, Aid
     'XQTNEC': dict(attack={2309: 2, 2213: 1, 2201: 2, 2115: 1, 2107: 2}, buff={2408: 1}, heal={}),  # the same
+    'XQHPRI': dict(attack={1103: 1, 1204: 1}, buff={1101: 1}, heal={1202: 2}),              # Curse, Hammer, Blessing, Cure Moderate
+    'XQHWIZ': dict(attack={2201: 1, 2107: 2, 2115: 1}, buff={2102: 1}, heal={}),            # Adder's Kiss, MM, Blindness, Armor
     'XQTPRI': dict(attack={1103: 1, 1204: 3}, buff={}, heal={}, undead=True),               # Curse, Sp. Hammer
     'XQTMAG': dict(attack={2107: 2, 2101: 1, 2115: 1}, buff={}, heal={}, undead=True),      # MM, Chromatic Orb, Blindness
 }
@@ -298,8 +319,8 @@ TOUCH = {2309}  # Vampiric Touch
 # gate: None | 'night' | lowest level band. The lore line is the reason the group is on a Hive street.
 VARIANTS = 3
 SECOND = {6: 0.0, 7: 0.25, 8: 0.5, 9: 0.75}  # chance of a second boss, if the flavour has a second-boss pool
-GROW = {6: 0, 7: 0, 8: 1, 9: 2}               # rank and file added on top of the flavour's size roll
-ONLY9 = {6: 0, 7: 0, 8: 0, 9: 1}            # big single monsters: one more only at 9+
+GROW = {6: 0, 7: 0, 8: 1, 9: 2}               # rank and file added on top of the flavour's size roll (sizes one lower since 2026-12-26: owner)
+ONLY9 = {6: 0, 7: 0, 8: 0, 9: 1}            # the stronger groups: fewer of them, one more only at 9+ (owner, 2026-12-26)
 MAXN = 10                                     # 12 spawn points per map (areagen); keep a margin
 
 
@@ -316,51 +337,51 @@ def grp(gid, name, w, gate, *flavours):
 
 G = [
     grp(1, 'Cutthroats', 12, None,
-        fl([('XQKNIF', 1, 6)], [('XQCUT', 3, 6), ('XQBRAV', 1, 6)], (3, 4), second=())),
+        fl([('XQKNIF', 1, 6)], [('XQCUT', 3, 6), ('XQBRAV', 1, 6)], (2, 3), second=())),
     # Hive knife gangs: PST's own Hive Thugs (THUGB1A...) [VERIFIED: AR0400.INI angry_thug sections]
     grp(2, 'Collectors', 8, None,
-        fl([('XQBRAV', 1, 6)], [('XQCOLL', 3, 6), ('XQBRAV', 1, 6)], (3, 4), second=())),
+        fl([('XQBRAV', 1, 6)], [('XQCOLL', 3, 6), ('XQBRAV', 1, 6)], (2, 3), second=())),
     # Collectors sell bodies to the Dustmen; a living one is a corpse not yet collected [INFERRED from PST's Collectors]
     grp(3, 'Hedge wizard', 10, None,
         fl([('XQHEDG', 3, 6, 8), ('XQHEDG2', 2, 8)], [('XQBRAV', 2, 6), ('XQPLAB', 2, 6), ('XQPLAD', 2, 6),
-                                                   ('XQPLAG', 2, 8)], (2, 3), second=[('XQHEDG', 1, 6)],
+                                                   ('XQPLAG', 2, 8)], (1, 2), second=[('XQHEDG', 1, 6)], grow=ONLY9,
            name='animated armour'),
         # fire elementals left out for now (owner, 2026-12-18)
-        fl([('XQHEDG', 3, 6, 8), ('XQHEDG2', 2, 8)], [('XQBRAV', 1, 6), ('XQELES', 3, 6), ('XQELEL', 1, 9)], (2, 3),
-           second=(), name='earth'),
-        fl([('XQHEDG', 3, 6, 8), ('XQHEDG2', 2, 8)], [('XQBRAV', 1, 6), ('XQELAS', 3, 6), ('XQELAL', 1, 9)], (2, 3),
-           second=(), name='air')),
+        fl([('XQHEDG', 3, 6, 8), ('XQHEDG2', 2, 8)], [('XQBRAV', 1, 6), ('XQELES', 3, 6), ('XQELEL', 1, 9)], (1, 2),
+           second=(), grow=ONLY9, name='earth'),
+        fl([('XQHEDG', 3, 6, 8), ('XQHEDG2', 2, 8)], [('XQBRAV', 1, 6), ('XQELAS', 3, 6), ('XQELAL', 1, 9)], (1, 2),
+           second=(), grow=ONLY9, name='air')),
     # a hireling wizard guarded by animated armour or by bound elementals of one kind; Sigil has doors to every plane
     # [INFERRED; port test types 7000/e000 VERIFIED, research/technical/animation_system/port_test.md]
     grp(5, 'Xaositects', 8, None,
-        fl([('XQXMAG', 2, 6), ('XQXTFM', 1, 6), ('XQXTFF', 1, 6)], [('XQXBRW', 2, 6), ('XQXBRM', 2, 6), ('XQXTHG', 2, 6), ('XQXBRU', 1, 7)], (3, 4))),
+        fl([('XQXMAG', 2, 6), ('XQXTFM', 1, 6), ('XQXTFF', 1, 6)], [('XQXBRW', 2, 6), ('XQXBRM', 2, 6), ('XQXTHG', 2, 6), ('XQXBRU', 1, 7)], (2, 2), grow=ONLY9)),
     # Xaositects squat in the Hive [VERIFIED: In the Cage p. 100, p. 113]; led by a chaos caster or a tiefling blade
     grp(6, 'Rat swarm', 8, None,
-        fl([('XQWRAT', 3, 6), ('XQWRCL', 1, 7)], [('XQRAT', 6, 6), ('XQWRAT', 1, 7)], (5, 7),
-           second=[('XQWRCL', 1, 6), ('XQWRAT', 1, 6)], always=[('XQRATL', 1, 6, 7), ('XQRATH', 1, 8)])),
+        fl([('XQWRAT', 3, 6), ('XQWRCL', 1, 7)], [('XQRAT', 6, 6), ('XQWRAT', 1, 7)], (4, 6),
+           second=[('XQWRCL', 1, 6), ('XQWRAT', 1, 6)], always=[('XQRATL', 1, 6, 7), ('XQRATH', 1, 8)], grow=ONLY9)),
     # cranium rats and wererats of the Hive [VERIFIED: PST CREs RAT, WERERAT]; the wererat priest is our idea [INFERRED]
     # 7 (Dustman renegade), 10 (Fiend broker), 12 (Foundry golem) dropped by the owner 2026-12-18
-    grp(8, 'Shadows', 8, 'night', fl([], [('XQSHAD', 1, 6)], (3, 3))),
-    grp(9, 'Ghouls', 6, 'night', fl([], [('XQGHOU', 1, 6), ('XQGHOF', 1, 6)], (3, 4))),
+    grp(8, 'Shadows', 8, 'night', fl([], [('XQSHAD', 1, 6)], (2, 2))),
+    grp(9, 'Ghouls', 6, 'night', fl([], [('XQGHOU', 1, 6), ('XQGHOF', 1, 6)], (2, 3))),
     # PST ghouls of both sexes (GHOUL2, GHOULF) in the Catacombs [VERIFIED: pst_bodies.csv 0xF019, 0xF01A]
     # 11 (Otyugh) dropped by the owner 2026-12-18: the otyugh sprite is off the allowed list
     grp(13, 'Yuan-ti flesh traders', 5, 7,
-        fl([('XQYUAN', 1, 7), ('XQYUAE', 1, 9)], [('XQYUAN', 1, 7), ('XQCUT', 2, 7)], (3, 3),
-           second=[('XQYUAE', 1, 8)])),
+        fl([('XQYUAN', 1, 7), ('XQYUAE', 1, 8)], [('XQYUAN', 1, 7), ('XQCUT', 2, 7)], (1, 1),
+           second=(), grow=ONLY9)),
     # 4 (Aoskar faithful) dropped by the owner 2026-12-18
     grp(14, 'Tieflings', 8, None,
-        fl([('XQTIFH', 1, 6), ('XQTIFB', 1, 6)], [('XQTIFM', 1, 6), ('XQTIFF', 1, 6)], (3, 4))),
+        fl([('XQTIFH', 1, 6), ('XQTIFB', 1, 6)], [('XQTIFM', 1, 6), ('XQTIFF', 1, 6)], (2, 2), grow=ONLY9)),
     # tieflings are everywhere in Sigil and PST has them in the Lower Ward and the Buried Village
     # [VERIFIED: PST CREs LWTIEFM, LWTIEFF, BVTIEFM, BVTIEFF]; a street gang of them is our idea [INFERRED]
     grp(15, 'Necromancer', 7, None,
-        fl([('XQNECR', 1, 6)], [('XQSKM', 3, 6), ('XQSKEL', 2, 6), ('XQSKW', 2, 7), ('XQSKF', 1, 8)], (3, 4),
+        fl([('XQNECR', 1, 6)], [('XQSKM', 3, 6), ('XQSKEL', 2, 6), ('XQSKW', 2, 7), ('XQSKF', 1, 8)], (2, 2), grow=ONLY9,
            second=[('XQSKPR', 1, 7)])),
     # a necromancer with risen skeletons and a skeleton priest [INFERRED; PST skeletons DN_SKEL VERIFIED]
     grp(16, 'Bounty hunters', 8, None,
-        fl([('XQOROE', 1, 6), ('XQOROC', 2, 7)], [('XQOROG', 3, 6), ('XQOROE', 1, 7)], (3, 4), second=(),
+        fl([('XQOROE', 1, 6), ('XQOROC', 2, 7)], [('XQOROG', 3, 6), ('XQOROE', 1, 7)], (1, 2), second=(), grow=ONLY9,
            name='orog band'),
         fl([('XQBHMG', 1, 6), ('XQBHCL', 1, 6), ('XQOROC', 1, 8)],
-           [('XQOROG', 3, 6), ('XQOROE', 1, 7), ('XQBHTK', 2, 6), ('XQBHBA', 1, 6), ('XQBHGZ', 1, 7)], (3, 4),
+           [('XQOROG', 3, 6), ('XQOROE', 1, 7), ('XQBHTK', 2, 6), ('XQBHBA', 1, 6), ('XQBHGZ', 1, 7)], (1, 2), grow=ONLY9,
            name='mixed company')),
     # someone in Sigil put a price on the Nameless One's head; hired orogs and planar sellswords collect
     # [INFERRED; PST Thokola, Bariaur, Githzerai bodies VERIFIED: pst_bodies.csv]
@@ -432,6 +453,14 @@ TOMB = {'AR0208': dict(var='0208_Respawn', groups=[
 TOMB_NEEDS = {'AR0208': {21, *range(90, 100), *range(103, 119)}, 'AR0209': {21, *range(90, 95)}}
 TOMB_KEPT = {'0208sk8': 107, '0208sk9': 108, '0208sk10': 96, '0208sk11': 97, '0208gisk': 114, '0208sk4': 92, '0208sk7': 95,
              '0208gisk2': 115, 'skel1': 21, 'skel2': 90}
+
+# ------------------------------------------------------------------ Hive casters
+# The respawning Hive Thugs are INI sections with cre_file = thugb1a ... thugb1g. The engine takes a random entry when cre_file is
+# a list (CSpawn::ExecuteSpawn), so four times the thug and once each caster makes one in three a caster. Everything else
+# in the section (place, facing, SPECIFIC, respawn variable, script) stays, and so counts for them too.
+HIVE = ['AR0100', 'AR0200', 'AR0300', 'AR0400']
+HIVE_CRE = ['XQHPRI', 'XQHWIZ']
+HIVE_THUGS = 4  # to one of each caster
 
 # ------------------------------------------------------------------ changes made in the editor
 # mod/editor_changes.json (the editor writes it) holds only what differs from the tables above:
@@ -540,6 +569,8 @@ def check_changes(ch):
         ids.add(p['id'])
         if BASE_C.get(p['cre'], {}).get('tomb'):
             bad.append(f'{who}: {p["cre"]} belongs to the optional Mausoleum component and cannot be placed')
+        elif BASE_C.get(p['cre'], {}).get('hive'):
+            bad.append(f'{who}: {p["cre"]} belongs to the optional Hive casters component and cannot be placed')
         elif p['cre'] not in BASE_C and not game_cre(p['cre']):
             bad.append(f'{who}: neither the mod nor the game has a creature {p["cre"]}')
         if not re.fullmatch(r'AR\w{4,6}', str(p['area'])):
@@ -591,7 +622,8 @@ def tra():
          11: 'Rare ambushes (about 1 in 20 trips)', 12: 'Normal ambushes (about 1 in 10 trips)',
          13: 'Frequent ambushes (about 1 in 5 trips)', 14: 'Very frequent ambushes (about 1 in 2 trips)',
          15: 'Guaranteed ambushes (every trip, for testing)',
-         20: 'Mausoleum: new undead and bigger groups'}
+         20: 'Mausoleum: new undead and bigger groups',
+         21: 'Hive casters: some Hive Thugs are priests or wizards'}
     for i, (res, c) in enumerate(sorted(C.items()), 100):
         c['tra'] = i
         t[i] = c['name']
@@ -1171,6 +1203,83 @@ END
     return s
 
 
+# What the 18 scripts of the Hive Thugs (0100THG1 ... 0400THG5) share, without their Attack: that runs until the target is dead, so
+# a caster turned hostile by it would never cast. Ours only turns hostile here and the spell blocks take over. Everything not
+# caught here (running away under half hp, standing about, walking back after a talk) is left to the thug's own script, which the
+# INI puts in a lower slot. RandomNum(3,0) and timer 1 are the thugs' own.
+# The call for help ends in Continue(), so the first spell starts in the same pass. Without it the call was a pass of its own (16 ticks), and
+# PST Forever's turn-based mode took that for "chose nothing" and ordered an attack: every one of them hit somebody first.
+HIVE_COMMON = '''IF
+  OnCreation()
+THEN
+  RESPONSE #100
+    ChangeTeam(Myself,THUGS)
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([PC],DEFAULT)
+THEN
+  RESPONSE #100
+    Enemy()
+    Help()
+END
+
+''' + ''.join(f'''IF
+  Allegiance(Myself,NEUTRAL)
+  Help([ANYONE])
+  Team(LastTrigger,{team})
+  {no}LOS(LastAttackerOf(LastHelp),40)
+THEN
+  RESPONSE #100
+    Enemy()
+{walk}END
+
+''' for team in ('HARLOTS', 'THUGS')
+    for no, walk in (('', ''), ('!', '    AttackReevaluate(LastAttackerOf(LastHelp),30)\n'))) + '''IF
+  Global("AR0109_Visited","GLOBAL",0)
+  Allegiance(Myself,NEUTRAL)
+  !TimerActive(1)
+  RandomNum(3,0)
+  Range([PC],20)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+IF
+  Global("AR0109_Visited","GLOBAL",0)
+  Allegiance(Myself,NEUTRAL)
+  !TimerActive(1)
+THEN
+  RESPONSE #100
+    StartTimer(1,15)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("XQ_CALL","LOCALS",0)
+''' + SEES_BAF + '''
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_CALL","LOCALS",1)
+    Help()
+    Continue()
+END
+'''
+
+
+def baf_hive_caster(c):
+    """baf_caster()'s spell blocks, for a hostile one only, behind HIVE_COMMON. Under half hp it heals, then runs like the thugs."""
+    s = baf_caster(c)
+    assert s.startswith(BAF_COMMON)
+    out = HIVE_COMMON
+    for block in s[len(BAF_COMMON):s.rindex('\nIF\n  True()\n')].split('\nIF\n')[1:]:
+        well = '' if 'HPPercentLT(Myself,50)' in block else '  !HPPercentLT(Myself,50)\n'
+        out += f'\nIF\n  Allegiance(Myself,ENEMY)\n{well}{block}'
+    return out
+
+
 def tp2_spells(c):
     '''The caster's memorised spells, in place of the template's.'''
     out = ['  REMOVE_KNOWN_SPELLS', '  REMOVE_MEMORIZED_SPELLS']
@@ -1189,7 +1298,7 @@ SAVES = {1: 16, 2: 15, 3: 15, 4: 14, 5: 13, 6: 13, 7: 12, 8: 11, 9: 11, 10: 10}
 def tp2_creature(res, c):
     sv = SAVES.get(c['lvl'], 10)
     p = [f'COPY_EXISTING ~{c["tpl"]}.CRE~ ~override/{res}.CRE~',
-         f'  SAY NAME1 @{c["tra"]}', f'  SAY NAME2 @{c["tra"]}',
+         f'  SAY NAME1 @{c["tra"]}', *([] if c['hive'] else [f'  SAY NAME2 @{c["tra"]}']),
          f'  WRITE_LONG 0x14 {c["xp"]}', f'  WRITE_SHORT 0x24 {c["hp"]}', f'  WRITE_SHORT 0x26 {c["hp"]}',
          f'  WRITE_SHORT 0x46 {c["ac"] & 65535}', f'  WRITE_SHORT 0x48 {c["ac"] & 65535}',
          f'  WRITE_BYTE 0x52 {c["th"] & 255}', f'  WRITE_BYTE 0x53 {c["att"]}',
@@ -1198,8 +1307,11 @@ def tp2_creature(res, c):
          f'  WRITE_BYTE 0x270 {255 if c["tomb"] else 128}',  # an ambusher is neutral until the script's Enemy() (XQ_HOLD)
          f'  WRITE_ASCII 0x248 ~{c["ai"]}~ #8',
          '  FOR (i = 0x250; i < 0x270; i += 8) BEGIN WRITE_ASCII i ~~ #8 END',
-         '  WRITE_ASCII 0x2CC ~~ #8',
-         f'  WRITE_ASCII 0x280 ~{res}~ #32']
+         ]
+    if c['hive']:  # still the thug: his dialogue, his second name ("Hive Townsperson") and no death variable of its own
+        p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in c['hive'].items()]
+    else:
+        p += ['  WRITE_ASCII 0x2CC ~~ #8', f'  WRITE_ASCII 0x280 ~{res}~ #32']
     if not c['keep']:
         p += [f'  WRITE_BYTE 0x238 {c["st"]}', f'  WRITE_BYTE 0x23C {c["dx"]}', f'  WRITE_BYTE 0x23D {c["co"]}',
               '  REMOVE_CRE_ITEMS',
@@ -1311,13 +1423,27 @@ COMPILE ~pst_encounters/baf/tomb~
     return out + 'EXTEND_TOP ~AR0208.BCS~ ~pst_encounters/baf/tomb/XQTTRAP.baf~\n'
 
 
+def tpa_hive():
+    out = '''// Optional component: one in three respawning Hive Thugs is a priest or a wizard. Generated by research/tools/mapgen/modgen.py.
+COMPILE ~pst_encounters/baf/hive~
+''' + ''.join(tp2_creature(r, C[r]) for r in HIVE_CRE)
+    find = '~^cre_file[ %TAB%]*=[ %TAB%]*\\(thugb1[a-g]\\)[ %TAB%]*\\([%WNL%]\\)~'
+    new = 'cre_file = ' + ','.join(['\\1'] * HIVE_THUGS + [r.lower() for r in HIVE_CRE]) + '\\2'
+    for ar in HIVE:
+        out += (f'COPY_EXISTING ~{ar}.INI~ ~override~\n'
+                f'  SET n = INDEX_BUFFER(CASE_INSENSITIVE {find})\n'
+                f'  PATCH_IF (n < 0) BEGIN PATCH_FAIL ~{ar}.INI: no Hive Thugs in it, another mod changed them~ END\n'
+                f'  REPLACE_TEXTUALLY CASE_INSENSITIVE {find} ~{new}~\n')
+    return out
+
+
 def tp2(maps):
     used = sorted({c['anim'] for c in C.values() if c['port']})
     missing = [f'0x{a:04X}' for a in used if a not in PORT_ARMOR]
     assert not missing, f'ported sprites without an armour code: {missing}'
     armor = ''.join(f'APPEND ~RESDATA.INI~ ~[{a - 0xF000}]%LNL%armor={PORT_ARMOR[a]}~ UNLESS ~^\\[{a - 0xF000}\\]~\n'
                     for a in used)
-    creatures = tp2_items(False) + ''.join(tp2_creature(r, c) for r, c in sorted(C.items()) if not c['tomb'])
+    creatures = tp2_items(False) + ''.join(tp2_creature(r, c) for r, c in sorted(C.items()) if not c['tomb'] and not c['hive'])
     creatures += tp2_placed()
     anim = open(os.path.join(MOD, 'lib', 'animate_ids.txt')).read().split('\n')
     appends = ''.join(f'APPEND ~ANIMATE.IDS~ ~{l}~ UNLESS ~{l.split()[0]}~\n' for l in anim if l.strip())
@@ -1384,6 +1510,10 @@ BEGIN @20 DESIGNATED 10
 LABEL ~pst_encounters_mausoleum~
 INCLUDE ~pst_encounters/lib/mausoleum.tpa~
 
+BEGIN @21 DESIGNATED 11
+LABEL ~pst_encounters_hive_casters~
+INCLUDE ~pst_encounters/lib/hive.tpa~
+
 ''', f'''// The BG2/IWD sprites and sounds, shared by the ambushes and the Mausoleum. Installing it twice changes nothing.
 ACTION_IF DIRECTORY_EXISTS ~pst_encounters/ports~ THEN BEGIN
   COPY ~pst_encounters/ports~ ~override~
@@ -1410,9 +1540,9 @@ def main():
         meta['party'] = areagen.party_spots(walk, meta['start'])
         maps.append(meta)
     t = tra()
-    for d in ('tra/english', 'baf/areas', 'baf/ai', 'baf/tomb', 'areas', 'lib'):
+    for d in ('tra/english', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive', 'areas', 'lib'):
         os.makedirs(os.path.join(MOD, d), exist_ok=True)
-    for d in ('areas', 'baf/areas', 'baf/ai', 'baf/tomb'):  # the map set changes: no files of dropped maps may stay behind
+    for d in ('areas', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive'):  # the map set changes: no files of dropped maps may stay behind
         for f in os.listdir(os.path.join(MOD, d)):
             os.remove(os.path.join(MOD, d, f))
     with open(os.path.join(MOD, 'tra', 'english', 'setup.tra'), 'w', encoding='utf-8') as f:
@@ -1428,7 +1558,9 @@ def main():
     for k in tomb:
         open(os.path.join(MOD, 'baf', 'tomb', k + '.baf'), 'w').write(baf_tomb_caster(CASTERS[k]) if k in CASTERS else BAF_TOMB_MELEE)
     open(os.path.join(MOD, 'baf', 'tomb', 'XQTTRAP.baf'), 'w').write(baf_tomb_trap())
-    for k, c in {**{k: c for k, c in CASTERS.items() if k not in tomb}, **placed_scripts()}.items():
+    for k in HIVE_CRE:
+        open(os.path.join(MOD, 'baf', 'hive', k + '.baf'), 'w').write(baf_hive_caster(CASTERS[k]))
+    for k, c in {**{k: c for k, c in CASTERS.items() if k not in tomb and k not in HIVE_CRE}, **placed_scripts()}.items():
         open(os.path.join(MOD, 'baf', 'ai', k + '.baf'), 'w').write(with_placed(baf_caster(c)))
     src = os.path.join(MOD, 'ports', 'animate_ids.txt')
     if os.path.exists(src):
@@ -1438,6 +1570,7 @@ def main():
     open(os.path.join(MOD, 'lib', 'ports.tpa'), 'w').write(ports_tpa)
     open(os.path.join(MOD, 'lib', 'main.tpa'), 'w').write(main_tpa)
     open(os.path.join(MOD, 'lib', 'mausoleum.tpa'), 'w').write(tpa_mausoleum())
+    open(os.path.join(MOD, 'lib', 'hive.tpa'), 'w').write(tpa_hive())
     # area files
     for m in maps:
         a = m['area']

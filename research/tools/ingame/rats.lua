@@ -18,7 +18,7 @@ end
 local function party(f) for i = 0, 7 do local q = PSTF_PartyId(i) if q and q ~= -1 then f(q) end end end
 function pstfTestTick()
   n = n + 1
-  if n == 2 then tno = PSTF_PartyId(0) X, Y = PSTF_SpritePos(tno, 1) end
+  if n == 2 then tno = PSTF_PartyId(0) X, Y = PSTF_SpritePos(tno, 1) if TURNS then PSTF_CombatMode(0) end end  -- nobody can be put into a running fight
   if n < 5 then return end
   if n % 5 == 0 then
     party(function(q)

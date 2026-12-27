@@ -35,9 +35,20 @@ the inner sanctum get new undead in bigger groups:
 Strahan, the Guardian Spirit and the quest are the same as before. The undead still come back while Strahan lives,
 and they all fall when he dies. The necromancer is alive, so she doesn't, but once you kill her she stays dead. If you've already killed him, you won't see any of this in that save.
 
+## Hive casters (optional)
+
+About one in three of the Hive Thugs that keep coming back on the Hive's streets is now a priest or a wizard. They stand
+where the thug would have stood, say the same things and pick fights for the same reasons. Both are level 3.
+
+- The Hive Priest has Blessing, Curse, Spiritual Hammer and two Cure Moderate Wounds for himself.
+- The Hive Wizard has Adder's Kiss, two Magic Missiles, Blindness and Armor.
+
+Like the thugs, they run when they're badly hurt. Thugs already standing around in your save stay thugs. You'll meet the
+new ones once the game refills the streets.
+
 ## Options
 
-- The Mausoleum is its own component. You can install it with the ambushes, or on its own.
+- The Mausoleum and the Hive casters are separate components. Install them with the ambushes, or on their own.
 
 - Rare, normal, frequent or very frequent ambushes (about 1 in 20, 1 in 10, 1 in 5 or 1 in 2 trips). Pick one.
   There's also "guaranteed", an ambush on every trip. That one is for testing.

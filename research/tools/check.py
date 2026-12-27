@@ -25,7 +25,7 @@ def caster_problems():
   mod, out = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters"), []
   src = open(os.path.join(HERE, "mapgen", "modgen.py"), encoding="utf-8").read()
   self_hit = {int(k): int(v) for k, v in re.findall(r"(\d+): (\d+)", re.search(r"^SELF_HIT = \{(.*?)\}", src, re.M | re.S)[1])}
-  scripts = {os.path.basename(f)[:-4]: f for d in ("ai", "tomb") for f in sorted(glob.glob(os.path.join(mod, "baf", d, "*.baf")))}
+  scripts = {os.path.basename(f)[:-4]: f for d in ("ai", "tomb", "hive") for f in sorted(glob.glob(os.path.join(mod, "baf", d, "*.baf")))}
   for f in scripts.values():
     name = os.path.basename(f)
     for block in re.split(r"^END\s*$", open(f, encoding="utf-8").read(), flags=re.M):
@@ -36,7 +36,7 @@ def caster_problems():
       for sp in {int(s) for s in re.findall(r"\bSpell\(NearestEnemyOf\(Myself\),(\d+)\)", block)}:
         if sp in self_hit and (not far or int(far[1]) < self_hit[sp]):
           out.append(f"{name}: spell {sp} hits its caster too, it needs !Range(..,{self_hit[sp]})")
-  tpa = "".join(open(os.path.join(mod, "lib", f + ".tpa"), encoding="utf-8").read() for f in ("main", "mausoleum"))
+  tpa = "".join(open(os.path.join(mod, "lib", f + ".tpa"), encoding="utf-8").read() for f in ("main", "mausoleum", "hive"))
   for part in tpa.split("COPY_EXISTING ")[1:]:  # every spell a script casts is memorised by its CRE, and asked for first
     ai = re.search(r"WRITE_ASCII 0x248 ~(\w+)~", part)
     f = scripts.get(ai[1] if ai else "")
