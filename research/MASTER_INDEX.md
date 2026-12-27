@@ -8,7 +8,8 @@ Working in Duet or another cloud agent: [DUET.md](DUET.md).
 
 | File | What |
 |---|---|
-| [HANDOFF.md](HANDOFF.md) | how to continue in a new chat |
+| [howto/README.md](howto/README.md) | how to change the mod: steps, what to edit, pitfalls, owner decisions |
+| [HANDOFF.md](HANDOFF.md) | how to continue the research in a new chat |
 | [PLAN.md](PLAN.md) | phases, stages, gates, key facts |
 | [RESEARCH_STATUS.md](RESEARCH_STATUS.md) | progress, next tasks, open questions |
 | [CONVENTIONS.md](CONVENTIONS.md) | labels, citations, ids, grades |

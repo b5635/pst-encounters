@@ -3,7 +3,8 @@
   python -I pages.py
 
 Pages: index (what the mod is), maps (the ambush maps in the mod, with every file made for them), unused (9B maps
-we made and left out), process (how a map is made), encounters (groups, creatures, stats, how an ambush starts), mausoleum (tombpage.py).
+we made and left out), process (how a map is made), ambushes (groups, creatures, stats, how an ambush starts), mausoleum
+(tombpage.py), hive casters (hivepage.py).
 Reads E:/pst-mapgen (art, mod_build, hd, pages/shots from pageshots.py) and modgen.py's roster; writes JPG/PNG
 copies small enough to commit into docs/pst_encounters/img/.
 """
@@ -36,10 +37,12 @@ th{background:#26262b}.tag{display:inline-block;background:#2c2c33;border-radius
 code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-size:14px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}.cre{display:flex;gap:16px;align-items:flex-end;margin:0;padding:8px;background:#232328;border-radius:4px}
 .cre img.spr{image-rendering:pixelated;width:auto;max-height:230px;flex:none}.cre h4{margin:0 0 4px}.stats{margin:2px 0}
+.short{margin:18px 0}.short iframe{display:block;width:min(320px,100%);aspect-ratio:9/16;height:auto;border:0;border-radius:6px;background:#000}
 @media(max-width:760px){.row,.small{grid-template-columns:1fr}}'''
 
 PAGES = [('index.html', 'Planescape Torment Encounters'), ('maps.html', 'Maps in the mod'), ('unused.html', 'Maps we left out'),
-         ('process.html', 'How a map is made'), ('encounters.html', 'Encounters'), ('mausoleum.html', 'The Mausoleum')]
+         ('process.html', 'How a map is made'), ('ambushes.html', 'Ambushes'), ('mausoleum.html', 'The Mausoleum'),
+         ('hive.html', 'Hive casters')]
 
 
 def page(name, title, body):
@@ -73,6 +76,14 @@ def fig(path, cap, alt=None):
     return f'<figure><a href="{path}"><img src="{path}" alt="{E(alt or cap)}" loading=lazy></a><figcaption>{cap}</figcaption></figure>'
 
 
+def short(vid, title, note=None):
+    """An embedded YouTube Short (vertical video) with a plain link under it."""
+    return (f'<div class=short><iframe src="https://www.youtube.com/embed/{vid}" title="{E(title)}" loading=lazy '
+            f'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+            f'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
+            f'<p class=note><a href="https://www.youtube.com/shorts/{vid}">{E(note or "Watch on YouTube")}</a></p></div>')
+
+
 KIND = {'south_open': 'open to the south', 'east_west': 'street running east to west',
         'west_south': 'street from the west, bending south', 'diagonal': 'diagonal street'}
 
@@ -98,8 +109,12 @@ Icewind Dale.</p>
 night shot and the HD version.</li>
 <li><a href="unused.html">Maps we left out</a>: the other maps the model made, and why they didn't make it.</li>
 <li><a href="process.html">How a map is made</a>: from a block sketch to a playable area, step by step.</li>
-<li><a href="encounters.html">Encounters</a>: who attacks you, their stats and spells, and how an ambush is
+<li><a href="ambushes.html">Ambushes</a>: who attacks you, their stats and spells, and how an ambush is
 triggered.</li>
+<li><a href="mausoleum.html">The Mausoleum</a>: the optional part with new undead in the Mausoleum, room by room,
+before and after.</li>
+<li><a href="hive.html">Hive casters</a>: the optional part where about one in three of the returning Hive Thugs
+is a priest or a wizard.</li>
 </ul>
 <h2>Installing</h2>
 <p>It's a WeiDU mod (<code>setup-pst_encounters.exe</code>). You pick how often ambushes happen: rare (about 1 trip in
@@ -440,32 +455,7 @@ def force_cmd(code):
     return f"<pre>C:Eval('SetGlobal(\"XQ_FORCE\",\"GLOBAL\",{code})')</pre>"
 
 
-TOMB_GAME = {'SKELW1': 'skeleton worker', 'SKELW5': 'skeleton worker', '0208gisk': 'giant skeleton', '0208gisk2': 'giant skeleton'}
-
-
-def tomb_section(info):
-    """The optional Mausoleum component: who stands where (modgen.TOMB), and the new creatures."""
-    from collections import Counter
-
-    def who(group):
-        names = Counter(TOMB_GAME.get(e, 'skeleton worker') if isinstance(e, str) else
-                        TOMB_GAME.get(e[0]) or modgen.C[e[0]]['name'].lower() for e in group)
-        return ', '.join(f'{n} {k}{"s" if n > 1 else ""}' for k, n in names.items())
-    rows = [(name.split(':')[0], who(g)) for t in modgen.TOMB.values() for name, g in t['groups']]
-    rows.insert(-1, ('Ambush in the east corridor', who(modgen.TOMB['AR0208']['trap'])))
-    table = ''.join(f'<li>{E(a)}: {E(b)}</li>' for a, b in rows)
-    label = {'XQTSKS': 'sword', 'XQTSKA': 'axe', 'XQTGUS': 'sword', 'XQTGUA': 'axe'}
-    cards = ''.join(creature_card(r, label.get(r, ''), info) for r, c in modgen.C.items() if c['tomb'])
-    return f'''<h2 id="mausoleum">The Mausoleum (optional)</h2>
-<p>A separate part of the installer. It gives the Mausoleum's second section and inner sanctum new undead in bigger groups.
-You can install it with or without the ambushes. Strahan, the Guardian Spirit and the quest stay as they are. The undead
-come back while Strahan lives, and fall when he dies. <a href="mausoleum.html">See every room before and after</a>.</p>
-<ul>{table}</ul>
-<p>Half of a ghast's hits can paralyse you for a round (6 seconds). A save against death stops it.</p>
-<div class=cards>{cards}</div>'''
-
-
-def encounters_page():
+def ambushes_page():
     sys.path.insert(0, HERE)
     import cresprites
     info = cresprites.main(os.path.join(W, 'pages', 'cre'))
@@ -509,7 +499,7 @@ levels):</b></p><div class=cards>{pool}</div>''')
 <p><span class=tag>chance {g["w"]}/{total}</span><span class=tag>{when}</span></p>
 {why}{test}{''.join(parts)}</div>''')
     maps = len(mapset.maps())
-    body = f'''<h1>Encounters</h1>
+    body = f'''<h1>Ambushes</h1>
 <h2>How an ambush starts</h2>
 <ol>
 <li>Every time the party arrives in one of Sigil's street areas (the Hive, the Clerk's and Lower Wards, eight areas in
@@ -551,10 +541,9 @@ something that's already in the game (Hive Thugs, Collectors, tieflings, skeleto
 <i>In the Cage</i> sourcebook's picture of Sigil. Every group below has a short note on why it belongs, plus where
 that comes from. "Our idea" means the sources set it up but don't spell it out.</p>
 {''.join(rows)}
-{tomb_section(info)}
 <p class=note>Source: <code>research/tools/mapgen/modgen.py</code>, which writes the installer. Stats of the ported
 monsters were scaled down from their BG2 versions to fit Planescape, where a Hive thug has 12 to 16 HP.</p>'''
-    page('encounters.html', 'Encounters', body)
+    page('ambushes.html', 'Ambushes', body)
 
 
 def main():
@@ -564,9 +553,11 @@ def main():
     maps_page(maps)
     unused_page(maps)
     process_page()
-    encounters_page()
+    ambushes_page()
     import tombpage
     tombpage.build()
+    import hivepage
+    hivepage.build()
     size = sum(os.path.getsize(os.path.join(IMG, f)) for f in os.listdir(IMG))
     print(OUT, len(os.listdir(IMG)), 'images', round(size / 2 ** 20, 1), 'MB')
 

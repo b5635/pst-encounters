@@ -4,18 +4,30 @@ Goal: a lore-friendly encounter and creature expansion for Planescape: Torment E
 BG2:EE and IWD:EE with their sprites, sounds and stats. Humans and other humanoids are new CREs on PST's own bodies.
 No spell is ported: every creature casts spells PST already has.
 
-Start every session with [research/HANDOFF.md](research/HANDOFF.md). It says what to read and what to do next.
+## Which page to read first
+
+- **Changing the mod** (creature, fight, spell, area, script, text, install, release): [research/howto/README.md](research/howto/README.md).
+  It has the steps, a table that says what to edit for each kind of request, and what to do when the request is vague. This is most requests.
+- **Something is broken in the game**: [research/howto/pitfalls.md](research/howto/pitfalls.md).
+- **Research** ("continue the project"): [research/HANDOFF.md](research/HANDOFF.md).
+
+Short version: edit `research/tools/mapgen/modgen.py`, never the files it writes into `mod/pst_encounters/`. Then build, check, install.
+`python -I research/tools/roster.py` lists every creature and group with its code.
 
 Hard rules:
 
-- **Phase lock.** Do the phase named in `research/RESEARCH_STATUS.md` and nothing later. No mod code before the owner
-  passes gate G2 in writing. Throwaway tests in the sandbox copy are allowed (PLAN.md stage 2).
+- **Phase lock.** This is about the research project. The mod in `mod/pst_encounters/` has passed gate G2 (owner, 2026-12-17), so changes to it
+  that the owner asks for are fine. For everything else, do the phase named in `research/RESEARCH_STATUS.md` and nothing later, and write no mod code before the owner
+  passes G2 in writing. Throwaway tests in the sandbox copy are allowed (PLAN.md stage 2).
 - **Never write inside a game folder** (paths in `research/00_environment/game_versions.md`). The only game copy that
   may change is `sandbox/`. Exception: installing this mod in the owner's GOG install, next rule.
 - **Always install after a change to the mod** (owner, 2026-12-26), without asking: run `modgen.py` and `check.py`, then
   `powershell -File research/tools/deploy.ps1 -Game 'C:\GOG Games\Planescape Torment - Enhanced Edition' -Component N`. N is the
   ambush frequency already in that folder's `WeiDU.log`; pass `-NoMausoleum` / `-NoHiveCasters` if 10 / 11 are not in it.
   The script closes a running game: if Torment is running, ask first. Check `WeiDU.log` afterwards.
+- **Fights play naturally** (owner, 2026-12-27), in every video and every test of how a fight plays. Never change hit points, levels, stats or dice,
+  the party's or the enemies' (no `PSTF_SetHp`). Refreshing spells, giving items and filling quick slots is allowed between fights, never
+  during one. The party plays itself with PST:EE Forever's `PSTF_TBC_AUTOPARTY='2'`. Details: [research/howto/testing.md](research/howto/testing.md).
 - **Only listed creatures.** BG2 and IWD creatures come only from
   [research/creatures/allowed_creatures.md](research/creatures/allowed_creatures.md). Recolors and using a sprite as another
   creature are fine. Only the owner adds to or removes from the list.

@@ -17,8 +17,11 @@ you're back where you were.
 - Tougher groups show up as you level, and some only come out at night
 - Groups mix up their members, so the same gang isn't identical every time
 - Optional: a tougher Mausoleum, with skeleton guardians, a skeleton priest and mage, a ghast, a necromancer, and two Bone Fiends at
-  Strahan's side ([before and after](https://b5635.github.io/pst-encounters/pst_encounters/mausoleum.html))
+  Strahan's side ([before and after](https://b5635.github.io/pst-encounters/pst_encounters/mausoleum.html),
+  [watch a clip](https://www.youtube.com/shorts/-VniRwP0V60))
 - Optional: about one in three of the Hive Thugs that respawn in the streets is a level 3 priest or wizard instead
+  ([more](https://b5635.github.io/pst-encounters/pst_encounters/hive.html),
+  [watch a clip](https://www.youtube.com/shorts/AIkZKpZfAzo))
 
 ## Install
 

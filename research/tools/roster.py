@@ -1,0 +1,52 @@
+"""What the mod holds right now, read from modgen.py: use it to find the code of a creature or group before an edit.
+
+  python -I research/tools/roster.py            every creature: code, name, stats, weapon, where it comes, spells
+  python -I research/tools/roster.py orog       only lines with this text (code, name, group)
+  python -I research/tools/roster.py groups     every ambush group: id, chance, when it comes, what it is made of
+"""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mapgen'))
+import modgen as m  # noqa: E402
+
+
+def where(res):
+    """The groups or areas a creature comes in."""
+    out = [f'{g["name"]} ({g["id"]})' for g in m.G if res in m.members(g)]
+    for ar, t in m.TOMB.items():
+        if any(e[0] == res for _, g in t['groups'] for e in g if not isinstance(e, str)) or any(e[0] == res for e in t['trap']):
+            out.append(f'Mausoleum {ar}')
+    if res in m.HIVE_CRE:
+        out.append('Hive thugs')
+    out += [f'placed in {p["area"]}' for p in m.PLACED if p['cre'] == res]
+    return ', '.join(out) or 'nowhere'
+
+
+def creatures(word):
+    names = m.spell_table()
+    for r, c in m.C.items():
+        line = (f'{r:8} {c["name"]:24} hp {c["hp"]:<3} ac {c["ac"]:<2} thac0 {c["th"]:<2} attacks {c["att"]} level {c["lvl"]:<2} '
+                f'xp {c["xp"]:<5} {"own weapon" if c["keep"] else c["wpn"]:10} | {where(r)}')
+        if word and word not in line.lower():
+            continue
+        print(line)
+        if c['ai'] in m.CASTERS:
+            k = m.CASTERS[c['ai']]
+            print(' ' * 9 + '; '.join(f'{u}: ' + ', '.join(f'{names[s]["name"]} ({s}) x{n}' for s, n in k[u].items())
+                                      for u in m.SPELL_USE if k[u]))
+
+
+def groups():
+    total = sum(g['w'] for g in m.G)
+    for g in m.G:
+        gate = {None: 'always', 'night': 'only at night'}.get(g['gate'], f'leader level {g["gate"]} and up')
+        print(f'{g["id"]:3} {g["name"]}: weight {g["w"]} of {total} = {100 * g["w"] / total:.0f} %, {gate}')
+        for f in g['flavours']:
+            pool = lambda p: ', '.join(f'{r} w{w} from {b}' + (f' to {t[0]}' if t else '') for r, w, b, *t in p)  # noqa: E731
+            print(f'      {f["name"] or "-"}: boss [{pool(f["boss"])}] second [{pool(f["second"])}] always [{pool(f["always"])}] '
+                  f'pool [{pool(f["pool"])}] size {f["size"][0]}-{f["size"][1]}')
+    print('A group that cannot come (wrong hour or level) becomes Cutthroats.')
+
+
+if __name__ == '__main__':
+    arg = ' '.join(sys.argv[1:]).lower()
+    groups() if arg == 'groups' else creatures(arg)

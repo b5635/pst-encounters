@@ -1,0 +1,68 @@
+# Testing in the game
+
+Test in the GOG install, after `deploy.ps1`. Only one game can run at a time. If Torment is already running, ask: the owner or another chat may be using it.
+
+## See one ambush
+
+```powershell
+research\tools\force_ambush.ps1 orog
+```
+
+Names: cutthroats, collectors, hedge, armour, earth, air, xaositects, rats, shadows, ghouls, yuanti, tieflings, bones, hunters, orog, mixed.
+`bones` is the Necromancer. `-Map 9507` picks the map, `-Night` makes it night, `-Save 000700082` picks the save. The game stays open to play.
+
+By hand in the game's console:
+
+```
+C:Eval('SetGlobal("XQ_FORCE","GLOBAL",161)')
+```
+
+The number is the group's id * 10, plus 1, 2 or 3 for one version of it. Every build prints the whole list. `XQ_FORCEMAP` with 9501 and so on picks the map.
+`C:Eval` does nothing while the game's Debug Mode is off.
+
+## Fights play naturally
+
+Owner's rule, 2026-12-27, for every video and every test of how a fight plays:
+
+- Never change hit points, levels, stats or dice, the party's or the enemies'. No `PSTF_SetHp`.
+- Between fights you may refresh spells, give items and put them in the quick slots. Never during a fight.
+- Use a real save. Jumping the party to the next room to skip the walk is fine.
+- The party plays itself with `PSTF_TBC_AUTOPARTY='2'`, which uses spells, items, trip and block. `'1'` only attacks the nearest enemy.
+- If the party loses, try again or improve the AI in PST:EE Forever (`docs/PARTY_AI.md` there).
+- The enemies are hostile first. The party never jumps on a group that stands about peacefully.
+- No Swarm Curse and no Fly Charm (`CFLYCHRM`) in the videos. `natural_clip.lua` takes the charm away before the fight.
+
+`mausoleum.lua` and the caster scripts below are older. They raise hit points so that every caster lives long enough to use every spell.
+That only checks scripts. Don't film with them or judge difficulty by them.
+
+## Automatic tests
+
+They need PST:EE Forever with `lua=1` under `[dev]`. **The exact command is at the top of each file** in `research/tools/ingame/`. Run it from `D:\pst-ee-forever`.
+For example:
+
+```powershell
+tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\casters_own.lua -Timeout 200 -Env @{PSTF_TEST_TICK='1'; PSTF_TBC_NOFIGHT='1'; PSTF_FEEDBACK_LOG='1'} -Until 'casters_own: ok|TEST FAIL'
+```
+
+| You changed | Run |
+|---|---|
+| numbers, names, groups | nothing, or force the group once and look |
+| any caster's spells or scripts | `casters.lua`, `casters_own.lua`, `casters_approach.lua`, `rats.lua`, in real time and turn-based |
+| Hive casters | the four above, `hive_casters.lua`, `hive_casters_tb.lua`. For the ratio: `hive_spawns.lua` |
+| Mausoleum | `mausoleum.lua`. The necromancer: `mausoleum_necromancer.lua` |
+| placed enemies | `placed.lua` |
+
+A pass ends with `<name>: ok`, a failure with `TEST FAIL` and the reason. Say in your report which tests you ran and what they printed. If you ran none, say that.
+
+## Before and after a test
+
+- `itest.ps1` changes "Last Save" in `Baldur.lua` and the auto-save, and some tests change Forever's settings. Copy `Baldur.lua`, the auto-save and
+  Forever's `pst_forever.ini` and `config_tool.ini` first, and put them back afterwards.
+- The game remembers whether turn-based mode was on. Set it back too.
+- The logs are overwritten at every start. Copy what you need.
+- Mausoleum creatures kill themselves in a save where Strahan is dead. Use save 000700026.
+
+## If no ambush comes
+
+Check in this order: is the GOG game running and not the sandbox? Is a component from 0 to 4 in `WeiDU.log`? Was the area visited before (a first visit never counts)? Are both the
+area you left and the one you entered among the eight in `SIGIL`? Buildings, AR0109 and AR0401 are not.

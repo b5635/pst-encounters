@@ -1,0 +1,17 @@
+{
+ "guidetest": {"song": "30 - Battle City 1-HUv9co4z6Bw.mp3", "seconds": 60.0, "look": "eq=gamma=1.2:saturation=1.08", "segments": [
+  ["duo_a_1", 0.5, 4.1, 0.5, "opening"],
+  ["duo_a_1", 8.0, 4.1, 0.5, "party Morte uses BREAST4 Nameless One (for 8 rounds)"],
+  ["duo_a_1", 16.2, 4.1, 0.5, "party Nameless One uses BONECHRM Nameless One (for 8 rounds)"],
+  ["duo_a_1", 100.8, 4.1, 0.5, "death Hive Priest"],
+  ["duo_a_1", 174.1, 4.1, 0.5, "death Hive Wizard"],
+  ["duo_e_1", 0.5, 4.1, 0.5, "opening"],
+  ["duo_e_1", 7.2, 4.1, 0.5, "party Morte uses BREAST4 Nameless One (for 8 rounds)"],
+  ["duo_e_1", 59.6, 4.1, 0.5, "death Hive Wizard"],
+  ["duo_e_1", 84.8, 4.0, 0.5, "death Hive Priest"],
+  ["duo_e_1", 97.4, 4.0, 0.5, "death Hive Thug"],
+  ["duo_b_1", 0.5, 4.0, 0.5, "opening"],
+  ["duo_b_1", 120.0, 4.0, 0.5, "death Hive Wizard"],
+  ["duo_b_1", 145.0, 4.0, 0.5, "death Hive Thug"],
+  ["duo_b_1", 181.1, 4.0, 0.5, "death Hive Priest"]]}
+}

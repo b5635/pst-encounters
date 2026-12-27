@@ -1,0 +1,23 @@
+{
+  "ghast": {"save": "000700212", "lua": "{id='ghast', zoom=0.6, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, stops={{name='ghast', x=3180, y=1200}}}"},
+  "crypt12": {"save": "000700212", "lua": "{id='crypt12', zoom=0.6, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, stops={{name='crypt12', x=2560, y=2150}}}"},
+  "mage": {"save": "000700212", "lua": "{id='mage', zoom=0.6, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, stops={{name='mage', x=420, y=2090}}}"},
+  "priest": {"save": "000700212", "lua": "{id='priest', zoom=0.6, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, stops={{name='priest', x=2060, y=3010}}}"},
+  "necromancer": {"save": "000700212", "lua": "{id='necromancer', zoom=0.6, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, stops={{name='necromancer', x=620, y=3000}}}"},
+  "strahan": {"save": "000700209", "lua": "{id='strahan', zoom=0.6, secs=420, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, go={'AR0209', 951, 528}}"},
+  "hive_a": {"save": "000700082", "lua": "{id='hive_a', zoom=0.55, hive={priests=1, wizards=1, first=0}}"},
+  "hive_b": {"save": "000700082", "lua": "{id='hive_b', zoom=0.55, hive={priests=1, wizards=1, first=1}}"},
+  "hive_c": {"save": "000700209", "lua": "{id='hive_c', zoom=0.55, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, hive={priests=1, wizards=1, least=3, most=4, first=2}}"},
+  "hive_d": {"save": "000700209", "lua": "{id='hive_d', zoom=0.55, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, hive={priests=1, wizards=1, least=2, most=5, areas='AR0100 AR0200'}}"},
+  "strahan2": {"save": "000700209", "lua": "{id='strahan2', zoom=0.6, secs=420, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, before={{0, 'UseItemSlot(Myself,17)'}, {1, 'UseItemSlot(Player1,18)'}, {2, 'Spell(Player1,2119)', 6000}}, back={990, 470}, go={'AR0209', 951, 528}}"},
+  "hive_e": {"save": "000700209", "lua": "{id='hive_e', zoom=0.55, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, hive={priests=1, wizards=1, least=2, most=5, areas='AR0100 AR0300'}}"},
+  "hive_f": {"save": "000700209", "lua": "{id='hive_f', zoom=0.55, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, hive={priests=1, wizards=1, least=2, most=5, areas='AR0200 AR0400'}}"},
+  "hive_g": {"save": "000700209", "lua": "{id='hive_g', zoom=0.55, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, hive={priests=0, wizards=2, least=2, most=5, dx=-380, areas='AR0200 AR0400'}}"},
+  "hive_h": {"save": "000700209", "lua": "{id='hive_h', zoom=0.55, give={[0]={}, [1]={[16]={'CLOTCHRM',5}}, [2]={[15]={'CLOTCHRM',5}, [17]={'BONECHRM',4}}}, hive={priests=0, wizards=2, least=2, most=5, dx=-380, areas='AR0100 AR0200 AR0400'}}"},
+  "duo_a": {"save": "000700032", "lua": "{id='duo_a', zoom=0.55, give={[0]={[15]={'CLOTCHRM',3}, [17]={'BONECHRM',2}}, [1]={[16]={'CLOTCHRM',3}}}, hive={priests=1, wizards=1, least=2, most=3, areas='AR0200 AR0100'}}"},
+  "duo_b": {"save": "000700032", "lua": "{id='duo_b', zoom=0.55, give={[0]={[15]={'CLOTCHRM',3}, [17]={'BONECHRM',2}}, [1]={[16]={'CLOTCHRM',3}}}, hive={priests=1, wizards=1, least=2, most=3, areas='AR0400 AR0100'}}"},
+  "duo_c": {"save": "000700032", "lua": "{id='duo_c', zoom=0.55, give={[0]={[15]={'CLOTCHRM',3}, [17]={'BONECHRM',2}}, [1]={[16]={'CLOTCHRM',3}}}, hive={priests=1, wizards=1, least=2, most=3, areas='AR0300 AR0100'}}"},
+  "duo_d": {"save": "000700032", "lua": "{id='duo_d', zoom=0.55, give={[0]={[15]={'CLOTCHRM',3}, [17]={'BONECHRM',2}}, [1]={[16]={'CLOTCHRM',3}}}, hive={priests=0, wizards=1, least=2, most=3, areas='AR0100 AR0300'}}"},
+  "duo_e": {"save": "000700032", "lua": "{id='duo_e', zoom=0.55, give={[0]={[15]={'CLOTCHRM',3}, [17]={'BONECHRM',2}}, [1]={[16]={'CLOTCHRM',3}}}, hive={priests=0, wizards=1, least=2, most=3, areas='AR0400 AR0200'}}"},
+  "duo_f": {"save": "000700032", "lua": "{id='duo_f', zoom=0.55, give={[0]={[15]={'CLOTCHRM',3}, [17]={'BONECHRM',2}}, [1]={[16]={'CLOTCHRM',3}}}, hive={priests=1, wizards=1, least=2, most=3, areas='AR0200 AR0300 AR0400'}}"}
+}

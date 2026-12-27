@@ -69,6 +69,24 @@ def facing_problems(g):
   return bad
 
 
+def roster_problems(g):
+  """Slips in modgen.py's tables that build without an error and only show in game (research/howto/pitfalls.md)."""
+  sys.path.insert(0, os.path.join(HERE, "mapgen"))
+  import modgen
+  bad, made = [], {os.path.basename(f)[:-4] for f in glob.glob(os.path.join(modgen.MOD, "baf", "*", "*.baf"))}
+  for x in modgen.G:
+    bad += [f"group {x['id']} ({x['name']}): {r} is not in C, nobody would appear" for r in modgen.members(x) if r not in modgen.C]
+  for area, t in modgen.TOMB.items():  # the Mausoleum also uses the game's own creatures
+    ours = {e[0] for _, group in t["groups"] for e in group if not isinstance(e, str)} | {e[0] for e in t["trap"]}
+    bad += [f"{area}: no creature {r}, nobody would appear" for r in sorted(ours) if r not in modgen.C and not g.where(r, "CRE")]
+  for r, c in modgen.C.items():
+    if len(r) > 8: bad.append(f"{r}: a creature's code has 8 characters at most")
+    if c["ai"] not in made: bad.append(f"{r}: no script {c['ai']}, it would just stand there (casters need a row in CASTERS)")
+    if not c["keep"] and not g.where(c["wpn"], "ITM"): bad.append(f"{r}: the game has no weapon {c['wpn']}")
+    if not g.where(c["tpl"], "CRE"): bad.append(f"{r}: the game has no template creature {c['tpl']}")
+  return bad
+
+
 def main(a):
   bad, state = [], {}
   for p in docs():
@@ -123,6 +141,7 @@ def main(a):
                  " then run Forever's sprite_depth.py shadows")
   bad += caster_problems()
   bad += facing_problems(game("pstee_clean"))
+  bad += roster_problems(game("pstee_clean"))
   n = {s: sum(v == s for v in state.values()) for s in ("done", "in progress", "skeleton")}
   print("documents:", ", ".join(f"{v} {k}" for k, v in n.items()))
   if "--todo" in a:

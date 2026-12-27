@@ -141,6 +141,9 @@ most of them for a proper mix of undead: {total[0]} enemies before, {total[1]} n
 if you want it, and it works with or without the ambushes.</p>
 <p>Strahan, the Guardian Spirit and the quest haven't changed. The undead still come back while Strahan lives, and fall when he
 dies. The necromancer doesn't do either.</p>
+<h2>Watch it</h2>
+<p>A short clip of the revamp in the game.</p>
+{pages.short('-VniRwP0V60', 'Revamping the Necromancer Dungeon in Planescape Torment')}
 <h2>Where everyone is</h2>
 <p>Pick a number to see that room. Number {len(ROOMS)}, the sanctum, is a separate map behind Strahan's door.</p>
 <div class=over><img src="img/tomb_map.jpg" width={big.width} height={big.height} alt="Map of the Mausoleum's crypts">{dots}</div>

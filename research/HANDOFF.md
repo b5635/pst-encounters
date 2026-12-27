@@ -2,6 +2,9 @@
 
 You are continuing a long project across many chats. The files are the memory; the chat is not.
 
+**Were you asked to change the mod (a creature, a fight, a spell, an area)? Then go to [howto/README.md](howto/README.md).** This page is for
+continuing the research.
+
 ## Prompt the owner pastes into a new chat
 
 > Continue the PST encounters project in D:\pst-encounters. Read research/HANDOFF.md and follow it. Work through
