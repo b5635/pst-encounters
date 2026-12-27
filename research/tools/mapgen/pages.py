@@ -3,7 +3,7 @@
   python -I pages.py
 
 Pages: index (what the mod is), maps (the ambush maps in the mod, with every file made for them), unused (9B maps
-we made and left out), process (how a map is made), encounters (groups, creatures, stats, how an ambush starts).
+we made and left out), process (how a map is made), encounters (groups, creatures, stats, how an ambush starts), mausoleum (tombpage.py).
 Reads E:/pst-mapgen (art, mod_build, hd, pages/shots from pageshots.py) and modgen.py's roster; writes JPG/PNG
 copies small enough to commit into docs/pst_encounters/img/.
 """
@@ -39,7 +39,7 @@ code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-si
 @media(max-width:760px){.row,.small{grid-template-columns:1fr}}'''
 
 PAGES = [('index.html', 'Planescape Torment Encounters'), ('maps.html', 'Maps in the mod'), ('unused.html', 'Maps we left out'),
-         ('process.html', 'How a map is made'), ('encounters.html', 'Encounters')]
+         ('process.html', 'How a map is made'), ('encounters.html', 'Encounters'), ('mausoleum.html', 'The Mausoleum')]
 
 
 def page(name, title, body):
@@ -411,6 +411,8 @@ def creature_card(res, label, info):
         img = f'<img class=spr src="img/cre_{res.lower()}.png" alt="{E(c["name"])}">'
     wpn = c['wpn']
     weapon = 'natural weapons' if c['keep'] else WPN.get(wpn[:4], wpn[:4])
+    if c['tomb']:
+        weapon = {'MC': 'mace', 'AX': 'axe', 'S0': 'sword'}.get(c['wanim'], 'dagger' if c['wpn'].startswith('IDAG') else 'claws' if c['hold'] or res == 'XQTFND' else 'fists')
     m = melee(res)
     if m:
         dice, kind, strength, hit = m
@@ -436,6 +438,31 @@ per round · {E(weapon)} · {c["xp"]} XP{f' · armour sound: {E(arm)}' if arm el
 
 def force_cmd(code):
     return f"<pre>C:Eval('SetGlobal(\"XQ_FORCE\",\"GLOBAL\",{code})')</pre>"
+
+
+TOMB_GAME = {'SKELW1': 'skeleton worker', 'SKELW5': 'skeleton worker', '0208gisk': 'giant skeleton', '0208gisk2': 'giant skeleton'}
+
+
+def tomb_section(info):
+    """The optional Mausoleum component: who stands where (modgen.TOMB), and the new creatures."""
+    from collections import Counter
+
+    def who(group):
+        names = Counter(TOMB_GAME.get(e, 'skeleton worker') if isinstance(e, str) else
+                        TOMB_GAME.get(e[0]) or modgen.C[e[0]]['name'].lower() for e in group)
+        return ', '.join(f'{n} {k}{"s" if n > 1 else ""}' for k, n in names.items())
+    rows = [(name.split(':')[0], who(g)) for t in modgen.TOMB.values() for name, g in t['groups']]
+    rows.insert(-1, ('Ambush in the east corridor', who(modgen.TOMB['AR0208']['trap'])))
+    table = ''.join(f'<li>{E(a)}: {E(b)}</li>' for a, b in rows)
+    label = {'XQTSKS': 'sword', 'XQTSKA': 'axe', 'XQTGUS': 'sword', 'XQTGUA': 'axe'}
+    cards = ''.join(creature_card(r, label.get(r, ''), info) for r, c in modgen.C.items() if c['tomb'])
+    return f'''<h2 id="mausoleum">The Mausoleum (optional)</h2>
+<p>A separate part of the installer. It gives the Mausoleum's second section and inner sanctum new undead in bigger groups.
+You can install it with or without the ambushes. Strahan, the Guardian Spirit and the quest stay as they are. The undead
+come back while Strahan lives, and fall when he dies. <a href="mausoleum.html">See every room before and after</a>.</p>
+<ul>{table}</ul>
+<p>Half of a ghast's hits can paralyse you for a round (6 seconds). A save against death stops it.</p>
+<div class=cards>{cards}</div>'''
 
 
 def encounters_page():
@@ -524,6 +551,7 @@ something that's already in the game (Hive Thugs, Collectors, tieflings, skeleto
 <i>In the Cage</i> sourcebook's picture of Sigil. Every group below has a short note on why it belongs, plus where
 that comes from. "Our idea" means the sources set it up but don't spell it out.</p>
 {''.join(rows)}
+{tomb_section(info)}
 <p class=note>Source: <code>research/tools/mapgen/modgen.py</code>, which writes the installer. Stats of the ported
 monsters were scaled down from their BG2 versions to fit Planescape, where a Hive thug has 12 to 16 HP.</p>'''
     page('encounters.html', 'Encounters', body)
@@ -537,6 +565,8 @@ def main():
     unused_page(maps)
     process_page()
     encounters_page()
+    import tombpage
+    tombpage.build()
     size = sum(os.path.getsize(os.path.join(IMG, f)) for f in os.listdir(IMG))
     print(OUT, len(os.listdir(IMG)), 'images', round(size / 2 ** 20, 1), 'MB')
 

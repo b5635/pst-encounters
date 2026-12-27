@@ -1,0 +1,31 @@
+IF
+  Dead("Strahan")
+THEN
+  RESPONSE #100
+    Kill(Myself)
+END
+
+IF
+  AreaCheck("AR0209")
+  Global("0209_Attack","AR0209",0)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),25)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    Attack(NearestEnemyOf(Myself))
+END
+
+IF
+  AreaCheck("AR0209")
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    Attack(NearestEnemyOf(Myself))
+END

@@ -8,6 +8,7 @@ Reads E:/pst-mapgen/mod_build/<AREA>/ (areagen.py) and writes:
   mod/pst_encounters/pst_encounters.tp2        WeiDU installer (one component at 3 frequencies)
   mod/pst_encounters/tra/english/setup.tra   every player-visible string
   mod/pst_encounters/baf/*.baf               world hook, area scripts, exit script, creature AI
+  mod/pst_encounters/lib/*.tpa               main (ambushes), mausoleum (optional component), ports (sprites both need)
   mod/pst_encounters/areas/                  ARE/WED/TIS/PVRZ/SR/HT/LM/MOS per area (copied from mod_build)
   (HD areas and creatures for PST:EE Forever are separate optional zips: hd_pack.py)
 Facts used (all from this repo's research or the game files, see the notes beside each table):
@@ -18,6 +19,7 @@ Facts used (all from this repo's research or the game files, see the notes besid
   Spell numbers: 1xxx priest SPPRxxx, 2xxx wizard SPWIxxx (0900MAGE: 2107 = SPWI107 Magic Missile, 2207 = Ice Knife).
 """
 import copy, csv, json, math, os, random, re, shutil, sys
+from functools import lru_cache
 import numpy as np
 from PIL import Image
 
@@ -49,9 +51,9 @@ C = {}
 
 
 def cre(res, name, tpl, anim=None, hp=20, ac=7, th=18, att=1, lvl=3, st=15, dx=14, co=14, xp=100, wpn='IDAG1D6',
-        ai='XQMELEE', keep=False, race=None, gen=None, port=False, loot=None, colors=None, wanim=None):
+        ai='XQMELEE', keep=False, race=None, gen=None, port=False, loot=None, colors=None, wanim=None, tomb=False, hold=0):
     C[res] = dict(name=name, tpl=tpl, anim=anim, hp=hp, ac=ac, th=th, att=att, lvl=lvl, st=st, dx=dx, co=co, xp=xp,
-                  wpn=wpn, ai=ai, keep=keep, race=race, gen=gen, port=port, loot=loot, colors=colors, wanim=wanim)
+                  wpn=wpn, ai=ai, keep=keep, race=race, gen=gen, port=port, loot=loot, colors=colors, wanim=wanim, tomb=tomb, hold=hold)
 
 
 # Female PST bodies (ANIMATE.IDS / RESDATA.INI names). Putting one on a male template leaves the template's gender in the
@@ -72,6 +74,8 @@ def weapon(c):
     """The item a creature is given: PST's generic weapon, or for a BG2/IWD sprite that draws its weapon as a separate
     layer (MSKA + A/M/S + sequence, MYU1 + A/C/S + ...), a mod copy carrying a BG2 item animation code (ITM 0x22, BG2
     SW1H01 'S0', AX1H01 'AX', BLUN01 'CL'); PST's generic weapons have none, so nothing is drawn."""
+    if c['hold']:
+        return f'XQH{c["wpn"][4:]}'
     return f'XQ{c["wanim"]}{c["wpn"][4:]}' if c['wanim'] else c['wpn']
 
 
@@ -180,6 +184,33 @@ cre('XQYUAN', 'Yuan-ti Flesh Trader', 'THUGV1', anim=0xED00, hp=48, ac=2, th=13,
 cre('XQYUAE', 'Yuan-ti Abomination', 'THUGV1', anim=0xED10, hp=90, ac=0, th=9, att=2, lvl=10, st=19, dx=16,
     co=17, xp=3500, wpn='ISWD2D8', race=47, gen=255, port=True, loot=4, wanim='AX')
 
+# The Mausoleum (AR0208, AR0209), an optional component of its own: see TOMB below. tomb=True keeps a creature out of the
+# ambush component. The area is met early (its own dead have 10 to 15 hp, 65 xp and thac0 19; Strahan 25 hp), and its dead come back
+# while he lives, so hp and xp stay well under the sources. References: IWD KTSKT2 Tattered Skeleton hp 16 ac 7 thac0 18; KTTGA2
+# Temple Guardian hp 25 ac 6 thac0 17; the mod's own XQSKF. Priest and mage: IWD's SP and CA frames on the BG2 bodies (ports.py).
+# Ghast: IWD GHAST hp 28 ac 4 thac0 17 2 attacks 650 xp, claw GHAST1 1d8 and paralysis for 36 s (BG2 42 s) unless the
+# target saves against death; Monstrous Manual p. 131 agrees (4 HD, ac 4, thac0 17). Here every other hit and 6 s, one
+# round, so that it cannot hold a lone Nameless One until he is dead (PST's own M3CTEETH: 33 %, 6 s, no save).
+cre('XQTSKS', 'Skeleton', 'DN_SKEL', anim=0xEB00, hp=16, ac=7, th=18, lvl=2, st=13, dx=13, xp=75, wpn='ISWD1D6',
+    ai='XQTMELEE', port=True, wanim='S0', tomb=True)
+cre('XQTSKA', 'Skeleton', 'DN_SKEL', anim=0xEB00, hp=16, ac=7, th=18, lvl=2, st=13, dx=13, xp=75, wpn='ISWD1D6',
+    ai='XQTMELEE', port=True, wanim='AX', tomb=True)
+cre('XQTGUS', 'Skeleton Guardian', 'DN_SKEL', anim=0xEB10, hp=26, ac=5, th=17, lvl=4, st=15, dx=13, co=14, xp=150,
+    wpn='ISWD1D8', ai='XQTMELEE', port=True, wanim='S0', tomb=True)
+cre('XQTGUA', 'Skeleton Guardian', 'DN_SKEL', anim=0xEB10, hp=26, ac=5, th=17, lvl=4, st=15, dx=13, co=14, xp=150,
+    wpn='ISWD1D8', ai='XQTMELEE', port=True, wanim='AX', tomb=True)
+cre('XQTPRI', 'Skeleton Priest', 'DN_SKEL', anim=0xEB10, hp=26, ac=5, th=17, lvl=4, st=13, dx=12, co=14, xp=250,
+    wpn='IMAC1D6', ai='XQTPRI', port=True, wanim='MC', loot=1, tomb=True)
+cre('XQTMAG', 'Skeleton Mage', 'DN_SKEL', anim=0xEB00, hp=18, ac=7, th=19, lvl=4, st=10, dx=14, co=12, xp=250,
+    wpn='IMAC1D4', ai='XQTMAG', port=True, loot=1, tomb=True)
+cre('XQTGHA', 'Ghast', 'GHOUL2', hp=28, ac=4, th=17, att=2, lvl=4, st=15, dx=14, xp=300, wpn='ISWD1D6', ai='XQTMELEE',
+    colors=[197, 203, 86, 197], hold=6, tomb=True)
+cre('XQTFND', 'Bone Fiend', 'DN_SKEL', anim=0xEB20, hp=45, ac=3, th=15, att=2, lvl=6, st=17, dx=14, co=16, xp=650,
+    wpn='IMAC1D8', ai='XQTMELEE', port=True, tomb=True)
+# the ambushes' necromancer, a level lower: Strahan is level 7 himself
+cre('XQTNEC', 'Necromancer', 'CHOSMAGE', anim=0xF013, hp=30, ac=7, th=18, lvl=7, st=10, dx=13, co=13, xp=500,
+    wpn='IDAG1D6', ai='XQTNEC', loot=2, colors=[7, 78, 40, 200], tomb=True)
+
 # caster AI: what each caster has memorised, {spell: times} (1xxx priest, 2xxx wizard; the hundreds digit is the spell level).
 # attack = cast at the nearest enemy in random order until used up, then it fights by hand; buff = once at the start of
 # the fight; heal = on itself under half hp. Counts follow the 2nd edition slots for the CRE's level (mage 6: 4/2/2, 7:
@@ -187,17 +218,62 @@ cre('XQYUAE', 'Yuan-ti Abomination', 'THUGV1', anim=0xED10, hp=90, ac=0, th=9, a
 # Hexer only knows level 2 spells and gets 6 of those in place of her 10 slots of levels 1 to 4.
 CASTERS = {
     'XQHEDG': dict(attack={2107: 2, 2115: 1, 2207: 1, 2213: 1}, buff={2102: 1}, heal={}),   # MM, Blindness, Ice Knife, Horror
-    'XQHEDG2': dict(attack={2107: 3, 2207: 2, 2213: 1, 2301: 2, 2405: 2}, buff={2102: 1}, heal={}),  # + Ball L., Force M.
-    'XQXMAG': dict(attack={2121: 2, 2402: 1, 2213: 2, 2107: 2}, buff={2216: 1}, heal={}),   # Reign of Anger, Confusion, Horror
-    'XQTIFH': dict(attack={2218: 2, 2202: 1, 2201: 1, 2213: 1}, buff={2203: 1}, heal={}),   # Infernal Orb, Black-Barbed Curse
-    'XQWRCL': dict(attack={1103: 2, 1204: 3}, buff={1101: 1}, heal={1102: 2}),              # Curse, Sp. Hammer, Cure Light
+    'XQHEDG2': dict(attack={2107: 4, 2207: 1, 2213: 1, 2301: 2, 2405: 2}, buff={2216: 1}, heal={}),  # + Ball L., Force M., Blur
+    'XQXMAG': dict(attack={2107: 3, 2115: 1, 2213: 2, 2402: 1}, buff={2216: 1}, heal={}),   # Magic Missile, Horror, Confusion
+    'XQTIFH': dict(attack={2218: 2, 2201: 2, 2213: 1}, buff={2216: 1}, heal={}),            # Infernal Orb, Adder's Kiss, Horror
+    'XQWRCL': dict(attack={1103: 1, 1204: 3}, buff={1101: 1}, heal={1102: 2}),              # Curse, Sp. Hammer, Cure Light
     'XQRATL': dict(attack={2101: 1, 2107: 2, 2115: 1, 2207: 1}, buff={}, heal={}, pack=True),  # Chromatic Orb, MM, Blindness
     'XQRATH': dict(attack={2101: 1, 2107: 2, 2115: 1, 2207: 2, 2212: 1, 2301: 2}, buff={}, heal={}, pack=True),  # SPELRAT's own
-    'XQNECR': dict(attack={2309: 2, 2213: 2, 2202: 1, 2115: 2}, buff={2408: 1}, heal={}),   # Vampiric Touch, Horror, Shroud
-    'XQSKPR': dict(attack={1103: 2, 1204: 3, 1301: 2}, buff={1106: 1}, heal={1202: 1}),     # Call Lightning, Prot. from Evil
-    'XQBHMG': dict(attack={2107: 2, 2207: 2, 2115: 1, 2301: 2}, buff={2102: 1}, heal={}),   # MM, Ice Knife, Ball Lightning
-    'XQBHCL': dict(attack={1301: 2, 1204: 2, 1103: 2}, buff={1201: 1}, heal={1202: 1}),     # Call Lightning, Aid
+    'XQNECR': dict(attack={2309: 2, 2213: 1, 2201: 2, 2115: 1, 2107: 2}, buff={2408: 1}, heal={}),  # Vampiric Touch, Shroud
+    'XQSKPR': dict(attack={1103: 1, 1204: 3, 1301: 2}, buff={}, heal={}, undead=True),      # Curse, Sp. Hammer, Call Lightning
+    'XQBHMG': dict(attack={2107: 2, 2207: 2, 2115: 1, 2301: 2}, buff={2216: 1}, heal={}),   # MM, Ice Knife, Ball Lightning
+    'XQBHCL': dict(attack={1301: 2, 1204: 3, 1103: 1}, buff={1201: 1}, heal={1202: 1}),     # Call Lightning, Aid
+    'XQTNEC': dict(attack={2309: 2, 2213: 1, 2201: 2, 2115: 1, 2107: 2}, buff={2408: 1}, heal={}),  # the same
+    'XQTPRI': dict(attack={1103: 1, 1204: 3}, buff={}, heal={}, undead=True),               # Curse, Sp. Hammer
+    'XQTMAG': dict(attack={2107: 2, 2101: 1, 2115: 1}, buff={}, heal={}, undead=True),      # MM, Chromatic Orb, Blindness
 }
+
+# The spells this mod's casters may have (owner, 2026-12-26: a list to pick from; reasons in research/encounters/caster_spells.md).
+# {spell: (use, lowest caster level, highest or None, who)}. who: '' = anybody, 'living' = not the undead, or the creatures it
+# belongs to. All of them have been cast in game (casters.lua). check_spells() stops the build at anything else.
+SPELL_LIST = {
+    1103: ('attack', 1, None, ''), 1204: ('attack', 3, None, ''), 1301: ('attack', 5, None, ''),      # Curse, Hammer, Lightning
+    2107: ('attack', 1, None, ''), 2115: ('attack', 1, None, ''),                                     # Magic Missile, Blindness
+    2101: ('attack', 1, 5, ''),  # Chromatic Orb: from level 6 it knocks out, from 7 it paralyses for up to 100 s
+    2201: ('attack', 3, None, ''), 2207: ('attack', 3, None, ''), 2213: ('attack', 3, None, ''),      # Adder's K., Ice Knife, Horror
+    2218: ('attack', 3, None, ('XQTIFH',)), 2212: ('attack', 3, None, ('XQRATL', 'XQRATH')),          # Infernal Orb, Swarm Curse
+    2301: ('attack', 5, None, ''), 2309: ('attack', 5, None, ('XQNECR', 'XQTNEC')),                            # Ball Lightning, Vampiric T.
+    2402: ('attack', 7, None, ''), 2405: ('attack', 7, None, ''),                                     # Confusion, Force Missiles
+    1101: ('buff', 1, None, 'living'), 1201: ('buff', 3, None, 'living'),                             # Blessing, Aid
+    2102: ('buff', 1, None, 'living'), 2216: ('buff', 3, None, ''), 2408: ('buff', 7, None, ''),      # Armor, Blur, Shroud
+    1102: ('heal', 1, None, 'living'), 1202: ('heal', 3, None, 'living')}                             # Cure Light, Moderate
+ONCE = {1103, 2115}  # one is enough: Curse does not add up, and Blindness lasts longer (60 s) than most fights
+
+# No second Blindness, Horror or Confusion at somebody who already has it (STATE.IDS).
+STATE_OF = {2115: 'STATE_BLIND', 2213: 'STATE_PANIC', 2402: 'STATE_CONFUSED'}
+
+
+def check_spells(res, c, lvl):
+    """What is wrong with this caster's spells, by SPELL_LIST."""
+    bad = []
+    for use in ('attack', 'buff', 'heal'):
+        for sp, n in c[use].items():
+            if sp not in SPELL_LIST:
+                bad.append(f'{res}: spell {sp} is not on SPELL_LIST')
+                continue
+            u, lo, hi, who = SPELL_LIST[sp]
+            if u != use:
+                bad.append(f'{res}: {sp} is a spell for {u}, not {use}')
+            if lvl < lo or hi and lvl > hi:
+                bad.append(f'{res}: {sp} does not fit level {lvl}')
+            if who == 'living' and c.get('undead') or isinstance(who, tuple) and res not in who:
+                bad.append(f'{res}: {sp} is not for this creature')
+            if sp in ONCE and n > 1:
+                bad.append(f'{res}: {sp} more than once')
+            if sp == 2102 and C[res]['ac'] <= 6:
+                bad.append(f'{res}: Armor gives AC 6, it has {C[res]["ac"]} already')
+    return bad
+
 
 # Spells whose blast hits everyone near the target, the caster too: the smallest Range() at which it is cast. Blast radius
 # in 16x12 px search cells (PST:EE Forever docs/SPELL_AREAS.md: 120, 60 and 72 px), plus room for a target that walks up
@@ -324,11 +400,45 @@ def roll(g, band, rng, flavours=None):
     return [r for r in out if r][:MAXN]
 
 
+# ------------------------------------------------------------------ the Mausoleum
+# Strahan Runeshadow raises the interred (STRDIARY, DGSPIRIT); the game gives him skeleton workers in every crypt. AR0208.INI and
+# AR0209.INI spawn them, one section each: `spec` = "is one with this SPECIFIC alive?", asked while GLOBAL 0208_Respawn is 1.
+# The area script sets that back to 0 only when a creature with every one of the game's numbers (21, 90-99, 103-115) is there,
+# so each of those must stay in use; ours beyond them start at 200 (SPECIFIC.IDS ends at 197, PLACED_ID is 250). The
+# game uses 108 and 115 twice, so its second 108 and its first trap skeleton never came; here every one has its own number.
+# (section of the game, kept as it is) or (CRE, SPECIFIC, x, y, facing). The crypts are in walking order from the door.
+TOMB = {'AR0208': dict(var='0208_Respawn', groups=[
+    ('Crypt 8: the workers', ['0208sk8', '0208sk9', '0208sk10', '0208sk11', ('SKELW1', 200, 1745, 1480, 12),
+                              ('SKELW5', 201, 1860, 1450, 4)]),
+    ('Junction: giant skeleton', ['0208gisk']),
+    ('Crypts 1 to 3: armed skeletons', [('XQTSKS', 21, 3668, 549, 0), ('XQTSKA', 90, 3569, 688, 12),
+                                        ('XQTSKS', 91, 3762, 698, 4), '0208sk4', ('SKELW1', 202, 3640, 620, 14)]),
+    ('Crypt 7: skeleton mage', [('XQTMAG', 103, 213, 2205, 8), ('XQTSKS', 110, 345, 1955, 0),
+                                ('XQTSKA', 111, 330, 2137, 6), ('XQTSKS', 104, 495, 2042, 4)]),
+    ('Crypt 12: guardians', [('XQTGUS', 98, 2668, 2164, 4), ('XQTSKA', 203, 2454, 2106, 2),
+                             ('XQTSKS', 109, 2336, 2076, 0), ('XQTGUA', 99, 2730, 2121, 4)]),
+    ('Crypt 9: ghast', [('XQTGHA', 93, 3091, 1112, 14), ('XQTSKA', 94, 3271, 1169, 14), '0208sk7']),
+    ('Crypts 5 and 6: skeleton priest', [('XQTPRI', 112, 1927, 3008, 6), ('XQTGUA', 105, 2102, 3126, 4),
+                                         ('XQTGUS', 113, 2242, 2993, 14), ('XQTSKS', 106, 1958, 3114, 8),
+                                         ('XQTSKA', 204, 2030, 3050, 6)]),
+    ("Strahan's door: necromancer, giant skeleton and guardians", ['0208gisk2', ('XQTNEC', 208, 540, 3080, 14),
+                                                                  ('XQTGUS', 205, 700, 3010, 14),
+                                                      ('XQTGUA', 206, 690, 3100, 14)])],
+    trap=[('XQTSKS', 207, 3992, 2220, 14), ('XQTSKA', 116, 4222, 2216, 2), ('XQTSKS', 117, 3880, 2801, 10),
+          ('XQTSKA', 118, 4095, 2801, 6)]),
+        'AR0209': dict(var='0209_Respawn', groups=[
+    ('Inner sanctum: with Strahan', ['skel1', 'skel2', ('XQTFND', 91, 968, 763, 6), ('XQTGUA', 92, 823, 906, 8),
+                                     ('XQTPRI', 93, 670, 779, 10), ('XQTFND', 94, 535, 665, 12)])], trap=[])}
+TOMB_NEEDS = {'AR0208': {21, *range(90, 100), *range(103, 119)}, 'AR0209': {21, *range(90, 95)}}
+TOMB_KEPT = {'0208sk8': 107, '0208sk9': 108, '0208sk10': 96, '0208sk11': 97, '0208gisk': 114, '0208sk4': 92, '0208sk7': 95,
+             '0208gisk2': 115, 'skel1': 21, 'skel2': 90}
+
 # ------------------------------------------------------------------ changes made in the editor
 # mod/editor_changes.json (the editor writes it) holds only what differs from the tables above:
 #   creatures  {CRE: {field: value, "spells": {"attack": {"2107": 2}, "buff": {}, "heal": {}}}}   fields: STATS + EXTRA
 #   last_id    the highest placement id ever used: saved games remember ids, so none is used twice
-#   placements [{"id": 1, "area": "AR0400", "cre": "XQCUT", "x": .., "y": .., "dir": 0-15}]      new enemies in the game's areas
+#   placements [{"id": 1, "area": "AR0400", "cre": "XQCUT", "x": .., "y": .., "dir": 0-15}]      new enemies in the game's areas;
+#              cre is one of the mod's creatures or a CRE of the game
 # With no changes the mod comes out exactly as the tables say, so deleting an entry (or the file) is a full reset.
 CHANGES = os.path.join(ROOT, 'mod', 'editor_changes.json')
 SPELL_CSV = os.path.join(ROOT, 'research', 'creatures', 'planescape', 'pst_spells.csv')
@@ -356,6 +466,22 @@ def spell_table():
     return out
 
 
+@lru_cache(None)
+def clean_game():
+    sys.path.insert(0, os.path.dirname(HERE))
+    import ie
+    return ie.Game('pstee_clean')
+
+
+@lru_cache(None)
+def game_cre(res):
+    """A creature of the clean game (cre.py's fields), or None. The game is only opened when one of its creatures is placed."""
+    game = clean_game()
+    import cre as crefile
+    d = crefile.parse(game, res)
+    return d if d and not d.get('error') else None
+
+
 def weapons(res):
     """Weapons a creature can be given: PST's generic damage items. A sprite with its own weapon layer keeps its damage type
     (the mod's copy of the item is named by layer and dice only)."""
@@ -363,7 +489,7 @@ def weapons(res):
     if c['keep']:
         return []
     dice = ['1D4', '1D6', '1D7', '1D8', '1D10', '1D12', '2D8', '2D10', '3D6', '3D8', '3D10', '4D10']
-    out = [f + d for f in ([c['wpn'][:4]] if c['wanim'] else ['IDAG', 'IMAC', 'ISWD']) for d in dice]
+    out = [f + d for f in ([c['wpn'][:4]] if c['wanim'] or c['hold'] else ['IDAG', 'IMAC', 'ISWD']) for d in dice]
     return out if c['wpn'] in out else [c['wpn']] + out
 
 
@@ -394,6 +520,8 @@ def check_changes(ch):
                     for n, times in sp.items():
                         if not n.isdigit() or int(n) not in table:
                             bad.append(f'{res}: PST has no spell {n}')
+                        elif int(n) not in SPELL_LIST:
+                            bad.append(f'{res}: {table[int(n)]["name"]} is not on the spell list (SPELL_LIST in modgen.py)')
                         elif n in seen:
                             bad.append(f'{res}: {table[int(n)]["name"]} is listed twice')
                         seen.add(n)
@@ -410,8 +538,10 @@ def check_changes(ch):
         if p['id'] in ids:
             bad.append(f'{who}: id used twice')
         ids.add(p['id'])
-        if p['cre'] not in BASE_C:
-            bad.append(f'{who}: {p["cre"]} is not a creature of this mod')
+        if BASE_C.get(p['cre'], {}).get('tomb'):
+            bad.append(f'{who}: {p["cre"]} belongs to the optional Mausoleum component and cannot be placed')
+        elif p['cre'] not in BASE_C and not game_cre(p['cre']):
+            bad.append(f'{who}: neither the mod nor the game has a creature {p["cre"]}')
         if not re.fullmatch(r'AR\w{4,6}', str(p['area'])):
             bad.append(f'{who}: bad area {p["area"]}')
         for k, hi in (('x', 32767), ('y', 32767), ('dir', 15)):
@@ -460,7 +590,8 @@ def tra():
          10: 'Planescape Torment Encounters: random ambushes on the streets of Sigil',
          11: 'Rare ambushes (about 1 in 20 trips)', 12: 'Normal ambushes (about 1 in 10 trips)',
          13: 'Frequent ambushes (about 1 in 5 trips)', 14: 'Very frequent ambushes (about 1 in 2 trips)',
-         15: 'Guaranteed ambushes (every trip, for testing)'}
+         15: 'Guaranteed ambushes (every trip, for testing)',
+         20: 'Mausoleum: new undead and bigger groups'}
     for i, (res, c) in enumerate(sorted(C.items()), 100):
         c['tra'] = i
         t[i] = c['name']
@@ -474,9 +605,50 @@ def tra():
 # them (PST's SPECIFIC.IDS ends at 197).
 PLACED_ID = 250
 
+# The game's own creatures can be placed too. PST mostly gives them their scripts per area (INI sections, ARE actors), and those
+# belong to that area's story, so a placed one gets this mod's AI: XQMELEE, or a caster script made from what the CRE has
+# memorised. Use of each spell the game's enemies carry (pst_spells.csv, SPELL_AREAS.md); one that is not here is never cast.
+GAME_SPELLS = {
+    'attack': {1103, 1204, 1301, 2101, 2107, 2113, 2115, 2116, 2121, 2201, 2207, 2212, 2213, 2218, 2301, 2305, 2308, 2309, 2402,
+               2405, 2410, 2501, 2502, 2505, 2604, 2804, 2805},
+    'buff': {1101, 1201, 1303, 2102, 2111, 2209, 2214, 2219, 2304, 2312, 2406, 2408},
+    'heal': {1102, 1202, 1401}}
 
-def placed_cre(res):
-    return 'XP' + res[2:]
+
+def placed_cre(p):
+    """The CRE of a placed enemy. The game's creatures get one each, so none shares its death variable with the original."""
+    return 'XP' + p['cre'][2:] if p['cre'] in BASE_C else f'XG{p["id"]}'
+
+
+def game_caster(res):
+    """A CASTERS row for a creature of the game, or None when it has no spell to fight with."""
+    out = {u: {} for u in SPELL_USE}
+    for m in game_cre(res)['memorized']:
+        n = {'SPPR': 1000, 'SPWI': 2000}.get(m['spl'][:4], 0) + int(m['spl'][4:]) if m['spl'][4:].isdigit() else 0
+        for u in SPELL_USE:
+            if n in GAME_SPELLS[u]:
+                out[u][n] = out[u].get(n, 0) + 1
+    return out if any(out.values()) else None
+
+
+def placed_scripts():
+    """{script name: caster} for the placed creatures of the game that cast."""
+    return {placed_cre(p): c for p in PLACED if p['cre'] not in BASE_C for c in [game_caster(p['cre'])] if c}
+
+
+def tp2_placed():
+    out = [f'COPY_EXISTING ~{r}.CRE~ ~override/{n}.CRE~\n  WRITE_BYTE 0x270 255\n  WRITE_BYTE 0x274 {PLACED_ID}\n'
+           for r, n in sorted({(p['cre'], placed_cre(p)) for p in PLACED if p['cre'] in BASE_C})]
+    own = placed_scripts()
+    for p in PLACED:
+        if p['cre'] not in BASE_C:
+            n = placed_cre(p)
+            # no dialogue and a death variable of its own: the original's quests must not notice this one
+            out.append(f'COPY_EXISTING ~{p["cre"]}.CRE~ ~override/{n}.CRE~\n  WRITE_BYTE 0x270 255\n'
+                       f'  WRITE_BYTE 0x274 {PLACED_ID}\n  WRITE_ASCII 0x248 ~{n if n in own else "XQMELEE"}~ #8\n'
+                       '  FOR (i = 0x250; i < 0x270; i += 8) BEGIN WRITE_ASCII i ~~ #8 END\n'
+                       f'  WRITE_ASCII 0x2CC ~~ #8\n  WRITE_ASCII 0x280 ~{n}~ #32\n')
+    return ''.join(out)
 
 
 def baf_placed():
@@ -486,7 +658,7 @@ def baf_placed():
 THEN
   RESPONSE #100
     SetGlobal("XQ_PLACED_{p["id"]}","GLOBAL",1)
-    CreateCreature("{placed_cre(p["cre"])}",[{p["x"]}.{p["y"]}],{p["dir"]})
+    CreateCreature("{placed_cre(p)}",[{p["x"]}.{p["y"]}],{p["dir"]})
     Continue()
 END
 
@@ -864,6 +1036,82 @@ END
 '''
 
 
+# Mausoleum creatures are hostile from the start and stand guard until somebody comes near. They fall with Strahan, as the
+# game's own do (0208ATAK, 0209SKLD), and those in his sanctum wait until he has had his say (0209CUT1).
+TOMB_COMMON = '''IF
+  Dead("Strahan")
+THEN
+  RESPONSE #100
+    Kill(Myself)
+END
+
+IF
+  AreaCheck("AR0209")
+  Global("0209_Attack","AR0209",0)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+'''
+TOMB_SIGHT = 25  # LOS(), in place of the 40 of the ambushes: the next crypt must not come along
+TOMB_SEES_BAF = SEES_BAF.replace(',40)', f',{TOMB_SIGHT})')
+
+BAF_TOMB_MELEE = TOMB_COMMON + f'''IF
+{TOMB_SEES_BAF}
+THEN
+  RESPONSE #100
+    Attack(NearestEnemyOf(Myself))
+END
+
+IF
+  AreaCheck("AR0209")
+{SEES_BAF}
+THEN
+  RESPONSE #100
+    Attack(NearestEnemyOf(Myself))
+END
+'''  # the sanctum is one room: all of them come
+
+
+# The spawn group comes back on later visits while Strahan lives. The risen dead may, a living necromancer stays dead:
+# her death is noted, and a new one that finds the note goes before anybody can fight her (no XP, no loot).
+TOMB_ONCE = """IF
+  Die()
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_TOMB_NECR_DEAD","GLOBAL",1)
+END
+
+IF
+  Global("XQ_ONCE","LOCALS",0)
+  Global("XQ_TOMB_NECR_DEAD","GLOBAL",1)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("XQ_ONCE","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_ONCE","LOCALS",1)
+END
+
+"""
+
+
+def baf_tomb_caster(c):
+    """baf_caster() without the ambush part in front and the walk to Player1 at the end."""
+    s = baf_caster(c)
+    head, tail = BAF_COMMON, s.rindex('\nIF\n  True()\n')
+    assert s.startswith(head)
+    common = TOMB_COMMON if c.get('undead') else TOMB_COMMON[TOMB_COMMON.index('IF', 3):]  # the living do not fall with Strahan
+    if not c.get('undead'):
+        common = TOMB_ONCE + common
+    return common + s[len(head):tail].replace(SEES[0], SEES[0].replace(',40)', f',{TOMB_SIGHT})'))
+
+
 def baf_caster(c):
     # SetInterrupt(FALSE) .. (TRUE) round every cast: the engine may re-read the script while an action runs.
     # XQ_BUFF (or a timer) is already set by then, so during the casting time the cast block no longer matched, the attack
@@ -897,7 +1145,7 @@ END
         return ([f'!Range({foe},{SELF_HIT[sp]})'] if sp in SELF_HIT else []) + ([f'Range({foe},{REACH})'] if sp in TOUCH else [])
     for pick in (True, False):
         for i, sp in enumerate(c['attack'], 1):
-            t = SEES + gap(sp)
+            t = SEES + gap(sp) + ([f'!StateCheck({foe},{STATE_OF[sp]})'] if sp in STATE_OF else [])
             if pick:
                 t.append(f'RandomNum({n},{i})')
             s += block(t, None, foe, sp)
@@ -947,7 +1195,7 @@ def tp2_creature(res, c):
          f'  WRITE_BYTE 0x52 {c["th"] & 255}', f'  WRITE_BYTE 0x53 {c["att"]}',
          f'  FOR (i = 0x54; i < 0x59; ++i) BEGIN WRITE_BYTE i {sv} END',
          f'  WRITE_BYTE 0x234 {c["lvl"]}',
-         f'  WRITE_BYTE 0x270 128',  # neutral until the script's Enemy() (XQ_HOLD)
+         f'  WRITE_BYTE 0x270 {255 if c["tomb"] else 128}',  # an ambusher is neutral until the script's Enemy() (XQ_HOLD)
          f'  WRITE_ASCII 0x248 ~{c["ai"]}~ #8',
          '  FOR (i = 0x250; i < 0x270; i += 8) BEGIN WRITE_ASCII i ~~ #8 END',
          '  WRITE_ASCII 0x2CC ~~ #8',
@@ -983,17 +1231,94 @@ def tp2_creature(res, c):
     return '\n'.join(p) + '\n'
 
 
+def tp2_items(tomb):
+    """The mod's own weapons: with a sprite layer (wanim), or with a hit that paralyses half the time (hold seconds, save against death)."""
+    out = ''
+    for w, c in {weapon(c): c for c in C.values() if c['tomb'] == tomb and (c['wanim'] or c['hold'])}.items():
+        out += f'COPY_EXISTING ~{c["wpn"]}.ITM~ ~override/{w}.ITM~\n'
+        if c['wanim']:
+            out += f'  WRITE_ASCII 0x22 ~{c["wanim"]}~ #2\n'
+        if c['hold']:
+            # opcode 109 as in BG2 and IWD's GHAST1 and PST's M3CTEETH; EA 0 = anyone; saving throw 4 = death
+            out += ('  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 109 target = 2 timing = 0 parameter1 = 0 parameter2 = 2 '
+                    f'duration = {c["hold"]} probability1 = 50 savingthrow = 4 END\n')
+    return out
+
+
+def tomb_ini(ar):
+    """(critters of the enter group, the new sections) for AR0208.INI / AR0209.INI."""
+    t, used, text = TOMB[ar], [], ''
+
+    def add(e):
+        nonlocal text
+        if isinstance(e, str):
+            used.append(TOMB_KEPT[e])
+            return e
+        res, spec, x, y, face_ = e
+        used.append(spec)
+        name = f'xq{ar[2:]}_{spec}'
+        scripts = ''
+        if res not in C:  # one more of the game's skeletons, with the script its neighbours have
+            scripts = 'script_general    = 0208atak\n'
+        text += (f'[{name}]\nspec_var          = GLOBAL::{t["var"]}\nspec              = [0.0.0.0.0.0.{spec}]\n'
+                 f'cre_file          = {res.lower()}\nai_specifics      = {spec}\n{scripts}'
+                 f'spawn_point       = [{x}.{y}:{face_}]\nfind_safest_point = TRUE\n\n')
+        return name
+    enter = [add(e) for _, g in t['groups'] for e in g]
+    used += [e[1] for e in t['trap']]  # placed by TOMB_TRAP
+    assert len(used) == len(set(used)), f'{ar}: a SPECIFIC is used twice'
+    assert TOMB_NEEDS[ar] <= set(used), f'{ar}: SPECIFICs the area script waits for: {TOMB_NEEDS[ar] - set(used)}'
+    # Ours go first: the area script ends the round once all of the game's numbers are there.
+    enter.sort(key=lambda n: not n.startswith('xq'))
+    return enter, text
+
+
+# The ambush in the east corridor. The game's own way (AR0208.BCS sets a variable, the INI group [trap] looks at it now and
+# then) brought the skeletons late or only two of four (mausoleum.lua, 2026-12-26), so the area script places ours itself, on
+# the game's own trigger and only once, before its block for the old ones. The default script walks them to the middle.
+TRAP_CRE = {'XQTSKS': 'XQTTPS', 'XQTSKA': 'XQTTPA'}
+
+
+def baf_tomb_trap():
+    made = ''.join(f'    CreateCreature("{TRAP_CRE[r]}",[{x}.{y}],{face_})\n' for r, _, x, y, face_ in TOMB['AR0208']['trap'])
+    return f"""IF
+  !BitCheck("0208_Status","AR0208",BIT1)
+  !Dead("Strahan")
+  NearLocation([PC],4040,2502,17)
+THEN
+  RESPONSE #100
+    BitSet("0208_Status","AR0208",BIT1)
+{made}END
+"""
+
+
+def tpa_mausoleum():
+    out = '''// Optional component: the Mausoleum's undead (AR0208, AR0209). Generated by research/tools/mapgen/modgen.py.
+INCLUDE ~pst_encounters/lib/ports.tpa~
+COMPILE ~pst_encounters/baf/tomb~
+''' + tp2_items(True) + ''.join(tp2_creature(r, c) for r, c in sorted(C.items()) if c['tomb'])
+    first = {'AR0208': '0208sk1', 'AR0209': 'skel1'}
+    for ar in TOMB:
+        enter, text = tomb_ini(ar)
+        out += f'COPY_EXISTING ~{ar}.INI~ ~override~\n'
+        find = f'~^critters[ %TAB%]*=[ %TAB%]*{first[ar]},[^%WNL%]*~'
+        out += (f'  SET n = INDEX_BUFFER(CASE_INSENSITIVE {find})\n'
+                f'  PATCH_IF (n < 0) BEGIN PATCH_FAIL ~{ar}.INI: another mod changed this spawn list~ END\n'
+                f'  REPLACE_TEXTUALLY CASE_INSENSITIVE {find} ~critters={",".join(enter)}~\n')
+        out += f'APPEND ~{ar}.INI~ ~\n{text}~\n'
+    for res, new in TRAP_CRE.items():
+        out += f'COPY_EXISTING ~{res}.CRE~ ~override/{new}.CRE~\n  WRITE_ASCII 0x268 ~0208TSKL~ #8\n'
+    return out + 'EXTEND_TOP ~AR0208.BCS~ ~pst_encounters/baf/tomb/XQTTRAP.baf~\n'
+
+
 def tp2(maps):
-    items = ''.join(f'COPY_EXISTING ~{c["wpn"]}.ITM~ ~override/{weapon(c)}.ITM~\n  WRITE_ASCII 0x22 ~{c["wanim"]}~ #2\n'
-                    for c in {weapon(c): c for c in C.values() if c['wanim']}.values())
     used = sorted({c['anim'] for c in C.values() if c['port']})
     missing = [f'0x{a:04X}' for a in used if a not in PORT_ARMOR]
     assert not missing, f'ported sprites without an armour code: {missing}'
     armor = ''.join(f'APPEND ~RESDATA.INI~ ~[{a - 0xF000}]%LNL%armor={PORT_ARMOR[a]}~ UNLESS ~^\\[{a - 0xF000}\\]~\n'
                     for a in used)
-    creatures = items + armor + ''.join(tp2_creature(r, c) for r, c in sorted(C.items()))
-    creatures += ''.join(f'COPY_EXISTING ~{r}.CRE~ ~override/{placed_cre(r)}.CRE~\n  WRITE_BYTE 0x270 255\n'
-                         f'  WRITE_BYTE 0x274 {PLACED_ID}\n' for r in sorted({p['cre'] for p in PLACED}))
+    creatures = tp2_items(False) + ''.join(tp2_creature(r, c) for r, c in sorted(C.items()) if not c['tomb'])
+    creatures += tp2_placed()
     anim = open(os.path.join(MOD, 'lib', 'animate_ids.txt')).read().split('\n')
     appends = ''.join(f'APPEND ~ANIMATE.IDS~ ~{l}~ UNLESS ~{l.split()[0]}~\n' for l in anim if l.strip())
     # PST:EE Forever's lighting hides the baked floor shadows and draws its own; ports.py moved the ported creatures'
@@ -1011,7 +1336,7 @@ def tp2(maps):
 // Generated by research/tools/mapgen/modgen.py; edit that, not this file.
 BACKUP ~pst_encounters/backup~
 AUTHOR ~pst-encounters~
-VERSION ~v0.2.3~
+VERSION ~v0.3.0~
 README ~pst_encounters/readme.md~
 
 ALWAYS
@@ -1055,12 +1380,18 @@ OUTER_SET xq_chance = 100
 OUTER_SET xq_stay = 0
 INCLUDE ~pst_encounters/lib/main.tpa~
 
-''', f'''// Main component, shared by the five frequencies (xq_chance / xq_stay set by the caller).
-COPY ~pst_encounters/areas~ ~override~
-COPY ~pst_encounters/sounds~ ~override~
+BEGIN @20 DESIGNATED 10
+LABEL ~pst_encounters_mausoleum~
+INCLUDE ~pst_encounters/lib/mausoleum.tpa~
+
+''', f'''// The BG2/IWD sprites and sounds, shared by the ambushes and the Mausoleum. Installing it twice changes nothing.
 ACTION_IF DIRECTORY_EXISTS ~pst_encounters/ports~ THEN BEGIN
   COPY ~pst_encounters/ports~ ~override~
 {appends}END
+{armor}''', f'''// Main component, shared by the five frequencies (xq_chance / xq_stay set by the caller).
+COPY ~pst_encounters/areas~ ~override~
+COPY ~pst_encounters/sounds~ ~override~
+INCLUDE ~pst_encounters/lib/ports.tpa~
 COMPILE ~pst_encounters/baf/areas~
 COMPILE ~pst_encounters/baf/ai~
 EXTEND_TOP ~BALDUR.BCS~ ~pst_encounters/baf/xqworld.baf~ EVALUATE_BUFFER
@@ -1068,6 +1399,10 @@ EXTEND_TOP ~BALDUR.BCS~ ~pst_encounters/baf/xqworld.baf~ EVALUATE_BUFFER
 
 
 def main():
+    # what the editor changed is the owner's choice and only has to be on the list (check_changes)
+    bad = [b for r, c in BASE_CASTERS.items() for b in check_spells(r, c, BASE_C[r]['lvl'])]
+    if bad:
+        raise SystemExit('caster spells:\n  ' + '\n  '.join(bad))
     maps = []
     for m in mapset.maps():
         meta = json.load(open(f'{BUILD}/{m[0]}/{m[0]}.json'))
@@ -1075,9 +1410,9 @@ def main():
         meta['party'] = areagen.party_spots(walk, meta['start'])
         maps.append(meta)
     t = tra()
-    for d in ('tra/english', 'baf/areas', 'baf/ai', 'areas', 'lib'):
+    for d in ('tra/english', 'baf/areas', 'baf/ai', 'baf/tomb', 'areas', 'lib'):
         os.makedirs(os.path.join(MOD, d), exist_ok=True)
-    for d in ('areas', 'baf/areas', 'baf/ai'):  # the map set changes: no files of dropped maps may stay behind
+    for d in ('areas', 'baf/areas', 'baf/ai', 'baf/tomb'):  # the map set changes: no files of dropped maps may stay behind
         for f in os.listdir(os.path.join(MOD, d)):
             os.remove(os.path.join(MOD, d, f))
     with open(os.path.join(MOD, 'tra', 'english', 'setup.tra'), 'w', encoding='utf-8') as f:
@@ -1089,14 +1424,20 @@ def main():
     open(os.path.join(MOD, 'baf', 'ai', 'XQEXIT.baf'), 'w').write(BAF_EXIT)
     open(os.path.join(MOD, 'baf', 'ai', 'XQMELEE.baf'), 'w').write(with_placed(BAF_MELEE))
     open(os.path.join(MOD, 'baf', 'ai', 'XQRAT.baf'), 'w').write(with_placed(BAF_RAT))
-    for k, c in CASTERS.items():
+    tomb = {c['ai'] for c in C.values() if c['tomb']}
+    for k in tomb:
+        open(os.path.join(MOD, 'baf', 'tomb', k + '.baf'), 'w').write(baf_tomb_caster(CASTERS[k]) if k in CASTERS else BAF_TOMB_MELEE)
+    open(os.path.join(MOD, 'baf', 'tomb', 'XQTTRAP.baf'), 'w').write(baf_tomb_trap())
+    for k, c in {**{k: c for k, c in CASTERS.items() if k not in tomb}, **placed_scripts()}.items():
         open(os.path.join(MOD, 'baf', 'ai', k + '.baf'), 'w').write(with_placed(baf_caster(c)))
     src = os.path.join(MOD, 'ports', 'animate_ids.txt')
     if os.path.exists(src):
         shutil.move(src, os.path.join(MOD, 'lib', 'animate_ids.txt'))
-    main_tp2, main_tpa = tp2(maps)
+    main_tp2, ports_tpa, main_tpa = tp2(maps)
     open(os.path.join(MOD, 'pst_encounters.tp2'), 'w').write(main_tp2)
+    open(os.path.join(MOD, 'lib', 'ports.tpa'), 'w').write(ports_tpa)
     open(os.path.join(MOD, 'lib', 'main.tpa'), 'w').write(main_tpa)
+    open(os.path.join(MOD, 'lib', 'mausoleum.tpa'), 'w').write(tpa_mausoleum())
     # area files
     for m in maps:
         a = m['area']

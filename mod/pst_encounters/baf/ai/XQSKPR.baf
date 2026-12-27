@@ -224,31 +224,6 @@ END
 IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
-  Global("XQ_BUFF","LOCALS",0)
-  HaveSpell(1106)
-THEN
-  RESPONSE #100
-    SetInterrupt(FALSE)
-    SetGlobal("XQ_BUFF","LOCALS",1)
-    Spell(Myself,1106)
-    SetInterrupt(TRUE)
-END
-
-IF
-  HPPercentLT(Myself,50)
-  !TimerActive(2)
-  HaveSpell(1202)
-THEN
-  RESPONSE #100
-    SetInterrupt(FALSE)
-    StartTimer(2,30)
-    Spell(Myself,1202)
-    SetInterrupt(TRUE)
-END
-
-IF
-  LOS(NearestEnemyOf(Myself),40)
-  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   RandomNum(3,1)
   HaveSpell(1103)
 THEN

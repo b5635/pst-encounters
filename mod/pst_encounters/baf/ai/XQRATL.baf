@@ -257,6 +257,7 @@ END
 IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  !StateCheck(NearestEnemyOf(Myself),STATE_BLIND)
   RandomNum(4,3)
   HaveSpell(2115)
 THEN
@@ -308,6 +309,7 @@ END
 IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  !StateCheck(NearestEnemyOf(Myself),STATE_BLIND)
   HaveSpell(2115)
 THEN
   RESPONSE #100

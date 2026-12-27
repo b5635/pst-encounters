@@ -2,6 +2,8 @@
 -- From D:\pst-ee-forever, real time:
 --   tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\rats.lua -Timeout 150
 --     -Env @{PSTF_TEST_TICK='1'; PSTF_TBC_NOFIGHT='1'} -Until 'rats: ok|TEST FAIL'
+-- Turn-based: put the line TURNS = true above this one (a copy), PSTF_TBC_AUTOPARTY='1' instead of NOFIGHT, -Timeout 480.
+--   Forever has a waiting enemy attack on its turn, so only the caster is checked there: all its spells, then done.
 -- 1. While the caster has spells the others stay where they are. Once it fights by hand they all rush in.
 -- 2. A second pack whose caster is killed after 3 s: the others rush in then, not before.
 local SPELLS, HP = 5, 3000  -- XQRATL's memorised spells
@@ -47,11 +49,16 @@ function pstfTestTick()
     end
   end
   if k < 40 then return end
-  if k == 40 then PSTF_EvalAs(tno, 'SetGlobal("XQ_HOLD","GLOBAL",0)', 1) end
+  if k == 40 then PSTF_EvalAs(tno, 'SetGlobal("XQ_HOLD","GLOBAL",0)', 1) if TURNS then PSTF_CombatMode(1) end end
   if round == 2 and k == 130 then PSTF_EvalAs(L.id, 'Kill(Myself)', 1) killed, freed = k, k end
   if not killed then
     L.done = PSTF_Casts(L.id) - L.c0
     if not freed and PSTF_Action(L.id, 1) == 134 then freed = k end
+  end
+  if TURNS then
+    if L.done >= SPELLS then PSTF_Note('rats: ok') pstfTestTick = nil
+    elseif k > 9000 then PSTF_Note('TEST FAIL: rats: turn-based: caster cast ' .. L.done) pstfTestTick = nil end
+    return
   end
   for _, c in ipairs(R) do
     local x, y = PSTF_SpritePos(c.id, 1)

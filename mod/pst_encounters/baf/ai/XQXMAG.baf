@@ -238,31 +238,33 @@ IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   RandomNum(4,1)
-  HaveSpell(2121)
+  HaveSpell(2107)
 THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     FaceObject(NearestEnemyOf(Myself))
-    Spell(NearestEnemyOf(Myself),2121)
+    Spell(NearestEnemyOf(Myself),2107)
     SetInterrupt(TRUE)
 END
 
 IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  !StateCheck(NearestEnemyOf(Myself),STATE_BLIND)
   RandomNum(4,2)
-  HaveSpell(2402)
+  HaveSpell(2115)
 THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     FaceObject(NearestEnemyOf(Myself))
-    Spell(NearestEnemyOf(Myself),2402)
+    Spell(NearestEnemyOf(Myself),2115)
     SetInterrupt(TRUE)
 END
 
 IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  !StateCheck(NearestEnemyOf(Myself),STATE_PANIC)
   RandomNum(4,3)
   HaveSpell(2213)
 THEN
@@ -276,31 +278,8 @@ END
 IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  !StateCheck(NearestEnemyOf(Myself),STATE_CONFUSED)
   RandomNum(4,4)
-  HaveSpell(2107)
-THEN
-  RESPONSE #100
-    SetInterrupt(FALSE)
-    FaceObject(NearestEnemyOf(Myself))
-    Spell(NearestEnemyOf(Myself),2107)
-    SetInterrupt(TRUE)
-END
-
-IF
-  LOS(NearestEnemyOf(Myself),40)
-  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
-  HaveSpell(2121)
-THEN
-  RESPONSE #100
-    SetInterrupt(FALSE)
-    FaceObject(NearestEnemyOf(Myself))
-    Spell(NearestEnemyOf(Myself),2121)
-    SetInterrupt(TRUE)
-END
-
-IF
-  LOS(NearestEnemyOf(Myself),40)
-  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   HaveSpell(2402)
 THEN
   RESPONSE #100
@@ -313,6 +292,32 @@ END
 IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  HaveSpell(2107)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2107)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  !StateCheck(NearestEnemyOf(Myself),STATE_BLIND)
+  HaveSpell(2115)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2115)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  !StateCheck(NearestEnemyOf(Myself),STATE_PANIC)
   HaveSpell(2213)
 THEN
   RESPONSE #100
@@ -325,12 +330,13 @@ END
 IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
-  HaveSpell(2107)
+  !StateCheck(NearestEnemyOf(Myself),STATE_CONFUSED)
+  HaveSpell(2402)
 THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     FaceObject(NearestEnemyOf(Myself))
-    Spell(NearestEnemyOf(Myself),2107)
+    Spell(NearestEnemyOf(Myself),2402)
     SetInterrupt(TRUE)
 END
 

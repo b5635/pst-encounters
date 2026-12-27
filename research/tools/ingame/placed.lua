@@ -1,11 +1,13 @@
 -- Enemies placed with the editor (mod/editor_changes.json): do they turn up, does the one nobody sees stay where it was put, do the
 -- others fight, and do they outlive an ambush's clean-up (a new XQ_GEN)?
--- Before: place these three in AR0400 (editor.bat), build and install the mod:
---   XQCUT at 2330, 1850   XQHEDG at 1800, 1850   XQCUT at 2267, 781
+-- Three are the game's own creatures with the mod's AI (XG<id>.CRE); the mage must cast.
+-- Before: place these four in AR0400 (editor.bat), build and install the mod:
+--   SDMAGE at 1800, 1850   SKELG1 at 2330, 1850   WERERAT at 2267, 781   XQCUT at 2200, 1850
 -- From D:\pst-ee-forever (the save stands in AR0400 at 2072, 1879):
 --   tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\placed.lua -Timeout 150
 --     -Env @{PSTF_TEST_TICK='1'; PSTF_TBC_NOFIGHT='1'} -Until 'placed: ok|TEST FAIL'
-local WANT = {{'cutthroat in sight', 2330, 1850, true}, {'hedge wizard in sight', 1800, 1850, true}, {'cutthroat out of sight', 2267, 781, false}}
+local WANT = {{'starved dog mage in sight', 1800, 1850, true, 1}, {'giant skeleton in sight', 2304, 1836, true},  -- the game moves it aside for a bystander
+  {'cutthroat in sight', 2200, 1850, true}, {'wererat out of sight', 2267, 781, false}}  -- last: casts at least
 local n, tno, bad = 0, nil, ''
 local function note(s) PSTF_Note('placed: ' .. s) end
 local function alive(want)
@@ -44,6 +46,7 @@ function pstfTestTick()
       local moved = math.sqrt((x - w[2]) ^ 2 + (y - w[3]) ^ 2)
       note(string.format('%s: %.0f px from its spot, %d casts, actions%s', w[1], moved, PSTF_Casts(w.id) - w.c0, w.acts))
       if w[4] ~= w.fought then bad = bad .. ' ' .. w[1] .. (w[4] and ' did not fight' or ' fought') end
+      if w[5] and PSTF_Casts(w.id) - w.c0 < w[5] then bad = bad .. ' ' .. w[1] .. ' did not cast' end
       if not w[4] and moved > 30 then bad = bad .. ' ' .. w[1] .. ' walked off' end
     end
   end

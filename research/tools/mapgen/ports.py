@@ -36,6 +36,9 @@ PORTS = {0xED00: ('MYU1', 'YUAN_TI', 'bg2ee'), 0xED10: ('MYU2', 'YUAN_TI_ELITE',
          0x7320: ('MAIR', 'ELEMENTAL_AIR', 'bg2ee'), 0x7321: ('MAIS', 'ELEMENTAL_AIR_SMALL', 'bg2ee'),
          0xE240: ('MANI', 'ANIMATED_PLATE', 'iwdee'), 0xE241: ('MAN2', 'ANIMATED_PLATE_DARK', 'iwdee'),
          0xE242: ('MAN3', 'ANIMATED_PLATE_GREEN', 'iwdee')}
+# Sequences only the other game has: {id: (game, sequences)}. BG2's skeleton warrior has no casting frames (CA cast, SP conjure);
+# Icewind Dale's is the same sprite, pixel for pixel, and has them for the body and all three weapon layers.
+EXTRA_SEQ = {0xEB10: ('iwdee', ('CA', 'SP'))}
 
 
 def move_shadow(raw):
@@ -76,6 +79,12 @@ def move_shadow(raw):
 
 def main():
     games = {}
+
+    def opened(gid):
+        if gid not in games:
+            g = Game(gid)
+            games[gid] = (g, {n.upper() for n, _ in g.names('WAV')}, [n.upper() for n, _ in g.names('BAM')])
+        return games[gid]
     # a sound PST already has keeps PST's version: copying it would overwrite one of PST's own sounds in override
     pst_wav = {n.upper() for n, _ in Game('pstee_clean').names('WAV')}
     for f in os.listdir(OUT) if os.path.isdir(OUT) else []:
@@ -83,21 +92,23 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     ids, shadows = [], []
     for aid, (pre, name, gid) in PORTS.items():
-        if gid not in games:
-            g = Game(gid)
-            games[gid] = (g, {n.upper() for n, _ in g.names('WAV')}, [n.upper() for n, _ in g.names('BAM')])
-        g, have_wav, bams = games[gid]
+        g, have_wav, bams = opened(gid)
         ini = g.read('%04X' % aid, 'INI')
         open(os.path.join(OUT, '%04X.INI' % aid), 'wb').write(ini)
         text = g.text('%04X' % aid, 'INI')
         nb = 0
-        for b in bams:
-            if b.startswith(pre):
-                data, e = move_shadow(g.read(b, 'BAM'))
-                open(os.path.join(OUT, b + '.BAM'), 'wb').write(data)
-                if e:
-                    shadows.append('%s\t%d\t0' % (b, e))
-                nb += 1
+        files = [(g, b) for b in bams if b.startswith(pre)]
+        if aid in EXTRA_SEQ:
+            g2, _, bams2 = opened(EXTRA_SEQ[aid][0])
+            have = {b for _, b in files}
+            files += [(g2, b) for b in bams2 if b.startswith(pre) and b not in have
+                      and b[4:].removesuffix('E')[-2:] in EXTRA_SEQ[aid][1]]
+        for src, b in files:
+            data, e = move_shadow(src.read(b, 'BAM'))
+            open(os.path.join(OUT, b + '.BAM'), 'wb').write(data)
+            if e:
+                shadows.append('%s\t%d\t0' % (b, e))
+            nb += 1
         wavs = set()
         for line in text.splitlines():
             if '=' in line:

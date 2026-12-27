@@ -8,13 +8,18 @@
 -- 2. Three Bounty Hunter Priests next to the Nameless One, on their own script: no spell without a casting time, and
 --    nothing they cast may hurt them (the party is held, so every HP they lose is their own Call Lightning).
 -- 3. Three of them far away: Call Lightning must still be used. Forever's log says so: "casts SPPR301".
-local LISTS = {  -- modgen.py CASTERS, buffs and heals last (cast on itself)
-  {'XQHEDG', {2107, 2115, 2207, 2213}, {2102}}, {'XQHEDG2', {2107, 2207, 2213, 2301, 2405}, {2102}},
-  {'XQXMAG', {2121, 2402, 2213, 2107}, {2216}}, {'XQTIFH', {2218, 2202, 2201, 2213}, {2203}},
-  {'XQWRCL', {1103, 1204}, {1102, 1101}}, {'XQNECR', {2309, 2213, 2202, 2115}, {2408}},
-  {'XQSKPR', {1103, 1204, 1301}, {1202, 1106}}, {'XQBHMG', {2107, 2207, 2115, 2301}, {2102}},
-  {'XQBHCL', {1301, 1204, 1103}, {1202, 1201}},
-  {'XQRATL', {2101, 2107, 2115, 2207}, {}}, {'XQRATH', {2101, 2107, 2115, 2207, 2212, 2301}, {}},
+local LISTS = {  -- modgen.py CASTERS, buffs and heals last (cast on itself). XQTPRI and XQTMAG: mausoleum.lua, they die where Strahan is dead
+  {'XQHEDG', {2107, 2115, 2207, 2213}, {2102}},
+  {'XQHEDG2', {2107, 2207, 2213, 2301, 2405}, {2216}},
+  {'XQXMAG', {2107, 2115, 2213, 2402}, {2216}},
+  {'XQTIFH', {2218, 2201, 2213}, {2216}},
+  {'XQWRCL', {1103, 1204}, {1101, 1102}},
+  {'XQRATL', {2101, 2107, 2115, 2207}, {}},
+  {'XQRATH', {2101, 2107, 2115, 2207, 2212, 2301}, {}},
+  {'XQNECR', {2309, 2213, 2201, 2115, 2107}, {2408}},
+  {'XQSKPR', {1103, 1204, 1301}, {}},
+  {'XQBHMG', {2107, 2207, 2115, 2301}, {2216}},
+  {'XQBHCL', {1301, 1204, 1103}, {1201, 1202}},
 }
 local STEP, CLOSE, FAR = 100, 900, 700
 local AGAIN = 250  -- a second try: Spell walks into range first (Vampiric Touch is a touch)

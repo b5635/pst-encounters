@@ -25,6 +25,8 @@ Hard rules:
   - Casters have their spells memorised in the CRE (`CASTERS` in `modgen.py`) and cast them with `HaveSpell(n)` + `Spell`, as
     PST's own Hargrimm does (`1500HARG.BCS`), so they run out. Never `ForceSpell` (needs no memorised spell, never runs out) or
     `ReallyForceSpell` (also skips the casting time). Keep `SetInterrupt(FALSE)` / `(TRUE)` round every cast.
+  - Pick spells only from [research/encounters/caster_spells.md](research/encounters/caster_spells.md) (`SPELL_LIST` in `modgen.py`, which
+    stops the build otherwise). Protection from Evil is banned (owner, 2026-12-26). The undead get no cures, Blessing or Aid.
   - A spell whose blast hits everyone (Call Lightning, Ice Knife, Force Missiles) gets a row in `SELF_HIT` in `modgen.py`, so it
     is cast only when the target is too far away for the blast to reach the caster. Before giving a caster a new
     spell, look it up in `D:\pst-ee-forever\docs\SPELL_AREAS.md`: "everyone" in the Takes column = needs a row.
@@ -33,6 +35,8 @@ Hard rules:
     spells: `Spell` waits for the caster's round by itself.
   - A CRE's gender must fit its body, not its template: the casting voice goes by it. A new female body goes into
     `FEMALE_BODIES` in `modgen.py`.
+  - A creature that replaces one of the game's own faces the way the original did (the `:n` of its `spawn_point`, or the ARE
+    actor's orientation; owner, 2026-12-26). `check.py` compares the Mausoleum's with the game. Pictures of it must show that facing too.
   - After any change to caster scripts or spells, run `research/tools/ingame/casters.lua`, `casters_own.lua`, `casters_approach.lua` and `rats.lua` (real time and
     turn-based; run lines in their headers).
 - Put repeated work in a script under `research/tools/`. Run `python -I research/tools/check.py` before ending a session.

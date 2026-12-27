@@ -6,7 +6,7 @@ top of them when it builds the mod. "Build mod" runs modgen.py and check.py.
 
 What the game places comes from the ARE file's actors, the spawn sections of the area's INI (spawn.py) and scripts. fights.py
 says who of them can fight and who comes back.
-A picture per area is kept in research/.cache/editor/.
+A picture per area is kept in research/.cache/editor/, and so is what was read from the game files (diskcache.py).
 """
 import csv, io, json, os, struct, subprocess, sys, zlib
 from functools import lru_cache
@@ -17,23 +17,41 @@ from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
 sys.path[:0] = [HERE, TOOLS, os.path.join(TOOLS, 'mapgen')]
-import are, cre, cresprites as CS, fights, map as wedmap, modgen, spawn  # noqa: E402
+import are, cre, cresprites as CS, diskcache, fights, ie, map as wedmap, modgen, scripts, spawn  # noqa: E402
 
 G = CS.G
 CACHE = os.path.join(os.path.dirname(TOOLS), '.cache', 'editor')
 BLOCKED = (0, 8, 10, 11, 12, 13, 14)  # search map colours nobody can stand on (0 and 8 hold only scenery actors; 1-7, 9, 15 are floor)
+# Functions marked @kept may only depend on their arguments, the game, the ports and the code listed here (not on modgen's tables).
+kept = diskcache.DiskCache(os.path.join(CACHE, 'data.sqlite'), diskcache.stamp(
+    [os.path.join(G.root, 'chitin.key'), os.path.join(G.root, 'lang', 'en_US', 'dialog.tlk'), os.path.join(G.root, 'override'),
+     *(os.path.join(G.root, b) for b in G.bifs), CS.PORTS, os.path.join(os.path.dirname(CS.PORTS), 'lib', 'bamshadow.tsv')],
+    [m.__file__ for m in (are, cre, CS, CS.SD, diskcache, fights, ie, wedmap, scripts, spawn)] + [os.path.abspath(__file__)]))
 FACING = 'S SSW SW WSW W WNW NW NNW N NNE NE ENE E ESE SE SSE'.split()  # DIR.IDS 0-15
 
 
 # ------------------------------------------------------------------ areas
+PLACES = {'dungeon': 'Crypts and dungeons', 'maze': 'Modron maze', 'wild': 'Outer planes', 'town': 'Towns, streets and homes'}
+# Sorted by hand from the area names in area_index.csv and who the game puts there. Anything not listed counts as town, and so do
+# Carceri (AR09xx: Curst and its citizens) and the Buried Village.
+DUNGEONS = set('''AR0105 AR0108 AR0201 AR0202 AR0203 AR0206 AR0207 AR0208 AR0209 AR0303 AR0403 AR0508 AR0610 AR0702 AR0708
+    AR1200 AR1201 AR1202 AR1203 AR1204 AR1400 AR1401 AR1402 AR1403 AR1404 AR1405 AR1500 AR1501 AR1600 AR1601 AR1700 AR1800
+    AR1900 AR2000'''.split())
+WILDS = {'AR0800', 'AR1000', 'AR1001', 'AR1100', 'AR1101', 'AR3017'}
+
+
+def place_kind(area_name):
+    return ('dungeon' if area_name in DUNGEONS else 'wild' if area_name in WILDS else 'maze' if area_name.startswith('AR13') else 'town')
+
+
 @lru_cache(None)
 def area_list():
     names = {r['area']: r['iesdp_name'] for r in csv.DictReader(
         open(os.path.join(os.path.dirname(TOOLS), 'planescape', 'areas', 'area_index.csv'), encoding='utf-8'))}
-    return [dict(area=a, name=names.get(a, ''), fights=fight_count(a)) for a, _ in G.names('ARE')]
+    return [dict(area=a, name=names.get(a, ''), place=place_kind(a), fights=fight_count(a)) for a, _ in G.names('ARE')]
 
 
-@lru_cache(None)
+@kept
 def all_fights():
     return fights.build(G)
 
@@ -69,15 +87,42 @@ def conditions(r):
     return out
 
 
-def fight_list(area_name):
+def tomb_rows(area_name):
+    """all_fights() of a Mausoleum area as the optional component leaves it (modgen.TOMB): the kept sections of the game and ours."""
+    t, rows = modgen.TOMB[area_name], all_fights()[area_name]
+    entries = [(e, 'visit') for _, g in t['groups'] for e in g] + [(e, 'waves') for e in t['trap']]
+    kept = {e for e, _ in entries if isinstance(e, str)}
+    like = {}
+    for r in rows:
+        if r.get('section'):
+            like.setdefault(r['comes'], r)  # how the game's own come: ours use the same variables
+    return ([r for r in rows if not r.get('section') or r['section'] in kept]
+            + [dict(like[comes], cre=e[0], section=f'xq{area_name[2:]}_{e[1]}', points=[e[2:5]]) for e, comes in entries if not isinstance(e, str)])
+
+
+def tomb_creatures(area_name):
+    """creatures_in() for the same."""
+    rows = tomb_rows(area_name)
+    sections = {r['section'] for r in rows if r.get('section')}
+    gone = {tuple(r['points'][0][:2]) for r in all_fights()[area_name] if r.get('section') and r['section'] not in sections}
+    out = [c for c in creatures_in(area_name) if (c['x'], c['y']) not in gone]
+    for r in rows:
+        if r.get('section', '').startswith('xq'):
+            x, y, facing = r['points'][0]
+            out.append(dict(cre=r['cre'], x=x, y=y, dir=facing, name=creature_name(r['cre']), side='enemy', back=True, made=False, maybe=False,
+                            notes=[COMES[r['comes']]] + conditions(r) + ['Added by the optional Mausoleum component'],
+                            points=[(x, y)], sprite=sprite_info(r['cre'], facing)))
+    return out
+
+
+def fight_list(area_name, rows=None):
     """What the panel and the map show: who can fight here, grouped by how they come. points: one list of possible spots for
     each entry in the game's files (the game picks one of them)."""
     groups = {}
-    for r in all_fights()[area_name]:
+    for r in rows or all_fights()[area_name]:
         if r['side'] == 'talk':
             continue
-        d = parsed(r['cre'])
-        name, note = d['long_name'] or d['short_name'] or r['cre'], conditions(r)
+        name, note = creature_name(r['cre']), conditions(r)
         g = groups.setdefault(r['comes'], {}).setdefault((name, r['side'], *note), dict(
             name=name, side=r['side'], note=note, n=0, points=[], cres=[], sprite=sprite_info(r['cre'], 2)))
         g['n'] += 0 if r['comes'] == 'maze' else r['n']  # nobody knows how many the maze makes
@@ -143,7 +188,7 @@ def drawn_part(path):
     return cols[0] * kx, rows[0] * ky, (cols[-1] + 1 - cols[0]) * kx, (rows[-1] + 1 - rows[0]) * ky
 
 
-@lru_cache(None)
+@kept
 def ground(area_name):
     """The 16x12 cells someone can stand on and get to. The search map also has roofs and other closed-off floor, so only the
     parts with an entrance or with somebody the game itself puts there count."""
@@ -183,19 +228,26 @@ def recolour(bam, colors):
     return pal
 
 
-@lru_cache(4096)
+@kept
 def sprite(anim, colors, wanim, facing):
     """(PNG, foot x, foot y) of a standing creature at game size, or None. PST bodies have 5 views from south over west to
-    north; the engine mirrors three of them for the east. Ported BG2/IWD bodies are shown in one view."""
+    north; the engine mirrors three of them for the east. Ported BG2/IWD bodies have those three in a second file (...E.BAM), the
+    elementals 9 views from south to north, mirrored."""
     if anim in CS.PORTED:
         _, name, cycle = CS.PORTED[anim]
+        flip, east = False, ''
+        if name.endswith('G1'):  # cycles 9 to 17
+            flip = facing > 8
+            cycle = 9 + (16 - facing if flip else facing)
+        else:
+            cycle = (facing + 1) // 2 % 8
+            east = 'E' if cycle > 4 else ''
         files = [name] + ([name[:4] + wanim[0] + name[4:]] if wanim else [])
         parts = []
         for n in files:
             if os.path.exists(os.path.join(CS.PORTS, n + '.BAM')):
-                b = CS.port_bam(n + '.BAM')
+                b = CS.port_bam(n + east + '.BAM')
                 parts.append((CS.frame_img(b, cycle, b.palette), first_frame(b, cycle)))
-        flip = False
     else:
         try:
             got = CS.pst_bam(anim) if anim >= 0xF000 else None
@@ -242,13 +294,13 @@ def sprite_info(name, facing):
 
 
 # ------------------------------------------------------------------ creatures of the game (read only)
-@lru_cache(None)
+@kept
 def parsed(name):
     d = cre.parse(G, name)
     return d if d and not d.get('error') else None
 
 
-@lru_cache(None)
+@kept
 def icon(res, ext):
     """PNG of an item's or a spell's icon (resource name at 0x3A in both), or None."""
     d = G.read(res, ext)
@@ -260,7 +312,7 @@ def icon(res, ext):
         return None
 
 
-@lru_cache(None)
+@kept
 def item_name(itm):
     d = G.read(itm, 'ITM')
     if not d:
@@ -272,7 +324,7 @@ def item_name(itm):
     return itm
 
 
-@lru_cache(None)
+@kept
 def spell_name(spl):
     d = G.read(spl, 'SPL')
     ref = struct.unpack_from('<i', d, 8)[0] if d else -1
@@ -321,7 +373,7 @@ def spawn_notes(s, row):
     return out
 
 
-@lru_cache(None)
+@kept
 def creatures_in(name):
     a = are.parse_area(G, name)
     sp = spawn.parse_area_spawns(G, name)
@@ -359,10 +411,12 @@ def creatures_in(name):
     return out
 
 
-def area(name):
+def area(name, tomb=False):
+    """tomb: a Mausoleum area as the optional component leaves it, not as the game has it."""
     with Image.open(map_file(name)) as im:
         size = im.size
-    return dict(area=name, w=size[0], h=size[1], drawn=drawn_part(map_file(name)), creatures=creatures_in(name), fights=fight_list(name), placed=placed(name))
+    return dict(area=name, w=size[0], h=size[1], drawn=drawn_part(map_file(name)), placed=placed(name),
+                creatures=tomb_creatures(name) if tomb else creatures_in(name), fights=fight_list(name, tomb_rows(name) if tomb else None))
 
 
 # ------------------------------------------------------------------ this mod's creatures and the changes file
@@ -385,7 +439,7 @@ def save(ch):
 
 
 def placed(area_name=None):
-    return [dict(p, name=modgen.BASE_C[p['cre']]['name'], sprite=sprite_info(p['cre'], p['dir']))
+    return [dict(p, name=creature_name(p['cre']), game=p['cre'] not in modgen.BASE_C, sprite=sprite_info(p['cre'], p['dir']))
             for p in changes()['placements'] if area_name in (None, p['area'])]
 
 
@@ -407,7 +461,7 @@ def base_spells(res):
 
 
 KINDS = ['People', 'Planar', 'Undead', 'Beasts', 'Constructs', 'Elementals', 'Fiends', 'Monsters']
-PORT_KIND = {'XQSK': 'Undead', 'XQPL': 'Constructs', 'XQEL': 'Elementals'}  # ported bodies sit on a human template
+PORT_KIND = {'XQSK': 'Undead', 'XQTS': 'Undead', 'XQTG': 'Undead', 'XQTP': 'Undead', 'XQTM': 'Undead', 'XQTF': 'Undead', 'XQPL': 'Constructs', 'XQEL': 'Elementals'}  # ported bodies sit on a human template
 RACE_KIND = [('People', ('HUMAN',)), ('Beasts', ('CRANIUM_RAT', 'WERERAT')), ('Constructs', ('MODRON', 'DRONE', 'GOLEM')),
              ('Fiends', ('ABISHAI', 'GLABREZU', 'CORNUGON', 'BAATEZU', 'TANARRI', 'LEMURE', 'GEHRELETH', 'NUPPERIBO', 'NIGHT_HAG')),
              ('Planar', ('TIEFLING', 'AASIMAR', 'GITH', 'BARIAUR', 'THOKOLA', 'DABUS', 'GENSAI'))]
@@ -436,11 +490,54 @@ def game_creatures():
     return sorted(out, key=lambda c: (c['name'].lower(), c['res']))
 
 
+# Not offered for placing: companions (the F versions of Ignus and Vhailor are the ones you fight), and story figures the game
+# protects with 10000 HP or more.
+COMPANIONS = {'MORTE', 'DAKKON', 'ANNAH', 'IGNUS', 'GRACE', 'NORDOM', 'VHAIL'}
+
+
+@lru_cache(None)
+def fighters():
+    """{CRE: areas} of the game's creatures that can be placed: hostile in their own file, or fighting somewhere (fights.py)."""
+    out = {c['res']: set() for c in game_creatures() if parsed(c['res'])['ea'] >= 200}
+    for a, rows in all_fights().items():
+        for r in rows:
+            if r['side'] in ('enemy', 'turns') and parsed(r['cre']):
+                out.setdefault(r['cre'], set()).add(a)
+    return {k: v for k, v in out.items() if k not in COMPANIONS and parsed(k)['hp_max'] < 10000}
+
+
+@lru_cache(None)
+def game_enemies():
+    """fighters() for the picker. Files that differ in nothing a fight shows (twenty Curst citizens) are one entry."""
+    names, out = {a['area']: a['name'] for a in area_list()}, {}
+    for c in game_creatures():
+        if c['res'] not in fighters():
+            continue
+        d = parsed(c['res'])
+        same = (c['name'], *(d[k] for k in ('animation_id', 'level1', 'hp_max', 'ac_natural', 'thac0', 'attacks')),
+                *sorted(i.get('itm', '') for i in d['items']), *sorted(m['spl'] for m in d['memorized']))
+        e = out.setdefault(same, dict(c, game=True, caster=bool(modgen.game_caster(c['res'])), groups=[], changed={},
+                                      base=dict(lvl=d['level1'], hp=d['hp_max']), sprite=None))
+        e['groups'] += [n for a in sorted(fighters()[c['res']]) for n in [names.get(a) or a] if n not in e['groups']]
+    return list(out.values())
+
+
+def creature_name(res):
+    if res in modgen.BASE_C:
+        return modgen.BASE_C[res]['name']
+    d = parsed(res)
+    return d and (d['long_name'] or d['short_name']) or res
+
+
 def mod_creatures():
     ch, groups = changes()['creatures'], {}
     for g in modgen.G:
         for r in modgen.members(g):
             groups.setdefault(r, []).append(g['name'])
+    for t in modgen.TOMB.values():
+        for e in [e for _, g in t['groups'] for e in g] + t['trap']:
+            if e[0] in modgen.BASE_C and 'Mausoleum' not in groups.get(e[0], []):
+                groups.setdefault(e[0], []).append('Mausoleum')
     out = []
     for res, c in modgen.BASE_C.items():
         e = ch.get(res, {})
@@ -474,6 +571,10 @@ def place(p):
         raise ValueError(f'no area {p.get("area")}')
     if any(type(p.get(k)) is not int for k in ('x', 'y', 'dir')):
         raise ValueError('x, y and dir must be whole numbers')
+    if p.get('cre') not in modgen.BASE_C and p.get('cre') not in fighters():
+        raise ValueError(f'{p.get("cre")} is not an enemy that can be placed')
+    if modgen.BASE_C.get(p['cre'], {}).get('tomb'):
+        raise ValueError('This one belongs to the optional Mausoleum component and cannot be placed elsewhere.')
     if not walkable(p['area'], p['x'], p['y']):
         raise ValueError('Nobody can stand there. Pick a spot outside the red (turn on "Blocked ground").')
     ch = changes()

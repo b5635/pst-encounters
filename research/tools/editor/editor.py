@@ -1,5 +1,5 @@
-"""The mod editor: a window to look at every area of the game, place this mod's creatures in them and change the creatures'
-combat stats and spells.
+"""The mod editor: a window to look at every area of the game, place enemies in them (this mod's or the game's own) and
+change the combat stats and spells of the mod's creatures.
 
   editor.bat        (repo root) or: python -I research/tools/editor/editor.py
 
@@ -378,7 +378,7 @@ PIX = {}
 
 
 def list_pix(i):
-    """The picture of a list row. Rows of the game's own creatures only name theirs: there are over a thousand."""
+    """The picture of a list row or tile. Rows of the game's own creatures only name theirs: there are over a thousand."""
     pix, res = i.data(Qt.UserRole + 10), i.data(Qt.UserRole + 11)
     if pix or not res:
         return pix
@@ -436,7 +436,7 @@ class Tile(QStyledItemDelegate):
         g.setPen(QPen(QColor(ACCENT if on else '#7a6334' if o.state & QStyle.State_MouseOver else LINE), 2 if on else 1))
         g.setBrush(QColor('#3b301a' if on else CARD))
         g.drawRoundedRect(r, 9, 9)
-        draw_sprite(g, i.data(Qt.UserRole + 10), r.adjusted(8, 8, -8, -46))
+        draw_sprite(g, list_pix(i), r.adjusted(8, 8, -8, -46))
         if i.data(CASTER):
             g.setPen(QColor('#b79aff'))
             g.drawText(r.adjusted(0, 5, -9, 0), Qt.AlignRight | Qt.AlignTop, '✦')
@@ -626,6 +626,7 @@ class Portrait(QWidget):
 def header(name, sprite, side, *more):
     """Who this is: picture, name, coloured tag, small print."""
     w = QFrame(objectName='card')
+    w.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
     box = QHBoxLayout(w)
     box.setContentsMargins(8, 8, 12, 8)
     box.addWidget(Portrait(sprite))
@@ -685,7 +686,11 @@ class Picker(QWidget):
     def __init__(self):
         super().__init__(objectName='panel')
         self.all, self.kind = [], None
-        self.search = QLineEdit(placeholderText='Search by name, group or code', clearButtonEnabled=True)
+        self.search = QLineEdit(placeholderText='Search by name, group, area or code', clearButtonEnabled=True)
+        self.origin = QTabBar()
+        for t in ('All', 'From the game', 'Added by the mod'):
+            self.origin.addTab(t)
+        self.origin.setExpanding(True)
         self.kinds, self.chips = QGridLayout(), {}
         self.kinds.setSpacing(5)
         self.role, self.order = Drop(), Drop()
@@ -710,11 +715,13 @@ class Picker(QWidget):
         box.setContentsMargins(12, 10, 6, 6)
         box.setSpacing(8)
         box.addWidget(label('Pick one, then click the map.  ✦ casts spells', 'dim'))
+        box.addWidget(self.origin)
         box.addWidget(self.search)
         box.addLayout(self.kinds)
         box.addLayout(filters)
         box.addWidget(self.empty)
         box.addWidget(self.tiles, 1)
+        self.origin.currentChanged.connect(lambda _: self.set_kind(None))  # the other side may have none of this type
         self.search.textChanged.connect(lambda _: self.fill())
         self.role.currentIndexChanged.connect(lambda _: self.fill())
         self.order.currentIndexChanged.connect(lambda _: self.fill())
@@ -745,10 +752,11 @@ class Picker(QWidget):
         self.tiles.clear()
         for c in sorted(self.all, key=self.order.currentData()):
             about = ' '.join([c['name'], c['res'], c['kind'], *c['groups']]).lower()
-            if self.kind in (None, c['kind']) and all(w in about for w in words) and (not role or (bool(c['changed']) if role == 3 else c['caster'] == (role == 2))):
-                i = row(c['res'], c['name'], f'Level {c["now"]["lvl"]} · {c["now"]["hp"]} HP', sprite=c['sprite'])
+            if (self.origin.currentIndex() in (0, 1 if c.get('game') else 2) and self.kind in (None, c['kind']) and all(w in about for w in words) and (not role or (bool(c['changed']) if role == 3 else c['caster'] == (role == 2)))):
+                i = row(c['res'], c['name'], f'Level {c["now"]["lvl"]} · {c["now"]["hp"]} HP', sprite=c['sprite'], lazy=c['res'])
                 i.setData(CASTER, c['caster'])
-                i.setToolTip(f'{c["name"]} ({c["res"]})\n{c["kind"]}. In: {", ".join(c["groups"]) or "no group"}')
+                where = ', '.join(c['groups'][:6]) + (f' and {len(c["groups"]) - 6} more' if len(c['groups']) > 6 else '')
+                i.setToolTip(f'{c["name"]} ({c["res"]})\n{c["kind"]}. ' + (f'In: {where}' if where else 'Not used by the game' if c.get('game') else 'In no group'))
                 self.tiles.addItem(i)
                 if c['res'] == now:
                     self.tiles.setCurrentItem(i)
@@ -803,23 +811,29 @@ class Editor(QMainWindow):
         self.tabs.addTab('Creatures')
         self.tabs.setExpanding(True)
         self.search = QLineEdit(placeholderText='Search', clearButtonEnabled=True)
-        self.which, self.source, self.kind = Drop(), Drop(), Drop()
+        self.which, self.where_kind, self.source, self.kind = Drop(), Drop(), Drop(), Drop()
         for t, k in (('Added by the mod', 'mod'), ('Edited', 'edited'), ('From the game', 'game'), ('Mod and game', 'all')):
             self.source.addItem(t, k)
-        for t, k in (('All areas', None), ('Areas with fights', 'any'), ('Areas with respawns', 'back'), ('Edited areas', 'edited')):
+        for t, k in (('All areas', None), ('Areas with fights', 'any'), ('Areas without fights', 'none'), ('Areas with respawns', 'back'), ('Edited areas', 'edited')):
             self.which.addItem(t, k)
+        self.where_kind.addItem('All places', None)
         self.kind.addItem('All types', None)
         self.items = row_list()
         left = QWidget(objectName='side')
         box = QVBoxLayout(left)
         box.setContentsMargins(8, 8, 8, 8)
-        for w in (self.tabs, self.search, self.which, self.source, self.kind, self.items):
+        for w in (self.tabs, self.search, self.where_kind, self.which, self.source, self.kind, self.items):
             box.addWidget(w)
 
         self.view = MapView()
-        self.only_enemies, self.zones, self.blocked = (QPushButton(t, checkable=True) for t in ('Enemies only', 'Spawn zones', 'Blocked ground'))
+        self.only_enemies, self.zones, self.single, self.blocked, self.tomb = (
+            QPushButton(t, checkable=True) for t in ('Enemies only', 'Spawn zones', 'One-time spawns', 'Blocked ground', 'Mausoleum component'))
+        self.tomb.setChecked(True)
+        self.tomb.setToolTip('On: the enemies you get with the optional Mausoleum component. Off: the ones the game has.')
+        self.tomb.hide()
         self.zones.setChecked(True)
         self.zones.setToolTip('Enemy spawn points. The game files give exact points, so the size of a zone means nothing.')
+        self.single.setToolTip('Also circle enemies that never come back: "No respawn" and "Spawns once".')
         self.legend = QFrame(self.view, objectName='legend')
         self.legend_box = QVBoxLayout(self.legend)
         self.legend_box.setContentsMargins(12, 8, 14, 8)
@@ -841,7 +855,7 @@ class Editor(QMainWindow):
         top.setSpacing(8)
         top.addWidget(QLabel('Planescape Encounters', objectName='brand'))
         top.addSpacing(16)
-        for w in (self.only_enemies, self.zones, self.blocked):
+        for w in (self.only_enemies, self.zones, self.single, self.blocked, self.tomb):
             top.addWidget(w)
         top.addSpacing(8)
         top.addWidget(self.where)
@@ -885,6 +899,7 @@ class Editor(QMainWindow):
         self.tabs.currentChanged.connect(lambda _: self.fill_list())
         self.search.textChanged.connect(lambda _: self.fill_list())
         self.which.currentIndexChanged.connect(lambda _: self.fill_list())
+        self.where_kind.currentIndexChanged.connect(lambda _: self.fill_list())
         self.source.currentIndexChanged.connect(lambda _: self.fill_list())
         self.kind.currentIndexChanged.connect(lambda _: self.fill_list())
         self.page_tabs.tabBarClicked.connect(self.page_clicked)
@@ -893,8 +908,10 @@ class Editor(QMainWindow):
         self.items.itemClicked.connect(self.list_clicked)
         self.items.itemActivated.connect(self.list_clicked)  # Enter
         self.only_enemies.toggled.connect(lambda _: self.draw_map())
-        self.zones.toggled.connect(lambda _: self.draw_map())
+        self.zones.toggled.connect(lambda on: (self.single.setEnabled(on), self.draw_map()))
+        self.single.toggled.connect(lambda _: self.draw_map())
         self.blocked.toggled.connect(lambda _: self.draw_map())
+        self.tomb.toggled.connect(self.tomb_toggled)
         self.view.clicked.connect(self.map_clicked)
 
     def start(self):
@@ -906,7 +923,9 @@ class Editor(QMainWindow):
             import editor_data
             D = editor_data
             self.areas = D.area_list()
-            self.spells = D.modgen.spell_table()
+            self.spells = {n: s for n, s in D.modgen.spell_table().items() if n in D.modgen.SPELL_LIST}  # the ones to pick from
+            for k, t in D.PLACES.items():
+                self.where_kind.addItem(t, k)
             for k in D.KINDS:
                 self.kind.addItem(k, k)
             self.refresh()
@@ -934,7 +953,7 @@ class Editor(QMainWindow):
 
     def refresh(self):
         self.creatures, self.placed = D.mod_creatures(), D.placed()
-        self.picker.set_creatures(self.creatures)
+        self.picker.set_creatures([c for c in self.creatures if not D.modgen.BASE_C[c['res']]['tomb']] + D.game_enemies())
 
     def creature(self, res):
         return next(c for c in self.creatures if c['res'] == res)
@@ -965,6 +984,11 @@ class Editor(QMainWindow):
     def keyPressEvent(self, e):
         if e.key() == Qt.Key_Escape and self.placing:
             self.stop_placing()
+        elif e.key() == Qt.Key_Delete and self.sel and not self.builder and not (self.placing and not self.placing['move']):
+            if self.sel[1]:
+                self.remove_placed(self.sel[0])
+            else:
+                self.say('Only enemies you placed can be removed.', True)
         else:
             super().keyPressEvent(e)
 
@@ -972,6 +996,7 @@ class Editor(QMainWindow):
     def fill_list(self):
         areas, words = self.tabs.currentIndex() == 0, self.search.text().lower()
         self.which.setVisible(areas)
+        self.where_kind.setVisible(areas)
         self.source.setVisible(not areas)
         self.kind.setVisible(not areas)
         at = self.items.verticalScrollBar().value() if getattr(self, 'listed', None) == areas else 0
@@ -982,6 +1007,8 @@ class Editor(QMainWindow):
             for a in self.areas:
                 f = a['fights']
                 if words not in f'{a["area"]} {a["name"]}'.lower() or kind in ('any', 'back') and not f[kind]:
+                    continue
+                if kind == 'none' and f['any'] or self.where_kind.currentData() not in (None, a['place']):
                     continue
                 n = sum(p['area'] == a['area'] for p in self.placed)
                 if kind == 'edited' and not n:
@@ -1020,6 +1047,8 @@ class Editor(QMainWindow):
 
     def show_stats(self, res, fight=None):
         """The stats of one of the game's creatures, picked from a list and not from the map."""
+        if res in D.modgen.BASE_C:
+            return self.edit(res)
         if not self.leave():
             return
         self.light_up()
@@ -1036,6 +1065,15 @@ class Editor(QMainWindow):
         self.show_panel()
 
     # -------------------------------------------------------------- middle: the map
+    def tomb_toggled(self, _):
+        if self.area and self.area['area'] in D.modgen.TOMB:
+            self.area = D.area(self.area['area'], self.tomb.isChecked())
+            self.light_up()
+            if self.sel and not self.sel[1]:
+                self.sel = None  # it may not be there any more
+            self.draw_map()
+            self.show_panel()
+
     def open_area(self, name):
         if not self.leave():
             return self.mark(self.area and self.area['area'])
@@ -1047,7 +1085,9 @@ class Editor(QMainWindow):
             QApplication.setOverrideCursor(Qt.WaitCursor)
             QApplication.processEvents()
             try:
-                self.area = D.area(name)
+                tomb = name in D.modgen.TOMB
+                self.area = D.area(name, tomb and self.tomb.isChecked())
+                self.tomb.setVisible(tomb)
                 picture = Picture(QPixmap(D.map_file(name)))
                 if self.picture:
                     self.view.scene().removeItem(self.picture)
@@ -1083,8 +1123,8 @@ class Editor(QMainWindow):
         if self.sel and not self.sel[1] and len(self.sel[0]['points']) > 1:
             c = self.sel[0]  # one creature with several points gets them joined; a whole group does not
             scene.addItem(Spotlight(a, [dict(at=c['points'])] if 'x' in c else [dict(at=[q]) for q in c['points']], '#ffffff', shade=False))
-        self.where.setText(f'Click the map to place: {self.creature(self.placing["cre"])["name"]}. Esc stops.' if self.placing else
-                           f'{a["area"]}  ·  {len(shown)} from the game  ·  {len(mine)} placed by you')
+        self.where.setText(f'Click the map to place: {D.creature_name(self.placing["cre"])}. Esc stops.' if self.placing else
+                           f'{a["area"]}  ·  {len(shown)} {"with the component" if a["area"] in D.modgen.TOMB and self.tomb.isChecked() else "from the game"}  ·  {len(mine)} placed by you')
 
     def draw_zones(self):
         """Every spot where somebody who can fight turns up, one colour for each way they come."""
@@ -1092,7 +1132,7 @@ class Editor(QMainWindow):
         if self.zones.isChecked():
             for f in self.area['fights']:
                 entries = [(e, r['name']) for r in f['rows'] for e in r['points']]
-                if not entries:
+                if not entries or f['comes'] in ('stays', 'once') and not self.single.isChecked():
                     continue
                 colour, name = ZONE[f['comes']]
                 used.append((colour, name))
@@ -1147,6 +1187,8 @@ class Editor(QMainWindow):
             return  # a stray click does not close the creature being edited
         if not self.leave():
             return
+        if actor and not actor.mine and actor.c['cre'] in D.modgen.BASE_C:
+            return self.edit(actor.c['cre'])  # the Mausoleum's new undead
         self.sel = (actor.c, actor.mine) if actor else None
         self.draw_map()
         self.fill_list()
@@ -1252,16 +1294,20 @@ class Editor(QMainWindow):
         self.set_panel(
             header(p['name'], p['sprite'], 'mine', f'{p["cre"]} at {p["x"]}, {p["y"]}'),
             card('Position', across(QLabel('Facing'), facing, button('Move', lambda: self.start_placing(p['cre'], p)))),
-            across(button('Edit stats', lambda: self.edit(p['cre'])), button('Remove', lambda: self.remove_placed(p))),
-            text('Appears once, the first time the party is in this area after the mod is installed. Stands guard until it sees someone.', dim=True))
+            across(button('Show stats', lambda: self.show_stats(p['cre'])) if p['game'] else button('Edit stats', lambda: self.edit(p['cre'])),
+                   button('Remove (Del)', lambda: self.remove_placed(p))),
+            text('Appears once, the first time the party is in this area after the mod is installed. Stands guard until it sees someone.'
+                 + (' Always hostile, and fights with the mod\'s AI. Killing it does not count for the original\'s quests.' if p['game'] else ''), dim=True))
 
     def show_game_creature(self, c):
         i = D.game_creature(c['cre'])
         resist = [(k, v) for k, v in i['resist'] if v]
+        place = self.area and c['cre'] in D.fighters()
         points, side = c['points'], c['side'] or i['side']
         where = f' at {c["x"]}, {c["y"]}' if 'x' in c else f' at {points[0][0]}, {points[0][1]}' if len(points) == 1 else f' · {len(points)} spawn points' if points else ''
         cards = [header(i['name'], i['sprite'], side, ' · '.join(x for x in (i['race'], i['cls']) if x != 'No class'),
                         c['cre'] + where, *([f'One of {c["variants"]} variants here'] if c.get('variants', 1) > 1 else [])),
+                 *([across(button(f'Place in {self.area["area"]}', lambda: self.place_from(c['cre'])))] if place else []),
                  card('Combat', tiles(i['stats'], 3, big=True)), card('Abilities', tiles(i['abilities'], 6)),
                  card('Saving throws (lower is better)', tiles(i['saves'], 5))]
         if resist:
@@ -1302,6 +1348,7 @@ class Editor(QMainWindow):
     def pick_placed(self, p):
         self.sel = (p, True)
         self.view.show_points([(p['x'], p['y'])])
+        self.view.setFocus()  # for Del
         self.draw_map()
         QTimer.singleShot(0, self.show_panel)  # not while its own row is being clicked
 
@@ -1381,7 +1428,11 @@ class Editor(QMainWindow):
             def drop():
                 v['spells'].remove(r)
                 QTimer.singleShot(0, lambda: self.show_editor(keep=True))  # not while its own button is being clicked
-            names.activated.connect(lambda _: (r.update(n=names.currentData()), acts()))
+            def picked(_):
+                use.setCurrentIndex(use.findData(D.modgen.SPELL_LIST[names.currentData()][0]))  # what the list has it for
+                r.update(n=names.currentData(), use=use.currentData())
+                acts()
+            names.activated.connect(picked)
             use.activated.connect(lambda _: (r.update(use=use.currentData()), acts()))
             times.valueChanged.connect(lambda n: (r.update(t=n), acts()))
             w = QWidget()
@@ -1399,7 +1450,10 @@ class Editor(QMainWindow):
 
         def add():
             used = {r['n'] for r in v['spells']}
-            v['spells'].append(dict(n=next(n for n in sorted(self.spells) if n not in used), use='attack', t=1))
+            n = next((n for n in sorted(self.spells) if n not in used), None)
+            if n is None:
+                return self.say('It has every spell on the list already.', True)
+            v['spells'].append(dict(n=n, use=D.modgen.SPELL_LIST[n][0], t=1))
             QTimer.singleShot(0, lambda: self.show_editor(keep=True))
 
         if c['weapons']:
@@ -1417,7 +1471,7 @@ class Editor(QMainWindow):
         else:
             weapon = text('Fights with its own natural weapon.', dim=True)
         top = [save, reset]
-        if self.area:
+        if self.area and not S.BASE_C[self.draft['res']]['tomb']:
             top.append(button(f'Place in {self.area["area"]}', self.place_draft))
         extra = {k: r[1:] for k, r in S.EXTRA.items()}
         self.set_panel(
@@ -1483,8 +1537,12 @@ class Editor(QMainWindow):
             self.store({}, 'Reverted to the original.')
 
     def place_draft(self):
-        res = self.draft['res']
+        self.place_from(self.draft['res'])
+
+    def place_from(self, res):
+        """From a creature's panel to the picker, ready to place it."""
         if self.leave():
+            self.sel = None
             self.tabs.setCurrentIndex(0)
             self.page_tabs.setCurrentIndex(1)
             self.show_panel()

@@ -1,0 +1,12 @@
+IF
+  !BitCheck("0208_Status","AR0208",BIT1)
+  !Dead("Strahan")
+  NearLocation([PC],4040,2502,17)
+THEN
+  RESPONSE #100
+    BitSet("0208_Status","AR0208",BIT1)
+    CreateCreature("XQTTPS",[3992.2220],14)
+    CreateCreature("XQTTPA",[4222.2216],2)
+    CreateCreature("XQTTPS",[3880.2801],10)
+    CreateCreature("XQTTPA",[4095.2801],6)
+END

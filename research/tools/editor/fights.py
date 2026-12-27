@@ -124,7 +124,7 @@ class Fights:
         if re.fullmatch(r'AR13\d\d', a):
             out += [dict(cre=c, side=self.side(c) or 'turns', comes='maze', n=1, points=[]) for c in ('CLOW', 'CMOD', 'CHIGH')]
         made = set()
-        for name in {u.upper() for u in used if u} | set(self.by_number.get(a[2:6], [])):
+        for name in sorted({u.upper() for u in used if u} | set(self.by_number.get(a[2:6], []))):
             for _, responses in self.blocks(name):
                 for _, actions in responses:
                     for text, aid, strs, ints, _ in actions:

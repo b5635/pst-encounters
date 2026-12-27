@@ -22,8 +22,8 @@ UNKNOWN except where an ARE/INI name states it.
 | AR0205 | Gathering Dust Bar | 1792x1472 | 8 | 13 |  | leave_alone |
 | AR0206 | Hive, Mortuary Area, Open Tomb | 832x896 | 0 | 0 |  | add_neutral |
 | AR0207 | Mausoleum, 1st Section | 832x896 | 3 | 0 | ARE INI BCS | leave_alone |
-| AR0208 | Mausoleum, 2nd Section | 4480x3520 | 1 | 29 |  | leave_alone |
-| AR0209 | Mausoleum, Inner Sanctum | 1472x1152 | 1 | 6 |  | leave_alone |
+| AR0208 | Mausoleum, 2nd Section | 4480x3520 | 1 | 29 |  | optional component |
+| AR0209 | Mausoleum, Inner Sanctum | 1472x1152 | 1 | 6 |  | optional component |
 
 ## The region in short
 
@@ -225,7 +225,7 @@ the trigger regions first (Unknown).
 | Files | ARE AR0208, WED AR0208, BCS AR0208 |
 | Size, exits | 4480x3520; → AR0200, AR0208 (self-loop a/b), AR0209 |
 | Script and variables | sets Doomsday, 0208_Respawn, 0208_Trap_Spawn; creates GSpirit; reads the same |
-| Verdict | leave_alone — trap corridors (MisTrap1-4, detectable), trap-skeleton spawns, the Doomsday state |
+| Verdict | changed by the optional Mausoleum component (owner, 2026-12-26; see [mausoleum_redo.md](../../encounters/mausoleum_redo.md)); otherwise leave_alone — trap corridors (MisTrap1-4, detectable), trap-skeleton spawns, the Doomsday state |
 
 **Who is here now.** 1 ARE actor + 29 INI sections; 1 script-created (GSpirit).
 
@@ -248,7 +248,7 @@ the trigger regions first (Unknown).
 | Files | ARE AR0209, WED AR0209, BCS AR0209 |
 | Size, exits | 1472x1152; → AR0208 |
 | Script and variables | sets 0209_Respawn; reads it |
-| Verdict | leave_alone — Strahan Runeshadow's sanctum with skeleton respawns |
+| Verdict | changed by the optional Mausoleum component (owner, 2026-12-26); otherwise leave_alone — Strahan Runeshadow's sanctum with skeleton respawns |
 
 **Who is here now.** 1 ARE actor + 6 INI sections; 0 script-created.
 

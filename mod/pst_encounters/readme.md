@@ -19,7 +19,25 @@ where you were.
 - Casters only use spells PST already has. They have a set number memorised, and once those are gone they fight by hand.
 - The tougher groups only show up once the Nameless One is high enough level, and some only come out at night.
 
+## The Mausoleum (optional)
+
+Strahan Runeshadow has raised more than skeleton workers. If you install this part, the Mausoleum's second section and
+the inner sanctum get new undead in bigger groups:
+
+- Crypts with 5 or 6 skeletons, some of them armed with swords and axes.
+- Skeleton guardians, tougher and in armour.
+- A skeleton mage, who casts Magic Missile, Chromatic Orb and Blindness.
+- Skeleton priests with maces. They curse you and use Spiritual Hammer.
+- A ghast. Half of its hits can paralyse you for a round unless you save against death, so don't go in alone.
+- A necromancer guarding Strahan's door with a giant skeleton and two skeleton guardians.
+- Two Bone Fiends next to Strahan.
+
+Strahan, the Guardian Spirit and the quest are the same as before. The undead still come back while Strahan lives,
+and they all fall when he dies. The necromancer is alive, so she doesn't, but once you kill her she stays dead. If you've already killed him, you won't see any of this in that save.
+
 ## Options
+
+- The Mausoleum is its own component. You can install it with the ambushes, or on its own.
 
 - Rare, normal, frequent or very frequent ambushes (about 1 in 20, 1 in 10, 1 in 5 or 1 in 2 trips). Pick one.
   There's also "guaranteed", an ambush on every trip. That one is for testing.
@@ -29,7 +47,8 @@ where you were.
 If you play with PST:EE Forever's HD art, there are two optional downloads:
 
 - `pst_encounters-hd-areas.zip`: HD versions of the 8 ambush maps.
-- `pst_encounters-hd-creatures.zip`: HD sprites for the golem and the yuan-ti.
+- `pst_encounters-hd-creatures.zip`: HD sprites for the creatures this mod adds from the other games, including
+  the Mausoleum's skeletons.
 
 Install this mod first, then unzip them into the game folder (next to `Torment.exe`). Forever picks them up on its own.
 Without them, or without Forever, you get the normal maps and sprites.

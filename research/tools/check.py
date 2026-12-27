@@ -25,7 +25,8 @@ def caster_problems():
   mod, out = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters"), []
   src = open(os.path.join(HERE, "mapgen", "modgen.py"), encoding="utf-8").read()
   self_hit = {int(k): int(v) for k, v in re.findall(r"(\d+): (\d+)", re.search(r"^SELF_HIT = \{(.*?)\}", src, re.M | re.S)[1])}
-  for f in sorted(glob.glob(os.path.join(mod, "baf", "ai", "*.baf"))):
+  scripts = {os.path.basename(f)[:-4]: f for d in ("ai", "tomb") for f in sorted(glob.glob(os.path.join(mod, "baf", d, "*.baf")))}
+  for f in scripts.values():
     name = os.path.basename(f)
     for block in re.split(r"^END\s*$", open(f, encoding="utf-8").read(), flags=re.M):
       if re.search(r"\bSee\(", block): out.append(f"{name}: See fails when the target is not in front of the creature, use LOS (SEES in modgen.py)")
@@ -35,22 +36,37 @@ def caster_problems():
       for sp in {int(s) for s in re.findall(r"\bSpell\(NearestEnemyOf\(Myself\),(\d+)\)", block)}:
         if sp in self_hit and (not far or int(far[1]) < self_hit[sp]):
           out.append(f"{name}: spell {sp} hits its caster too, it needs !Range(..,{self_hit[sp]})")
-  tpa = open(os.path.join(mod, "lib", "main.tpa"), encoding="utf-8").read()
+  tpa = "".join(open(os.path.join(mod, "lib", f + ".tpa"), encoding="utf-8").read() for f in ("main", "mausoleum"))
   for part in tpa.split("COPY_EXISTING ")[1:]:  # every spell a script casts is memorised by its CRE, and asked for first
     ai = re.search(r"WRITE_ASCII 0x248 ~(\w+)~", part)
-    f = os.path.join(mod, "baf", "ai", (ai[1] if ai else "") + ".baf")
-    if not ai or not os.path.exists(f): continue
+    f = scripts.get(ai[1] if ai else "")
+    if not f: continue
     has = {(1000 if k == "SPPR" else 2000) + int(n) for k, n in re.findall(r"ADD_MEMORIZED_SPELL ~(SPPR|SPWI)(\d+)~", part)}
     for block in re.split(r"^END\s*$", open(f, encoding="utf-8").read(), flags=re.M):
       for sp in {int(s) for s in re.findall(r"\bSpell\([^\n]*,(\d+)\)", block)}:
         if sp not in has: out.append(f"{ai[1]}: casts {sp} but has not memorised it")
         if f"  HaveSpell({sp})" not in block: out.append(f"{ai[1]}: casts {sp} without HaveSpell({sp})")
   female = {int(x, 16) for x in re.findall(r"0x(\w+)", re.search(r"^FEMALE_BODIES = \{(.*?)\}", src, re.M)[1])}
-  for part in open(os.path.join(mod, "lib", "main.tpa"), encoding="utf-8").read().split("COPY_EXISTING ")[1:]:
+  for part in tpa.split("COPY_EXISTING ")[1:]:
     anim, sex = re.search(r"WRITE_LONG 0x28 0x(\w+)", part), re.search(r"WRITE_BYTE 0x275 (\d+)", part)
     if anim and int(anim[1], 16) in female and (not sex or sex[1] != "2"):
       out.append(f"{part.split()[0]}: female body 0x{anim[1]} without gender 2 at 0x275: it chants in a male voice")
   return out
+
+
+def facing_problems(g):
+  """A Mausoleum creature on the spot of one of the game's own faces the same way (CLAUDE.md, creature rules)."""
+  sys.path.insert(0, os.path.join(HERE, "mapgen"))
+  import modgen
+  bad = []
+  for area, t in modgen.TOMB.items():
+    was = {}
+    for x, y, f in re.findall(r"^spawn_point\s*=\s*\[(\d+)\.(\d+):(\d+)\]", g.text(area, "INI"), re.M): was.setdefault((int(x), int(y)), int(f))
+    ours = [e for _, group in t["groups"] for e in group if not isinstance(e, str)] + t["trap"]
+    if not any((e[2], e[3]) in was for e in ours): bad.append(f"{area}: no spawn point of the game matches modgen.TOMB, facing not checked")
+    for res, spec, x, y, facing in ours:
+      if was.get((x, y), facing) != facing: bad.append(f"{area}: {res} at {x},{y} faces {facing}, the one it replaces faced {was[x, y]}")
+  return bad
 
 
 def main(a):
@@ -106,6 +122,7 @@ def main(a):
       bad.append("mod/pst_encounters/lib/bamshadow.tsv differs from Forever's data/bamshadow_mods.tsv: copy it there,"
                  " then run Forever's sprite_depth.py shadows")
   bad += caster_problems()
+  bad += facing_problems(game("pstee_clean"))
   n = {s: sum(v == s for v in state.values()) for s in ("done", "in progress", "skeleton")}
   print("documents:", ", ".join(f"{v} {k}" for k, v in n.items()))
   if "--todo" in a:
