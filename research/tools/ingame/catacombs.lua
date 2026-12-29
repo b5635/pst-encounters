@@ -1,5 +1,5 @@
 -- Catacombs component (15): the real AR1402, AR1403 and AR1404 as the component leaves them, in a save that has not
--- been there since it was installed. The area scripts put the crypts' dead in; the Ancient Skeleton Priest and Mage
+-- been there since it was installed. The world script (XQCAT) puts the crypts' dead in; the Ancient Skeleton Priest and Mage
 -- cast their own memorised spells (Spell + HaveSpell, never ForceSpell), and AR1404's three cranium rats are Skeleton
 -- Fiends at the same spots.
 -- Real time, party held (PSTF_TBC_NOFIGHT): nothing about the party or the enemies is changed.

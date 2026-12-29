@@ -130,10 +130,6 @@ def catacomb_problems(g):
       bad.append(f"{area}: the game has no {old} at {x},{y} for the Catacombs component to replace")
     if new not in modgen.C:
       bad.append(f"{area}: replace {old} at {x},{y} uses unknown creature {new}")
-  for area in modgen.CAT_SCRIPTS:
-    a = are.parse_area(g, area)
-    if a['area_script']:
-      bad.append(f"{area}: the game already has area script {a['area_script']}, the Catacombs component needs an empty one")
   if not re.search(r"^cre_file[ \t]*=[ \t]*Varg[ \t\r]*$", g.text("AR1400", "INI"), re.M | re.I):
     bad.append("AR1400.INI: no Varg cre_file sections for the Catacombs component to change")
   for x in modgen.G:

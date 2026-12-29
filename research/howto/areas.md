@@ -112,10 +112,11 @@ caster blocks plus `TENEMENT_COMMON`. It starts at or near its post (no BAF_COMM
 
 ### B5. The Catacombs
 
-Component 15, in `CAT_SPAWN`, `CAT_ARE_REPLACE`, `CAT_VARG_POOL`, `CAT_SCRIPTS` and `tpa_catacomb()`. AR1402 and AR1403 are empty
-and have no area script, so the component attaches its own (`XQ1402`, `XQ1403`) at ARE offset 0x94 and creates their dead once
-on the area script's first pass (`XQ_CAT_AR1402` / `XQ_CAT_AR1403`). The script fails rather than overwrite a script another mod
-added. AR1404's three `RAT` actors become Skeleton Fiends at the same places and facings; only their CRE, default script and
+Component 15, in `CAT_SPAWN`, `CAT_ARE_REPLACE`, `CAT_VARG_POOL`, `baf_catacomb()` and `tpa_catacomb()`. AR1402 and AR1403 are empty;
+`XQCAT.baf` on top of BALDUR.BCS creates their dead once, the first time the party is there (`XQ_CAT_AR1402` / `XQ_CAT_AR1403`).
+Do not give them an area script through the ARE: Gibberlings3's EE Fixpack already does (AR1402.BCS / AR1403.BCS), and a visited
+area comes from the save, so the ARE change would never reach it.
+AR1404's three `RAT` actors become Skeleton Fiends at the same places and facings; only their CRE, default script and
 name change. AR1400's Varg INI sections keep their place, specific, team, respawn variable and varg script, and `cre_file`
 becomes a list of 12 Varg plus one each of the Catacombs Skeleton, Warrior, Priest, Mage and Large Shadow, so a Varg pack
 sometimes fields one of them. Their own override script runs above the varg default script. Creatures are `cat=True` and never

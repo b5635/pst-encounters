@@ -63,17 +63,16 @@ use <code>HaveSpell</code> and <code>Spell</code>, never <code>ForceSpell</code>
 <p>Blacksphere is aimed and takes everything except the caster's friends. Cone of Cold is a cone from the caster
 that takes foes only. Neither hurts the caster, so neither needs the "too close" guard Call Lightning uses.</p>
 <h2>How it works</h2>
-<p>AR1402 and AR1403 have no area script in the base game, so the component gives each one a small script that creates
-its dead once, the first time the area loads with the component. AR1404's three rat actors are changed in place:
+<p>AR1402 and AR1403 themselves stay unchanged. A small block in the game's world script creates their dead once, the
+first time you're there with the component installed. AR1404's three rat actors are changed in place:
 their creature, default script and name become Skeleton Fiends; their places and facings stay. AR1400's Varg sections
 keep everything except <code>cre_file</code>, which becomes the mixed list; the new creatures bring their own
 override script, which runs above the Varg's own script.</p>
 <p>The new creatures are hostile from the start and simply wait at their posts until they can see the party. The two
 level 9 bosses use the same memorised-spell scripts as the other casters.</p>
 <h2>Your save</h2>
-<p>If you have not entered AR1402, AR1403 or AR1404 since installing the component, the crypt dead are there when
-you next arrive. AR1404's rats change as soon as the area loads; AR1400's Varg packs change when the game refills
-them. Anything already standing in the area stays as it was in an older save.</p>
+<p>The dead of AR1402 and AR1403 appear the next time you go there, also in a save where you've been there before.
+AR1404's rats only change if you haven't been there yet. AR1400's Varg packs change when the game refills them.</p>
 <p>The installer asks about this on its own, next to the Mausoleum, Hive casters, Tenement of Thugs, Dustman casters,
 Collector mages and Trash Warrens thugs, and it works with or without the ambushes. <a href="mausoleum.html">The
 Mausoleum</a>, <a href="hive.html">Hive casters</a>, <a href="dustmen.html">Dustman casters</a> and
