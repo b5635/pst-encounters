@@ -1,13 +1,13 @@
--- Trash Warrens thugs component (16), real time: the level 4 mage and priest stay neutral, then cast their memorised
--- spells once they are hostile (Spell + HaveSpell, never ForceSpell), and the priest heals itself under half hp.
--- Script check, like the older caster tests: hp is raised so each caster gets to use all its spells; do not use it
+-- Trash Warrens thugs component (16), real time: the Trash Warrens Mage and Priest stay neutral, then cast their
+-- memorised spells once they are hostile (Spell + HaveSpell, never ForceSpell), and the priest heals itself under half
+-- hp. Script check, like the older caster tests: hp is raised so each caster gets to use all its spells; do not use it
 -- to judge difficulty.
 -- From D:\pst-ee-forever:
 --   tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\trash_casters.lua -Timeout 220
 --     -Env @{PSTF_TEST_TICK='1'; PSTF_TBC_NOFIGHT='1'; PSTF_FEEDBACK_LOG='1'} -Until 'trash_casters: ok|TEST FAIL'
 local WHO = {
-  {'XQTWMG', -250, -75, 5},  -- Blur, 2 Magic Missiles, Blindness, Ice Knife
-  {'XQTMPR', -250, -25, 4},  -- Blessing, Curse, 2 Spiritual Hammers; heals later
+  {'XQTWMG', -430, -75, 5},  -- Blur, 2 Magic Missiles, Blindness, Ice Knife
+  {'XQTMPR', -430, -25, 4},  -- Blessing, Curse, 2 Spiritual Hammers; heals later
 }
 local n, tno, X, Y, before, bad = 0, nil, 0, 0, {}, ''
 local phase, healAt, healDone = 0, nil, nil
@@ -62,6 +62,9 @@ function pstfTestTick()
       healAt = n + 20
       phase = 2
     elseif n > 1800 then
+      for _, w in ipairs(WHO) do
+        note(string.format('%s: %d of %d casts, actions%s', w[1], w.done, w[4], w.acts))
+      end
       PSTF_Note('TEST FAIL: trash_casters: the casters did not use their first spells')
       pstfTestTick = nil
       return

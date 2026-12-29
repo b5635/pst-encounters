@@ -39,10 +39,12 @@ right now: leave them in, and do not build while somebody else is building.
    Select-String PST_ENCOUNTERS 'C:\GOG Games\Planescape Torment - Enhanced Edition\WeiDU.log'
    ```
    `#0 #4` means frequency 4. `#10` is the Mausoleum, `#11` the Hive casters, `#12` the Tenement of Thugs, `#13` the
-   Dustman casters, `#14` the Collector mages, `#15` the Catacombs, `#16` the Trash Warrens thugs.
+   Dustman casters, `#14` the Collector mages, `#15` the Catacombs, `#16` the Trash Warrens and village thugs, `#17`
+   Ravel's Maze, `#18` the Alley of Dangerous Angles, `#19` the Undersigil.
 7. Install with the same parts. Put the frequency from step 6 after `-Component`. Add `-NoMausoleum` if 10 was missing,
    `-NoHiveCasters` if 11 was missing, `-NoTenement` if 12 was missing, `-NoDustmanCasters` if 13 was missing,
-   `-NoCollectorMages` if 14 was missing, `-NoCatacombs` if 15 was missing, and `-NoTrashWarrens` if 16 was missing:
+   `-NoCollectorMages` if 14 was missing, `-NoCatacombs` if 15 was missing, `-NoTrashWarrens` if 16 was missing,
+   `-NoRavelsMaze` if 17 was missing, `-NoAlley` if 18 was missing, and `-NoUndersigil` if 19 was missing:
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File research/tools/deploy.ps1 -Game 'C:\GOG Games\Planescape Torment - Enhanced Edition' -Component 4
    ```
@@ -70,7 +72,10 @@ names. Judge your work by the diff of `modgen.py`.
 | Change the Tenement of Thugs | [areas.md](areas.md#b4-the-tenement-of-thugs) | `TENEMENT` |
 | Change which generic Dustmen are casters | [casters.md](casters.md#dustman-casters-component-13) | `DUST_GROUPS`, `DUST_INI`, `DUST_ARE` |
 | Change the Catacombs | [areas.md](areas.md#b5-the-catacombs) | `CAT_SPAWN`, `CAT_ARE_REPLACE`, `CAT_VARG_POOL` |
-| Change the Trash Warrens thugs | [areas.md](areas.md#b6-the-trash-warrens-thugs) | `TRASH_ARE`, `TRASH_CRE`, `TRASH_COMMON` |
+| Change the Trash Warrens and village thugs | [areas.md](areas.md#b6-the-trash-warrens-and-village-thugs) | `TRASH_ARE`, `TRASH_CRE`, `VILLAGE_THUGS`, `VILLAGE_CRE`, `TRASH_COMMON` |
+| Change Ravel's Maze | [areas.md](areas.md#b7-ravels-maze) | `RAVEL`, `RAVEL_POOL`, `RAVEL_KEEP`, `RAVEL_CRE`, `BAF_RAVEL_MELEE` |
+| Change the Alley of Dangerous Angles | [areas.md](areas.md#b8-alley-of-dangerous-angles) | `ALLEY`, `ALLEY_LEADERS`, `ALLEY_GANGS`, `ALLEY_CRE`, `ALLEY_KRYST_ITEMS`, `ALLEY_WILL_ITEMS` |
+| Change the Undersigil | [areas.md](areas.md#b9-undersigil) | `UNDER`, `UNDER_SPOTS`, `UNDER_SCRIPTS`, `UNDER_ENCOUNTERS`, `UNDER_FORM`, `baf_under_spawn`, `baf_under_caster` |
 | Change some other area or its script | [areas.md](areas.md) | a new part |
 | Ambush maps: walls, spawn points, drop a map | [areas.md](areas.md#the-ambush-maps) | nothing: other tools |
 | Texts the player reads | here | `tra()`; then run the `humanizer` skill on the text |

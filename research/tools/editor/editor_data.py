@@ -187,6 +187,41 @@ def tenement_creatures(area_name):
     return out
 
 
+def alley_rows(area_name):
+    """all_fights() as the Alley component leaves it: Krystall and Rotten William are the buffed versions."""
+    if area_name not in modgen.ALLEY_AREAS:
+        return all_fights()[area_name]
+    rows = [dict(r) for r in all_fights()[area_name]]
+    reps = {(old, x, y): new for old, new, x, y in modgen.ALLEY_LEADERS}
+    for r in rows:
+        if r['comes'] == 'stays' and r['points']:
+            key = (r['cre'], *r['points'][0][:2])
+            if key in reps:
+                r['cre'] = reps[key]
+    return rows
+
+
+def alley_creatures(area_name):
+    """creatures_in() as the Alley component leaves it, with the gang mage note on every gang spawn."""
+    if area_name not in modgen.ALLEY_AREAS:
+        return creatures_in(area_name)
+    reps = {(old, x, y): new for old, new, x, y in modgen.ALLEY_LEADERS}
+    mages = dict(modgen.ALLEY_GANGS)
+    out = []
+    for c in creatures_in(area_name):
+        new = reps.get((c['cre'], c['x'], c['y']))
+        if new:
+            c = dict(c, cre=new, name=creature_name(new), sprite=sprite_info(new, c['dir']),
+                     notes=c['notes'] + ['Replaced by the optional Alley of Dangerous Angles component'])
+        else:
+            for prefix, mage in mages.items():
+                if c['cre'].upper().startswith(prefix.upper()):
+                    c = dict(c, notes=c['notes'] + [f'One in four can be {creature_name(mage)}'])
+                    break
+        out.append(c)
+    return out
+
+
 def warren_rows(area_name):
     """all_fights() as the Trash Warrens thugs component leaves it: six thug actors are other creatures."""
     reps = modgen.TRASH_ARE.get(area_name)
@@ -514,13 +549,14 @@ def creatures_in(name):
     return out
 
 
-def area(name, tomb=False, tenement=False, cat=False, warren=False):
-    """tomb / tenement / cat / warren: an area as the optional component leaves it, not as the game has it."""
+def area(name, tomb=False, tenement=False, cat=False, warren=False, alley=False):
+    """tomb / tenement / cat / warren / alley: an area as the optional component leaves it, not as the game has it."""
     with Image.open(map_file(name)) as im:
         size = im.size
-    creatures = (warren_creatures(name) if warren else cat_creatures(name) if cat else tomb_creatures(name) if tomb
-                 else tenement_creatures(name) if tenement else creatures_in(name))
-    rows = warren_rows(name) if warren else cat_rows(name) if cat else tomb_rows(name) if tomb else tenement_rows(name) if tenement else None
+    creatures = (alley_creatures(name) if alley else warren_creatures(name) if warren else cat_creatures(name) if cat
+                 else tomb_creatures(name) if tomb else tenement_creatures(name) if tenement else creatures_in(name))
+    rows = (alley_rows(name) if alley else warren_rows(name) if warren else cat_rows(name) if cat
+            else tomb_rows(name) if tomb else tenement_rows(name) if tenement else None)
     return dict(area=name, w=size[0], h=size[1], drawn=drawn_part(map_file(name)), placed=placed(name),
                 creatures=creatures, fights=fight_list(name, rows))
 
@@ -567,7 +603,7 @@ def base_spells(res):
 
 
 KINDS = ['People', 'Planar', 'Undead', 'Beasts', 'Constructs', 'Elementals', 'Fiends', 'Monsters']
-PORT_KIND = {'XQSK': 'Undead', 'XQTS': 'Undead', 'XQTG': 'Undead', 'XQTP': 'Undead', 'XQTM': 'Undead', 'XQTF': 'Undead', 'XQCS': 'Undead', 'XQPL': 'Constructs', 'XQEL': 'Elementals'}  # ported bodies sit on a human template
+PORT_KIND = {'XQSK': 'Undead', 'XQTS': 'Undead', 'XQTG': 'Undead', 'XQTP': 'Undead', 'XQTM': 'Undead', 'XQTF': 'Undead', 'XQCS': 'Undead', 'XQPL': 'Constructs', 'XQEL': 'Elementals', 'XQRM': 'Elementals'}  # ported bodies sit on a human template
 RACE_KIND = [('People', ('HUMAN',)), ('Beasts', ('CRANIUM_RAT', 'WERERAT')), ('Constructs', ('MODRON', 'DRONE', 'GOLEM')),
              ('Fiends', ('ABISHAI', 'GLABREZU', 'CORNUGON', 'BAATEZU', 'TANARRI', 'LEMURE', 'GEHRELETH', 'NUPPERIBO', 'NIGHT_HAG')),
              ('Planar', ('TIEFLING', 'AASIMAR', 'GITH', 'BARIAUR', 'THOKOLA', 'DABUS', 'GENSAI'))]
@@ -654,6 +690,14 @@ def mod_creatures():
         groups.setdefault(r, []).append('Catacombs')
     for r in modgen.TRASH_CRE:
         groups.setdefault(r, []).append('Trash Warrens thugs')
+    for r in modgen.VILLAGE_CRE:
+        groups.setdefault(r, []).append('Trash Warrens thugs (Buried Village)')
+    for r in modgen.RAVEL_CRE:
+        groups.setdefault(r, []).append("Ravel's Maze")
+    for r in modgen.ALLEY_CRE:
+        groups.setdefault(r, []).append('Alley of Dangerous Angles')
+    for r in modgen.UNDER_CRE:
+        groups.setdefault(r, []).append('Undersigil')
     for t in modgen.TENEMENT.values():
         for e in t['replace']:
             if e[1] in modgen.BASE_C and 'Tenement of Thugs' not in groups.get(e[1], []):
@@ -710,6 +754,12 @@ def place(p):
         raise ValueError('This one belongs to the optional Catacombs component and cannot be placed elsewhere.')
     if modgen.BASE_C.get(p['cre'], {}).get('tw'):
         raise ValueError('This one belongs to the optional Trash Warrens thugs component and cannot be placed elsewhere.')
+    if modgen.BASE_C.get(p['cre'], {}).get('rav'):
+        raise ValueError("This one belongs to the optional Ravel's Maze component and cannot be placed elsewhere.")
+    if modgen.BASE_C.get(p['cre'], {}).get('alley'):
+        raise ValueError('This one belongs to the optional Alley of Dangerous Angles component and cannot be placed elsewhere.')
+    if modgen.BASE_C.get(p['cre'], {}).get('under'):
+        raise ValueError('This one belongs to the optional Undersigil component and cannot be placed elsewhere.')
     if not walkable(p['area'], p['x'], p['y']):
         raise ValueError('Nobody can stand there. Pick a spot outside the red (turn on "Blocked ground").')
     ch = changes()

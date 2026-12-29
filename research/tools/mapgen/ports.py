@@ -17,8 +17,16 @@ Elite MYU2 0xED10, Skeleton Monster MSKT 0xEB00, Skeleton Warrior MSKA 0xEB10, S
 Air MAIR 0x7320 / Small MAIS 0x7321 (bg2ee), and Animated Plate Bronze MANI 0xE240 / Dark MAN2 0xE241 / Green MAN3
 0xE242 (iwdee only). Same method as tools/portkit.py
 (stage 2.1). These files are the games' own; mod/**/ports/ is kept out of git.
+Ravel's Maze (component 17) adds the BG2 fire elemental MFIE 0x7310, the IWD fire elemental MELF 0xE24C as the Magma
+Elemental, the IWD water elemental MELW 0xE24D, the IWD earth elemental MELE 0xE24B and the Shambling Mound MEAE_SH
+0x7302. 0x7302 uses the MEAE BAMs with new_palette=MEAE_SH: the BMP is copied as well, and the shadow palette entries
+of the MEAE BAMs (241, 252, 255) are made black with alpha 128 in it; seven one-pixel real colours in those BAMs
+become black in the mound, the alternative is no shadow. The other animations that use the BMP are only this one.
+The Undersigil (component 19) adds the BG2 Demogorgon MDEM 0x1300 and marilith MTAN 0xE020, and the IWD black,
+copper and rhinoceros beetles (MBBM 0xE220, MBET 0xE200, MBRH 0xE230), fire and frost salamanders (MSAL 0xE900,
+MSA2 0xE910), minotaur (MMIN 0xE070) and lizard men (MLI2 0xE510, MLIZ 0xE500, MLI3 0xE520).
 """
-import os, struct, sys, zlib
+import os, re, struct, sys, zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from ie import Game  # noqa: E402
@@ -36,7 +44,16 @@ PORTS = {0xED00: ('MYU1', 'YUAN_TI', 'bg2ee'), 0xED10: ('MYU2', 'YUAN_TI_ELITE',
          0x7320: ('MAIR', 'ELEMENTAL_AIR', 'bg2ee'), 0x7321: ('MAIS', 'ELEMENTAL_AIR_SMALL', 'bg2ee'),
          0xE240: ('MANI', 'ANIMATED_PLATE', 'iwdee'), 0xE241: ('MAN2', 'ANIMATED_PLATE_DARK', 'iwdee'),
          0xE242: ('MAN3', 'ANIMATED_PLATE_GREEN', 'iwdee'),
-         0xEA20: ('MSH2', 'SHADOW_LARGE', 'iwdee')}
+         0xEA20: ('MSH2', 'SHADOW_LARGE', 'iwdee'),
+         0x7302: ('MEAE', 'SHAMBLING_MOUND', 'bg2ee'), 0x7310: ('MFIE', 'ELEMENTAL_FIRE', 'bg2ee'),
+         0xE24B: ('MELE', 'ELEMENTAL_EARTH_IWD', 'iwdee'), 0xE24C: ('MELF', 'ELEMENTAL_FIRE_IWD', 'iwdee'),
+         0xE24D: ('MELW', 'ELEMENTAL_WATER_IWD', 'iwdee'),
+         0x1300: ('MDEM', 'DEMOGORGON', 'bg2ee'), 0xE020: ('MTAN', 'MARILITH', 'bg2ee'),
+         0xE220: ('MBBM', 'BEETLE_BLACK', 'iwdee'), 0xE200: ('MBET', 'BEETLE_COPPER', 'iwdee'),
+         0xE230: ('MBRH', 'BEETLE_RHINOCEROS', 'iwdee'), 0xE900: ('MSAL', 'SALAMANDER_FIRE', 'iwdee'),
+         0xE910: ('MSA2', 'SALAMANDER_FROST', 'iwdee'), 0xE070: ('MMIN', 'MINOTAUR', 'iwdee'),
+         0xE510: ('MLI2', 'LIZARD_MAN', 'iwdee'), 0xE500: ('MLIZ', 'LIZARD_MAN_ELITE', 'iwdee'),
+         0xE520: ('MLI3', 'LIZARD_KING', 'iwdee')}
 # Sequences only the other game has: {id: (game, sequences)}. BG2's skeleton warrior has no casting frames (CA cast, SP conjure);
 # Icewind Dale's is the same sprite, pixel for pixel, and has them for the body and all three weapon layers.
 EXTRA_SEQ = {0xEB10: ('iwdee', ('CA', 'SP'))}
@@ -92,6 +109,7 @@ def main():
         os.remove(os.path.join(OUT, f))
     os.makedirs(OUT, exist_ok=True)
     ids, shadows = [], []
+    wavs_written = set()
     for aid, (pre, name, gid) in PORTS.items():
         g, have_wav, bams = opened(gid)
         ini = g.read('%04X' % aid, 'INI')
@@ -104,12 +122,24 @@ def main():
             have = {b for _, b in files}
             files += [(g2, b) for b in bams2 if b.startswith(pre) and b not in have
                       and b[4:].removesuffix('E')[-2:] in EXTRA_SEQ[aid][1]]
+        palshadow = set()
         for src, b in files:
             data, e = move_shadow(src.read(b, 'BAM'))
             open(os.path.join(OUT, b + '.BAM'), 'wb').write(data)
             if e:
-                shadows.append('%s\t%d\t0' % (b, e))
+                palshadow.add(e)
+                if not any(r.startswith(b + '\t') for r in shadows):
+                    shadows.append('%s\t%d\t0' % (b, e))
             nb += 1
+        m = re.search(r'^new_palette\s*=\s*(\S+)', text, re.M | re.I)
+        if m:
+            # The engine replaces the whole BAM palette with this BMP. The shadow entry each BAM moved to must be
+            # black here too; otherwise it shows in the BMP's colour.
+            pal = bytearray(g.read(m.group(1).upper(), 'BMP'))
+            o = 14 + struct.unpack_from('<I', pal, 14)[0]
+            for e in sorted(palshadow):
+                pal[o + 4 * e:o + 4 * e + 4] = bytes((0, 0, 0, SHADOW_ALPHA))
+            open(os.path.join(OUT, m.group(1).upper() + '.BMP'), 'wb').write(pal)
         wavs = set()
         for line in text.splitlines():
             if '=' in line:
@@ -118,6 +148,9 @@ def main():
                     if x in have_wav and x not in pst_wav:
                         wavs.add(x)
         for w in sorted(wavs):
+            if w in wavs_written:  # an older port already names this sound: keep its copy (BG2 Earth, then IWD Earth)
+                continue
+            wavs_written.add(w)
             open(os.path.join(OUT, w + '.WAV'), 'wb').write(g.read(w, 'WAV'))
         ids.append('0x%04X XQ_%s' % (aid, name))
         print('%04X %s %s: %d BAMs, %d sounds' % (aid, pre, gid, nb, len(wavs)))

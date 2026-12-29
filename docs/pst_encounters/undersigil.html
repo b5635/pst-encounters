@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undersigil</title><style>body{background:#17171a;color:#e8e6e1;font:16px/1.55 "Segoe UI",system-ui,sans-serif;margin:0}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}a{color:#d9a24a}
+nav{background:#101012;border-bottom:1px solid #333;padding:10px 20px}nav a{margin-right:18px;text-decoration:none}
+nav a.on{color:#fff;font-weight:600}h1{margin:.2em 0 .3em}h2{margin-top:2em;border-bottom:1px solid #333;padding-bottom:4px}
+p,li{max-width:820px}img{max-width:100%;display:block;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.grid figure{margin:0}figcaption{font-size:14px;color:#aaa;margin-top:4px}
+.map{border:1px solid #333;border-radius:6px;padding:16px;margin:26px 0;background:#1d1d21}
+.map h3{margin:0 0 8px}.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.small{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+table{border-collapse:collapse;margin:10px 0;font-size:15px}td,th{border:1px solid #3a3a40;padding:4px 9px;text-align:left}
+th{background:#26262b}.tag{display:inline-block;background:#2c2c33;border-radius:3px;padding:0 6px;font-size:13px;margin-right:4px}
+code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}.cre{display:flex;gap:16px;align-items:flex-end;margin:0;padding:8px;background:#232328;border-radius:4px}
+.cre img.spr{image-rendering:pixelated;width:auto;max-height:230px;flex:none}.cre h4{margin:0 0 4px}.stats{margin:2px 0}
+.short{margin:18px 0}.short iframe{display:block;width:min(320px,100%);aspect-ratio:9/16;height:auto;border:0;border-radius:6px;background:#000}
+@media(max-width:760px){.row,.small{grid-template-columns:1fr}}</style></head><body><nav><a href="../index.html">PST encounters</a><a href="index.html">Planescape Torment Encounters</a><a href="maps.html">Maps in the mod</a><a href="unused.html">Maps we left out</a><a href="process.html">How a map is made</a><a href="ambushes.html">Ambushes</a><a href="mausoleum.html">The Mausoleum</a><a href="hive.html">Hive casters</a><a href="dustmen.html">Dustman casters</a><a href="collectors.html">Collector mages</a><a href="trashwarrens.html">Trash Warrens and village thugs</a><a href="catacombs.html">Catacombs</a><a href="alley.html">Alley of Dangerous Angles</a><a href="undersigil.html" class=on>Undersigil</a></nav><main><h1>Undersigil</h1>
+<p>The Undersigil under the Hive is a large, mostly empty cavern in the base game. Its danger is not placed:
+AR2000's area script cycles through six spawn scripts, and on each visit it picks the next one from a three-step
+rotation. The six scripts create the game's own Larval Worms, Trelons and Greater Glabrezus at fixed points. This
+optional part replaces those six scripts with level-gated encounter tables.</p>
+<p>The six placed creatures in the area file (five Larval Worms and Sohmien the horse), the containers, doors and the
+area's other scripts are untouched.</p>
+<p class=note>Sources: PST AR2000, AR2000.BCS, AR2000CH.BCS, AR2000A/B/C.BCS and AR2000EA/EB/EC.BCS
+(research/planescape/areas/under_the_hive.md), VERIFIED, 2026-12-29. The sprites are from the allowed list
+(research/creatures/allowed_creatures.md); the ported creatures' stats are the source creatures' in BG2:EE and IWD:EE
+(research/creatures/baldurs_gate_2/cre_full.csv, research/creatures/icewind_dale/cre_full.csv), VERIFIED.</p>
+
+<h2>How the spawn scripts work</h2>
+<p>On each visit the game's AR2000 script sets a current-area variable and hands over to AR2000CH. That script picks
+AR2000EA, EB or EC before you have been to Carceri, and AR2000A, B or C after you have (<code>AR0901_Visited</code>).
+The chosen script creates one squad at each of its fixed points, advances <code>AR2000Spawn_Set</code> to the next of
+0, 1, 2, and puts AR2000 back. The next visit therefore uses the next of the three scripts, and the three points sets A,
+B and C rotate.</p>
+<p>Each fixed point now rolls one of the squads below for the party leader's level band. Bands are level 6 or lower,
+7, 8 and 9 or higher, the same bands the ambushes use. Higher-level squads only start at their level; low-level squads
+stay in the pool. The A/B/C set (after Carceri) adds the Greater Glabrezu and Demogorgon. The game's own worms and
+Trelons stay in every pool, at low weight.</p>
+<table><tr><th>Squad</th><th>Creatures</th><th>Party level</th><th>Scripts</th><th>Weight</th></tr><tr><td>Worms</td><td>4</td><td>level 6+</td><td>all six</td><td>4</td></tr><tr><td>Trelons</td><td>2</td><td>level 6+</td><td>all six</td><td>4</td></tr><tr><td>Glabrezu</td><td>1</td><td>level 9</td><td>A/B/C only (after Carceri)</td><td>1</td></tr><tr><td>Black beetle swarm</td><td>5</td><td>level 6+</td><td>all six</td><td>7</td></tr><tr><td>Copper beetle swarm</td><td>4</td><td>level 6+</td><td>all six</td><td>6</td></tr><tr><td>Mixed beetle swarm</td><td>5</td><td>level 6+</td><td>all six</td><td>6</td></tr><tr><td>Rhinoceros beetle</td><td>1</td><td>level 8+</td><td>all six</td><td>5</td></tr><tr><td>Lizardman patrol</td><td>4</td><td>level 6+</td><td>all six</td><td>7</td></tr><tr><td>Lizardman shaman band</td><td>4</td><td>level 7+</td><td>all six</td><td>5</td></tr><tr><td>Lizardman warband</td><td>5</td><td>level 8+</td><td>all six</td><td>5</td></tr><tr><td>Orog patrol</td><td>4</td><td>level 7+</td><td>all six</td><td>5</td></tr><tr><td>Orog warband</td><td>5</td><td>level 7+</td><td>all six</td><td>4</td></tr><tr><td>Fire salamanders</td><td>3</td><td>level 7+</td><td>all six</td><td>5</td></tr><tr><td>Frost salamanders</td><td>3</td><td>level 7+</td><td>all six</td><td>5</td></tr><tr><td>Minotaur herd</td><td>2</td><td>level 7+</td><td>all six</td><td>4</td></tr><tr><td>Minotaur lord</td><td>2</td><td>level 9</td><td>all six</td><td>2</td></tr><tr><td>Human raiders</td><td>4</td><td>level 6+</td><td>all six</td><td>6</td></tr><tr><td>Human band, male leaders</td><td>5</td><td>level 7+</td><td>all six</td><td>4</td></tr><tr><td>Human band, female leaders</td><td>5</td><td>level 7+</td><td>all six</td><td>4</td></tr><tr><td>Marilith</td><td>1</td><td>level 9</td><td>all six</td><td>2</td></tr><tr><td>Demogorgon</td><td>1</td><td>level 9</td><td>A/B/C only (after Carceri)</td><td>1</td></tr></table>
+<p class=note>The weight is relative to the other squads allowed at that level and script. A weight of 1 against a
+total of about 90 is rare; it is not a percentage.</p>
+
+<h2>The ported creatures</h2>
+<div class=cards><div class=cre><img class=spr src="img/cre_xqdemo.png" alt="Demogorgon"><div><h4>Demogorgon <span class=tag>level 9+, A/B/C only</span></h4>
+<p class=stats>Level 25 · HP 290 · AC -12 · THAC0 -8 · 5 attacks
+per round · club 1d6+14 crushing (+7 to hit) · 36000 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xquoro.png" alt="Orog"><div><h4>Orog <span class=tag>level 7+</span></h4>
+<p class=stats>Level 3 · HP 26 · AC 5 · THAC0 16 · 1 attack
+per round · blade 1d8+1 slashing (+1 to hit) · 150 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xquoroe.png" alt="Orog Elite"><div><h4>Orog Elite <span class=tag>level 7+</span></h4>
+<p class=stats>Level 4 · HP 34 · AC 4 · THAC0 15 · 1 attack
+per round · blade 1d10+2 slashing (+1 to hit) · 250 XP · armour sound: plate</p>
+</div></div><div class=cre><img class=spr src="img/cre_xquoroc.png" alt="Orog Chieftain"><div><h4>Orog Chieftain <span class=tag>level 7+</span></h4>
+<p class=stats>Level 7 · HP 50 · AC 3 · THAC0 13 · 2 attacks
+per round · blade 2d8+7 slashing (+3 to hit) · 1200 XP · armour sound: plate</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqbbet.png" alt="Black Beetle"><div><h4>Black Beetle <span class=tag>level 6+</span></h4>
+<p class=stats>Level 2 · HP 16 · AC 4 · THAC0 19 · 1 attack
+per round · blade 1d12 slashing · 120 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqcbeet.png" alt="Copper Beetle"><div><h4>Copper Beetle <span class=tag>level 6+</span></h4>
+<p class=stats>Level 1 · HP 24 · AC 3 · THAC0 17 · 1 attack
+per round · club 3d6 crushing · 120 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqrhino.png" alt="Rhinoceros Beetle"><div><h4>Rhinoceros Beetle <span class=tag>level 8+</span></h4>
+<p class=stats>Level 12 · HP 84 · AC 2 · THAC0 12 · 2 attacks
+per round · blade 2d8+8 slashing (+3 to hit) · 4000 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqsalf.png" alt="Fire Salamander"><div><h4>Fire Salamander <span class=tag>level 7+</span></h4>
+<p class=stats>Level 8 · HP 56 · AC 5 · THAC0 13 · 2 attacks
+per round · dagger 1d8 piercing · 2000 XP · armour sound: spirit</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqsalc.png" alt="Frost Salamander"><div><h4>Frost Salamander <span class=tag>level 7+</span></h4>
+<p class=stats>Level 8 · HP 56 · AC 2 · THAC0 13 · 2 attacks
+per round · dagger 1d8 piercing · 2000 XP · armour sound: spirit</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqmino.png" alt="Minotaur"><div><h4>Minotaur <span class=tag>level 7+</span></h4>
+<p class=stats>Level 6 · HP 45 · AC 6 · THAC0 9 · 2 attacks
+per round · blade 2d8+2 slashing (+1 to hit) · 3000 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqminl.png" alt="Minotaur Lord"><div><h4>Minotaur Lord <span class=tag>level 9+</span></h4>
+<p class=stats>Level 20 · HP 142 · AC -5 · THAC0 5 · 3 attacks
+per round · blade 1d12+7 slashing (+3 to hit) · 6000 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqlizm.png" alt="Lizardman"><div><h4>Lizardman <span class=tag>level 6+</span></h4>
+<p class=stats>Level 2 · HP 15 · AC 5 · THAC0 19 · 2 attacks
+per round · blade 1d10+2 slashing (+1 to hit) · 65 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqlize.png" alt="Lizardman Elite"><div><h4>Lizardman Elite <span class=tag>level 6+</span></h4>
+<p class=stats>Level 5 · HP 33 · AC 4 · THAC0 16 · 2 attacks
+per round · blade 2d8+2 slashing (+1 to hit) · 310 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqlizb.png" alt="Lizardman Brute"><div><h4>Lizardman Brute <span class=tag>level 8+</span></h4>
+<p class=stats>Level 8 · HP 63 · AC 3 · THAC0 13 · 2 attacks
+per round · dagger 3d8+7 piercing (+3 to hit) · 1300 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqlizs.png" alt="Lizardman Shaman"><div><h4>Lizardman Shaman <span class=tag>level 7+, caster</span></h4>
+<p class=stats>Level 5 · HP 30 · AC 4 · THAC0 17 · 2 attacks
+per round · club 2d8+1 crushing (+1 to hit) · 850 XP · armour sound: hide</p>
+<p class=stats>Spells: Curse, Spiritual Hammer x2, Call Lightning. Opens with Blessing, heals itself with Cure Light Wounds</p></div></div><div class=cre><img class=spr src="img/cre_xqmari.png" alt="Marilith"><div><h4>Marilith <span class=tag>level 9+</span></h4>
+<p class=stats>Level 14 · HP 120 · AC -9 · THAC0 7 · 5 attacks
+per round · blade 1d8+7 slashing (+3 to hit) · 23000 XP · armour sound: hide</p>
+</div></div></div>
+<h2>The Undersigil humans</h2>
+<p>A black-clad band that lives below the Hive. The battlemage uses the game's upper-class townie bodies (the
+nobleman and noblewoman look), the raider the Hive thug body, the marauder the large thug body or a bariaur, and the
+cleric the male or female tiefling body. Their clothes are recoloured to black (PAL32 row 5) or dark grey (row 197).
+The human squads mix a battlemage, a cleric, a marauder and two raiders.</p>
+<div class=cards><div class=cre><img class=spr src="img/cre_xqubm1.png" alt="Undersigil Battlemage"><div><h4>Undersigil Battlemage <span class=tag>human band, level 7+</span></h4>
+<p class=stats>Level 6 · HP 24 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d4 piercing · 500 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile x2, Blindness, Ice Knife. Opens with Blur</p></div></div><div class=cre><img class=spr src="img/cre_xqubm2.png" alt="Undersigil Battlemage"><div><h4>Undersigil Battlemage <span class=tag>human band, level 7+</span></h4>
+<p class=stats>Level 6 · HP 24 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d4 piercing · 500 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile x2, Blindness, Ice Knife. Opens with Blur</p></div></div><div class=cre><img class=spr src="img/cre_xqucl1.png" alt="Undersigil Cleric"><div><h4>Undersigil Cleric <span class=tag>human band, level 7+</span></h4>
+<p class=stats>Level 6 · HP 30 · AC 6 · THAC0 17 · 1 attack
+per round · club 1d8 crushing · 450 XP · armour sound: leather</p>
+<p class=stats>Spells: Curse, Spiritual Hammer x2, Call Lightning. Opens with Blessing, heals itself with Cure Light Wounds</p></div></div><div class=cre><img class=spr src="img/cre_xqucl2.png" alt="Undersigil Cleric"><div><h4>Undersigil Cleric <span class=tag>human band, level 7+</span></h4>
+<p class=stats>Level 6 · HP 30 · AC 6 · THAC0 17 · 1 attack
+per round · club 1d8 crushing · 450 XP · armour sound: cloth</p>
+<p class=stats>Spells: Curse, Spiritual Hammer x2, Call Lightning. Opens with Blessing, heals itself with Cure Light Wounds</p></div></div><div class=cre><img class=spr src="img/cre_xqurdr.png" alt="Undersigil Raider"><div><h4>Undersigil Raider <span class=tag>human raiders, level 6+</span></h4>
+<p class=stats>Level 4 · HP 26 · AC 5 · THAC0 16 · 1 attack
+per round · blade 1d8+1 slashing · 175 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqumrd.png" alt="Undersigil Marauder"><div><h4>Undersigil Marauder <span class=tag>human band, level 7+</span></h4>
+<p class=stats>Level 6 · HP 44 · AC 4 · THAC0 14 · 2 attacks
+per round · blade 2d8+1 slashing (+1 to hit) · 450 XP · armour sound: leather</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqumrb.png" alt="Undersigil Marauder"><div><h4>Undersigil Marauder <span class=tag>human band, level 7+</span></h4>
+<p class=stats>Level 6 · HP 46 · AC 5 · THAC0 15 · 2 attacks
+per round · POLE 1d10+1 slashing (+1 to hit) · 450 XP · armour sound: leather</p>
+</div></div></div>
+
+<h2>What they cast</h2>
+<p>The Lizardman Shaman, Undersigil Battlemage and Undersigil Cleric are the casters. Their spells are memorised in
+the creature, so they run out, and the scripts ask with <code>HaveSpell</code> before <code>Spell</code>. Nothing uses
+<code>ForceSpell</code>.</p>
+<ul>
+<li><b>Lizardman Shaman</b> (level 5 priest): Curse, two Spiritual Hammers, one Call Lightning, Blessing and one Cure
+Light Wounds for itself.</li>
+<li><b>Undersigil Battlemage</b> (level 6 wizard): two Magic Missiles, Blindness, Ice Knife and Blur.</li>
+<li><b>Undersigil Cleric</b> (level 6 priest): Curse, two Spiritual Hammers, one Call Lightning, Blessing and one Cure
+Light Wounds for itself.</li>
+</ul>
+<p>Every spell is one Planescape: Torment already has. Call Lightning and Ice Knife hit everyone near the target, so
+the scripts wait until the target is far enough away from the caster. The casters keep to the spot where they
+appeared like the game's 2000CATI creatures, and run out and fight by hand.</p>
+
+<h2>The scripts and your save</h2>
+<p>The component replaces the six area scripts AR2000A, B, C, EA, EB and EC. The game scripts' own spawning mechanics,
+the 2000CATI clean-up and the area's story are unchanged. Like the other area components, it takes effect the next time
+the Undersigil loads; creatures already standing in a save keep their old script until the game's usual clean-up.</p>
+<p>It is a separate installer component and works with or without the ambushes. The installer asks about it next to
+the Mausoleum, Hive casters, Tenement of Thugs, Dustman casters, Collector mages, Catacombs, Ravel's Maze and Alley of
+Dangerous Angles. <a href="ambushes.html">Ambushes</a>, <a href="mausoleum.html">The Mausoleum</a>,
+<a href="hive.html">Hive casters</a>, <a href="dustmen.html">Dustman casters</a>,
+<a href="collectors.html">Collector mages</a>, <a href="trashwarrens.html">Trash Warrens and village thugs</a>,
+<a href="catacombs.html">Catacombs</a> and <a href="alley.html">Alley of Dangerous Angles</a> have pages of their own
+too.</p>
+<p class=note>Source: <code>research/tools/mapgen/modgen.py</code>, which writes the installer.</p></main></body></html>

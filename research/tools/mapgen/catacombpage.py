@@ -75,7 +75,7 @@ level 9 bosses use the same memorised-spell scripts as the other casters.</p>
 you next arrive. AR1404's rats change as soon as the area loads; AR1400's Varg packs change when the game refills
 them. Anything already standing in the area stays as it was in an older save.</p>
 <p>The installer asks about this on its own, next to the Mausoleum, Hive casters, Tenement of Thugs, Dustman casters,
-Collector mages and Trash Warrens thugs, and it works with or without the ambushes. <a href="mausoleum.html">The
+Collector mages, Trash Warrens and village thugs, and it works with or without the ambushes. <a href="mausoleum.html">The
 Mausoleum</a>, <a href="hive.html">Hive casters</a>, <a href="dustmen.html">Dustman casters</a> and
 <a href="collectors.html">Collector mages</a> have pages of their own too.</p>
 <p class=note>Source: <code>research/tools/mapgen/modgen.py</code>, which writes the installer.</p>''')

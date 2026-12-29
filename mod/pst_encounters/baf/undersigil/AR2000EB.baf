@@ -1,0 +1,2542 @@
+IF
+  True()
+  !LevelGT(Player1,6)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[2406.842],0)
+    CreateCreature("WORM",[2426.870],0)
+    CreateCreature("WORM",[2446.842],0)
+    CreateCreature("WORM",[2466.870],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[2412.846],0)
+    CreateCreature("GEHERLX",[2460.866],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[2436.856],0)
+    CreateCreature("XQBBET",[2404.840],0)
+    CreateCreature("XQBBET",[2468.840],0)
+    CreateCreature("XQBBET",[2404.872],0)
+    CreateCreature("XQBBET",[2468.872],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[2406.842],0)
+    CreateCreature("XQCBEET",[2426.870],0)
+    CreateCreature("XQCBEET",[2446.842],0)
+    CreateCreature("XQCBEET",[2466.870],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[2436.856],0)
+    CreateCreature("XQBBET",[2404.840],0)
+    CreateCreature("XQBBET",[2468.840],0)
+    CreateCreature("XQCBEET",[2404.872],0)
+    CreateCreature("XQCBEET",[2468.872],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[2406.842],0)
+    CreateCreature("XQLIZM",[2426.870],0)
+    CreateCreature("XQLIZM",[2446.842],0)
+    CreateCreature("XQLIZE",[2466.870],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[2406.842],0)
+    CreateCreature("XQURDR",[2426.870],0)
+    CreateCreature("XQURDR",[2446.842],0)
+    CreateCreature("XQURDR",[2466.870],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,6)
+  !LevelGT(Player1,7)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[2406.842],0)
+    CreateCreature("WORM",[2426.870],0)
+    CreateCreature("WORM",[2446.842],0)
+    CreateCreature("WORM",[2466.870],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[2412.846],0)
+    CreateCreature("GEHERLX",[2460.866],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[2436.856],0)
+    CreateCreature("XQBBET",[2404.840],0)
+    CreateCreature("XQBBET",[2468.840],0)
+    CreateCreature("XQBBET",[2404.872],0)
+    CreateCreature("XQBBET",[2468.872],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[2406.842],0)
+    CreateCreature("XQCBEET",[2426.870],0)
+    CreateCreature("XQCBEET",[2446.842],0)
+    CreateCreature("XQCBEET",[2466.870],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[2436.856],0)
+    CreateCreature("XQBBET",[2404.840],0)
+    CreateCreature("XQBBET",[2468.840],0)
+    CreateCreature("XQCBEET",[2404.872],0)
+    CreateCreature("XQCBEET",[2468.872],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[2406.842],0)
+    CreateCreature("XQLIZM",[2426.870],0)
+    CreateCreature("XQLIZM",[2446.842],0)
+    CreateCreature("XQLIZE",[2466.870],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[2406.842],0)
+    CreateCreature("XQLIZM",[2426.870],0)
+    CreateCreature("XQLIZE",[2446.842],0)
+    CreateCreature("XQLIZS",[2466.870],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[2406.842],0)
+    CreateCreature("XQUORO",[2426.870],0)
+    CreateCreature("XQUOROE",[2446.842],0)
+    CreateCreature("XQUOROE",[2466.870],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[2436.856],0)
+    CreateCreature("XQUOROE",[2404.840],0)
+    CreateCreature("XQUOROE",[2468.840],0)
+    CreateCreature("XQUORO",[2404.872],0)
+    CreateCreature("XQUORO",[2468.872],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[2406.844],0)
+    CreateCreature("XQSALF",[2436.870],0)
+    CreateCreature("XQSALF",[2466.844],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[2406.844],0)
+    CreateCreature("XQSALC",[2436.870],0)
+    CreateCreature("XQSALC",[2466.844],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[2412.846],0)
+    CreateCreature("XQMINO",[2460.866],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[2406.842],0)
+    CreateCreature("XQURDR",[2426.870],0)
+    CreateCreature("XQURDR",[2446.842],0)
+    CreateCreature("XQURDR",[2466.870],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[2436.856],0)
+    CreateCreature("XQUCL1",[2404.840],0)
+    CreateCreature("XQUMRD",[2468.840],0)
+    CreateCreature("XQURDR",[2404.872],0)
+    CreateCreature("XQURDR",[2468.872],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[2436.856],0)
+    CreateCreature("XQUCL2",[2404.840],0)
+    CreateCreature("XQUMRB",[2468.840],0)
+    CreateCreature("XQURDR",[2404.872],0)
+    CreateCreature("XQURDR",[2468.872],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,7)
+  !LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[2406.842],0)
+    CreateCreature("WORM",[2426.870],0)
+    CreateCreature("WORM",[2446.842],0)
+    CreateCreature("WORM",[2466.870],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[2412.846],0)
+    CreateCreature("GEHERLX",[2460.866],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[2436.856],0)
+    CreateCreature("XQBBET",[2404.840],0)
+    CreateCreature("XQBBET",[2468.840],0)
+    CreateCreature("XQBBET",[2404.872],0)
+    CreateCreature("XQBBET",[2468.872],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[2406.842],0)
+    CreateCreature("XQCBEET",[2426.870],0)
+    CreateCreature("XQCBEET",[2446.842],0)
+    CreateCreature("XQCBEET",[2466.870],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[2436.856],0)
+    CreateCreature("XQBBET",[2404.840],0)
+    CreateCreature("XQBBET",[2468.840],0)
+    CreateCreature("XQCBEET",[2404.872],0)
+    CreateCreature("XQCBEET",[2468.872],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[2436.856],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[2406.842],0)
+    CreateCreature("XQLIZM",[2426.870],0)
+    CreateCreature("XQLIZM",[2446.842],0)
+    CreateCreature("XQLIZE",[2466.870],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[2406.842],0)
+    CreateCreature("XQLIZM",[2426.870],0)
+    CreateCreature("XQLIZE",[2446.842],0)
+    CreateCreature("XQLIZS",[2466.870],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[2436.856],0)
+    CreateCreature("XQLIZE",[2404.840],0)
+    CreateCreature("XQLIZB",[2468.840],0)
+    CreateCreature("XQLIZM",[2404.872],0)
+    CreateCreature("XQLIZM",[2468.872],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[2406.842],0)
+    CreateCreature("XQUORO",[2426.870],0)
+    CreateCreature("XQUOROE",[2446.842],0)
+    CreateCreature("XQUOROE",[2466.870],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[2436.856],0)
+    CreateCreature("XQUOROE",[2404.840],0)
+    CreateCreature("XQUOROE",[2468.840],0)
+    CreateCreature("XQUORO",[2404.872],0)
+    CreateCreature("XQUORO",[2468.872],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[2406.844],0)
+    CreateCreature("XQSALF",[2436.870],0)
+    CreateCreature("XQSALF",[2466.844],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[2406.844],0)
+    CreateCreature("XQSALC",[2436.870],0)
+    CreateCreature("XQSALC",[2466.844],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[2412.846],0)
+    CreateCreature("XQMINO",[2460.866],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[2406.842],0)
+    CreateCreature("XQURDR",[2426.870],0)
+    CreateCreature("XQURDR",[2446.842],0)
+    CreateCreature("XQURDR",[2466.870],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[2436.856],0)
+    CreateCreature("XQUCL1",[2404.840],0)
+    CreateCreature("XQUMRD",[2468.840],0)
+    CreateCreature("XQURDR",[2404.872],0)
+    CreateCreature("XQURDR",[2468.872],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[2436.856],0)
+    CreateCreature("XQUCL2",[2404.840],0)
+    CreateCreature("XQUMRB",[2468.840],0)
+    CreateCreature("XQURDR",[2404.872],0)
+    CreateCreature("XQURDR",[2468.872],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[2406.842],0)
+    CreateCreature("WORM",[2426.870],0)
+    CreateCreature("WORM",[2446.842],0)
+    CreateCreature("WORM",[2466.870],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[2412.846],0)
+    CreateCreature("GEHERLX",[2460.866],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[2436.856],0)
+    CreateCreature("XQBBET",[2404.840],0)
+    CreateCreature("XQBBET",[2468.840],0)
+    CreateCreature("XQBBET",[2404.872],0)
+    CreateCreature("XQBBET",[2468.872],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[2406.842],0)
+    CreateCreature("XQCBEET",[2426.870],0)
+    CreateCreature("XQCBEET",[2446.842],0)
+    CreateCreature("XQCBEET",[2466.870],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[2436.856],0)
+    CreateCreature("XQBBET",[2404.840],0)
+    CreateCreature("XQBBET",[2468.840],0)
+    CreateCreature("XQCBEET",[2404.872],0)
+    CreateCreature("XQCBEET",[2468.872],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[2436.856],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[2406.842],0)
+    CreateCreature("XQLIZM",[2426.870],0)
+    CreateCreature("XQLIZM",[2446.842],0)
+    CreateCreature("XQLIZE",[2466.870],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[2406.842],0)
+    CreateCreature("XQLIZM",[2426.870],0)
+    CreateCreature("XQLIZE",[2446.842],0)
+    CreateCreature("XQLIZS",[2466.870],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[2436.856],0)
+    CreateCreature("XQLIZE",[2404.840],0)
+    CreateCreature("XQLIZB",[2468.840],0)
+    CreateCreature("XQLIZM",[2404.872],0)
+    CreateCreature("XQLIZM",[2468.872],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[2406.842],0)
+    CreateCreature("XQUORO",[2426.870],0)
+    CreateCreature("XQUOROE",[2446.842],0)
+    CreateCreature("XQUOROE",[2466.870],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[2436.856],0)
+    CreateCreature("XQUOROE",[2404.840],0)
+    CreateCreature("XQUOROE",[2468.840],0)
+    CreateCreature("XQUORO",[2404.872],0)
+    CreateCreature("XQUORO",[2468.872],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[2406.844],0)
+    CreateCreature("XQSALF",[2436.870],0)
+    CreateCreature("XQSALF",[2466.844],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[2406.844],0)
+    CreateCreature("XQSALC",[2436.870],0)
+    CreateCreature("XQSALC",[2466.844],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[2412.846],0)
+    CreateCreature("XQMINO",[2460.866],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMINL",[2412.846],0)
+    CreateCreature("XQMINO",[2460.866],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[2406.842],0)
+    CreateCreature("XQURDR",[2426.870],0)
+    CreateCreature("XQURDR",[2446.842],0)
+    CreateCreature("XQURDR",[2466.870],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[2436.856],0)
+    CreateCreature("XQUCL1",[2404.840],0)
+    CreateCreature("XQUMRD",[2468.840],0)
+    CreateCreature("XQURDR",[2404.872],0)
+    CreateCreature("XQURDR",[2468.872],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[2436.856],0)
+    CreateCreature("XQUCL2",[2404.840],0)
+    CreateCreature("XQUMRB",[2468.840],0)
+    CreateCreature("XQURDR",[2404.872],0)
+    CreateCreature("XQURDR",[2468.872],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMARI",[2436.856],0)
+    Continue()
+END
+
+IF
+  True()
+  !LevelGT(Player1,6)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[3130.654],0)
+    CreateCreature("WORM",[3150.682],0)
+    CreateCreature("WORM",[3170.654],0)
+    CreateCreature("WORM",[3190.682],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[3136.658],0)
+    CreateCreature("GEHERLX",[3184.678],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[3160.668],0)
+    CreateCreature("XQBBET",[3128.652],0)
+    CreateCreature("XQBBET",[3192.652],0)
+    CreateCreature("XQBBET",[3128.684],0)
+    CreateCreature("XQBBET",[3192.684],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[3130.654],0)
+    CreateCreature("XQCBEET",[3150.682],0)
+    CreateCreature("XQCBEET",[3170.654],0)
+    CreateCreature("XQCBEET",[3190.682],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[3160.668],0)
+    CreateCreature("XQBBET",[3128.652],0)
+    CreateCreature("XQBBET",[3192.652],0)
+    CreateCreature("XQCBEET",[3128.684],0)
+    CreateCreature("XQCBEET",[3192.684],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[3130.654],0)
+    CreateCreature("XQLIZM",[3150.682],0)
+    CreateCreature("XQLIZM",[3170.654],0)
+    CreateCreature("XQLIZE",[3190.682],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[3130.654],0)
+    CreateCreature("XQURDR",[3150.682],0)
+    CreateCreature("XQURDR",[3170.654],0)
+    CreateCreature("XQURDR",[3190.682],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,6)
+  !LevelGT(Player1,7)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[3130.654],0)
+    CreateCreature("WORM",[3150.682],0)
+    CreateCreature("WORM",[3170.654],0)
+    CreateCreature("WORM",[3190.682],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[3136.658],0)
+    CreateCreature("GEHERLX",[3184.678],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[3160.668],0)
+    CreateCreature("XQBBET",[3128.652],0)
+    CreateCreature("XQBBET",[3192.652],0)
+    CreateCreature("XQBBET",[3128.684],0)
+    CreateCreature("XQBBET",[3192.684],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[3130.654],0)
+    CreateCreature("XQCBEET",[3150.682],0)
+    CreateCreature("XQCBEET",[3170.654],0)
+    CreateCreature("XQCBEET",[3190.682],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[3160.668],0)
+    CreateCreature("XQBBET",[3128.652],0)
+    CreateCreature("XQBBET",[3192.652],0)
+    CreateCreature("XQCBEET",[3128.684],0)
+    CreateCreature("XQCBEET",[3192.684],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[3130.654],0)
+    CreateCreature("XQLIZM",[3150.682],0)
+    CreateCreature("XQLIZM",[3170.654],0)
+    CreateCreature("XQLIZE",[3190.682],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[3130.654],0)
+    CreateCreature("XQLIZM",[3150.682],0)
+    CreateCreature("XQLIZE",[3170.654],0)
+    CreateCreature("XQLIZS",[3190.682],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[3130.654],0)
+    CreateCreature("XQUORO",[3150.682],0)
+    CreateCreature("XQUOROE",[3170.654],0)
+    CreateCreature("XQUOROE",[3190.682],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[3160.668],0)
+    CreateCreature("XQUOROE",[3128.652],0)
+    CreateCreature("XQUOROE",[3192.652],0)
+    CreateCreature("XQUORO",[3128.684],0)
+    CreateCreature("XQUORO",[3192.684],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[3130.656],0)
+    CreateCreature("XQSALF",[3160.682],0)
+    CreateCreature("XQSALF",[3190.656],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[3130.656],0)
+    CreateCreature("XQSALC",[3160.682],0)
+    CreateCreature("XQSALC",[3190.656],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[3136.658],0)
+    CreateCreature("XQMINO",[3184.678],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[3130.654],0)
+    CreateCreature("XQURDR",[3150.682],0)
+    CreateCreature("XQURDR",[3170.654],0)
+    CreateCreature("XQURDR",[3190.682],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[3160.668],0)
+    CreateCreature("XQUCL1",[3128.652],0)
+    CreateCreature("XQUMRD",[3192.652],0)
+    CreateCreature("XQURDR",[3128.684],0)
+    CreateCreature("XQURDR",[3192.684],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[3160.668],0)
+    CreateCreature("XQUCL2",[3128.652],0)
+    CreateCreature("XQUMRB",[3192.652],0)
+    CreateCreature("XQURDR",[3128.684],0)
+    CreateCreature("XQURDR",[3192.684],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,7)
+  !LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[3130.654],0)
+    CreateCreature("WORM",[3150.682],0)
+    CreateCreature("WORM",[3170.654],0)
+    CreateCreature("WORM",[3190.682],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[3136.658],0)
+    CreateCreature("GEHERLX",[3184.678],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[3160.668],0)
+    CreateCreature("XQBBET",[3128.652],0)
+    CreateCreature("XQBBET",[3192.652],0)
+    CreateCreature("XQBBET",[3128.684],0)
+    CreateCreature("XQBBET",[3192.684],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[3130.654],0)
+    CreateCreature("XQCBEET",[3150.682],0)
+    CreateCreature("XQCBEET",[3170.654],0)
+    CreateCreature("XQCBEET",[3190.682],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[3160.668],0)
+    CreateCreature("XQBBET",[3128.652],0)
+    CreateCreature("XQBBET",[3192.652],0)
+    CreateCreature("XQCBEET",[3128.684],0)
+    CreateCreature("XQCBEET",[3192.684],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[3160.668],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[3130.654],0)
+    CreateCreature("XQLIZM",[3150.682],0)
+    CreateCreature("XQLIZM",[3170.654],0)
+    CreateCreature("XQLIZE",[3190.682],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[3130.654],0)
+    CreateCreature("XQLIZM",[3150.682],0)
+    CreateCreature("XQLIZE",[3170.654],0)
+    CreateCreature("XQLIZS",[3190.682],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[3160.668],0)
+    CreateCreature("XQLIZE",[3128.652],0)
+    CreateCreature("XQLIZB",[3192.652],0)
+    CreateCreature("XQLIZM",[3128.684],0)
+    CreateCreature("XQLIZM",[3192.684],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[3130.654],0)
+    CreateCreature("XQUORO",[3150.682],0)
+    CreateCreature("XQUOROE",[3170.654],0)
+    CreateCreature("XQUOROE",[3190.682],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[3160.668],0)
+    CreateCreature("XQUOROE",[3128.652],0)
+    CreateCreature("XQUOROE",[3192.652],0)
+    CreateCreature("XQUORO",[3128.684],0)
+    CreateCreature("XQUORO",[3192.684],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[3130.656],0)
+    CreateCreature("XQSALF",[3160.682],0)
+    CreateCreature("XQSALF",[3190.656],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[3130.656],0)
+    CreateCreature("XQSALC",[3160.682],0)
+    CreateCreature("XQSALC",[3190.656],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[3136.658],0)
+    CreateCreature("XQMINO",[3184.678],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[3130.654],0)
+    CreateCreature("XQURDR",[3150.682],0)
+    CreateCreature("XQURDR",[3170.654],0)
+    CreateCreature("XQURDR",[3190.682],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[3160.668],0)
+    CreateCreature("XQUCL1",[3128.652],0)
+    CreateCreature("XQUMRD",[3192.652],0)
+    CreateCreature("XQURDR",[3128.684],0)
+    CreateCreature("XQURDR",[3192.684],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[3160.668],0)
+    CreateCreature("XQUCL2",[3128.652],0)
+    CreateCreature("XQUMRB",[3192.652],0)
+    CreateCreature("XQURDR",[3128.684],0)
+    CreateCreature("XQURDR",[3192.684],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[3130.654],0)
+    CreateCreature("WORM",[3150.682],0)
+    CreateCreature("WORM",[3170.654],0)
+    CreateCreature("WORM",[3190.682],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[3136.658],0)
+    CreateCreature("GEHERLX",[3184.678],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[3160.668],0)
+    CreateCreature("XQBBET",[3128.652],0)
+    CreateCreature("XQBBET",[3192.652],0)
+    CreateCreature("XQBBET",[3128.684],0)
+    CreateCreature("XQBBET",[3192.684],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[3130.654],0)
+    CreateCreature("XQCBEET",[3150.682],0)
+    CreateCreature("XQCBEET",[3170.654],0)
+    CreateCreature("XQCBEET",[3190.682],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[3160.668],0)
+    CreateCreature("XQBBET",[3128.652],0)
+    CreateCreature("XQBBET",[3192.652],0)
+    CreateCreature("XQCBEET",[3128.684],0)
+    CreateCreature("XQCBEET",[3192.684],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[3160.668],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[3130.654],0)
+    CreateCreature("XQLIZM",[3150.682],0)
+    CreateCreature("XQLIZM",[3170.654],0)
+    CreateCreature("XQLIZE",[3190.682],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[3130.654],0)
+    CreateCreature("XQLIZM",[3150.682],0)
+    CreateCreature("XQLIZE",[3170.654],0)
+    CreateCreature("XQLIZS",[3190.682],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[3160.668],0)
+    CreateCreature("XQLIZE",[3128.652],0)
+    CreateCreature("XQLIZB",[3192.652],0)
+    CreateCreature("XQLIZM",[3128.684],0)
+    CreateCreature("XQLIZM",[3192.684],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[3130.654],0)
+    CreateCreature("XQUORO",[3150.682],0)
+    CreateCreature("XQUOROE",[3170.654],0)
+    CreateCreature("XQUOROE",[3190.682],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[3160.668],0)
+    CreateCreature("XQUOROE",[3128.652],0)
+    CreateCreature("XQUOROE",[3192.652],0)
+    CreateCreature("XQUORO",[3128.684],0)
+    CreateCreature("XQUORO",[3192.684],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[3130.656],0)
+    CreateCreature("XQSALF",[3160.682],0)
+    CreateCreature("XQSALF",[3190.656],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[3130.656],0)
+    CreateCreature("XQSALC",[3160.682],0)
+    CreateCreature("XQSALC",[3190.656],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[3136.658],0)
+    CreateCreature("XQMINO",[3184.678],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMINL",[3136.658],0)
+    CreateCreature("XQMINO",[3184.678],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[3130.654],0)
+    CreateCreature("XQURDR",[3150.682],0)
+    CreateCreature("XQURDR",[3170.654],0)
+    CreateCreature("XQURDR",[3190.682],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[3160.668],0)
+    CreateCreature("XQUCL1",[3128.652],0)
+    CreateCreature("XQUMRD",[3192.652],0)
+    CreateCreature("XQURDR",[3128.684],0)
+    CreateCreature("XQURDR",[3192.684],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[3160.668],0)
+    CreateCreature("XQUCL2",[3128.652],0)
+    CreateCreature("XQUMRB",[3192.652],0)
+    CreateCreature("XQURDR",[3128.684],0)
+    CreateCreature("XQURDR",[3192.684],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMARI",[3160.668],0)
+    Continue()
+END
+
+IF
+  True()
+  !LevelGT(Player1,6)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[3214.1732],0)
+    CreateCreature("WORM",[3234.1760],0)
+    CreateCreature("WORM",[3254.1732],0)
+    CreateCreature("WORM",[3274.1760],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[3220.1736],0)
+    CreateCreature("GEHERLX",[3268.1756],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[3244.1746],0)
+    CreateCreature("XQBBET",[3212.1730],0)
+    CreateCreature("XQBBET",[3276.1730],0)
+    CreateCreature("XQBBET",[3212.1762],0)
+    CreateCreature("XQBBET",[3276.1762],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[3214.1732],0)
+    CreateCreature("XQCBEET",[3234.1760],0)
+    CreateCreature("XQCBEET",[3254.1732],0)
+    CreateCreature("XQCBEET",[3274.1760],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[3244.1746],0)
+    CreateCreature("XQBBET",[3212.1730],0)
+    CreateCreature("XQBBET",[3276.1730],0)
+    CreateCreature("XQCBEET",[3212.1762],0)
+    CreateCreature("XQCBEET",[3276.1762],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[3214.1732],0)
+    CreateCreature("XQLIZM",[3234.1760],0)
+    CreateCreature("XQLIZM",[3254.1732],0)
+    CreateCreature("XQLIZE",[3274.1760],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[3214.1732],0)
+    CreateCreature("XQURDR",[3234.1760],0)
+    CreateCreature("XQURDR",[3254.1732],0)
+    CreateCreature("XQURDR",[3274.1760],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,6)
+  !LevelGT(Player1,7)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[3214.1732],0)
+    CreateCreature("WORM",[3234.1760],0)
+    CreateCreature("WORM",[3254.1732],0)
+    CreateCreature("WORM",[3274.1760],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[3220.1736],0)
+    CreateCreature("GEHERLX",[3268.1756],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[3244.1746],0)
+    CreateCreature("XQBBET",[3212.1730],0)
+    CreateCreature("XQBBET",[3276.1730],0)
+    CreateCreature("XQBBET",[3212.1762],0)
+    CreateCreature("XQBBET",[3276.1762],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[3214.1732],0)
+    CreateCreature("XQCBEET",[3234.1760],0)
+    CreateCreature("XQCBEET",[3254.1732],0)
+    CreateCreature("XQCBEET",[3274.1760],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[3244.1746],0)
+    CreateCreature("XQBBET",[3212.1730],0)
+    CreateCreature("XQBBET",[3276.1730],0)
+    CreateCreature("XQCBEET",[3212.1762],0)
+    CreateCreature("XQCBEET",[3276.1762],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[3214.1732],0)
+    CreateCreature("XQLIZM",[3234.1760],0)
+    CreateCreature("XQLIZM",[3254.1732],0)
+    CreateCreature("XQLIZE",[3274.1760],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[3214.1732],0)
+    CreateCreature("XQLIZM",[3234.1760],0)
+    CreateCreature("XQLIZE",[3254.1732],0)
+    CreateCreature("XQLIZS",[3274.1760],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[3214.1732],0)
+    CreateCreature("XQUORO",[3234.1760],0)
+    CreateCreature("XQUOROE",[3254.1732],0)
+    CreateCreature("XQUOROE",[3274.1760],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[3244.1746],0)
+    CreateCreature("XQUOROE",[3212.1730],0)
+    CreateCreature("XQUOROE",[3276.1730],0)
+    CreateCreature("XQUORO",[3212.1762],0)
+    CreateCreature("XQUORO",[3276.1762],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[3214.1734],0)
+    CreateCreature("XQSALF",[3244.1760],0)
+    CreateCreature("XQSALF",[3274.1734],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[3214.1734],0)
+    CreateCreature("XQSALC",[3244.1760],0)
+    CreateCreature("XQSALC",[3274.1734],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[3220.1736],0)
+    CreateCreature("XQMINO",[3268.1756],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[3214.1732],0)
+    CreateCreature("XQURDR",[3234.1760],0)
+    CreateCreature("XQURDR",[3254.1732],0)
+    CreateCreature("XQURDR",[3274.1760],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[3244.1746],0)
+    CreateCreature("XQUCL1",[3212.1730],0)
+    CreateCreature("XQUMRD",[3276.1730],0)
+    CreateCreature("XQURDR",[3212.1762],0)
+    CreateCreature("XQURDR",[3276.1762],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[3244.1746],0)
+    CreateCreature("XQUCL2",[3212.1730],0)
+    CreateCreature("XQUMRB",[3276.1730],0)
+    CreateCreature("XQURDR",[3212.1762],0)
+    CreateCreature("XQURDR",[3276.1762],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,7)
+  !LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[3214.1732],0)
+    CreateCreature("WORM",[3234.1760],0)
+    CreateCreature("WORM",[3254.1732],0)
+    CreateCreature("WORM",[3274.1760],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[3220.1736],0)
+    CreateCreature("GEHERLX",[3268.1756],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[3244.1746],0)
+    CreateCreature("XQBBET",[3212.1730],0)
+    CreateCreature("XQBBET",[3276.1730],0)
+    CreateCreature("XQBBET",[3212.1762],0)
+    CreateCreature("XQBBET",[3276.1762],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[3214.1732],0)
+    CreateCreature("XQCBEET",[3234.1760],0)
+    CreateCreature("XQCBEET",[3254.1732],0)
+    CreateCreature("XQCBEET",[3274.1760],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[3244.1746],0)
+    CreateCreature("XQBBET",[3212.1730],0)
+    CreateCreature("XQBBET",[3276.1730],0)
+    CreateCreature("XQCBEET",[3212.1762],0)
+    CreateCreature("XQCBEET",[3276.1762],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[3244.1746],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[3214.1732],0)
+    CreateCreature("XQLIZM",[3234.1760],0)
+    CreateCreature("XQLIZM",[3254.1732],0)
+    CreateCreature("XQLIZE",[3274.1760],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[3214.1732],0)
+    CreateCreature("XQLIZM",[3234.1760],0)
+    CreateCreature("XQLIZE",[3254.1732],0)
+    CreateCreature("XQLIZS",[3274.1760],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[3244.1746],0)
+    CreateCreature("XQLIZE",[3212.1730],0)
+    CreateCreature("XQLIZB",[3276.1730],0)
+    CreateCreature("XQLIZM",[3212.1762],0)
+    CreateCreature("XQLIZM",[3276.1762],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[3214.1732],0)
+    CreateCreature("XQUORO",[3234.1760],0)
+    CreateCreature("XQUOROE",[3254.1732],0)
+    CreateCreature("XQUOROE",[3274.1760],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[3244.1746],0)
+    CreateCreature("XQUOROE",[3212.1730],0)
+    CreateCreature("XQUOROE",[3276.1730],0)
+    CreateCreature("XQUORO",[3212.1762],0)
+    CreateCreature("XQUORO",[3276.1762],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[3214.1734],0)
+    CreateCreature("XQSALF",[3244.1760],0)
+    CreateCreature("XQSALF",[3274.1734],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[3214.1734],0)
+    CreateCreature("XQSALC",[3244.1760],0)
+    CreateCreature("XQSALC",[3274.1734],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[3220.1736],0)
+    CreateCreature("XQMINO",[3268.1756],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[3214.1732],0)
+    CreateCreature("XQURDR",[3234.1760],0)
+    CreateCreature("XQURDR",[3254.1732],0)
+    CreateCreature("XQURDR",[3274.1760],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[3244.1746],0)
+    CreateCreature("XQUCL1",[3212.1730],0)
+    CreateCreature("XQUMRD",[3276.1730],0)
+    CreateCreature("XQURDR",[3212.1762],0)
+    CreateCreature("XQURDR",[3276.1762],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[3244.1746],0)
+    CreateCreature("XQUCL2",[3212.1730],0)
+    CreateCreature("XQUMRB",[3276.1730],0)
+    CreateCreature("XQURDR",[3212.1762],0)
+    CreateCreature("XQURDR",[3276.1762],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[3214.1732],0)
+    CreateCreature("WORM",[3234.1760],0)
+    CreateCreature("WORM",[3254.1732],0)
+    CreateCreature("WORM",[3274.1760],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[3220.1736],0)
+    CreateCreature("GEHERLX",[3268.1756],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[3244.1746],0)
+    CreateCreature("XQBBET",[3212.1730],0)
+    CreateCreature("XQBBET",[3276.1730],0)
+    CreateCreature("XQBBET",[3212.1762],0)
+    CreateCreature("XQBBET",[3276.1762],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[3214.1732],0)
+    CreateCreature("XQCBEET",[3234.1760],0)
+    CreateCreature("XQCBEET",[3254.1732],0)
+    CreateCreature("XQCBEET",[3274.1760],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[3244.1746],0)
+    CreateCreature("XQBBET",[3212.1730],0)
+    CreateCreature("XQBBET",[3276.1730],0)
+    CreateCreature("XQCBEET",[3212.1762],0)
+    CreateCreature("XQCBEET",[3276.1762],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[3244.1746],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[3214.1732],0)
+    CreateCreature("XQLIZM",[3234.1760],0)
+    CreateCreature("XQLIZM",[3254.1732],0)
+    CreateCreature("XQLIZE",[3274.1760],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[3214.1732],0)
+    CreateCreature("XQLIZM",[3234.1760],0)
+    CreateCreature("XQLIZE",[3254.1732],0)
+    CreateCreature("XQLIZS",[3274.1760],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[3244.1746],0)
+    CreateCreature("XQLIZE",[3212.1730],0)
+    CreateCreature("XQLIZB",[3276.1730],0)
+    CreateCreature("XQLIZM",[3212.1762],0)
+    CreateCreature("XQLIZM",[3276.1762],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[3214.1732],0)
+    CreateCreature("XQUORO",[3234.1760],0)
+    CreateCreature("XQUOROE",[3254.1732],0)
+    CreateCreature("XQUOROE",[3274.1760],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[3244.1746],0)
+    CreateCreature("XQUOROE",[3212.1730],0)
+    CreateCreature("XQUOROE",[3276.1730],0)
+    CreateCreature("XQUORO",[3212.1762],0)
+    CreateCreature("XQUORO",[3276.1762],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[3214.1734],0)
+    CreateCreature("XQSALF",[3244.1760],0)
+    CreateCreature("XQSALF",[3274.1734],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[3214.1734],0)
+    CreateCreature("XQSALC",[3244.1760],0)
+    CreateCreature("XQSALC",[3274.1734],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[3220.1736],0)
+    CreateCreature("XQMINO",[3268.1756],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMINL",[3220.1736],0)
+    CreateCreature("XQMINO",[3268.1756],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[3214.1732],0)
+    CreateCreature("XQURDR",[3234.1760],0)
+    CreateCreature("XQURDR",[3254.1732],0)
+    CreateCreature("XQURDR",[3274.1760],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[3244.1746],0)
+    CreateCreature("XQUCL1",[3212.1730],0)
+    CreateCreature("XQUMRD",[3276.1730],0)
+    CreateCreature("XQURDR",[3212.1762],0)
+    CreateCreature("XQURDR",[3276.1762],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[3244.1746],0)
+    CreateCreature("XQUCL2",[3212.1730],0)
+    CreateCreature("XQUMRB",[3276.1730],0)
+    CreateCreature("XQURDR",[3212.1762],0)
+    CreateCreature("XQURDR",[3276.1762],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMARI",[3244.1746],0)
+    Continue()
+END
+
+IF
+  True()
+  !LevelGT(Player1,6)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[4250.2364],0)
+    CreateCreature("WORM",[4270.2392],0)
+    CreateCreature("WORM",[4290.2364],0)
+    CreateCreature("WORM",[4310.2392],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[4256.2368],0)
+    CreateCreature("GEHERLX",[4304.2388],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[4280.2378],0)
+    CreateCreature("XQBBET",[4248.2362],0)
+    CreateCreature("XQBBET",[4312.2362],0)
+    CreateCreature("XQBBET",[4248.2394],0)
+    CreateCreature("XQBBET",[4312.2394],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[4250.2364],0)
+    CreateCreature("XQCBEET",[4270.2392],0)
+    CreateCreature("XQCBEET",[4290.2364],0)
+    CreateCreature("XQCBEET",[4310.2392],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[4280.2378],0)
+    CreateCreature("XQBBET",[4248.2362],0)
+    CreateCreature("XQBBET",[4312.2362],0)
+    CreateCreature("XQCBEET",[4248.2394],0)
+    CreateCreature("XQCBEET",[4312.2394],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[4250.2364],0)
+    CreateCreature("XQLIZM",[4270.2392],0)
+    CreateCreature("XQLIZM",[4290.2364],0)
+    CreateCreature("XQLIZE",[4310.2392],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[4250.2364],0)
+    CreateCreature("XQURDR",[4270.2392],0)
+    CreateCreature("XQURDR",[4290.2364],0)
+    CreateCreature("XQURDR",[4310.2392],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,6)
+  !LevelGT(Player1,7)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[4250.2364],0)
+    CreateCreature("WORM",[4270.2392],0)
+    CreateCreature("WORM",[4290.2364],0)
+    CreateCreature("WORM",[4310.2392],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[4256.2368],0)
+    CreateCreature("GEHERLX",[4304.2388],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[4280.2378],0)
+    CreateCreature("XQBBET",[4248.2362],0)
+    CreateCreature("XQBBET",[4312.2362],0)
+    CreateCreature("XQBBET",[4248.2394],0)
+    CreateCreature("XQBBET",[4312.2394],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[4250.2364],0)
+    CreateCreature("XQCBEET",[4270.2392],0)
+    CreateCreature("XQCBEET",[4290.2364],0)
+    CreateCreature("XQCBEET",[4310.2392],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[4280.2378],0)
+    CreateCreature("XQBBET",[4248.2362],0)
+    CreateCreature("XQBBET",[4312.2362],0)
+    CreateCreature("XQCBEET",[4248.2394],0)
+    CreateCreature("XQCBEET",[4312.2394],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[4250.2364],0)
+    CreateCreature("XQLIZM",[4270.2392],0)
+    CreateCreature("XQLIZM",[4290.2364],0)
+    CreateCreature("XQLIZE",[4310.2392],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[4250.2364],0)
+    CreateCreature("XQLIZM",[4270.2392],0)
+    CreateCreature("XQLIZE",[4290.2364],0)
+    CreateCreature("XQLIZS",[4310.2392],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[4250.2364],0)
+    CreateCreature("XQUORO",[4270.2392],0)
+    CreateCreature("XQUOROE",[4290.2364],0)
+    CreateCreature("XQUOROE",[4310.2392],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[4280.2378],0)
+    CreateCreature("XQUOROE",[4248.2362],0)
+    CreateCreature("XQUOROE",[4312.2362],0)
+    CreateCreature("XQUORO",[4248.2394],0)
+    CreateCreature("XQUORO",[4312.2394],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[4250.2366],0)
+    CreateCreature("XQSALF",[4280.2392],0)
+    CreateCreature("XQSALF",[4310.2366],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[4250.2366],0)
+    CreateCreature("XQSALC",[4280.2392],0)
+    CreateCreature("XQSALC",[4310.2366],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[4256.2368],0)
+    CreateCreature("XQMINO",[4304.2388],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[4250.2364],0)
+    CreateCreature("XQURDR",[4270.2392],0)
+    CreateCreature("XQURDR",[4290.2364],0)
+    CreateCreature("XQURDR",[4310.2392],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[4280.2378],0)
+    CreateCreature("XQUCL1",[4248.2362],0)
+    CreateCreature("XQUMRD",[4312.2362],0)
+    CreateCreature("XQURDR",[4248.2394],0)
+    CreateCreature("XQURDR",[4312.2394],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[4280.2378],0)
+    CreateCreature("XQUCL2",[4248.2362],0)
+    CreateCreature("XQUMRB",[4312.2362],0)
+    CreateCreature("XQURDR",[4248.2394],0)
+    CreateCreature("XQURDR",[4312.2394],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,7)
+  !LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[4250.2364],0)
+    CreateCreature("WORM",[4270.2392],0)
+    CreateCreature("WORM",[4290.2364],0)
+    CreateCreature("WORM",[4310.2392],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[4256.2368],0)
+    CreateCreature("GEHERLX",[4304.2388],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[4280.2378],0)
+    CreateCreature("XQBBET",[4248.2362],0)
+    CreateCreature("XQBBET",[4312.2362],0)
+    CreateCreature("XQBBET",[4248.2394],0)
+    CreateCreature("XQBBET",[4312.2394],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[4250.2364],0)
+    CreateCreature("XQCBEET",[4270.2392],0)
+    CreateCreature("XQCBEET",[4290.2364],0)
+    CreateCreature("XQCBEET",[4310.2392],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[4280.2378],0)
+    CreateCreature("XQBBET",[4248.2362],0)
+    CreateCreature("XQBBET",[4312.2362],0)
+    CreateCreature("XQCBEET",[4248.2394],0)
+    CreateCreature("XQCBEET",[4312.2394],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[4280.2378],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[4250.2364],0)
+    CreateCreature("XQLIZM",[4270.2392],0)
+    CreateCreature("XQLIZM",[4290.2364],0)
+    CreateCreature("XQLIZE",[4310.2392],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[4250.2364],0)
+    CreateCreature("XQLIZM",[4270.2392],0)
+    CreateCreature("XQLIZE",[4290.2364],0)
+    CreateCreature("XQLIZS",[4310.2392],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[4280.2378],0)
+    CreateCreature("XQLIZE",[4248.2362],0)
+    CreateCreature("XQLIZB",[4312.2362],0)
+    CreateCreature("XQLIZM",[4248.2394],0)
+    CreateCreature("XQLIZM",[4312.2394],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[4250.2364],0)
+    CreateCreature("XQUORO",[4270.2392],0)
+    CreateCreature("XQUOROE",[4290.2364],0)
+    CreateCreature("XQUOROE",[4310.2392],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[4280.2378],0)
+    CreateCreature("XQUOROE",[4248.2362],0)
+    CreateCreature("XQUOROE",[4312.2362],0)
+    CreateCreature("XQUORO",[4248.2394],0)
+    CreateCreature("XQUORO",[4312.2394],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[4250.2366],0)
+    CreateCreature("XQSALF",[4280.2392],0)
+    CreateCreature("XQSALF",[4310.2366],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[4250.2366],0)
+    CreateCreature("XQSALC",[4280.2392],0)
+    CreateCreature("XQSALC",[4310.2366],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[4256.2368],0)
+    CreateCreature("XQMINO",[4304.2388],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[4250.2364],0)
+    CreateCreature("XQURDR",[4270.2392],0)
+    CreateCreature("XQURDR",[4290.2364],0)
+    CreateCreature("XQURDR",[4310.2392],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[4280.2378],0)
+    CreateCreature("XQUCL1",[4248.2362],0)
+    CreateCreature("XQUMRD",[4312.2362],0)
+    CreateCreature("XQURDR",[4248.2394],0)
+    CreateCreature("XQURDR",[4312.2394],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[4280.2378],0)
+    CreateCreature("XQUCL2",[4248.2362],0)
+    CreateCreature("XQUMRB",[4312.2362],0)
+    CreateCreature("XQURDR",[4248.2394],0)
+    CreateCreature("XQURDR",[4312.2394],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[4250.2364],0)
+    CreateCreature("WORM",[4270.2392],0)
+    CreateCreature("WORM",[4290.2364],0)
+    CreateCreature("WORM",[4310.2392],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[4256.2368],0)
+    CreateCreature("GEHERLX",[4304.2388],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[4280.2378],0)
+    CreateCreature("XQBBET",[4248.2362],0)
+    CreateCreature("XQBBET",[4312.2362],0)
+    CreateCreature("XQBBET",[4248.2394],0)
+    CreateCreature("XQBBET",[4312.2394],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[4250.2364],0)
+    CreateCreature("XQCBEET",[4270.2392],0)
+    CreateCreature("XQCBEET",[4290.2364],0)
+    CreateCreature("XQCBEET",[4310.2392],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[4280.2378],0)
+    CreateCreature("XQBBET",[4248.2362],0)
+    CreateCreature("XQBBET",[4312.2362],0)
+    CreateCreature("XQCBEET",[4248.2394],0)
+    CreateCreature("XQCBEET",[4312.2394],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[4280.2378],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[4250.2364],0)
+    CreateCreature("XQLIZM",[4270.2392],0)
+    CreateCreature("XQLIZM",[4290.2364],0)
+    CreateCreature("XQLIZE",[4310.2392],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[4250.2364],0)
+    CreateCreature("XQLIZM",[4270.2392],0)
+    CreateCreature("XQLIZE",[4290.2364],0)
+    CreateCreature("XQLIZS",[4310.2392],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[4280.2378],0)
+    CreateCreature("XQLIZE",[4248.2362],0)
+    CreateCreature("XQLIZB",[4312.2362],0)
+    CreateCreature("XQLIZM",[4248.2394],0)
+    CreateCreature("XQLIZM",[4312.2394],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[4250.2364],0)
+    CreateCreature("XQUORO",[4270.2392],0)
+    CreateCreature("XQUOROE",[4290.2364],0)
+    CreateCreature("XQUOROE",[4310.2392],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[4280.2378],0)
+    CreateCreature("XQUOROE",[4248.2362],0)
+    CreateCreature("XQUOROE",[4312.2362],0)
+    CreateCreature("XQUORO",[4248.2394],0)
+    CreateCreature("XQUORO",[4312.2394],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[4250.2366],0)
+    CreateCreature("XQSALF",[4280.2392],0)
+    CreateCreature("XQSALF",[4310.2366],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[4250.2366],0)
+    CreateCreature("XQSALC",[4280.2392],0)
+    CreateCreature("XQSALC",[4310.2366],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[4256.2368],0)
+    CreateCreature("XQMINO",[4304.2388],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMINL",[4256.2368],0)
+    CreateCreature("XQMINO",[4304.2388],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[4250.2364],0)
+    CreateCreature("XQURDR",[4270.2392],0)
+    CreateCreature("XQURDR",[4290.2364],0)
+    CreateCreature("XQURDR",[4310.2392],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[4280.2378],0)
+    CreateCreature("XQUCL1",[4248.2362],0)
+    CreateCreature("XQUMRD",[4312.2362],0)
+    CreateCreature("XQURDR",[4248.2394],0)
+    CreateCreature("XQURDR",[4312.2394],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[4280.2378],0)
+    CreateCreature("XQUCL2",[4248.2362],0)
+    CreateCreature("XQUMRB",[4312.2362],0)
+    CreateCreature("XQURDR",[4248.2394],0)
+    CreateCreature("XQURDR",[4312.2394],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMARI",[4280.2378],0)
+    Continue()
+END
+
+IF
+  True()
+  !LevelGT(Player1,6)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[2614.3130],0)
+    CreateCreature("WORM",[2634.3158],0)
+    CreateCreature("WORM",[2654.3130],0)
+    CreateCreature("WORM",[2674.3158],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[2620.3134],0)
+    CreateCreature("GEHERLX",[2668.3154],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[2644.3144],0)
+    CreateCreature("XQBBET",[2612.3128],0)
+    CreateCreature("XQBBET",[2676.3128],0)
+    CreateCreature("XQBBET",[2612.3160],0)
+    CreateCreature("XQBBET",[2676.3160],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[2614.3130],0)
+    CreateCreature("XQCBEET",[2634.3158],0)
+    CreateCreature("XQCBEET",[2654.3130],0)
+    CreateCreature("XQCBEET",[2674.3158],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[2644.3144],0)
+    CreateCreature("XQBBET",[2612.3128],0)
+    CreateCreature("XQBBET",[2676.3128],0)
+    CreateCreature("XQCBEET",[2612.3160],0)
+    CreateCreature("XQCBEET",[2676.3160],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[2614.3130],0)
+    CreateCreature("XQLIZM",[2634.3158],0)
+    CreateCreature("XQLIZM",[2654.3130],0)
+    CreateCreature("XQLIZE",[2674.3158],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[2614.3130],0)
+    CreateCreature("XQURDR",[2634.3158],0)
+    CreateCreature("XQURDR",[2654.3130],0)
+    CreateCreature("XQURDR",[2674.3158],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,6)
+  !LevelGT(Player1,7)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[2614.3130],0)
+    CreateCreature("WORM",[2634.3158],0)
+    CreateCreature("WORM",[2654.3130],0)
+    CreateCreature("WORM",[2674.3158],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[2620.3134],0)
+    CreateCreature("GEHERLX",[2668.3154],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[2644.3144],0)
+    CreateCreature("XQBBET",[2612.3128],0)
+    CreateCreature("XQBBET",[2676.3128],0)
+    CreateCreature("XQBBET",[2612.3160],0)
+    CreateCreature("XQBBET",[2676.3160],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[2614.3130],0)
+    CreateCreature("XQCBEET",[2634.3158],0)
+    CreateCreature("XQCBEET",[2654.3130],0)
+    CreateCreature("XQCBEET",[2674.3158],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[2644.3144],0)
+    CreateCreature("XQBBET",[2612.3128],0)
+    CreateCreature("XQBBET",[2676.3128],0)
+    CreateCreature("XQCBEET",[2612.3160],0)
+    CreateCreature("XQCBEET",[2676.3160],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[2614.3130],0)
+    CreateCreature("XQLIZM",[2634.3158],0)
+    CreateCreature("XQLIZM",[2654.3130],0)
+    CreateCreature("XQLIZE",[2674.3158],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[2614.3130],0)
+    CreateCreature("XQLIZM",[2634.3158],0)
+    CreateCreature("XQLIZE",[2654.3130],0)
+    CreateCreature("XQLIZS",[2674.3158],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[2614.3130],0)
+    CreateCreature("XQUORO",[2634.3158],0)
+    CreateCreature("XQUOROE",[2654.3130],0)
+    CreateCreature("XQUOROE",[2674.3158],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[2644.3144],0)
+    CreateCreature("XQUOROE",[2612.3128],0)
+    CreateCreature("XQUOROE",[2676.3128],0)
+    CreateCreature("XQUORO",[2612.3160],0)
+    CreateCreature("XQUORO",[2676.3160],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[2614.3132],0)
+    CreateCreature("XQSALF",[2644.3158],0)
+    CreateCreature("XQSALF",[2674.3132],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[2614.3132],0)
+    CreateCreature("XQSALC",[2644.3158],0)
+    CreateCreature("XQSALC",[2674.3132],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[2620.3134],0)
+    CreateCreature("XQMINO",[2668.3154],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[2614.3130],0)
+    CreateCreature("XQURDR",[2634.3158],0)
+    CreateCreature("XQURDR",[2654.3130],0)
+    CreateCreature("XQURDR",[2674.3158],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[2644.3144],0)
+    CreateCreature("XQUCL1",[2612.3128],0)
+    CreateCreature("XQUMRD",[2676.3128],0)
+    CreateCreature("XQURDR",[2612.3160],0)
+    CreateCreature("XQURDR",[2676.3160],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[2644.3144],0)
+    CreateCreature("XQUCL2",[2612.3128],0)
+    CreateCreature("XQUMRB",[2676.3128],0)
+    CreateCreature("XQURDR",[2612.3160],0)
+    CreateCreature("XQURDR",[2676.3160],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,7)
+  !LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[2614.3130],0)
+    CreateCreature("WORM",[2634.3158],0)
+    CreateCreature("WORM",[2654.3130],0)
+    CreateCreature("WORM",[2674.3158],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[2620.3134],0)
+    CreateCreature("GEHERLX",[2668.3154],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[2644.3144],0)
+    CreateCreature("XQBBET",[2612.3128],0)
+    CreateCreature("XQBBET",[2676.3128],0)
+    CreateCreature("XQBBET",[2612.3160],0)
+    CreateCreature("XQBBET",[2676.3160],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[2614.3130],0)
+    CreateCreature("XQCBEET",[2634.3158],0)
+    CreateCreature("XQCBEET",[2654.3130],0)
+    CreateCreature("XQCBEET",[2674.3158],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[2644.3144],0)
+    CreateCreature("XQBBET",[2612.3128],0)
+    CreateCreature("XQBBET",[2676.3128],0)
+    CreateCreature("XQCBEET",[2612.3160],0)
+    CreateCreature("XQCBEET",[2676.3160],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[2644.3144],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[2614.3130],0)
+    CreateCreature("XQLIZM",[2634.3158],0)
+    CreateCreature("XQLIZM",[2654.3130],0)
+    CreateCreature("XQLIZE",[2674.3158],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[2614.3130],0)
+    CreateCreature("XQLIZM",[2634.3158],0)
+    CreateCreature("XQLIZE",[2654.3130],0)
+    CreateCreature("XQLIZS",[2674.3158],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[2644.3144],0)
+    CreateCreature("XQLIZE",[2612.3128],0)
+    CreateCreature("XQLIZB",[2676.3128],0)
+    CreateCreature("XQLIZM",[2612.3160],0)
+    CreateCreature("XQLIZM",[2676.3160],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[2614.3130],0)
+    CreateCreature("XQUORO",[2634.3158],0)
+    CreateCreature("XQUOROE",[2654.3130],0)
+    CreateCreature("XQUOROE",[2674.3158],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[2644.3144],0)
+    CreateCreature("XQUOROE",[2612.3128],0)
+    CreateCreature("XQUOROE",[2676.3128],0)
+    CreateCreature("XQUORO",[2612.3160],0)
+    CreateCreature("XQUORO",[2676.3160],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[2614.3132],0)
+    CreateCreature("XQSALF",[2644.3158],0)
+    CreateCreature("XQSALF",[2674.3132],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[2614.3132],0)
+    CreateCreature("XQSALC",[2644.3158],0)
+    CreateCreature("XQSALC",[2674.3132],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[2620.3134],0)
+    CreateCreature("XQMINO",[2668.3154],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[2614.3130],0)
+    CreateCreature("XQURDR",[2634.3158],0)
+    CreateCreature("XQURDR",[2654.3130],0)
+    CreateCreature("XQURDR",[2674.3158],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[2644.3144],0)
+    CreateCreature("XQUCL1",[2612.3128],0)
+    CreateCreature("XQUMRD",[2676.3128],0)
+    CreateCreature("XQURDR",[2612.3160],0)
+    CreateCreature("XQURDR",[2676.3160],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[2644.3144],0)
+    CreateCreature("XQUCL2",[2612.3128],0)
+    CreateCreature("XQUMRB",[2676.3128],0)
+    CreateCreature("XQURDR",[2612.3160],0)
+    CreateCreature("XQURDR",[2676.3160],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[2614.3130],0)
+    CreateCreature("WORM",[2634.3158],0)
+    CreateCreature("WORM",[2654.3130],0)
+    CreateCreature("WORM",[2674.3158],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[2620.3134],0)
+    CreateCreature("GEHERLX",[2668.3154],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[2644.3144],0)
+    CreateCreature("XQBBET",[2612.3128],0)
+    CreateCreature("XQBBET",[2676.3128],0)
+    CreateCreature("XQBBET",[2612.3160],0)
+    CreateCreature("XQBBET",[2676.3160],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[2614.3130],0)
+    CreateCreature("XQCBEET",[2634.3158],0)
+    CreateCreature("XQCBEET",[2654.3130],0)
+    CreateCreature("XQCBEET",[2674.3158],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[2644.3144],0)
+    CreateCreature("XQBBET",[2612.3128],0)
+    CreateCreature("XQBBET",[2676.3128],0)
+    CreateCreature("XQCBEET",[2612.3160],0)
+    CreateCreature("XQCBEET",[2676.3160],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[2644.3144],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[2614.3130],0)
+    CreateCreature("XQLIZM",[2634.3158],0)
+    CreateCreature("XQLIZM",[2654.3130],0)
+    CreateCreature("XQLIZE",[2674.3158],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[2614.3130],0)
+    CreateCreature("XQLIZM",[2634.3158],0)
+    CreateCreature("XQLIZE",[2654.3130],0)
+    CreateCreature("XQLIZS",[2674.3158],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[2644.3144],0)
+    CreateCreature("XQLIZE",[2612.3128],0)
+    CreateCreature("XQLIZB",[2676.3128],0)
+    CreateCreature("XQLIZM",[2612.3160],0)
+    CreateCreature("XQLIZM",[2676.3160],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[2614.3130],0)
+    CreateCreature("XQUORO",[2634.3158],0)
+    CreateCreature("XQUOROE",[2654.3130],0)
+    CreateCreature("XQUOROE",[2674.3158],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[2644.3144],0)
+    CreateCreature("XQUOROE",[2612.3128],0)
+    CreateCreature("XQUOROE",[2676.3128],0)
+    CreateCreature("XQUORO",[2612.3160],0)
+    CreateCreature("XQUORO",[2676.3160],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[2614.3132],0)
+    CreateCreature("XQSALF",[2644.3158],0)
+    CreateCreature("XQSALF",[2674.3132],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[2614.3132],0)
+    CreateCreature("XQSALC",[2644.3158],0)
+    CreateCreature("XQSALC",[2674.3132],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[2620.3134],0)
+    CreateCreature("XQMINO",[2668.3154],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMINL",[2620.3134],0)
+    CreateCreature("XQMINO",[2668.3154],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[2614.3130],0)
+    CreateCreature("XQURDR",[2634.3158],0)
+    CreateCreature("XQURDR",[2654.3130],0)
+    CreateCreature("XQURDR",[2674.3158],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[2644.3144],0)
+    CreateCreature("XQUCL1",[2612.3128],0)
+    CreateCreature("XQUMRD",[2676.3128],0)
+    CreateCreature("XQURDR",[2612.3160],0)
+    CreateCreature("XQURDR",[2676.3160],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[2644.3144],0)
+    CreateCreature("XQUCL2",[2612.3128],0)
+    CreateCreature("XQUMRB",[2676.3128],0)
+    CreateCreature("XQURDR",[2612.3160],0)
+    CreateCreature("XQURDR",[2676.3160],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMARI",[2644.3144],0)
+    Continue()
+END
+
+IF
+  True()
+  !LevelGT(Player1,6)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[474.2300],0)
+    CreateCreature("WORM",[494.2328],0)
+    CreateCreature("WORM",[514.2300],0)
+    CreateCreature("WORM",[534.2328],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[480.2304],0)
+    CreateCreature("GEHERLX",[528.2324],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[504.2314],0)
+    CreateCreature("XQBBET",[472.2298],0)
+    CreateCreature("XQBBET",[536.2298],0)
+    CreateCreature("XQBBET",[472.2330],0)
+    CreateCreature("XQBBET",[536.2330],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[474.2300],0)
+    CreateCreature("XQCBEET",[494.2328],0)
+    CreateCreature("XQCBEET",[514.2300],0)
+    CreateCreature("XQCBEET",[534.2328],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[504.2314],0)
+    CreateCreature("XQBBET",[472.2298],0)
+    CreateCreature("XQBBET",[536.2298],0)
+    CreateCreature("XQCBEET",[472.2330],0)
+    CreateCreature("XQCBEET",[536.2330],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[474.2300],0)
+    CreateCreature("XQLIZM",[494.2328],0)
+    CreateCreature("XQLIZM",[514.2300],0)
+    CreateCreature("XQLIZE",[534.2328],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[474.2300],0)
+    CreateCreature("XQURDR",[494.2328],0)
+    CreateCreature("XQURDR",[514.2300],0)
+    CreateCreature("XQURDR",[534.2328],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,6)
+  !LevelGT(Player1,7)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[474.2300],0)
+    CreateCreature("WORM",[494.2328],0)
+    CreateCreature("WORM",[514.2300],0)
+    CreateCreature("WORM",[534.2328],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[480.2304],0)
+    CreateCreature("GEHERLX",[528.2324],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[504.2314],0)
+    CreateCreature("XQBBET",[472.2298],0)
+    CreateCreature("XQBBET",[536.2298],0)
+    CreateCreature("XQBBET",[472.2330],0)
+    CreateCreature("XQBBET",[536.2330],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[474.2300],0)
+    CreateCreature("XQCBEET",[494.2328],0)
+    CreateCreature("XQCBEET",[514.2300],0)
+    CreateCreature("XQCBEET",[534.2328],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[504.2314],0)
+    CreateCreature("XQBBET",[472.2298],0)
+    CreateCreature("XQBBET",[536.2298],0)
+    CreateCreature("XQCBEET",[472.2330],0)
+    CreateCreature("XQCBEET",[536.2330],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[474.2300],0)
+    CreateCreature("XQLIZM",[494.2328],0)
+    CreateCreature("XQLIZM",[514.2300],0)
+    CreateCreature("XQLIZE",[534.2328],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[474.2300],0)
+    CreateCreature("XQLIZM",[494.2328],0)
+    CreateCreature("XQLIZE",[514.2300],0)
+    CreateCreature("XQLIZS",[534.2328],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[474.2300],0)
+    CreateCreature("XQUORO",[494.2328],0)
+    CreateCreature("XQUOROE",[514.2300],0)
+    CreateCreature("XQUOROE",[534.2328],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[504.2314],0)
+    CreateCreature("XQUOROE",[472.2298],0)
+    CreateCreature("XQUOROE",[536.2298],0)
+    CreateCreature("XQUORO",[472.2330],0)
+    CreateCreature("XQUORO",[536.2330],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[474.2302],0)
+    CreateCreature("XQSALF",[504.2328],0)
+    CreateCreature("XQSALF",[534.2302],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[474.2302],0)
+    CreateCreature("XQSALC",[504.2328],0)
+    CreateCreature("XQSALC",[534.2302],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[480.2304],0)
+    CreateCreature("XQMINO",[528.2324],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[474.2300],0)
+    CreateCreature("XQURDR",[494.2328],0)
+    CreateCreature("XQURDR",[514.2300],0)
+    CreateCreature("XQURDR",[534.2328],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[504.2314],0)
+    CreateCreature("XQUCL1",[472.2298],0)
+    CreateCreature("XQUMRD",[536.2298],0)
+    CreateCreature("XQURDR",[472.2330],0)
+    CreateCreature("XQURDR",[536.2330],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[504.2314],0)
+    CreateCreature("XQUCL2",[472.2298],0)
+    CreateCreature("XQUMRB",[536.2298],0)
+    CreateCreature("XQURDR",[472.2330],0)
+    CreateCreature("XQURDR",[536.2330],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,7)
+  !LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[474.2300],0)
+    CreateCreature("WORM",[494.2328],0)
+    CreateCreature("WORM",[514.2300],0)
+    CreateCreature("WORM",[534.2328],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[480.2304],0)
+    CreateCreature("GEHERLX",[528.2324],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[504.2314],0)
+    CreateCreature("XQBBET",[472.2298],0)
+    CreateCreature("XQBBET",[536.2298],0)
+    CreateCreature("XQBBET",[472.2330],0)
+    CreateCreature("XQBBET",[536.2330],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[474.2300],0)
+    CreateCreature("XQCBEET",[494.2328],0)
+    CreateCreature("XQCBEET",[514.2300],0)
+    CreateCreature("XQCBEET",[534.2328],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[504.2314],0)
+    CreateCreature("XQBBET",[472.2298],0)
+    CreateCreature("XQBBET",[536.2298],0)
+    CreateCreature("XQCBEET",[472.2330],0)
+    CreateCreature("XQCBEET",[536.2330],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[504.2314],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[474.2300],0)
+    CreateCreature("XQLIZM",[494.2328],0)
+    CreateCreature("XQLIZM",[514.2300],0)
+    CreateCreature("XQLIZE",[534.2328],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[474.2300],0)
+    CreateCreature("XQLIZM",[494.2328],0)
+    CreateCreature("XQLIZE",[514.2300],0)
+    CreateCreature("XQLIZS",[534.2328],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[504.2314],0)
+    CreateCreature("XQLIZE",[472.2298],0)
+    CreateCreature("XQLIZB",[536.2298],0)
+    CreateCreature("XQLIZM",[472.2330],0)
+    CreateCreature("XQLIZM",[536.2330],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[474.2300],0)
+    CreateCreature("XQUORO",[494.2328],0)
+    CreateCreature("XQUOROE",[514.2300],0)
+    CreateCreature("XQUOROE",[534.2328],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[504.2314],0)
+    CreateCreature("XQUOROE",[472.2298],0)
+    CreateCreature("XQUOROE",[536.2298],0)
+    CreateCreature("XQUORO",[472.2330],0)
+    CreateCreature("XQUORO",[536.2330],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[474.2302],0)
+    CreateCreature("XQSALF",[504.2328],0)
+    CreateCreature("XQSALF",[534.2302],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[474.2302],0)
+    CreateCreature("XQSALC",[504.2328],0)
+    CreateCreature("XQSALC",[534.2302],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[480.2304],0)
+    CreateCreature("XQMINO",[528.2324],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[474.2300],0)
+    CreateCreature("XQURDR",[494.2328],0)
+    CreateCreature("XQURDR",[514.2300],0)
+    CreateCreature("XQURDR",[534.2328],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[504.2314],0)
+    CreateCreature("XQUCL1",[472.2298],0)
+    CreateCreature("XQUMRD",[536.2298],0)
+    CreateCreature("XQURDR",[472.2330],0)
+    CreateCreature("XQURDR",[536.2330],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[504.2314],0)
+    CreateCreature("XQUCL2",[472.2298],0)
+    CreateCreature("XQUMRB",[536.2298],0)
+    CreateCreature("XQURDR",[472.2330],0)
+    CreateCreature("XQURDR",[536.2330],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[474.2300],0)
+    CreateCreature("WORM",[494.2328],0)
+    CreateCreature("WORM",[514.2300],0)
+    CreateCreature("WORM",[534.2328],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[480.2304],0)
+    CreateCreature("GEHERLX",[528.2324],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[504.2314],0)
+    CreateCreature("XQBBET",[472.2298],0)
+    CreateCreature("XQBBET",[536.2298],0)
+    CreateCreature("XQBBET",[472.2330],0)
+    CreateCreature("XQBBET",[536.2330],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[474.2300],0)
+    CreateCreature("XQCBEET",[494.2328],0)
+    CreateCreature("XQCBEET",[514.2300],0)
+    CreateCreature("XQCBEET",[534.2328],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[504.2314],0)
+    CreateCreature("XQBBET",[472.2298],0)
+    CreateCreature("XQBBET",[536.2298],0)
+    CreateCreature("XQCBEET",[472.2330],0)
+    CreateCreature("XQCBEET",[536.2330],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[504.2314],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[474.2300],0)
+    CreateCreature("XQLIZM",[494.2328],0)
+    CreateCreature("XQLIZM",[514.2300],0)
+    CreateCreature("XQLIZE",[534.2328],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[474.2300],0)
+    CreateCreature("XQLIZM",[494.2328],0)
+    CreateCreature("XQLIZE",[514.2300],0)
+    CreateCreature("XQLIZS",[534.2328],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[504.2314],0)
+    CreateCreature("XQLIZE",[472.2298],0)
+    CreateCreature("XQLIZB",[536.2298],0)
+    CreateCreature("XQLIZM",[472.2330],0)
+    CreateCreature("XQLIZM",[536.2330],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[474.2300],0)
+    CreateCreature("XQUORO",[494.2328],0)
+    CreateCreature("XQUOROE",[514.2300],0)
+    CreateCreature("XQUOROE",[534.2328],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[504.2314],0)
+    CreateCreature("XQUOROE",[472.2298],0)
+    CreateCreature("XQUOROE",[536.2298],0)
+    CreateCreature("XQUORO",[472.2330],0)
+    CreateCreature("XQUORO",[536.2330],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[474.2302],0)
+    CreateCreature("XQSALF",[504.2328],0)
+    CreateCreature("XQSALF",[534.2302],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[474.2302],0)
+    CreateCreature("XQSALC",[504.2328],0)
+    CreateCreature("XQSALC",[534.2302],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[480.2304],0)
+    CreateCreature("XQMINO",[528.2324],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMINL",[480.2304],0)
+    CreateCreature("XQMINO",[528.2324],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[474.2300],0)
+    CreateCreature("XQURDR",[494.2328],0)
+    CreateCreature("XQURDR",[514.2300],0)
+    CreateCreature("XQURDR",[534.2328],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[504.2314],0)
+    CreateCreature("XQUCL1",[472.2298],0)
+    CreateCreature("XQUMRD",[536.2298],0)
+    CreateCreature("XQURDR",[472.2330],0)
+    CreateCreature("XQURDR",[536.2330],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[504.2314],0)
+    CreateCreature("XQUCL2",[472.2298],0)
+    CreateCreature("XQUMRB",[536.2298],0)
+    CreateCreature("XQURDR",[472.2330],0)
+    CreateCreature("XQURDR",[536.2330],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMARI",[504.2314],0)
+    Continue()
+END
+
+IF
+  True()
+  !LevelGT(Player1,6)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[1277.1650],0)
+    CreateCreature("WORM",[1297.1678],0)
+    CreateCreature("WORM",[1317.1650],0)
+    CreateCreature("WORM",[1337.1678],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[1283.1654],0)
+    CreateCreature("GEHERLX",[1331.1674],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[1307.1664],0)
+    CreateCreature("XQBBET",[1275.1648],0)
+    CreateCreature("XQBBET",[1339.1648],0)
+    CreateCreature("XQBBET",[1275.1680],0)
+    CreateCreature("XQBBET",[1339.1680],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[1277.1650],0)
+    CreateCreature("XQCBEET",[1297.1678],0)
+    CreateCreature("XQCBEET",[1317.1650],0)
+    CreateCreature("XQCBEET",[1337.1678],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[1307.1664],0)
+    CreateCreature("XQBBET",[1275.1648],0)
+    CreateCreature("XQBBET",[1339.1648],0)
+    CreateCreature("XQCBEET",[1275.1680],0)
+    CreateCreature("XQCBEET",[1339.1680],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[1277.1650],0)
+    CreateCreature("XQLIZM",[1297.1678],0)
+    CreateCreature("XQLIZM",[1317.1650],0)
+    CreateCreature("XQLIZE",[1337.1678],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[1277.1650],0)
+    CreateCreature("XQURDR",[1297.1678],0)
+    CreateCreature("XQURDR",[1317.1650],0)
+    CreateCreature("XQURDR",[1337.1678],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,6)
+  !LevelGT(Player1,7)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[1277.1650],0)
+    CreateCreature("WORM",[1297.1678],0)
+    CreateCreature("WORM",[1317.1650],0)
+    CreateCreature("WORM",[1337.1678],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[1283.1654],0)
+    CreateCreature("GEHERLX",[1331.1674],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[1307.1664],0)
+    CreateCreature("XQBBET",[1275.1648],0)
+    CreateCreature("XQBBET",[1339.1648],0)
+    CreateCreature("XQBBET",[1275.1680],0)
+    CreateCreature("XQBBET",[1339.1680],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[1277.1650],0)
+    CreateCreature("XQCBEET",[1297.1678],0)
+    CreateCreature("XQCBEET",[1317.1650],0)
+    CreateCreature("XQCBEET",[1337.1678],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[1307.1664],0)
+    CreateCreature("XQBBET",[1275.1648],0)
+    CreateCreature("XQBBET",[1339.1648],0)
+    CreateCreature("XQCBEET",[1275.1680],0)
+    CreateCreature("XQCBEET",[1339.1680],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[1277.1650],0)
+    CreateCreature("XQLIZM",[1297.1678],0)
+    CreateCreature("XQLIZM",[1317.1650],0)
+    CreateCreature("XQLIZE",[1337.1678],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[1277.1650],0)
+    CreateCreature("XQLIZM",[1297.1678],0)
+    CreateCreature("XQLIZE",[1317.1650],0)
+    CreateCreature("XQLIZS",[1337.1678],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[1277.1650],0)
+    CreateCreature("XQUORO",[1297.1678],0)
+    CreateCreature("XQUOROE",[1317.1650],0)
+    CreateCreature("XQUOROE",[1337.1678],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[1307.1664],0)
+    CreateCreature("XQUOROE",[1275.1648],0)
+    CreateCreature("XQUOROE",[1339.1648],0)
+    CreateCreature("XQUORO",[1275.1680],0)
+    CreateCreature("XQUORO",[1339.1680],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[1277.1652],0)
+    CreateCreature("XQSALF",[1307.1678],0)
+    CreateCreature("XQSALF",[1337.1652],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[1277.1652],0)
+    CreateCreature("XQSALC",[1307.1678],0)
+    CreateCreature("XQSALC",[1337.1652],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[1283.1654],0)
+    CreateCreature("XQMINO",[1331.1674],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[1277.1650],0)
+    CreateCreature("XQURDR",[1297.1678],0)
+    CreateCreature("XQURDR",[1317.1650],0)
+    CreateCreature("XQURDR",[1337.1678],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[1307.1664],0)
+    CreateCreature("XQUCL1",[1275.1648],0)
+    CreateCreature("XQUMRD",[1339.1648],0)
+    CreateCreature("XQURDR",[1275.1680],0)
+    CreateCreature("XQURDR",[1339.1680],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[1307.1664],0)
+    CreateCreature("XQUCL2",[1275.1648],0)
+    CreateCreature("XQUMRB",[1339.1648],0)
+    CreateCreature("XQURDR",[1275.1680],0)
+    CreateCreature("XQURDR",[1339.1680],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,7)
+  !LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[1277.1650],0)
+    CreateCreature("WORM",[1297.1678],0)
+    CreateCreature("WORM",[1317.1650],0)
+    CreateCreature("WORM",[1337.1678],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[1283.1654],0)
+    CreateCreature("GEHERLX",[1331.1674],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[1307.1664],0)
+    CreateCreature("XQBBET",[1275.1648],0)
+    CreateCreature("XQBBET",[1339.1648],0)
+    CreateCreature("XQBBET",[1275.1680],0)
+    CreateCreature("XQBBET",[1339.1680],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[1277.1650],0)
+    CreateCreature("XQCBEET",[1297.1678],0)
+    CreateCreature("XQCBEET",[1317.1650],0)
+    CreateCreature("XQCBEET",[1337.1678],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[1307.1664],0)
+    CreateCreature("XQBBET",[1275.1648],0)
+    CreateCreature("XQBBET",[1339.1648],0)
+    CreateCreature("XQCBEET",[1275.1680],0)
+    CreateCreature("XQCBEET",[1339.1680],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[1307.1664],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[1277.1650],0)
+    CreateCreature("XQLIZM",[1297.1678],0)
+    CreateCreature("XQLIZM",[1317.1650],0)
+    CreateCreature("XQLIZE",[1337.1678],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[1277.1650],0)
+    CreateCreature("XQLIZM",[1297.1678],0)
+    CreateCreature("XQLIZE",[1317.1650],0)
+    CreateCreature("XQLIZS",[1337.1678],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[1307.1664],0)
+    CreateCreature("XQLIZE",[1275.1648],0)
+    CreateCreature("XQLIZB",[1339.1648],0)
+    CreateCreature("XQLIZM",[1275.1680],0)
+    CreateCreature("XQLIZM",[1339.1680],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[1277.1650],0)
+    CreateCreature("XQUORO",[1297.1678],0)
+    CreateCreature("XQUOROE",[1317.1650],0)
+    CreateCreature("XQUOROE",[1337.1678],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[1307.1664],0)
+    CreateCreature("XQUOROE",[1275.1648],0)
+    CreateCreature("XQUOROE",[1339.1648],0)
+    CreateCreature("XQUORO",[1275.1680],0)
+    CreateCreature("XQUORO",[1339.1680],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[1277.1652],0)
+    CreateCreature("XQSALF",[1307.1678],0)
+    CreateCreature("XQSALF",[1337.1652],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[1277.1652],0)
+    CreateCreature("XQSALC",[1307.1678],0)
+    CreateCreature("XQSALC",[1337.1652],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[1283.1654],0)
+    CreateCreature("XQMINO",[1331.1674],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[1277.1650],0)
+    CreateCreature("XQURDR",[1297.1678],0)
+    CreateCreature("XQURDR",[1317.1650],0)
+    CreateCreature("XQURDR",[1337.1678],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[1307.1664],0)
+    CreateCreature("XQUCL1",[1275.1648],0)
+    CreateCreature("XQUMRD",[1339.1648],0)
+    CreateCreature("XQURDR",[1275.1680],0)
+    CreateCreature("XQURDR",[1339.1680],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[1307.1664],0)
+    CreateCreature("XQUCL2",[1275.1648],0)
+    CreateCreature("XQUMRB",[1339.1648],0)
+    CreateCreature("XQURDR",[1275.1680],0)
+    CreateCreature("XQURDR",[1339.1680],0)
+    Continue()
+END
+
+IF
+  True()
+  LevelGT(Player1,8)
+THEN
+  RESPONSE #4
+    CreateCreature("WORM",[1277.1650],0)
+    CreateCreature("WORM",[1297.1678],0)
+    CreateCreature("WORM",[1317.1650],0)
+    CreateCreature("WORM",[1337.1678],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("GEHERLX",[1283.1654],0)
+    CreateCreature("GEHERLX",[1331.1674],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBBET",[1307.1664],0)
+    CreateCreature("XQBBET",[1275.1648],0)
+    CreateCreature("XQBBET",[1339.1648],0)
+    CreateCreature("XQBBET",[1275.1680],0)
+    CreateCreature("XQBBET",[1339.1680],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQCBEET",[1277.1650],0)
+    CreateCreature("XQCBEET",[1297.1678],0)
+    CreateCreature("XQCBEET",[1317.1650],0)
+    CreateCreature("XQCBEET",[1337.1678],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQBBET",[1307.1664],0)
+    CreateCreature("XQBBET",[1275.1648],0)
+    CreateCreature("XQBBET",[1339.1648],0)
+    CreateCreature("XQCBEET",[1275.1680],0)
+    CreateCreature("XQCBEET",[1339.1680],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQRHINO",[1307.1664],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQLIZM",[1277.1650],0)
+    CreateCreature("XQLIZM",[1297.1678],0)
+    CreateCreature("XQLIZM",[1317.1650],0)
+    CreateCreature("XQLIZE",[1337.1678],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZM",[1277.1650],0)
+    CreateCreature("XQLIZM",[1297.1678],0)
+    CreateCreature("XQLIZE",[1317.1650],0)
+    CreateCreature("XQLIZS",[1337.1678],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQLIZE",[1307.1664],0)
+    CreateCreature("XQLIZE",[1275.1648],0)
+    CreateCreature("XQLIZB",[1339.1648],0)
+    CreateCreature("XQLIZM",[1275.1680],0)
+    CreateCreature("XQLIZM",[1339.1680],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQUORO",[1277.1650],0)
+    CreateCreature("XQUORO",[1297.1678],0)
+    CreateCreature("XQUOROE",[1317.1650],0)
+    CreateCreature("XQUOROE",[1337.1678],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUOROC",[1307.1664],0)
+    CreateCreature("XQUOROE",[1275.1648],0)
+    CreateCreature("XQUOROE",[1339.1648],0)
+    CreateCreature("XQUORO",[1275.1680],0)
+    CreateCreature("XQUORO",[1339.1680],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALF",[1277.1652],0)
+    CreateCreature("XQSALF",[1307.1678],0)
+    CreateCreature("XQSALF",[1337.1652],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQSALC",[1277.1652],0)
+    CreateCreature("XQSALC",[1307.1678],0)
+    CreateCreature("XQSALC",[1337.1652],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQMINO",[1283.1654],0)
+    CreateCreature("XQMINO",[1331.1674],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMINL",[1283.1654],0)
+    CreateCreature("XQMINO",[1331.1674],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("XQURDR",[1277.1650],0)
+    CreateCreature("XQURDR",[1297.1678],0)
+    CreateCreature("XQURDR",[1317.1650],0)
+    CreateCreature("XQURDR",[1337.1678],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM1",[1307.1664],0)
+    CreateCreature("XQUCL1",[1275.1648],0)
+    CreateCreature("XQUMRD",[1339.1648],0)
+    CreateCreature("XQURDR",[1275.1680],0)
+    CreateCreature("XQURDR",[1339.1680],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("XQUBM2",[1307.1664],0)
+    CreateCreature("XQUCL2",[1275.1648],0)
+    CreateCreature("XQUMRB",[1339.1648],0)
+    CreateCreature("XQURDR",[1275.1680],0)
+    CreateCreature("XQURDR",[1339.1680],0)
+    Continue()
+  RESPONSE #2
+    CreateCreature("XQMARI",[1307.1664],0)
+    Continue()
+END
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    SetGlobal("AR2000Spawn_Set","GLOBAL",2)
+    SetGlobal("AR2000Destroy_Cattys","GLOBAL",0)
+    ChangeAIScript("ar2000",7)
+END

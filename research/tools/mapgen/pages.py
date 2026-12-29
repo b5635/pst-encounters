@@ -5,7 +5,7 @@
 Pages: index (what the mod is), maps (the ambush maps in the mod, with every file made for them), unused (9B maps
 we made and left out), process (how a map is made), ambushes (groups, creatures, stats, how an ambush starts), mausoleum
 (tombpage.py), hive casters (hivepage.py), dustman casters (dustpage.py), collector mages (collectorpage.py),
-Trash Warrens thugs (warrenpage.py).
+Trash Warrens and village thugs (warrenpage.py), catacombs (catacombpage.py), Alley of Dangerous Angles (alleypage.py).
 Reads E:/pst-mapgen (art, mod_build, hd, pages/shots from pageshots.py) and modgen.py's roster; writes JPG/PNG
 copies small enough to commit into docs/pst_encounters/img/.
 """
@@ -44,8 +44,9 @@ code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-si
 PAGES = [('index.html', 'Planescape Torment Encounters'), ('maps.html', 'Maps in the mod'), ('unused.html', 'Maps we left out'),
          ('process.html', 'How a map is made'), ('ambushes.html', 'Ambushes'), ('mausoleum.html', 'The Mausoleum'),
          ('hive.html', 'Hive casters'), ('dustmen.html', 'Dustman casters'),
-         ('collectors.html', 'Collector mages'), ('trashwarrens.html', 'Trash Warrens thugs'),
-         ('catacombs.html', 'Catacombs')]
+         ('collectors.html', 'Collector mages'), ('trashwarrens.html', 'Trash Warrens and village thugs'),
+         ('catacombs.html', 'Catacombs'), ('alley.html', 'Alley of Dangerous Angles'),
+         ('undersigil.html', 'Undersigil')]
 
 
 def page(name, title, body):
@@ -122,10 +123,15 @@ is a priest or a wizard.</li>
 the Mortuary and Hive is a priest or a wizard, and two Dustmen in the Mortuary yard are fixed casters.</li>
 <li><a href="collectors.html">Collector mages</a>: the optional part where the generic Collectors in the Hive are
 level 2 mages in the Collector's robe.</li>
-<li><a href="trashwarrens.html">Trash Warrens thugs</a>: the optional part where six of the Trash Warrens' thugs are a
-mage, a priest or a bariaur brute.</li>
+<li><a href="trashwarrens.html">Trash Warrens and village thugs</a>: the optional part where six of the Trash Warrens'
+thugs are a mage, a priest or a bariaur brute, and one in three Buried Village thug spawns is a Village Mage.</li>
 <li><a href="catacombs.html">Catacombs</a>: the optional part with new skeletons and shadows in the Weeping Stone
 Catacombs, and the Varg packs there sometimes fielding one instead.</li>
+<li><a href="alley.html">Alley of Dangerous Angles</a>: the optional part where Krystall and Rotten William carry
+one-use items, and one in four Razor Angels and Darkalley Shivs is a mage.</li>
+<li><a href="undersigil.html">Undersigil</a>: the optional part that replaces the Undersigil's spawn tables with
+level-gated encounters: the game's own worms and fiends, beetles, lizardmen with a shaman, orogs, salamanders,
+minotaurs, mariliths, Demogorgon and a black-clad human band.</li>
 </ul>
 <h2>Installing</h2>
 <p>It's a WeiDU mod (<code>setup-pst_encounters.exe</code>). You pick how often ambushes happen: rare (about 1 trip in
@@ -439,7 +445,7 @@ def creature_card(res, label, info):
         img = f'<img class=spr src="img/cre_{res.lower()}.png" alt="{E(c["name"])}">'
     wpn = c['wpn']
     weapon = 'natural weapons' if c['keep'] else ('unarmed' if wpn is None else WPN.get(wpn[:4], wpn[:4]))
-    if c['keep'] and (c['dust'] or c['coll']):
+    if c['keep'] and (c['dust'] or c['coll'] or c['alley']):
         # The Dustman and Collector cards keep the game's own weapon; the rats and ghouls above keep the same slot but
         # count as natural weapons. Read the real item's name so the card says "Jagged Knife", not "natural weapons".
         eq = [x for x in modgen_row(c['tpl'], 'equipped').split(';') if x.startswith('Weapon1=')]
@@ -586,6 +592,10 @@ def main():
     warrenpage.build()
     import catacombpage
     catacombpage.build()
+    import alleypage
+    alleypage.build()
+    import underpage
+    underpage.build()
     size = sum(os.path.getsize(os.path.join(IMG, f)) for f in os.listdir(IMG))
     print(OUT, len(os.listdir(IMG)), 'images', round(size / 2 ** 20, 1), 'MB')
 

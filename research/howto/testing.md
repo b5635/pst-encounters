@@ -33,7 +33,9 @@ Owner's rule, 2026-12-27, for every video and every test of how a fight plays:
 - No Swarm Curse and no Fly Charm (`CFLYCHRM`) in the videos. `natural_clip.lua` takes the charm away before the fight.
 
 `mausoleum.lua`, the four shared caster tests and the Hive, Dustman and Collector caster tests are script checks. They
-raise hit points so that every caster lives long enough to use every spell. Don't film with them or judge difficulty by them.
+raise hit points so that every caster lives long enough to use every spell. `alley.lua` is a script check too: it
+lowers the copied leaders' hit points to reach their healing thresholds. Don't film with any of them or judge
+difficulty by them.
 
 ## Automatic tests
 
@@ -53,7 +55,10 @@ tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\cas
 | Dustman casters | the four caster tests above, `dust_casters.lua`, `dust_casters_tb.lua` |
 | Collector mages | the four caster tests above, `collector_mages.lua`, `collector_mages_tb.lua`, `collector_attack.lua`; for the spawn list `collector_spawns.lua` in a copy with only this component (no ambushes) |
 | Catacombs | `catacombs.lua` (AR1402, AR1403, AR1404; the Ancient Skeleton Mage and Priest cast their memorised spells) and `catacombs_varg.lua` (AR1400's Varg spawn lists field one of the new creatures) |
-| Trash Warrens thugs | the four caster tests above, `trash_casters.lua` (neutral, then the mage and priest cast and the priest heals) and `trash_warrens.lua` (AR0108 actor counts) |
+| Trash Warrens and village thugs | the four caster tests above, `trash_casters.lua` (neutral, then the Trash Warrens mage and priest cast; the priest heals), `village_mage.lua` (the Village Mage casts its spells alone) and `trash_warrens.lua` (AR0108 actor counts) |
+| Ravel's Maze | `ravels_maze.lua` (the 13 `trig7`..`trig19` sections field the six new creatures; re-rolls until all six appear) |
+| Alley of Dangerous Angles | `alley.lua` (the two leaders' stats, their Bone/Blood/Corpse Fly and Heart/Blood/Clot/Murk/Adder's Tear use, and both gang mages). Run it with `tools\with_ini.ps1 -Set 'gameplay.enemy_items=0' -Run { ... }` so Forever's enemy-items feature does not use the items before the script does |
+| Undersigil | `undersigil.lua` (the level-gated spawn tables in AR2000, run with a low-level save and with 000000990 for the level-9 pool) and `undersigil_creatures.lua` (every new creature code's name) |
 | Mausoleum | `mausoleum.lua`. The necromancer: `mausoleum_necromancer.lua` |
 | placed enemies | `placed.lua` |
 

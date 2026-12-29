@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trash Warrens thugs</title><style>body{background:#17171a;color:#e8e6e1;font:16px/1.55 "Segoe UI",system-ui,sans-serif;margin:0}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trash Warrens and village thugs</title><style>body{background:#17171a;color:#e8e6e1;font:16px/1.55 "Segoe UI",system-ui,sans-serif;margin:0}
 main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}a{color:#d9a24a}
 nav{background:#101012;border-bottom:1px solid #333;padding:10px 20px}nav a{margin-right:18px;text-decoration:none}
 nav a.on{color:#fff;font-weight:600}h1{margin:.2em 0 .3em}h2{margin-top:2em;border-bottom:1px solid #333;padding-bottom:4px}
@@ -14,19 +14,22 @@ code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-si
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}.cre{display:flex;gap:16px;align-items:flex-end;margin:0;padding:8px;background:#232328;border-radius:4px}
 .cre img.spr{image-rendering:pixelated;width:auto;max-height:230px;flex:none}.cre h4{margin:0 0 4px}.stats{margin:2px 0}
 .short{margin:18px 0}.short iframe{display:block;width:min(320px,100%);aspect-ratio:9/16;height:auto;border:0;border-radius:6px;background:#000}
-@media(max-width:760px){.row,.small{grid-template-columns:1fr}}</style></head><body><nav><a href="../index.html">PST encounters</a><a href="index.html">Planescape Torment Encounters</a><a href="maps.html">Maps in the mod</a><a href="unused.html">Maps we left out</a><a href="process.html">How a map is made</a><a href="ambushes.html">Ambushes</a><a href="mausoleum.html">The Mausoleum</a><a href="hive.html">Hive casters</a><a href="dustmen.html">Dustman casters</a><a href="collectors.html">Collector mages</a><a href="trashwarrens.html" class=on>Trash Warrens thugs</a><a href="catacombs.html">Catacombs</a></nav><main><h1>Trash Warrens thugs</h1>
-<p>Groups of Trash Warrens Thugs stand around the Trash Warrens, under the Hive. This optional part changes six of the
-23: two of them are a Trash Warrens Mage, two a Trash Warrens Priest, and two a bariaur Trash Warrens Brute. The other
-17 stay thugs, and Bish and the Collectors are left alone.</p>
-<p>The three kinds keep the thugs' place and facing, the area's own gang scripts and the thugs' dialogue. They stay
-neutral until a fight starts, then the casters use their memorised spells, run out and fight by hand, while the brute
-swings a polearm.</p>
-<p class=note>Sources: PST AR0108 and its ARE actors, TWTHUG1A..X, the 0108CMP1-6 scripts and the DTHUG dialogues
-(research/planescape/areas/under_the_hive.md), VERIFIED; making the thugs into a mage, a priest and a bariaur brute is
-our idea, INFERRED.</p>
+@media(max-width:760px){.row,.small{grid-template-columns:1fr}}</style></head><body><nav><a href="../index.html">PST encounters</a><a href="index.html">Planescape Torment Encounters</a><a href="maps.html">Maps in the mod</a><a href="unused.html">Maps we left out</a><a href="process.html">How a map is made</a><a href="ambushes.html">Ambushes</a><a href="mausoleum.html">The Mausoleum</a><a href="hive.html">Hive casters</a><a href="dustmen.html">Dustman casters</a><a href="collectors.html">Collector mages</a><a href="trashwarrens.html" class=on>Trash Warrens and village thugs</a><a href="catacombs.html">Catacombs</a><a href="alley.html">Alley of Dangerous Angles</a><a href="undersigil.html">Undersigil</a></nav><main><h1>Trash Warrens and village thugs</h1>
+<p>Groups of Trash Warrens Thugs stand around the Trash Warrens, under the Hive, and three more guard the Buried
+Village. This optional part changes both. In the Trash Warrens it changes six of the 23 placed thugs: two are a Trash
+Warrens Mage, two a Trash Warrens Priest and two a bariaur Trash Warrens Brute. The other 17 stay thugs, and Bish and
+the Collectors are left alone. In the Buried Village, each of the three Village Thug spawns has a one-in-three chance
+to be a Village Mage instead; the three Village Thugs placed in the area stay thugs.</p>
+<p>The new kinds keep the thugs' places, the village or area scripts and the thugs' dialogue. They stay neutral until
+a fight starts, then the casters use their memorised spells, run out and fight by hand, while the brute swings a
+polearm.</p>
+<p class=note>Sources: PST AR0108 and AR0109, their ARE actors, the TWTHUG and BVTHUG creatures, the 0108 and 0109 thug
+scripts and the DTHUG dialogues (research/planescape/areas/under_the_hive.md), VERIFIED; making the thugs into a mage,
+a priest and a bariaur brute, and the Village Mage, is our idea, INFERRED.</p>
 <h2>The new enemies</h2>
-<p>The mage wears the Collector's robe. The priest is a male Hive dweller in blue and brown. The brute is a bariaur,
-a body the game already has. They all use spells Planescape: Torment already has.</p>
+<p>The mages wear the Collector's robe. The Trash Warrens Priest is a male Hive dweller with red hair, brown clothes
+like the other Trash Warrens thugs and a normal skin tone. The brute is a bariaur, a body the game already has. They all
+use spells Planescape: Torment already has.</p>
 <div class=cards><div class=cre><img class=spr src="img/cre_xqtwmg.png" alt="Trash Warrens Mage"><div><h4>Trash Warrens Mage <span class=tag>level 4 mage</span></h4>
 <p class=stats>Level 4 · HP 18 · AC 8 · THAC0 20 · 1 attack
 per round · dagger 1d4 piercing · 250 XP · armour sound: cloth</p>
@@ -36,18 +39,26 @@ per round · club 1d6 crushing · 250 XP · armour sound: cloth</p>
 <p class=stats>Spells: Curse, Spiritual Hammer x2. Opens with Blessing, heals itself with Cure Light Wounds</p></div></div><div class=cre><img class=spr src="img/cre_xqtmbr.png" alt="Trash Warrens Brute"><div><h4>Trash Warrens Brute <span class=tag>level 5 brute</span></h4>
 <p class=stats>Level 5 · HP 36 · AC 6 · THAC0 15 · 1 attack
 per round · POLE 1d10+1 slashing · 350 XP · armour sound: leather</p>
-</div></div></div>
+</div></div><div class=cre><img class=spr src="img/cre_xqvmag.png" alt="Village Mage"><div><h4>Village Mage <span class=tag>level 4 mage</span></h4>
+<p class=stats>Level 4 · HP 18 · AC 8 · THAC0 20 · 1 attack
+per round · dagger 1d4 piercing · 250 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile x2, Blindness, Ice Knife. Opens with Blur</p></div></div></div>
 <h2>How it works</h2>
-<p>The six replacements are fixed actors in AR0108, not a respawning spawn list: where the game placed a thug there is
-now one of the new creatures. The two casters get their casting script in the override slot; the game's own thug
-scripts stay below for talk, help, running and walking back. The brute's own thug script does the fighting.</p>
-<p>The other 17 thugs, Bish and the Collectors keep their own records. Six of 23 is about one in four; the game does not
-roll for it at runtime.</p>
+<p>The six Trash Warrens replacements are fixed actors in AR0108, not a respawning spawn list: where the game placed a
+thug there is now one of the new creatures. The two casters get their casting script in the override slot; the game's
+own thug scripts stay below for talk, help, running and walking back. The brute's own thug script does the fighting.
+Six of 23 is about one in four; the game does not roll for it at runtime.</p>
+<p>The Buried Village is different. Its three thug spawn sections are in the area's INI, so the component turns each
+<code>cre_file = bvthugN</code> into <code>cre_file = bvthugN,bvthugN,xqvmag</code>. The game picks one at random: two
+times in three a thug, one time in three a Village Mage. The mage is the Trash Warrens Mage on the game's village thug
+template, so it keeps the village thugs' dialogue (DTHUGS1) and the spawn's own 0109 scripts. The game's own placed
+village thugs (BVTHUG5-7) are left alone.</p>
 <h2>Your save</h2>
 <p>In a save where you have not been to the Trash Warrens yet, the six are there when you arrive. In a save where the
-area was already visited, the thugs already in it stay as they were.</p>
+area was already visited, the thugs already in it stay as they were. A Village Mage turns up when one of the Buried
+Village's three thug spawns rolls one.</p>
 <p>The installer asks about this on its own, next to the Mausoleum, Hive casters, Tenement of Thugs, Dustman casters,
-Collector mages and Catacombs, and it works with or without the ambushes. <a href="hive.html">Hive casters</a>,
-<a href="dustmen.html">Dustman casters</a> and <a href="collectors.html">Collector mages</a> have pages of their own
-too.</p>
+Collector mages, Catacombs and Ravel's Maze, and it works with or without the ambushes. <a href="hive.html">Hive
+casters</a>, <a href="dustmen.html">Dustman casters</a> and <a href="collectors.html">Collector mages</a> have pages of
+their own too.</p>
 <p class=note>Source: <code>research/tools/mapgen/modgen.py</code>, which writes the installer.</p></main></body></html>

@@ -25,7 +25,7 @@ def caster_problems():
   mod, out = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters"), []
   src = open(os.path.join(HERE, "mapgen", "modgen.py"), encoding="utf-8").read()
   self_hit = {int(k): int(v) for k, v in re.findall(r"(\d+): (\d+)", re.search(r"^SELF_HIT = \{(.*?)\}", src, re.M | re.S)[1])}
-  scripts = {os.path.basename(f)[:-4]: f for d in ("ai", "tomb", "hive", "tenement", "dust", "collector", "cat", "warrens") for f in sorted(glob.glob(os.path.join(mod, "baf", d, "*.baf")))}
+  scripts = {os.path.basename(f)[:-4]: f for d in ("ai", "tomb", "hive", "tenement", "dust", "collector", "cat", "warrens", "ravel", "alley", "undersigil") for f in sorted(glob.glob(os.path.join(mod, "baf", d, "*.baf")))}
   for f in scripts.values():
     name = os.path.basename(f)
     for block in re.split(r"^END\s*$", open(f, encoding="utf-8").read(), flags=re.M):
@@ -36,7 +36,7 @@ def caster_problems():
       for sp in {int(s) for s in re.findall(r"\bSpell\(NearestEnemyOf\(Myself\),(\d+)\)", block)}:
         if sp in self_hit and (not far or int(far[1]) < self_hit[sp]):
           out.append(f"{name}: spell {sp} hits its caster too, it needs !Range(..,{self_hit[sp]})")
-  tpa = "".join(open(os.path.join(mod, "lib", f + ".tpa"), encoding="utf-8").read() for f in ("main", "mausoleum", "hive", "tenement", "dustman", "collector", "catacomb", "warrens"))
+  tpa = "".join(open(os.path.join(mod, "lib", f + ".tpa"), encoding="utf-8").read() for f in ("main", "mausoleum", "hive", "tenement", "dustman", "collector", "catacomb", "warrens", "ravel", "alley", "undersigil"))
   for part in tpa.split("COPY_EXISTING ")[1:]:  # every spell a script casts is memorised by its CRE, and asked for first
     ai = re.search(r"WRITE_ASCII 0x248 ~(\w+)~", part)
     f = scripts.get(ai[1] if ai else "")
@@ -144,7 +144,7 @@ def catacomb_problems(g):
 
 
 def trash_problems(g):
-  """The Trash Warrens thugs component replaces six thug actors the game has in AR0108."""
+  """Six thug actors in AR0108 and three Village Thug spawn sections in AR0109 that the component changes."""
   sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE]
   import are, modgen
   bad = []
@@ -158,6 +158,136 @@ def trash_problems(g):
         bad.append(f"{area}: the game has no {old} at {x},{y} for the Trash Warrens thugs component to replace")
       if new not in modgen.C:
         bad.append(f"{area}: replace {old} at {x},{y} uses unknown creature {new}")
+  for area, thugs in modgen.VILLAGE_THUGS.items():
+    ini = g.text(area, "INI")
+    for tmpl in thugs:
+      n = len(re.findall(rf"^cre_file[ \t]*=[ \t]*{tmpl}[ \t\r]*$", ini, re.M | re.I))
+      if n != 1:
+        bad.append(f"{area}.INI: found {n} cre_file lines for {tmpl}, the Village Mage spawns need exactly one")
+  for r in modgen.VILLAGE_CRE:
+    if r not in modgen.C:
+      bad.append(f"the Village Mage spawns use unknown creature {r}")
+  return bad
+
+
+def ravel_problems(g):
+  """Ravel's Maze component: the 5min_tree_spawn trigit sections it changes must be in the game's AR0610.INI."""
+  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE]
+  import modgen
+  bad = []
+  for area, sections in modgen.RAVEL.items():
+    text = g.text(area, "INI")
+    group = re.search(r"^\[5min_tree_spawn\][^\[]*^critters[ \t]*=[ \t]*([^\r\n]*)", text, re.M | re.S | re.I)
+    crit = [x.strip().lower() for x in (group[1].split(",") if group else [])]
+    for section in sections:
+      if not re.search(r"^\[" + re.escape(section) + r"\][^\[]*^cre_file[ \t]*=[ \t]*trigit[ \t\r]*$",
+                       text, re.M | re.S | re.I):
+        bad.append(f"{area}.INI: the game has no trigit [{section}] for the Ravel's Maze component")
+      if section.lower() not in crit:
+        bad.append(f"{area}.INI: [{section}] is not one of the 5min_tree_spawn critters")
+    for new in modgen.RAVEL_POOL:
+      if new not in modgen.C:
+        bad.append(f"{area}: the Ravel's Maze pool uses unknown creature {new}")
+      elif not modgen.C[new].get("rav"):
+        bad.append(f"{area}: the Ravel's Maze pool uses {new}, which is not a Ravel's Maze creature")
+  for x in modgen.G:
+    for r in modgen.members(x):
+      if modgen.C.get(r, {}).get("rav"):
+        bad.append(f"group {x['id']} ({x['name']}): {r} belongs to the Ravel's Maze component and must not be in an ambush")
+  return bad
+
+
+def alley_problems(g):
+  """Alley of Dangerous Angles component: its leaders and all the gang spawn sections must be in the clean game."""
+  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE]
+  import are, modgen
+  bad = []
+  a = are.parse_area(g, modgen.ALLEY)
+  for old, new, x, y in modgen.ALLEY_LEADERS:
+    if not any((p["cre"] or "").upper() == old and (p["x"], p["y"]) == (x, y) for p in a["actors"]):
+      bad.append(f"{modgen.ALLEY}: the game has no {old} at {x},{y} for the Alley component")
+    if new not in modgen.C:
+      bad.append(f"{modgen.ALLEY}: leader replace uses unknown creature {new}")
+    elif not modgen.C[new].get("alley") or modgen.C[new]["tpl"] != old:
+      bad.append(f"{modgen.ALLEY}: {new} must be an Alley creature built on {old}")
+  text = g.text(modgen.ALLEY, "INI")
+  for prefix, mage in modgen.ALLEY_GANGS:
+    found = re.findall(rf"^cre_file[ \t]*=[ \t]*({prefix}[0-9]*)[ \t\r]*$", text, re.M | re.I)
+    if len(found) != modgen.ALLEY_SECTIONS[prefix]:
+      bad.append(f"{modgen.ALLEY}.INI: found {len(found)} {prefix} cre_file lines, the game has "
+                 f"{modgen.ALLEY_SECTIONS[prefix]} for the Alley component")
+    if mage not in modgen.C:
+      bad.append(f"{modgen.ALLEY}: gang mage {mage} is not a creature")
+    elif not modgen.C[mage].get("alley") or modgen.C[mage]["tpl"] != prefix.upper():
+      bad.append(f"{modgen.ALLEY}: gang mage {mage} must be an Alley creature built on {prefix.upper()}")
+  for r, c in modgen.C.items():
+    if c.get("alley") and (c["tpl"] not in ("KRYSTALL", "RWILL", "GATHUG", "BATHUG")):
+      bad.append(f"{modgen.ALLEY}: {r} has unexpected template {c['tpl']}")
+  for x in modgen.G:
+    for r in modgen.members(x):
+      if modgen.C.get(r, {}).get("alley"):
+        bad.append(f"group {x['id']} ({x['name']}): {r} belongs to the Alley component and must not be in an ambush")
+  mod = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters")
+  tpa = open(os.path.join(mod, "lib", "alley.tpa"), encoding="utf-8").read()
+  for prefix, mage in modgen.ALLEY_GANGS:
+    ratio = f"cre_file = \\1,\\1,\\1,{mage.lower()}\\2"
+    if ratio not in tpa:
+      bad.append(f"{modgen.ALLEY}.INI: the installer does not put {prefix} three times and {mage} once")
+  for r in ("XQKRYST", "XQRWILL"):
+    for item in modgen.C[r].get("items", ()):
+      if f"ADD_CRE_ITEM ~{item}~ #1 #0 #0" not in tpa:
+        bad.append(f"{modgen.ALLEY}: {r}'s {item} is not installed with one charge")
+  return bad
+
+
+def under_problems(g):
+  """Undersigil component: the fixed points are the game's, every offset is walkable, and nobody moves into an ambush."""
+  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE, os.path.join(HERE, "editor")]
+  import editor_data, modgen, scripts
+  bad = []
+  for name, spec in modgen.UNDER_SCRIPTS.items():
+    blocks = scripts.load(g, name)
+    if blocks is None:
+      bad.append(f"{name}: the game has no script for the Undersigil component")
+      continue
+    text = scripts.text(blocks)
+    for x, y in modgen.UNDER_SPOTS[spec["spots"]]:
+      if f"[{x}.{y}]" not in text:
+        bad.append(f"{name}: the game has no spawn point {x},{y} for the Undersigil component")
+  for enc in modgen.UNDER_ENCOUNTERS:
+    name, _w, _lo, _hi, _deep, codes = enc
+    if len(codes) not in modgen.UNDER_FORM:
+      bad.append(f"Undersigil encounter {name}: no formation for {len(codes)} creatures")
+      continue
+    for code in codes:
+      if code not in modgen.C and not g.where(code, "CRE"):
+        bad.append(f"Undersigil encounter {name}: unknown creature {code}")
+  for name, spec in modgen.UNDER_SCRIPTS.items():
+    for band in (6, 7, 8, 9):
+      if not any(e[2] <= band <= e[3] and (spec["deep"] or not e[4]) for e in modgen.UNDER_ENCOUNTERS):
+        bad.append(f"{name}: no Undersigil encounter at party level band {band}")
+    for _ename, _w, _lo, _hi, _deep, codes in modgen.UNDER_ENCOUNTERS:
+      if not (_deep and not spec["deep"]):
+        for x, y in modgen.UNDER_SPOTS[spec["spots"]]:
+          for code, (dx, dy) in zip(codes, modgen.UNDER_FORM.get(len(codes), [])):
+            if not editor_data.walkable(modgen.UNDER, x + dx, y + dy):
+              bad.append(f"{name}: Undersigil spawn {code} at {x + dx},{y + dy} is not walkable")
+  used = {code for *_, codes in modgen.UNDER_ENCOUNTERS for code in codes}
+  for r in modgen.UNDER_CRE:
+    if r not in used:
+      bad.append(f"Undersigil creature {r} is in no encounter")
+  for x in modgen.G:
+    for r in modgen.members(x):
+      if modgen.C.get(r, {}).get("under"):
+        bad.append(f"group {x['id']} ({x['name']}): {r} belongs to the Undersigil component and must not be in an ambush")
+  mod = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters")
+  tpa = open(os.path.join(mod, "lib", "undersigil.tpa"), encoding="utf-8").read()
+  for r in modgen.UNDER_CRE:
+    if f"~override/{r}.CRE~" not in tpa:
+      bad.append(f"Undersigil: {r} is not installed by lib/undersigil.tpa")
+  for name in list(modgen.UNDER_SCRIPTS) + list(modgen.UNDER_AI):
+    if not os.path.exists(os.path.join(mod, "baf", "undersigil", name + ".baf")):
+      bad.append(f"Undersigil: no script {name}.baf was generated")
   return bad
 
 
@@ -219,6 +349,9 @@ def main(a):
   bad += tenement_problems(game("pstee_clean"))
   bad += catacomb_problems(game("pstee_clean"))
   bad += trash_problems(game("pstee_clean"))
+  bad += ravel_problems(game("pstee_clean"))
+  bad += alley_problems(game("pstee_clean"))
+  bad += under_problems(game("pstee_clean"))
   n = {s: sum(v == s for v in state.values()) for s in ("done", "in progress", "skeleton")}
   print("documents:", ", ".join(f"{v} {k}" for k, v in n.items()))
   if "--todo" in a:

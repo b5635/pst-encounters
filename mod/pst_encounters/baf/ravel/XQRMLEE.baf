@@ -1,0 +1,7 @@
+IF
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    Attack(NearestEnemyOf(Myself))
+END

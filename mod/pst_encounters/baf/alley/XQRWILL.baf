@@ -1,0 +1,71 @@
+IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([PC],DEFAULT)
+THEN
+  RESPONSE #100
+    SetGlobal("0301_Bad_Angry","AR0301",1)
+    Enemy()
+    Help()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  Global("0301_Bad_Angry","AR0301",1)
+THEN
+  RESPONSE #100
+    ClearActions(Myself)
+    Enemy()
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  HPPercentLT(Myself,35)
+  Global("XQ_WILL_HEART","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_WILL_HEART","LOCALS",1)
+    UseItem("HEARCHRM",Myself)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  HPPercentLT(Myself,50)
+  Global("XQ_WILL_BLOOD","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_WILL_BLOOD","LOCALS",1)
+    UseItem("BLOOCHRM",Myself)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  HPPercentLT(Myself,65)
+  Global("XQ_WILL_CLOT","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_WILL_CLOT","LOCALS",1)
+    UseItem("CLOTCHRM",Myself)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  Global("XQ_WILL_MURK","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_WILL_MURK","LOCALS",1)
+    UseItem("MURK",NearestEnemyOf(Myself))
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  Global("XQ_WILL_ADDER","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_WILL_ADDER","LOCALS",1)
+    UseItem("ADDRTEAR",NearestEnemyOf(Myself))
+END
+

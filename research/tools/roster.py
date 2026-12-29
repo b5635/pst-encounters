@@ -34,6 +34,16 @@ def where(res):
         out.append(f'Catacombs {ar}')
     if res in m.CAT_VARG_POOL:
         out.append('Varg packs (AR1400)')
+    if res in m.TRASH_CRE:
+        out.append('Trash Warrens thugs (AR0108)')
+    if res in m.VILLAGE_CRE:
+        out.append('Village mage spawns (AR0109)')
+    if res in m.RAVEL_CRE:
+        out.append("Ravel's Maze (AR0610)")
+    if res in m.ALLEY_CRE:
+        out.append('Alley of Dangerous Angles (AR0301)')
+    if res in m.UNDER_CRE:
+        out.append('Undersigil (AR2000)')
     out += [f'placed in {p["area"]}' for p in m.PLACED if p['cre'] == res]
     return ', '.join(out) or 'nowhere'
 

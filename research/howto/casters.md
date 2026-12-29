@@ -125,11 +125,31 @@ body with Curse, three Spiritual Hammer and three Call Lightning. Their `ai` is 
 
 `TRASH_ARE`, `TRASH_CRE`, `TRASH_COMMON` and `baf_trash_caster` make the casters among the six replaced Trash Warrens
 thugs in AR0108: `XQTWMG` (level 4 mage, Collector body, Blur, 2 Magic Missiles, Blindness, Ice Knife) and `XQTMPR`
-(level 4 priest, male Hive dweller in blue and brown, Blessing, Curse, 2 Spiritual Hammers, Cure Light Wounds). Both
-use the `TWTHUG1A` template's team, faction and ARE dialogue; only class, body, stats, override script and memorised
-spells differ. They stay neutral until attacked or called by another `THUGS` creature (the AR0108 thugs can be talked
-to, so `TRASH_COMMON` has no spontaneous aggro). The game's own thug scripts stay in the area's slots below the
-override for help, running and walking back. `baf_trash_caster` uses the Hive casters' spell blocks, so attack spells
-stop under half hp and the priest heals itself there. Tests: `trash_casters.lua` (neutral, then the spells and the
-heal) and `trash_warrens.lua` (actor counts in AR0108); the four shared caster tests do not cover these neutral
-casters.
+(level 4 priest, male Hive dweller with red hair and brown clothes like the Trash thugs, Blessing, Curse, 2 Spiritual
+Hammers, Cure Light Wounds). Both use the `TWTHUG1A` template's team, faction and ARE dialogue; only class, body,
+stats, override script
+and memorised spells differ. They stay neutral until attacked or called by another `THUGS` creature (the AR0108 thugs
+can be talked to, so `TRASH_COMMON` has no spontaneous aggro). The game's own thug scripts stay in the area's slots
+below the override for help, running and walking back. `baf_trash_caster` uses the Hive casters' spell blocks, so
+attack spells stop under half hp and the priest heals itself there. On the Hive dweller bodies the four colour rows are
+hair, main clothing, skin, accent (`XQTMPR` is 64, 77, 41, 199: red hair, the thugs' brown clothing and Hive skin; the
+earlier note that row 2 was the top and row 3 the bottom had them swapped, which turned the skin blue or orange).
+
+`XQVMAG` (Village Mage) is the same mage on the game's `BVTHUG1` template, so it has the village thugs' dialogue
+(`DTHUGS1`) and the 0109 spawn scripts. `keepdlg=True` keeps that CRE dialogue, because `tpa_warrens()` puts it in the
+three Buried Village INI spawns (`VILLAGE_THUGS`, AR0109's `thug1`..`thug3`): `cre_file = bvthugN,bvthugN,xqvmag`, so
+the engine picks a thug two times in three. The three placed village thugs (BVTHUG5..7) are not changed. Tests:
+`trash_casters.lua` (neutral, then the spells of the Trash Warrens mage and priest and the heal), `village_mage.lua`
+(the Village Mage alone; now that both mages have Blindness, the second mage cannot blind an already blind party) and
+`trash_warrens.lua` (actor counts in AR0108); the four shared caster tests do not cover these neutral casters.
+
+## Alley mages (component 18)
+
+`ALLEY_GANGS` and `tpa_alley()` put two new level 2 wizards into the Alley's gang spawn lists. `XQRAMAG` is the Razor
+Angel Mage (Hive dweller male body, Razor Angel colours); `XQDAMAG` is the Darkalley Shiv Mage (townie wizard body,
+Shiv colours). Both are class 1, intelligence 16, 10 hp, AC 8, THAC0 20 and 65 XP, with two Magic Missiles memorised.
+`ALLEY_COMMON` in `alley_common()` is neutral until attacked or called (`AttackedBy`/`Help` or the area's
+`0301_Good_Angry`/`0301_Bad_Angry` globals) and calls `Enemy`; `baf_alley_mage` adds the usual spell blocks while
+hostile. The gang's own general and default scripts stay below. `baf_alley_mage` is the same spell-block builder as
+the other neutral casters, so the shared caster tests are the regression tests for it; `alley.lua` checks both mage
+kinds cast twice in the Alley itself.

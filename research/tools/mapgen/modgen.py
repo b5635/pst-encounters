@@ -58,10 +58,12 @@ C = {}
 
 def cre(res, name, tpl, anim=None, hp=20, ac=7, th=18, att=1, lvl=3, st=15, dx=14, co=14, xp=100, wpn='IDAG1D6',
         ai='XQMELEE', keep=False, race=None, gen=None, port=False, loot=None, colors=None, wanim=None, tomb=False, hold=0,
-        hive=None, ten=False, dust=None, coll=None, cat=False, cls=None, tw=None):
+        hive=None, ten=False, dust=None, coll=None, cat=False, cls=None, tw=None, rav=False, keepdlg=False,
+        alley=False, items=(), keepname=False, keepdv=False, under=False):
     C[res] = dict(name=name, tpl=tpl, anim=anim, hp=hp, ac=ac, th=th, att=att, lvl=lvl, st=st, dx=dx, co=co, xp=xp,
                   wpn=wpn, ai=ai, keep=keep, race=race, gen=gen, port=port, loot=loot, colors=colors, wanim=wanim, tomb=tomb, hold=hold,
-                  hive=hive, ten=ten, dust=dust, coll=coll, cat=cat, cls=cls, tw=tw)
+                  hive=hive, ten=ten, dust=dust, coll=coll, cat=cat, cls=cls, tw=tw, rav=rav, keepdlg=keepdlg,
+                  alley=alley, items=list(items), keepname=keepname, keepdv=keepdv, under=under)
 
 
 # Female PST bodies (ANIMATE.IDS / RESDATA.INI names). Putting one on a male template leaves the template's gender in the
@@ -75,7 +77,10 @@ FEMALE_BODIES = {0xF00A, 0xF013, 0xF019, 0xF03D, 0xF03F, 0xF04B, 0xF053, 0xF059}
 # their sections are negative ([-2304] for 0xE700) and never meet PST's own. Codes follow PST bodies (pages.ARMOUR):
 # 1 leather, 2 plate (guards, Harmonium), 3 stone, 4 bone (skeleton workers), 5 hide (abishai), 6 spirit.
 PORT_ARMOR = {0xEB00: 4, 0xEB10: 2, 0xEB20: 4, 0xE240: 2, 0xE241: 2, 0xE242: 2, 0x7300: 3, 0x7301: 3, 0x7320: 6,
-              0x7321: 6, 0xE700: 1, 0xE710: 2, 0xE720: 2, 0xED00: 5, 0xED10: 5, 0xEA20: 6}
+              0x7321: 6, 0xE700: 1, 0xE710: 2, 0xE720: 2, 0xED00: 5, 0xED10: 5, 0xEA20: 6,
+              0x7302: 5, 0x7310: 6, 0xE24B: 3, 0xE24C: 3, 0xE24D: 6,
+              0x1300: 5, 0xE020: 5, 0xE220: 5, 0xE200: 5, 0xE230: 5, 0xE900: 6, 0xE910: 6,
+              0xE070: 5, 0xE510: 5, 0xE500: 5, 0xE520: 5}
 
 
 def weapon(c):
@@ -238,11 +243,11 @@ cre('XQHWIZ', 'Hive Wizard', 'THUGB1A', anim=0xF05C, hp=12, ac=8, th=20, lvl=3, 
 # spells, Ice Knife and Blur at level 2, Ball Lightning at level 3. The game's Starved Dog Mage is level 6 with 42 hp, ac 3,
 # 650 xp.
 cre('XQSDMAG', 'Starved Dog Mage', 'SDMAGE', anim=0xF03D, hp=24, ac=8, th=19, lvl=5, st=9, dx=14, co=10, xp=400,
-    wpn='IDAG1D4', ai='XQSDMAG', loot=2, colors=[5, 78, 74, 5], ten=True)
+    wpn='IDAG1D4', ai='XQSDMAG', loot=2, colors=[5, 74, 78, 5], ten=True)
 # The recruit is weaker than the game's Starved Dog Barking Thug (SDTHUG1: 28 hp, ac 3, thac0 15, 175 xp): 18/7/18, 65 xp.
 # It keeps the game's own 0403GANG script, so it joins the tenement's alarm and call for help like the other Starved Dogs.
 cre('XQSDREC', 'Starved Dog Recruit', 'SDTHUG1', anim=0xF03E, hp=18, ac=7, th=18, lvl=2, st=13, dx=13, co=12, xp=65,
-    wpn='IDAG1D6', ai='0403GANG', loot=1, colors=[5, 78, 5, 8], ten=True)
+    wpn='IDAG1D6', ai='0403GANG', loot=1, colors=[5, 5, 78, 8], ten=True)
 
 # Weeping Stone Catacombs, an optional component of its own (CATACOMBS below): cat=True keeps these out of the ambushes.
 # The skeleton bodies and stats follow the mod's Mausoleum set (XQTPRI, XQTGUS, XQTSKS, XQTFND), built from IWD KTSKT2
@@ -658,15 +663,247 @@ TRASH_ARE = {'AR0108': [
     ('TWTHUG1B', 'XQTMBR', 630, 1736),   # the three-thug cluster at the bottom
 ]}
 TRASH_CRE = ['XQTWMG', 'XQTMPR', 'XQTMBR']
+# Buried Village: each of the three Village Thug INI spawn sections (bvthug1..3) can be a Village Mage instead, one
+# time in three (cre_file = bvthugN,bvthugN,xqvmag). It is the Trash Warrens Mage's twin on the game's BVTHUG1 template,
+# so it keeps the village thugs' dialogue (DTHUGS1, via keepdlg) and the INI's own scripts. The three placed village
+# thugs (BVTHUG5..7) are ARE actors and stay thugs.
+VILLAGE_CRE = ['XQVMAG']
+VILLAGE_THUGS = {'AR0109': ['bvthug1', 'bvthug2', 'bvthug3']}
+TRASH_ALL = TRASH_CRE + VILLAGE_CRE
 cre('XQTWMG', 'Trash Warrens Mage', 'TWTHUG1A', anim=0xF005, hp=18, ac=8, th=20, lvl=4, st=9, dx=14, co=10, xp=250,
     wpn='IDAG1D4', ai='XQTWMG', loot=2, colors=[20, 31, 31, 7], tw=dict(cls=1, int=16))
+# The Hive male/female colour rows are hair, main clothing, skin, accent. Red hair (64), the Trash thugs' brown
+# clothing (77 and 199), Hive skin (41).
 cre('XQTMPR', 'Trash Warrens Priest', 'TWTHUG1A', anim=0xF03E, hp=20, ac=8, th=18, lvl=4, st=12, dx=10, co=12, xp=250,
-    wpn='IMAC1D6', ai='XQTMPR', loot=1, colors=[6, 5, 69, 8], tw=dict(cls=3, wis=16))
+    wpn='IMAC1D6', ai='XQTMPR', loot=1, colors=[64, 77, 41, 199], tw=dict(cls=3, wis=16))
 # The brute uses the Bariaur race and monster general type (BARIA) on the thug template, so it stays in the thugs' team.
 cre('XQTMBR', 'Trash Warrens Brute', 'TWTHUG1A', anim=0xF056, hp=36, ac=6, th=15, lvl=5, st=16, dx=11, co=16, xp=350,
     wpn='POLEARM', ai='XQTMBR', loot=1, colors=[91, 41, 130, 6], race=73, gen=255, tw=True)
+cre('XQVMAG', 'Village Mage', 'BVTHUG1', anim=0xF005, hp=18, ac=8, th=20, lvl=4, st=9, dx=14, co=10, xp=250,
+    wpn='IDAG1D4', ai='XQVMAG', loot=2, colors=[20, 31, 31, 7], tw=dict(cls=1, int=16), keepdlg=True)
 CASTERS['XQTWMG'] = dict(attack={2107: 2, 2115: 1, 2207: 1}, buff={2216: 1}, heal={})   # Blur, MM x2, Blindness, Ice Knife
 CASTERS['XQTMPR'] = dict(attack={1103: 1, 1204: 2}, buff={1101: 1}, heal={1102: 1})     # Blessing, Curse, Hammer x2, Cure Light
+CASTERS['XQVMAG'] = CASTERS['XQTWMG']
+
+# ------------------------------------------------------------------ Ravel's Maze
+# Component 17, AR0610. The maze's wandering trigits (the 5min_tree_spawn sections trig7..trig19) are the game's
+# TRIGIT. Each section's cre_file becomes 18 trigits and each of the six new creatures once: a spawn is a trigit three
+# times in four and one of the six new creatures one time in four, picked at random (owner, 2026-12-28). The intro
+# cutscene trigits (trig1..trig6) and the Ravel/Nameless story trigits (htrig1, htrig2, ftrig) stay as they are.
+# rav=True keeps these out of the ambushes.
+# The four full elementals use the complete BG2/IWD elementals' own stats; the mod's ambush elementals
+# (XQELEL, XQELAL) were lowered for the ambush level bands. Sources (the game stats are VERIFIED against the files;
+# the magma one is from the book):
+#   Fire   BG2 ELFIR01  hp 96 ac 2 thac0 9, 1 attack, level 12, 6000 xp, STR 9, FIREELEM 3d8.
+#   Air    BG2 ELAIR01  hp 96 ac 2 thac0 9, 1 attack, level 12, 7000 xp, STR 19, ELAIR 1d20 (2D10 here: PST's dice list).
+#   Earth  IWD ELEMEART hp 84 ac 2 thac0 9, 1 attack, level 12, 6000 xp, STR 9, EELEM 4d8 (2D10 here).
+#   Water  IWD ELEMWAT  hp 84 ac 2 thac0 9, 1 attack, level 12, 6000 xp, STR 9, WELEM 4d8 (2D10 here).
+#   Magma  Planescape Monstrous Compendium Appendix III p.69 (PDF) / printed 68, Magma Paraelemental: 8 HD, AC 3,
+#          THAC0 13, 1 attack 3d6, 8 HD 3000 xp, level 8, L, neutral. 8 HD at IWD's 7 hp/HD = 56 hp [INFERRED].
+#          Its heat aura and fire immunity are left out, like the mound's entangle: PST has no such spell.
+#   Mound  IWD SSHAMB    hp 70 ac 0 thac0 9, 2 attacks, level 11, 9000 xp, STR 17 DEX 9 CON 20, SHMBLR 2d8. Its
+#          entangle/suffocation is left out (research/creatures/iwd_64_mappings_draft.md: no PST equivalent).
+# Magma uses the IWD fire sprite (MELF 0xE24C) and Earth the IWD earth sprite (MELE 0xE24B), as the owner asked.
+cre('XQRMFE', 'Fire Elemental', 'THUGV1', anim=0x7310, hp=96, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
+    wpn='IMAC3D8', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
+cre('XQRMAE', 'Air Elemental', 'THUGV1', anim=0x7320, hp=96, ac=2, th=9, lvl=12, st=19, dx=9, co=9, xp=7000,
+    wpn='IMAC2D10', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
+cre('XQRMEE', 'Earth Elemental', 'THUGV1', anim=0xE24B, hp=84, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
+    wpn='IMAC2D10', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
+cre('XQRMWE', 'Water Elemental', 'THUGV1', anim=0xE24D, hp=84, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
+    wpn='IMAC2D10', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
+cre('XQRMMA', 'Magma Elemental', 'THUGV1', anim=0xE24C, hp=56, ac=3, th=13, lvl=8, st=9, dx=9, co=9, xp=3000,
+    wpn='IMAC3D6', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
+cre('XQRSHM', 'Shambling Mound', 'THUGV1', anim=0x7302, hp=70, ac=0, th=9, att=2, lvl=11, st=17, dx=9, co=20,
+    xp=9000, wpn='IMAC2D8', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
+RAVEL = {'AR0610': ['trig7', 'trig8', 'trig9', 'trig10', 'trig11', 'trig12', 'trig13', 'trig14', 'trig15',
+                    'trig16', 'trig17', 'trig18', 'trig19']}
+RAVEL_KEEP = 18  # trigit entries in each cre_file list
+RAVEL_POOL = ['XQRSHM', 'XQRMFE', 'XQRMMA', 'XQRMWE', 'XQRMAE', 'XQRMEE']
+assert RAVEL_KEEP == 3 * len(RAVEL_POOL), 'RAVEL_KEEP and RAVEL_POOL must make a new creature one in four'
+RAVEL_AREAS = sorted(RAVEL)
+RAVEL_CRE = [r for r, c in C.items() if c['rav']]
+
+# ------------------------------------------------------------------ Alley of Dangerous Angles
+# Component 18, AR0301. Krystall (good gang) and Rotten William (bad gang) are level 6 instead of level 4, with the
+# same body, dialogue and death variable, and one-use PST charms in the inventory that their override script uses in a
+# fight. Base game stats: KRYSTALL and RWILL are level 4, hp 22, ac 7, thac0 17, 200 xp, str 16 dex 9 con 16
+# [VERIFIED: cre_full.csv / cre.py]. The new numbers are our buff [INFERRED]: level 6 (owner asked for two more levels),
+# 30 hp, ac 6, thac0 15, 300 xp. Their own weapons and loot stay (keep=True). The charms are PST items:
+#   Bone Charm: +2 AC and +2 AC vs crushing, +15% crushing resistance, 120 s.
+#   Corpse Fly Charm: casts Swarm Curse (SPWI212) at a point (range 100), the game's own swarm spell.
+#   Blood Charm: heals 18 hp.  Clot Charm: heals 9 hp, +5% slashing and +10% piercing resistance.
+#   Heart Charm: heals 27 hp, removes fatigue, +10% slashing and +20% piercing resistance.
+#   Murk: the small bottle, casts Blacksphere (SPWI401) at a point (range 30).
+#   Adder's Tear: casts Adder's Kiss (SPWI201) at a target (range 150).
+# Their scripts use each item once: Krystall at once (Bone), under half hp (Blood) and at the nearest foe (Corpse Fly);
+# William under a third, half and two-thirds hp (Heart, Blood, Clot) and at the nearest foe (Murk and Adder's Tear).
+# Krystall is a fighter like William: without a class the engine adds no constitution bonus to her hp, and the two
+# leaders would otherwise be 30 and 42 hp in the game for the same table value.
+# One in four of each gang's INI spawn sections can be a mage instead: Razor Angel Mage (Hive dweller male body,
+# Razor Angel colours) and Darkalley Shiv Mage (Townie Wizard body, Darkalley Shiv colours). They are level 2 wizards
+# with two Magic Missiles, neutral until attacked like the rest of the gang, and keep the sections' general and
+# default scripts. Their own override script only casts, then the gang scripts fight by hand. base game gang members:
+# GAThug/BATHUG level 1, 10 hp, ac 8, thac0 19, 35 xp [VERIFIED: cre_full.csv].
+ALLEY = 'AR0301'
+ALLEY_LEADERS = [('KRYSTALL', 'XQKRYST', 675, 650), ('RWILL', 'XQRWILL', 2465, 1876)]
+ALLEY_GANGS = [('GAThug', 'XQRAMAG'), ('BAThug', 'XQDAMAG')]  # INI cre_file prefix, mage
+ALLEY_SECTIONS = {'GAThug': 17, 'BAThug': 16}  # cre_file sections in the clean AR0301.INI [VERIFIED: spawn_index]
+ALLEY_GOOD = {'XQKRYST', 'XQRAMAG'}  # general 8, good, answers Good_Angry; the bad side is the rest
+cre('XQKRYST', 'Krystall', 'KRYSTALL', hp=30, ac=6, th=15, lvl=6, xp=300, ai='XQKRYST', keep=True,
+    keepdlg=True, keepname=True, keepdv=True, items=('BONECHRM', 'BLOOCHRM', 'CFLYCHRM'), alley=dict(cls=2))
+cre('XQRWILL', 'Rotten William', 'RWILL', hp=30, ac=6, th=15, lvl=6, xp=300, ai='XQRWILL', keep=True,
+    keepdlg=True, keepname=True, keepdv=True, items=('HEARCHRM', 'BLOOCHRM', 'CLOTCHRM', 'MURK', 'ADDRTEAR'), alley=True)
+# Razor Angels wear [16, 19, 39, 200] on the Hive Thug body (0xF006); Darkalley Shivs wear [10, 15, 40, 197].
+cre('XQRAMAG', 'Razor Angel Mage', 'GATHUG', anim=0xF03E, hp=10, ac=8, th=20, lvl=2, xp=65, ai='XQRAMAG',
+    keep=True, keepdlg=True, keepdv=True, colors=[16, 19, 39, 200], alley=dict(cls=1, int=16))
+cre('XQDAMAG', 'Darkalley Shiv Mage', 'BATHUG', anim=0xF05C, hp=10, ac=8, th=20, lvl=2, xp=65, ai='XQDAMAG',
+    keep=True, keepdlg=True, keepdv=True, colors=[10, 15, 40, 197], alley=dict(cls=1, int=16))
+CASTERS['XQRAMAG'] = dict(attack={2107: 2}, buff={}, heal={})  # two Magic Missiles, level 2 wizard slots
+CASTERS['XQDAMAG'] = dict(attack={2107: 2}, buff={}, heal={})
+ALLEY_AREAS = [ALLEY]
+ALLEY_CRE = [r for r, c in C.items() if c['alley']]
+# (item, local flag, target, extra triggers); one use per fight, the rest of the gang scripts still run below.
+ALLEY_KRYST_ITEMS = [
+    ('BONECHRM', 'XQ_KRY_BONE', 'Myself', ()),
+    ('BLOOCHRM', 'XQ_KRY_BLOOD', 'Myself', ('HPPercentLT(Myself,50)',)),
+    ('CFLYCHRM', 'XQ_KRY_FLY', 'NearestEnemyOf(Myself)',
+     ('LOS(NearestEnemyOf(Myself),40)', '!StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)')),
+]
+ALLEY_WILL_ITEMS = [
+    ('HEARCHRM', 'XQ_WILL_HEART', 'Myself', ('HPPercentLT(Myself,35)',)),
+    ('BLOOCHRM', 'XQ_WILL_BLOOD', 'Myself', ('HPPercentLT(Myself,50)',)),
+    ('CLOTCHRM', 'XQ_WILL_CLOT', 'Myself', ('HPPercentLT(Myself,65)',)),
+    ('MURK', 'XQ_WILL_MURK', 'NearestEnemyOf(Myself)',
+     ('LOS(NearestEnemyOf(Myself),40)', '!StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)')),
+    ('ADDRTEAR', 'XQ_WILL_ADDER', 'NearestEnemyOf(Myself)',
+     ('LOS(NearestEnemyOf(Myself),40)', '!StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)')),
+]
+
+# ------------------------------------------------------------------ Undersigil
+# Component 19, AR2000. The game's area script swaps in one of six spawn scripts (AR2000A/B/C or AR2000EA/EB/EC) on
+# each visit. AR2000CH picks the A/B/C set once AR0901_Visited is 1 (after Carceri), otherwise the EA/EB/EC set; each
+# script creates its waves at fixed points and then advances AR2000Spawn_Set (0 -> 1 -> 2 -> 0) and swaps AR2000 back.
+# Sources: AR2000.BCS, AR2000CH.BCS, AR2000A/B/C.BCS and AR2000EA/EB/EC.BCS in pstee_clean, read with scripts.py dump
+# (VERIFIED, 2026-12-29). The fixed points are the game's own and are checked against editor_data.walkable for every
+# creature offset. The component replaces those six scripts only; the six placed ARE actors and the horse are untouched.
+UNDER = 'AR2000'
+UNDER_AREAS = [UNDER]
+UNDER_SPOTS = {
+    # (x, y) of the seven blocks in AR2000A / AR2000EA, the seven in AR2000B / AR2000EB and the six in AR2000C / AR2000EC.
+    'A': [(2143, 392), (2266, 1396), (3567, 923), (4040, 1724), (3360, 2780), (1799, 2012), (1342, 2492)],
+    'B': [(2436, 856), (3160, 668), (3244, 1746), (4280, 2378), (2644, 3144), (504, 2314), (1307, 1664)],
+    'C': [(2032, 1141), (3003, 950), (2733, 1895), (2366, 2668), (1682, 2962), (522, 1730)],
+}
+UNDER_SCRIPTS = {
+    'AR2000A': dict(spots='A', next=1, deep=True),
+    'AR2000B': dict(spots='B', next=2, deep=True),
+    'AR2000C': dict(spots='C', next=0, deep=True),
+    'AR2000EA': dict(spots='A', next=1, deep=False),
+    'AR2000EB': dict(spots='B', next=2, deep=False),
+    'AR2000EC': dict(spots='C', next=0, deep=False),
+}
+# Creature offsets from the chosen spawn point, by squad size. Every offset is inside a 32-pixel radius of a walkable
+# point; check.py tests every generated position.
+UNDER_FORM = {
+    1: [(0, 0)],
+    2: [(-24, -10), (24, 10)],
+    3: [(-30, -12), (0, 14), (30, -12)],
+    4: [(-30, -14), (-10, 14), (10, -14), (30, 14)],
+    5: [(0, 0), (-32, -16), (32, -16), (-32, 16), (32, 16)],
+    6: [(-32, -16), (0, -16), (32, -16), (-32, 16), (0, 16), (32, 16)],
+}
+# (name, weight, first band, last band, only in the post-Carceri scripts, creature codes in spawn order)
+# Bands are party leader level <=6, 7, 8, 9+. The old Undersigil creatures (WORM, GEHERLX, GLABREZX) stay in the pools:
+# they are the game's own spawns and use its 2000CATI script. The glabrezu only appears after Carceri, as in the clean game.
+UNDER_ENCOUNTERS = [
+    ('Worms', 4, 6, 9, False, ['WORM'] * 4),
+    ('Trelons', 4, 6, 9, False, ['GEHERLX'] * 2),
+    ('Glabrezu', 1, 9, 9, True, ['GLABREZX']),
+    ('Black beetle swarm', 7, 6, 9, False, ['XQBBET'] * 5),
+    ('Copper beetle swarm', 6, 6, 9, False, ['XQCBEET'] * 4),
+    ('Mixed beetle swarm', 6, 6, 9, False, ['XQBBET'] * 3 + ['XQCBEET'] * 2),
+    ('Rhinoceros beetle', 5, 8, 9, False, ['XQRHINO']),
+    ('Lizardman patrol', 7, 6, 9, False, ['XQLIZM'] * 3 + ['XQLIZE']),
+    ('Lizardman shaman band', 5, 7, 9, False, ['XQLIZM'] * 2 + ['XQLIZE', 'XQLIZS']),
+    ('Lizardman warband', 5, 8, 9, False, ['XQLIZE'] * 2 + ['XQLIZB'] + ['XQLIZM'] * 2),
+    ('Orog patrol', 5, 7, 9, False, ['XQUORO'] * 2 + ['XQUOROE'] * 2),
+    ('Orog warband', 4, 7, 9, False, ['XQUOROC'] + ['XQUOROE'] * 2 + ['XQUORO'] * 2),
+    ('Fire salamanders', 5, 7, 9, False, ['XQSALF'] * 3),
+    ('Frost salamanders', 5, 7, 9, False, ['XQSALC'] * 3),
+    ('Minotaur herd', 4, 7, 9, False, ['XQMINO'] * 2),
+    ('Minotaur lord', 2, 9, 9, False, ['XQMINL', 'XQMINO']),
+    ('Human raiders', 6, 6, 9, False, ['XQURDR'] * 4),
+    ('Human band, male leaders', 4, 7, 9, False, ['XQUBM1', 'XQUCL1', 'XQUMRD', 'XQURDR', 'XQURDR']),
+    ('Human band, female leaders', 4, 7, 9, False, ['XQUBM2', 'XQUCL2', 'XQUMRB', 'XQURDR', 'XQURDR']),
+    ('Marilith', 2, 9, 9, False, ['XQMARI']),
+    ('Demogorgon', 1, 9, 9, True, ['XQDEMO']),
+]
+# Ported monsters from BG2:EE / IWD:EE. Stats are the source creatures' (VERIFIED against cre_full.csv and cre.py:
+# DEMOGOR2 Demogorgon, DEMOSUM1 Marilith, ORC05/ORC06/RORCL01 orogs, BEETBOMB/BEETLEG/BEETRHIN beetles,
+# SALAMAND/FROSTSAL salamanders, MIN8013/MINLRD minotaurs, LM1HWAX/LM2HWNA/LIZKING/LMSHAM1 lizard men); the weapons
+# are the mod's PST generic items with the source dice where a die from the PST list matches. Lizardmen draw the axe,
+# halberd or club layers of their IWD bodies with wanim (AX/HB/CL). Resource names and stats checked by check.py.
+cre('XQDEMO', 'Demogorgon', 'THUGV1', anim=0x1300, hp=290, ac=-12, th=-8, att=5, lvl=25, st=25, dx=20, co=22, xp=36000,
+    wpn='IMAC1D6', race=62, gen=255, port=True, loot=5, under=True)
+cre('XQUORO', 'Orog', 'THUGV1', anim=0xE700, hp=26, ac=5, th=16, lvl=3, st=17, dx=12, co=16, xp=150, wpn='ISWD1D8',
+    race=47, gen=255, port=True, loot=1, under=True)
+cre('XQUOROE', 'Orog Elite', 'THUGV1', anim=0xE710, hp=34, ac=4, th=15, lvl=4, st=18, dx=12, co=17, xp=250,
+    wpn='ISWD1D10', race=47, gen=255, port=True, loot=1, under=True)
+cre('XQUOROC', 'Orog Chieftain', 'THUGV1', anim=0xE720, hp=50, ac=3, th=13, att=2, lvl=7, st=19, dx=12, co=18,
+    xp=1200, wpn='ISWD2D8', race=47, gen=255, port=True, loot=3, under=True)
+cre('XQBBET', 'Black Beetle', 'THUGV1', anim=0xE220, hp=16, ac=4, th=19, lvl=2, st=9, dx=9, co=9, xp=120,
+    wpn='ISWD1D12', race=47, gen=255, port=True, loot=1, under=True)
+cre('XQCBEET', 'Copper Beetle', 'THUGV1', anim=0xE200, hp=24, ac=3, th=17, lvl=1, st=9, dx=9, co=9, xp=120,
+    wpn='IMAC3D6', race=47, gen=255, port=True, loot=1, under=True)
+cre('XQRHINO', 'Rhinoceros Beetle', 'THUGV1', anim=0xE230, hp=84, ac=2, th=12, att=2, lvl=12, st=20, dx=9, co=9,
+    xp=4000, wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, under=True)
+cre('XQSALF', 'Fire Salamander', 'THUGV1', anim=0xE900, hp=56, ac=5, th=13, att=2, lvl=8, st=9, dx=9, co=9, xp=2000,
+    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, under=True)
+cre('XQSALC', 'Frost Salamander', 'THUGV1', anim=0xE910, hp=56, ac=2, th=13, att=2, lvl=8, st=9, dx=9, co=9, xp=2000,
+    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, under=True)
+cre('XQMINO', 'Minotaur', 'THUGV1', anim=0xE070, hp=45, ac=6, th=9, att=2, lvl=6, st=18, dx=9, co=9, xp=3000,
+    wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, under=True)
+cre('XQMINL', 'Minotaur Lord', 'THUGV1', anim=0xE070, hp=142, ac=-5, th=5, att=3, lvl=20, st=19, dx=16, co=18,
+    xp=6000, wpn='ISWD1D12', race=47, gen=255, port=True, loot=3, under=True)
+cre('XQLIZM', 'Lizardman', 'THUGV1', anim=0xE510, hp=15, ac=5, th=19, att=2, lvl=2, st=18, dx=9, co=9, xp=65,
+    wpn='ISWD1D10', wanim='AX', race=47, gen=255, port=True, loot=1, under=True)
+cre('XQLIZE', 'Lizardman Elite', 'THUGV1', anim=0xE500, hp=33, ac=4, th=16, att=2, lvl=5, st=18, dx=13, co=13,
+    xp=310, wpn='ISWD2D8', wanim='HB', race=47, gen=255, port=True, loot=1, under=True)
+cre('XQLIZB', 'Lizardman Brute', 'THUGV1', anim=0xE520, hp=63, ac=3, th=13, att=2, lvl=8, st=19, dx=13, co=13,
+    xp=1300, wpn='IDAG2D10', race=47, gen=255, port=True, loot=2, under=True)
+cre('XQLIZS', 'Lizardman Shaman', 'THUGV1', anim=0xE500, hp=30, ac=4, th=17, att=2, lvl=5, st=17, dx=13, co=13,
+    xp=850, wpn='IMAC2D8', wanim='CL', ai='XQLIZS', race=47, gen=255, port=True, loot=2, cls=3, under=True)
+cre('XQMARI', 'Marilith', 'THUGV1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=16, xp=23000,
+    wpn='ISWD1D8', race=62, gen=255, port=True, loot=4, under=True)
+# The Undersigil's own people. Bodies: PST upper-class townie male/female (the nobleman/noblewoman look), the thug
+# (0xF006), the thug boss (0xF054) or bariaur (0xF056), and male/female tieflings (0xF055/0xF053). Clothes are black
+# (PAL32 row 5) or dark grey (row 197). Stats are ours [INFERRED], kept near PST's Hive thug and Thug Boss range:
+# the mod's level 2 Hive thug is hp 16 ac 8 thac0 19, a level 4 raider hp 26 ac 5 thac0 16, a level 6 marauder
+# hp 44 ac 4 thac0 14 with two attacks, a level 6 battlemage hp 24 ac 7 thac0 18 and a level 6 cleric hp 30 ac 6
+# thac0 17. Templates CHOSMAGE and AOLA give the mage and priest classes and casting art; BVTIEF/AOLA are not used as
+# bodies because the look follows the chosen upper-class / tiefling animation (the female ones are in FEMALE_BODIES).
+cre('XQUBM1', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF040, hp=24, ac=7, th=18, lvl=6, st=9, dx=14, co=10,
+    xp=500, wpn='IDAG1D4', ai='XQUBM1', loot=2, colors=[9, 197, 40, 5], under=True)
+cre('XQUBM2', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF03F, hp=24, ac=7, th=18, lvl=6, st=9, dx=14, co=10,
+    xp=500, wpn='IDAG1D4', ai='XQUBM2', loot=2, colors=[7, 197, 40, 5], under=True)
+cre('XQUCL1', 'Undersigil Cleric', 'AOLA', anim=0xF055, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=450,
+    wpn='IMAC1D8', ai='XQUCL1', loot=2, colors=[6, 5, 40, 197], race=64, under=True)
+cre('XQUCL2', 'Undersigil Cleric', 'AOLA', anim=0xF053, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=450,
+    wpn='IMAC1D8', ai='XQUCL2', loot=2, colors=[7, 5, 41, 197], race=64, under=True)
+cre('XQURDR', 'Undersigil Raider', 'THUGV1', hp=26, ac=5, th=16, lvl=4, st=16, dx=14, co=14, xp=175,
+    wpn='ISWD1D8', loot=1, colors=[41, 5, 40, 197], under=True)
+cre('XQUMRD', 'Undersigil Marauder', 'GANGLDR', hp=44, ac=4, th=14, att=2, lvl=6, st=17, dx=14, co=15, xp=450,
+    wpn='ISWD2D8', loot=2, colors=[93, 5, 40, 197], under=True)
+cre('XQUMRB', 'Undersigil Marauder', 'BARIA', hp=46, ac=5, th=15, att=2, lvl=6, st=17, dx=12, co=16, xp=450,
+    wpn='POLEARM', loot=2, colors=[91, 5, 130, 197], under=True)
+CASTERS['XQUBM1'] = dict(attack={2107: 2, 2115: 1, 2207: 1}, buff={2216: 1}, heal={})   # MM x2, Blindness, Ice Knife, Blur
+CASTERS['XQUBM2'] = dict(CASTERS['XQUBM1'])
+CASTERS['XQUCL1'] = dict(attack={1103: 1, 1204: 2, 1301: 1}, buff={1101: 1}, heal={1102: 1})  # Curse, Hammer x2, Lightning, Blessing, Cure Light
+CASTERS['XQUCL2'] = dict(CASTERS['XQUCL1'])
+CASTERS['XQLIZS'] = dict(attack={1103: 1, 1204: 2, 1301: 1}, buff={1101: 1}, heal={1102: 1})  # the IWD shaman's spell set in PST spells
+UNDER_CRE = [r for r, c in C.items() if c['under']]
+UNDER_AI = sorted({c['ai'] for c in C.values() if c['under'] and c['ai'] in CASTERS})
 
 # ------------------------------------------------------------------ changes made in the editor
 # mod/editor_changes.json (the editor writes it) holds only what differs from the tables above:
@@ -785,6 +1022,10 @@ def check_changes(ch):
             bad.append(f'{who}: {p["cre"]} belongs to the optional Collector mages component and cannot be placed')
         elif BASE_C.get(p['cre'], {}).get('cat'):
             bad.append(f'{who}: {p["cre"]} belongs to the optional Catacombs component and cannot be placed')
+        elif BASE_C.get(p['cre'], {}).get('alley'):
+            bad.append(f'{who}: {p["cre"]} belongs to the optional Alley of Dangerous Angles component and cannot be placed')
+        elif BASE_C.get(p['cre'], {}).get('under'):
+            bad.append(f'{who}: {p["cre"]} belongs to the optional Undersigil component and cannot be placed')
         elif p['cre'] not in BASE_C and not game_cre(p['cre']):
             bad.append(f'{who}: neither the mod nor the game has a creature {p["cre"]}')
         if not re.fullmatch(r'AR\w{4,6}', str(p['area'])):
@@ -842,7 +1083,10 @@ def tra():
          23: 'Dustman casters: some Dustmen are priests or wizards',
          24: 'Collector mages: generic Collectors are level 2 wizards',
          25: 'Weeping Stone Catacombs: skeletons and shadows in the crypts',
-         26: 'Trash Warrens thugs: some are a mage, a priest or a bariaur brute'}
+         26: 'Trash Warrens and village thugs: some are mages, priests or brutes',
+         27: "Ravel's Maze: wandering trigits can be elementals or a shambling mound",
+         28: 'Alley of Dangerous Angles: stronger gang leaders and mage gang members',
+         29: 'Undersigil: new spawn tables for the caves under Sigil'}
     for i, (res, c) in enumerate(sorted(C.items()), 100):
         c['tra'] = i
         t[i] = c['name']
@@ -1386,6 +1630,10 @@ THEN
 END
 '''
 
+# Ravel's Maze: the new creatures are part of the maze's own spawn sections, so the game's patrol scripts
+# (0610tr07..19) must still run when nobody is in sight. This is the Catacombs' stationary melee block.
+BAF_RAVEL_MELEE = BAF_CAT_MELEE
+
 
 def baf_cat_caster(c):
     """baf_caster()'s spell blocks and stand-and-fight fallback, without the ambush part in front or the walk to Player1."""
@@ -1393,6 +1641,66 @@ def baf_cat_caster(c):
     head, tail = BAF_COMMON, s.rindex('\nIF\n  True()\n')
     assert s.startswith(head)
     return s[len(head):tail]
+
+
+# Alley of Dangerous Angles: the game's own gang scripts (0301raat/0301daat general, 0301ra1..14 etc. default) stay
+# in their slots below these overrides. The override only takes the moment the gang turns on the party (or is called
+# to help) before the general script can start Attack, which would run until the target died and keep the override from
+# casting or using an item. Once the items/spells are gone it matches nothing and the gang scripts fight by hand.
+ALLEY_COMMON = '''IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([PC],DEFAULT)
+THEN
+  RESPONSE #100
+    SetGlobal("0301_{angry}_Angry","AR0301",1)
+    Enemy()
+    Help()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  Global("0301_{angry}_Angry","AR0301",1)
+THEN
+  RESPONSE #100
+    ClearActions(Myself)
+    Enemy()
+END
+
+'''
+
+
+def alley_common(good):
+    return ALLEY_COMMON.format(angry='Good' if good else 'Bad')
+
+
+def alley_item_script(good, items):
+    out = alley_common(good)
+    for item, flag, target, cond in items:
+        extra = ''.join(f'  {t}\n' for t in cond)
+        out += f'''IF
+  Allegiance(Myself,ENEMY)
+{extra}  Global("{flag}","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("{flag}","LOCALS",1)
+    UseItem("{item}",{target})
+END
+
+'''
+    return out
+
+
+def baf_alley_mage(c, good):
+    """The gang member mage: common transition, then the usual spell blocks; no melee fallback, the gang script has it."""
+    body = caster_blocks(c)
+    fallback = '\nIF\n' + SEES_BAF + '\nTHEN'
+    cut = body.rfind(fallback)
+    if cut >= 0:
+        body = body[:cut]
+    out = alley_common(good)
+    for block in body.split('\nIF\n')[1:]:
+        out += f'\nIF\n  Allegiance(Myself,ENEMY)\n{block}'
+    return out
 
 
 def caster_blocks(c):
@@ -1454,6 +1762,72 @@ IF
 THEN
   RESPONSE #100
     AttackReevaluate(Player1,30)
+END
+'''
+
+
+def baf_under_spawn(name):
+    """One of the six AR2000 spawn scripts. Every fixed point creates one squad from the encounters open at the
+    party leader's level band; the last block advances AR2000Spawn_Set and hands the area back to AR2000, as the
+    game's own scripts do."""
+    spec = UNDER_SCRIPTS[name]
+    deep = spec['deep']
+    out = []
+    for px, py in UNDER_SPOTS[spec['spots']]:
+        for cond, band in BANDS:
+            enc = [e for e in UNDER_ENCOUNTERS if e[2] <= band <= e[3] and (deep or not e[4])]
+            assert enc, f'{name}: no encounters at level {band}'
+            out.append('IF\n  True()\n' + cond + 'THEN\n')
+            for _ename, w, _lo, _hi, _deep, codes in enc:
+                offs = UNDER_FORM[len(codes)]
+                out.append(f'  RESPONSE #{w}\n')
+                for code, (dx, dy) in zip(codes, offs):
+                    out.append(f'    CreateCreature("{code}",[{px + dx}.{py + dy}],0)\n')
+                out.append('    Continue()\n')
+            out.append('END\n\n')
+    out.append(f'''IF
+  True()
+THEN
+  RESPONSE #100
+    SetGlobal("AR2000Spawn_Set","GLOBAL",{spec["next"]})
+    SetGlobal("AR2000Destroy_Cattys","GLOBAL",0)
+    ChangeAIScript("ar2000",7)
+END
+''')
+    return ''.join(out)
+
+
+def baf_under_caster(c):
+    """An Undersigil caster: the hostiles are made by the area script, so no ambush bookkeeping. The creature keeps to
+    its spawn point like the game's 2000CATI creatures; the spell blocks are the usual HaveSpell + Spell ones."""
+    return '''IF
+  OnCreation()
+THEN
+  RESPONSE #100
+    SavePlace()
+END
+
+IF
+  Global("AR2000Destroy_Cattys","GLOBAL",1)
+  !Range([PC],30)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+''' + caster_blocks(c) + '''
+IF
+  !NearSavedLocationPST(5)
+THEN
+  RESPONSE #100
+    ReturnToSavedPlace()
+END
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    RandomWalk()
 END
 '''
 
@@ -1793,25 +2167,33 @@ SAVES = {1: 16, 2: 15, 3: 15, 4: 14, 5: 13, 6: 13, 7: 12, 8: 11, 9: 11, 10: 10}
 def tp2_creature(res, c):
     sv = SAVES.get(c['lvl'], 10)
     own = c['hive'] or c['dust'] or c['coll']  # the Hive Thugs, Dustmen and Collectors keep the template's second name, dialogue and death variable
-    p = [f'COPY_EXISTING ~{c["tpl"]}.CRE~ ~override/{res}.CRE~',
-         f'  SAY NAME1 @{c["tra"]}', *([] if own else [f'  SAY NAME2 @{c["tra"]}']),
-         f'  WRITE_LONG 0x14 {c["xp"]}', f'  WRITE_SHORT 0x24 {c["hp"]}', f'  WRITE_SHORT 0x26 {c["hp"]}',
-         f'  WRITE_SHORT 0x46 {c["ac"] & 65535}', f'  WRITE_SHORT 0x48 {c["ac"] & 65535}',
-         f'  WRITE_BYTE 0x52 {c["th"] & 255}', f'  WRITE_BYTE 0x53 {c["att"]}',
-         *([] if c['dust'] or c['coll'] else [f'  FOR (i = 0x54; i < 0x59; ++i) BEGIN WRITE_BYTE i {sv} END']),  # Dustmen and Collectors keep the template's saves
-         f'  WRITE_BYTE 0x234 {c["lvl"]}',
-         f'  WRITE_BYTE 0x270 {255 if c["tomb"] or c["ten"] or c["cat"] else 128}',  # hostile: the Mausoleum's dead, the Tenement's dogs and the Catacombs' dead; an ambusher is neutral until the script's Enemy() (XQ_HOLD)
-         f'  WRITE_ASCII 0x248 ~{c["ai"]}~ #8',
-         '  FOR (i = 0x250; i < 0x270; i += 8) BEGIN WRITE_ASCII i ~~ #8 END',
-         ]
+    p = [f'COPY_EXISTING ~{c["tpl"]}.CRE~ ~override/{res}.CRE~']
+    if not c.get('keepname'):
+        p.append(f'  SAY NAME1 @{c["tra"]}')
+        if not own:
+            p.append(f'  SAY NAME2 @{c["tra"]}')
+    p += [f'  WRITE_LONG 0x14 {c["xp"]}', f'  WRITE_SHORT 0x24 {c["hp"]}', f'  WRITE_SHORT 0x26 {c["hp"]}',
+          f'  WRITE_SHORT 0x46 {c["ac"] & 65535}', f'  WRITE_SHORT 0x48 {c["ac"] & 65535}',
+          f'  WRITE_BYTE 0x52 {c["th"] & 255}', f'  WRITE_BYTE 0x53 {c["att"]}',
+          *([] if c['dust'] or c['coll'] else [f'  FOR (i = 0x54; i < 0x59; ++i) BEGIN WRITE_BYTE i {sv} END']),  # Dustmen and Collectors keep the template's saves
+          f'  WRITE_BYTE 0x234 {c["lvl"]}',
+          f'  WRITE_BYTE 0x270 {255 if c["tomb"] or c["ten"] or c["cat"] or c["rav"] or c["under"] else 128}',  # hostile: the Mausoleum's dead, the Tenement's dogs, the Catacombs' dead, Ravel's Maze and the Undersigil; an ambusher is neutral until the script's Enemy() (XQ_HOLD)
+          f'  WRITE_ASCII 0x248 ~{c["ai"]}~ #8',
+          '  FOR (i = 0x250; i < 0x270; i += 8) BEGIN WRITE_ASCII i ~~ #8 END',
+          ]
     if own:  # still the thug/Dustman/Collector: its dialogue, its second name and no death variable of its own
         p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in own.items()]
     else:
-        p += ['  WRITE_ASCII 0x2CC ~~ #8', f'  WRITE_ASCII 0x280 ~{res}~ #32']
+        if not c.get('keepdlg'):
+            p.append('  WRITE_ASCII 0x2CC ~~ #8')
+        if not c.get('keepdv'):
+            p.append(f'  WRITE_ASCII 0x280 ~{res}~ #32')
     if c.get('cls') is not None:
         p.append(f'  WRITE_BYTE 0x273 {c["cls"]}')  # class: 1 mage, 3 cleric
     if isinstance(c.get('tw'), dict):
         p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in c['tw'].items()]
+    if isinstance(c.get('alley'), dict):
+        p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in c['alley'].items()]
     if not c['keep']:
         p += [f'  WRITE_BYTE 0x238 {c["st"]}', f'  WRITE_BYTE 0x23C {c["dx"]}', f'  WRITE_BYTE 0x23D {c["co"]}',
               '  REMOVE_CRE_ITEMS']
@@ -1820,6 +2202,9 @@ def tp2_creature(res, c):
         if c['loot']:
             # PST's own random treasure: the engine swaps RNDTRE0n for a d20 pick from row n of RNDTREAS.2DA
             p.append(f'  ADD_CRE_ITEM ~RNDTRE0{c["loot"]}~ #0 #0 #0 ~NONE~ ~INV5~')
+    for i, item in enumerate(c.get('items', ()), 1):
+        # the Alley's charms and Murk bottle are one-use items: one charge, as CHOSMAGE and APPRENT2 carry theirs
+        p.append(f'  ADD_CRE_ITEM ~{item}~ #1 #0 #0 ~NONE~ ~INV{i}~')
     for k in c.get('own', []):
         p.append(f'  WRITE_BYTE 0x{dict(st=0x238, dx=0x23C, co=0x23D)[k]:X} {c[k]}')
     for k, v in c.get('extra', {}).items():
@@ -1846,13 +2231,15 @@ def tp2_creature(res, c):
 
 def tp2_items(which):
     """The mod's own weapons: with a sprite layer (wanim), or with a hit that paralyses half the time (hold seconds, save against death).
-    which: True the Mausoleum, False the ambush component, 'cat' the Catacombs component."""
+    which: True the Mausoleum, False the ambush component, 'cat' the Catacombs component, 'under' the Undersigil."""
     if which == 'cat':
         sel = lambda c: c['cat']
+    elif which == 'under':
+        sel = lambda c: c['under']
     elif which is True:
         sel = lambda c: c['tomb']
     else:
-        sel = lambda c: not c['tomb'] and not c['cat']
+        sel = lambda c: not c['tomb'] and not c['cat'] and not c['alley'] and not c['under']
     out = ''
     for w, c in {weapon(c): c for c in C.values() if sel(c) and (c['wanim'] or c['hold'])}.items():
         out += f'COPY_EXISTING ~{c["wpn"]}.ITM~ ~override/{w}.ITM~\n'
@@ -2045,9 +2432,9 @@ COMPILE ~pst_encounters/baf/tenement~
 
 
 def tpa_warrens():
-    out = '''// Optional component: six of the Trash Warrens' placed thugs (AR0108) are a mage, a priest and a bariaur brute. Generated by research/tools/mapgen/modgen.py.
+    out = '''// Optional component: six of the Trash Warrens' placed thugs (AR0108) are a mage, a priest and a bariaur brute; one in three Buried Village thug spawns is a Village Mage. Generated by research/tools/mapgen/modgen.py.
 COMPILE ~pst_encounters/baf/warrens~
-''' + ''.join(tp2_creature(r, C[r]) for r in TRASH_CRE)
+''' + ''.join(tp2_creature(r, C[r]) for r in TRASH_ALL)
     for area, reps in TRASH_ARE.items():
         out += f'COPY_EXISTING ~{area}.ARE~ ~override~\n  READ_LONG 0x54 actors\n  READ_SHORT 0x58 actor_count\n'
         for old, new, x, y in reps:
@@ -2068,6 +2455,16 @@ COMPILE ~pst_encounters/baf/warrens~
                     f'    END\n'
                     f'  END\n'
                     f'  PATCH_IF (found != 1) BEGIN PATCH_FAIL ~{area}.ARE: the {old} at {x},{y} is missing or was changed by another mod~ END\n')
+    # Buried Village: each Village Thug spawn section becomes two of the original thug and one Village Mage; the engine
+    # picks at random. The section's place, script_name, script_default and script (thug1..3) stay.
+    for area, thugs in VILLAGE_THUGS.items():
+        out += f'COPY_EXISTING ~{area}.INI~ ~override~\n'
+        for tmpl in thugs:
+            find = f'~^cre_file[ %TAB%]*=[ %TAB%]*\\({tmpl}\\)[ %TAB%]*\\([%WNL%]\\)~'
+            new = f'cre_file = \\1,\\1,{VILLAGE_CRE[0].lower()}\\2'
+            out += (f'  SET n = INDEX_BUFFER(CASE_INSENSITIVE {find})\n'
+                    f'  PATCH_IF (n < 0) BEGIN PATCH_FAIL ~{area}.INI: no cre_file for {tmpl}, another mod changed it~ END\n'
+                    f'  REPLACE_TEXTUALLY CASE_INSENSITIVE {find} ~{new}~\n')
     return out
 
 
@@ -2130,6 +2527,66 @@ COMPILE ~pst_encounters/baf/cat~
     return out
 
 
+def tpa_ravel():
+    out = '''// Optional component: Ravel's Maze's wandering trigits (AR0610) are 18 trigits and one each of the six new creatures, so one in four is new. Generated by research/tools/mapgen/modgen.py.
+INCLUDE ~pst_encounters/lib/ports.tpa~
+COMPILE ~pst_encounters/baf/ravel~
+''' + ''.join(tp2_creature(r, C[r]) for r in RAVEL_CRE)
+    tail = ','.join(['trigit'] * (RAVEL_KEEP - 1) + [r.lower() for r in RAVEL_POOL])
+    for ar, sections in RAVEL.items():
+        out += f'COPY_EXISTING ~{ar}.INI~ ~override~\n'
+        for section in sections:
+            find = (f'~\\(\\[{section}\\][^[]*cre_file[ %TAB%]*=[ %TAB%]*trigit\\)[ %TAB%]*\\([%WNL%]\\)~')
+            out += (f'  SET n = INDEX_BUFFER(CASE_INSENSITIVE {find})\n'
+                    f'  PATCH_IF (n < 0) BEGIN PATCH_FAIL ~{ar}.INI: no trigit spawn [{section}], another mod changed it~ END\n'
+                    f'  REPLACE_TEXTUALLY CASE_INSENSITIVE {find} ~\\1,{tail}\\2~\n')
+    return out
+
+
+def tpa_alley():
+    out = '''// Optional component: the Alley of Dangerous Angles' gang leaders and mage gang members (AR0301). Generated by research/tools/mapgen/modgen.py.
+COMPILE ~pst_encounters/baf/alley~
+''' + ''.join(tp2_creature(r, C[r]) for r in ALLEY_CRE)
+    # Krystall and Rotten William: only the CRE changes. Their place, facing, name, dialogue, death variable,
+    # general and default scripts stay as the game has them, so the respawn globals still see them.
+    out += 'COPY_EXISTING ~AR0301.ARE~ ~override~\n  READ_LONG 0x54 actors\n  READ_SHORT 0x58 actor_count\n'
+    for old, new, x, y in ALLEY_LEADERS:
+        out += (f'  SET found = 0\n'
+                f'  FOR (i = 0; i < actor_count; ++i) BEGIN\n'
+                f'    SET off = actors + i * 0x110\n'
+                f'    SET o = off + 0x80\n'
+                f'    READ_ASCII o cre\n'
+                f'    SET o = off + 0x20\n'
+                f'    READ_SHORT o ax\n'
+                f'    SET o = off + 0x22\n'
+                f'    READ_SHORT o ay\n'
+                f'    PATCH_IF (~%cre%~ STRING_EQUAL_CASE ~{old}~) AND (ax = {x}) AND (ay = {y}) BEGIN\n'
+                f'      SET o = off + 0x80\n'
+                f'      WRITE_ASCII o ~{new}~ #8\n'
+                f'      SET found = found + 1\n'
+                f'    END\n'
+                f'  END\n'
+                f'  PATCH_IF (found != 1) BEGIN PATCH_FAIL ~AR0301.ARE: the {old} at {x},{y} is missing or was changed by another mod~ END\n')
+    # Each gang's INI sections keep their place, specific, dialog, general and default scripts. cre_file becomes three
+    # copies of the original plus one mage, so the engine picks a mage one time in four.
+    out += 'COPY_EXISTING ~AR0301.INI~ ~override~\n'
+    for prefix, mage in ALLEY_GANGS:
+        find = f'~^cre_file[ %TAB%]*=[ %TAB%]*\\({prefix}[0-9]*\\)[ %TAB%]*\\([%WNL%]\\)~'
+        new = f'cre_file = \\1,\\1,\\1,{mage.lower()}\\2'
+        out += (f'  SET n = INDEX_BUFFER(CASE_INSENSITIVE {find})\n'
+                f'  PATCH_IF (n < 0) BEGIN PATCH_FAIL ~AR0301.INI: no {prefix} spawn sections, another mod changed them~ END\n'
+                f'  REPLACE_TEXTUALLY CASE_INSENSITIVE {find} ~{new}~\n')
+    return out
+
+
+def tpa_undersigil():
+    out = '''// Optional component: new spawn tables for the Undersigil (AR2000). Generated by research/tools/mapgen/modgen.py.
+INCLUDE ~pst_encounters/lib/ports.tpa~
+COMPILE ~pst_encounters/baf/undersigil~
+''' + tp2_items('under') + ''.join(tp2_creature(r, C[r]) for r in UNDER_CRE)
+    return out
+
+
 def tp2(maps):
     used = sorted({c['anim'] for c in C.values() if c['port']})
     missing = [f'0x{a:04X}' for a in used if a not in PORT_ARMOR]
@@ -2138,7 +2595,8 @@ def tp2(maps):
                     for a in used)
     creatures = tp2_items(False) + ''.join(tp2_creature(r, c) for r, c in sorted(C.items())
                                            if not c['tomb'] and not c['hive'] and not c['ten'] and not c['dust']
-                                           and not c['coll'] and not c['cat'] and not c['tw'])
+                                           and not c['coll'] and not c['cat'] and not c['tw'] and not c['rav']
+                                           and not c['alley'] and not c['under'])
     creatures += tp2_placed()
     anim = open(os.path.join(MOD, 'lib', 'animate_ids.txt')).read().split('\n')
     appends = ''.join(f'APPEND ~ANIMATE.IDS~ ~{l}~ UNLESS ~{l.split()[0]}~\n' for l in anim if l.strip())
@@ -2229,6 +2687,18 @@ BEGIN @26 DESIGNATED 16
 LABEL ~pst_encounters_trash_warrens~
 INCLUDE ~pst_encounters/lib/warrens.tpa~
 
+BEGIN @27 DESIGNATED 17
+LABEL ~pst_encounters_ravels_maze~
+INCLUDE ~pst_encounters/lib/ravel.tpa~
+
+BEGIN @28 DESIGNATED 18
+LABEL ~pst_encounters_alley~
+INCLUDE ~pst_encounters/lib/alley.tpa~
+
+BEGIN @29 DESIGNATED 19
+LABEL ~pst_encounters_undersigil~
+INCLUDE ~pst_encounters/lib/undersigil.tpa~
+
 ''', f'''// The BG2/IWD sprites and sounds, shared by the ambushes and the Mausoleum. Installing it twice changes nothing.
 ACTION_IF DIRECTORY_EXISTS ~pst_encounters/ports~ THEN BEGIN
   COPY ~pst_encounters/ports~ ~override~
@@ -2255,9 +2725,9 @@ def main():
         meta['party'] = areagen.party_spots(walk, meta['start'])
         maps.append(meta)
     t = tra()
-    for d in ('tra/english', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive', 'baf/tenement', 'baf/dust', 'baf/collector', 'baf/cat', 'baf/warrens', 'areas', 'lib'):
+    for d in ('tra/english', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive', 'baf/tenement', 'baf/dust', 'baf/collector', 'baf/cat', 'baf/warrens', 'baf/ravel', 'baf/alley', 'baf/undersigil', 'areas', 'lib'):
         os.makedirs(os.path.join(MOD, d), exist_ok=True)
-    for d in ('areas', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive', 'baf/tenement', 'baf/dust', 'baf/collector', 'baf/cat', 'baf/warrens'):  # the map set changes: no files of dropped maps may stay behind
+    for d in ('areas', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive', 'baf/tenement', 'baf/dust', 'baf/collector', 'baf/cat', 'baf/warrens', 'baf/ravel', 'baf/alley', 'baf/undersigil'):  # the map set changes: no files of dropped maps may stay behind
         for f in os.listdir(os.path.join(MOD, d)):
             os.remove(os.path.join(MOD, d, f))
     with open(os.path.join(MOD, 'tra', 'english', 'setup.tra'), 'w', encoding='utf-8') as f:
@@ -2269,6 +2739,13 @@ def main():
     open(os.path.join(MOD, 'baf', 'ai', 'XQEXIT.baf'), 'w').write(BAF_EXIT)
     open(os.path.join(MOD, 'baf', 'ai', 'XQMELEE.baf'), 'w').write(with_placed(BAF_MELEE))
     open(os.path.join(MOD, 'baf', 'ai', 'XQRAT.baf'), 'w').write(with_placed(BAF_RAT))
+    for k in {c['ai'] for c in C.values() if c['rav']}:
+        open(os.path.join(MOD, 'baf', 'ravel', k + '.baf'), 'w').write(BAF_RAVEL_MELEE)
+    for r in ALLEY_CRE:
+        k = C[r]['ai']
+        body = (baf_alley_mage(CASTERS[k], r in ALLEY_GOOD) if k in CASTERS
+                else alley_item_script(r in ALLEY_GOOD, ALLEY_KRYST_ITEMS if r in ALLEY_GOOD else ALLEY_WILL_ITEMS))
+        open(os.path.join(MOD, 'baf', 'alley', k + '.baf'), 'w').write(body)
     tomb = {c['ai'] for c in C.values() if c['tomb']}
     for k in tomb:
         open(os.path.join(MOD, 'baf', 'tomb', k + '.baf'), 'w').write(baf_tomb_caster(CASTERS[k]) if k in CASTERS else BAF_TOMB_MELEE)
@@ -2289,10 +2766,14 @@ def main():
         open(os.path.join(MOD, 'baf', 'dust', k + '.baf'), 'w').write(baf_dust_caster(CASTERS[k]))
     for k in COLL_CRE:
         open(os.path.join(MOD, 'baf', 'collector', k + '.baf'), 'w').write(baf_collector_caster(CASTERS[k]))
-    for k in TRASH_CRE:
+    for k in TRASH_ALL:
         open(os.path.join(MOD, 'baf', 'warrens', k + '.baf'), 'w').write(
             baf_trash_caster(CASTERS[k]) if k in CASTERS else TRASH_MELEE)
-    for k, c in {**{k: c for k, c in CASTERS.items() if k not in tomb and k not in cat and k not in HIVE_CRE and k not in ten and k not in DUST_CRE and k not in COLL_CRE and k not in TRASH_CRE}, **placed_scripts()}.items():
+    for name in UNDER_SCRIPTS:
+        open(os.path.join(MOD, 'baf', 'undersigil', name + '.baf'), 'w').write(baf_under_spawn(name))
+    for k in UNDER_AI:
+        open(os.path.join(MOD, 'baf', 'undersigil', k + '.baf'), 'w').write(baf_under_caster(CASTERS[k]))
+    for k, c in {**{k: c for k, c in CASTERS.items() if k not in tomb and k not in cat and k not in HIVE_CRE and k not in ten and k not in DUST_CRE and k not in COLL_CRE and k not in TRASH_ALL and k not in ALLEY_CRE and k not in UNDER_AI}, **placed_scripts()}.items():
         open(os.path.join(MOD, 'baf', 'ai', k + '.baf'), 'w').write(with_placed(baf_caster(c)))
     src = os.path.join(MOD, 'ports', 'animate_ids.txt')
     if os.path.exists(src):
@@ -2308,6 +2789,9 @@ def main():
     open(os.path.join(MOD, 'lib', 'collector.tpa'), 'w').write(tpa_collector())
     open(os.path.join(MOD, 'lib', 'catacomb.tpa'), 'w').write(tpa_catacomb())
     open(os.path.join(MOD, 'lib', 'warrens.tpa'), 'w').write(tpa_warrens())
+    open(os.path.join(MOD, 'lib', 'ravel.tpa'), 'w').write(tpa_ravel())
+    open(os.path.join(MOD, 'lib', 'alley.tpa'), 'w').write(tpa_alley())
+    open(os.path.join(MOD, 'lib', 'undersigil.tpa'), 'w').write(tpa_undersigil())
     # area files
     for m in maps:
         a = m['area']

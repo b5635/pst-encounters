@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alley of Dangerous Angles</title><style>body{background:#17171a;color:#e8e6e1;font:16px/1.55 "Segoe UI",system-ui,sans-serif;margin:0}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}a{color:#d9a24a}
+nav{background:#101012;border-bottom:1px solid #333;padding:10px 20px}nav a{margin-right:18px;text-decoration:none}
+nav a.on{color:#fff;font-weight:600}h1{margin:.2em 0 .3em}h2{margin-top:2em;border-bottom:1px solid #333;padding-bottom:4px}
+p,li{max-width:820px}img{max-width:100%;display:block;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.grid figure{margin:0}figcaption{font-size:14px;color:#aaa;margin-top:4px}
+.map{border:1px solid #333;border-radius:6px;padding:16px;margin:26px 0;background:#1d1d21}
+.map h3{margin:0 0 8px}.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.small{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+table{border-collapse:collapse;margin:10px 0;font-size:15px}td,th{border:1px solid #3a3a40;padding:4px 9px;text-align:left}
+th{background:#26262b}.tag{display:inline-block;background:#2c2c33;border-radius:3px;padding:0 6px;font-size:13px;margin-right:4px}
+code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}.cre{display:flex;gap:16px;align-items:flex-end;margin:0;padding:8px;background:#232328;border-radius:4px}
+.cre img.spr{image-rendering:pixelated;width:auto;max-height:230px;flex:none}.cre h4{margin:0 0 4px}.stats{margin:2px 0}
+.short{margin:18px 0}.short iframe{display:block;width:min(320px,100%);aspect-ratio:9/16;height:auto;border:0;border-radius:6px;background:#000}
+@media(max-width:760px){.row,.small{grid-template-columns:1fr}}</style></head><body><nav><a href="../index.html">PST encounters</a><a href="index.html">Planescape Torment Encounters</a><a href="maps.html">Maps in the mod</a><a href="unused.html">Maps we left out</a><a href="process.html">How a map is made</a><a href="ambushes.html">Ambushes</a><a href="mausoleum.html">The Mausoleum</a><a href="hive.html">Hive casters</a><a href="dustmen.html">Dustman casters</a><a href="collectors.html">Collector mages</a><a href="trashwarrens.html">Trash Warrens and village thugs</a><a href="catacombs.html">Catacombs</a><a href="alley.html" class=on>Alley of Dangerous Angles</a><a href="undersigil.html">Undersigil</a></nav><main><h1>Alley of Dangerous Angles</h1>
+<p>The Alley of Dangerous Angles (AR0301) is where the Razor Angels and the Darkalley Shivs fight each other. This
+optional part strengthens the two leaders and lets some of both gangs be mages. The alley, its quest, the gangs' own
+scripts and everything they say stay as they are.</p>
+<p class=note>Sources: AR0301's KRYSTALL at (675,650) and RWILL at (2465,1876); its 17 GAThug and 16 BAThug spawn
+sections; the game's Bone, Blood, Corpse Fly, Clot and Heart charms, Murk and Adder's Tear; their effects (VERIFIED,
+PST:EE game files). The higher stats, the combat scripts and the one-in-four mage rolls are our design, INFERRED.</p>
+<h2>The leaders</h2>
+<p>Krystall and Rotten William are level 6 now, two levels higher than in the game, with AC 6, THAC0 15 and 300 XP.
+They keep their own bodies, names, places, facing, dialogue and death variables, and the game's Razor Angel and
+Darkalley Shiv scripts still run underneath.</p>
+<div class=cards><div class=cre><img class=spr src="img/cre_xqkryst.png" alt="Krystall"><div><h4>Krystall <span class=tag>leader</span></h4>
+<p class=stats>Level 6 · HP 30 · AC 6 · THAC0 15 · 1 attack
+per round · dagger 1d6+1 piercing · 300 XP · armour sound: cloth</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqrwill.png" alt="Rotten William"><div><h4>Rotten William <span class=tag>leader</span></h4>
+<p class=stats>Level 6 · HP 30 · AC 6 · THAC0 15 · 1 attack
+per round · blade 1d6+2 slashing · 300 XP · armour sound: cloth</p>
+</div></div></div>
+<p class=note>The cards show the 30 hit points stored in the creature files. In a fight both have 42, because the
+engine adds a level 6 fighter's constitution bonus. Krystall, who has no class in the base game, is made a fighter
+so both leaders get that bonus.</p>
+<h3>What they carry</h3>
+<p>Each leader has a few one-use items in his or her inventory, and the new combat script uses each one at most once
+in a fight:</p>
+<ul>
+<li><b>Krystall</b> uses her <b>Bone Charm</b> (+2 AC and 15% crushing resistance for two minutes) as soon as she is
+hostile. Under half her hit points she uses her <b>Blood Charm</b> (heals 18). She throws her <b>Corpse Fly Charm</b>
+at the nearest enemy, which casts Swarm Curse.</li>
+<li><b>Rotten William</b> checks his <b>Heart Charm</b> under a third of his hit points (heals 27, plus slashing and
+piercing resistance for two minutes), his <b>Blood Charm</b> under half (heals 18) and his <b>Clot Charm</b> under two
+thirds (heals 9, plus slashing and piercing resistance for two minutes). He throws his <b>Murk</b> at the nearest
+enemy, which casts Blacksphere, and an <b>Adder's Tear</b> at the nearest enemy, which casts Adder's Kiss.</li>
+</ul>
+<h2>The mages</h2>
+<p>Each of the 17 Razor Angel and 16 Darkalley Shiv spawn sections now lists three normal gang members and one mage,
+so the game picks a mage one time in four. They are level 2 wizards with two Magic Missiles, AC 8, THAC0 20 and
+65 XP.</p>
+<div class=cards><div class=cre><img class=spr src="img/cre_xqramag.png" alt="Razor Angel Mage"><div><h4>Razor Angel Mage <span class=tag>one in four</span></h4>
+<p class=stats>Level 2 · HP 10 · AC 8 · THAC0 20 · 1 attack
+per round · dagger 1d6 piercing · 65 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile x2</p></div></div><div class=cre><img class=spr src="img/cre_xqdamag.png" alt="Darkalley Shiv Mage"><div><h4>Darkalley Shiv Mage <span class=tag>one in four</span></h4>
+<p class=stats>Level 2 · HP 10 · AC 8 · THAC0 20 · 1 attack
+per round · dagger 1d6 piercing · 65 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile x2</p></div></div></div>
+<p>The Razor Angel Mage uses the Hive dweller male body in the Razor Angels' own colours. The Darkalley Shiv Mage
+uses the townie wizard body in the Darkalley Shivs' colours. Both keep the place and facing the section gives them,
+and its general and default scripts (so they patrol, talk and pick fights the same way as the rest of the gang).
+Their own combat script casts the two Magic Missiles; after that the gang's own script fights by hand.</p>
+<h2>How it works</h2>
+<p>Krystall and Rotten William become two new creature files built from the game's KRYSTALL and RWILL. Only their CRE
+changes in the area's actors: where they stand, which way they face, their names, dialogue, death variables and the
+game's gang scripts stay. Every GAThug and BAThug spawn section keeps everything except <code>cre_file</code>, which
+becomes three copies of the original and one mage. The two leaders carry their items with one charge each.</p>
+<p>The game's own gang scripts are still in their lower script slots, so the new leaders use their items and then
+fight the way they did before, and the mages cast and then fight by hand. The component does not change the other
+Razor Angels, the other Darkalley Shivs or anyone else in the Alley.</p>
+<h2>Your save</h2>
+<p>The test used a save that had not visited AR0301 since the component was installed: both new leaders and both
+gang spawn lists, including mages, were there. A save that has already loaded the Alley can keep the leaders and
+gang members already in it; we did not test that case.</p>
+<p>The installer asks about this on its own, next to the Mausoleum, Hive casters, Tenement of Thugs, Dustman casters,
+Collector mages, Trash Warrens and village thugs, the Catacombs and Ravel's Maze, and it works with or without the
+ambushes. <a href="mausoleum.html">The Mausoleum</a>, <a href="hive.html">Hive casters</a>,
+<a href="dustmen.html">Dustman casters</a>, <a href="collectors.html">Collector mages</a>,
+<a href="trashwarrens.html">Trash Warrens and village thugs</a> and <a href="catacombs.html">Catacombs</a> have pages
+of their own too.</p>
+<p class=note>Source: <code>research/tools/mapgen/modgen.py</code>, which writes the installer.</p></main></body></html>

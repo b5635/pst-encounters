@@ -74,3 +74,15 @@ BEGIN @26 DESIGNATED 16
 LABEL ~pst_encounters_trash_warrens~
 INCLUDE ~pst_encounters/lib/warrens.tpa~
 
+BEGIN @27 DESIGNATED 17
+LABEL ~pst_encounters_ravels_maze~
+INCLUDE ~pst_encounters/lib/ravel.tpa~
+
+BEGIN @28 DESIGNATED 18
+LABEL ~pst_encounters_alley~
+INCLUDE ~pst_encounters/lib/alley.tpa~
+
+BEGIN @29 DESIGNATED 19
+LABEL ~pst_encounters_undersigil~
+INCLUDE ~pst_encounters/lib/undersigil.tpa~
+

@@ -11,7 +11,7 @@ is Forever's sprites.regions). Palette entry 0 is transparent, 1 the floor shado
 Ported creatures: the yuan-ti from their BG2 BAMs in the mod's ports folder; golem (split into pieces in
 BG2) from the stitched stills made by hd_sprites.py.
 """
-import io, os, re, sys
+import io, os, re, struct, sys
 import numpy as np
 from PIL import Image
 
@@ -33,7 +33,18 @@ PORTED = {0xED00: ('bam', 'MYU1SD', 1), 0xED10: ('bam', 'MYU2SD', 1),
           0xE240: ('bam', 'MANISD', 1), 0xE241: ('bam', 'MAN2SD', 1), 0xE242: ('bam', 'MAN3SD', 1),
           0xEA20: ('bam', 'MSH2SD', 1),
           0x7300: ('bam', 'MEAEG1', 10),
-          0x7301: ('bam', 'MEASG1', 10), 0x7320: ('bam', 'MAIRG1', 10), 0x7321: ('bam', 'MAISG1', 10)}
+          0x7301: ('bam', 'MEASG1', 10), 0x7320: ('bam', 'MAIRG1', 10), 0x7321: ('bam', 'MAISG1', 10),
+          0x7302: ('bam', 'MEAEG1', 10), 0x7310: ('bam', 'MFIEG1', 10),
+          0xE24B: ('bam', 'MELESD', 1), 0xE24C: ('bam', 'MELFSD', 1), 0xE24D: ('bam', 'MELWSD', 1),
+          # Undersigil (component 19)
+          0xE020: ('bam', 'MTANSD', 1), 0xE220: ('bam', 'MBBMSD', 1), 0xE200: ('bam', 'MBETSD', 1),
+          0xE230: ('bam', 'MBRHSD', 1), 0xE900: ('bam', 'MSALSD', 1), 0xE910: ('bam', 'MSA2SD', 1),
+          0xE070: ('bam', 'MMINSD', 1), 0xE510: ('bam', 'MLI2SD', 1), 0xE500: ('bam', 'MLIZSD', 1),
+          0xE520: ('bam', 'MLI3SD', 1)}
+# Demogorgon is split into four quadrant BAMs; all four are drawn together, as sprites.py does for multi_new.
+MULTI = {0x1300: (['MDEMG11', 'MDEMG12', 'MDEMG13', 'MDEMG14'], 20)}
+# Ravel's Maze: MEAE_SH is the shambling mound's palette BMP; the BAMs are the Earth Elemental's MEAE set.
+PALETTE = {0x7302: 'MEAE_SH.BMP'}
 CYCLE = 1  # stand animations have 5 cycles: 0 faces the camera, 4 faces away; 1 is a three-quarter view
 G = ie.Game('pstee_clean')
 _resdata = None
@@ -86,6 +97,15 @@ def port_bam(fname):
     return bam
 
 
+def port_palette(name, base):
+    """A port's new_palette BMP (RGB), with the BAM palette after its last colour."""
+    d = open(os.path.join(PORTS, name), 'rb').read()
+    o = 14 + struct.unpack_from('<I', d, 14)[0]
+    n = min(256, (struct.unpack_from('<I', d, 10)[0] - o) // 4)
+    p = np.frombuffer(d, np.uint8, n * 4, o).reshape(n, 4)[:, [2, 1, 0]]
+    return np.concatenate([p, base[len(p):]]) if len(p) < 256 else p
+
+
 def frame_img(bam, cycle, pal):
     fs = bam.cycle_frames(cycle) if callable(bam.cycle_frames) else bam.cycle_frames[cycle]
     f = bam.frames[fs[0]]
@@ -129,6 +149,12 @@ def render(res):
     d = cre.parse(G, c['tpl'])
     anim = c['anim'] or d['animation_id']
     note = ''
+    if anim in MULTI:
+        names, cyc = MULTI[anim]
+        bams = [port_bam(n + '.BAM') for n in names]
+        im = stack(bams, cyc)
+        im = im.crop(im.getbbox())
+        return im.resize((im.width * 3, im.height * 3), Image.NEAREST), f'BG2 sprite {names[0]} (4 parts)', None
     if anim in PORTED:
         p = PORTED[anim]
         if p[0] == 'still':
@@ -139,13 +165,15 @@ def render(res):
             im = Image.fromarray(a, 'RGBA')
             return im.crop(im.getbbox()), 'BG2 sprite, x4 HD still', None
         bam = port_bam(p[1] + '.BAM')
+        if anim in PALETTE:
+            bam.palette = port_palette(PALETTE[anim], bam.palette)
         layers = [bam]
         lay = os.path.join(PORTS, p[1][:4] + (c.get('wanim') or ' ')[0] + p[1][4:] + '.BAM')
         if c.get('wanim') and os.path.exists(lay):  # the weapon layer the engine picks from the item's code
             layers.append(port_bam(os.path.basename(lay)))
         im = stack(layers, p[2])
         im = im.crop(im.getbbox())
-        src = 'IWD' if p[1][:4] in ('MANI', 'MAN2', 'MAN3') else 'BG2'
+        src = 'IWD' if p[1][:4] in ('MANI', 'MAN2', 'MAN3', 'MELE', 'MELF', 'MELW') else 'BG2'
         return im.resize((im.width * 3, im.height * 3), Image.NEAREST), f'{src} sprite {p[1]}', None
     got = pst_bam(anim)
     if not got:

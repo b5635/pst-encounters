@@ -26,11 +26,14 @@ Do not undo these without asking. New decisions go here with a date.
 - Tenement of Thugs: two Starved Dog Veterans become a level 5 Starved Dog Mage (Hive female dweller, black and orange); two empty rooms get groups of six weaker level 2 Starved Dog Recruits, since they are weak. The mage's skin is PAL32 row 78, not the orange-looking row 6.
 - Catacombs (2026-12-28): AR1402 gets two Large Shadows (IWD `SUMSHAD` stats, ported 0xEA20) and a level 9 Ancient Skeleton Priest; AR1403 gets a Skeleton Priest, a Skeleton Guardian, three Skeleton Warriors and a level 9 Ancient Skeleton Mage (Skeleton Monster body, unarmed, two Blacksphere and one Cone of Cold); AR1404's three cranium rats become Skeleton Fiends; AR1400's Varg packs sometimes field a Catacombs skeleton, mage, priest or Large Shadow instead of a Varg. The Ancient Skeleton Mage and Priest are our new bosses [INFERRED]; tested in game with `catacombs.lua` and `catacombs_varg.lua`.
 - Trash Warrens thugs (2026-12-28): six of AR0108's 23 placed thugs become two level 4 mages (Collector body), two level 4 priests (Hive male in blue and brown) and two level 5 bariaur brutes, at fixed spots. The ARE actor cannot roll at runtime, so it is a fixed quarter; the other 17 and Bish stay.
+- Trash Warrens and village thugs (2026-12-29): the Trash Warrens Priest now has red hair, brown clothes like the other Trash thugs and normal Hive skin. On the Hive dweller bodies the four colour rows are hair, main clothing, skin, accent; the Tenement's Starved Dog Mage and Recruit use the same corrected order. The Village Mage is the same level 4 mage on the game's `BVTHUG1` template: it keeps the village thug dialogue `DTHUGS1` and the 0109 spawn scripts, and each of AR0109's three Village Thug spawn sections becomes thug, thug, Village Mage, so one in three is a mage. The three placed village thugs (`BVTHUG5..7`) stay thugs.
+- Ravel's Maze (2026-12-28): the 13 `5min_tree_spawn` trigit sections each become 18 trigits and one of each of the six new creatures (fire, air, earth, water or magma elemental, or a shambling mound), so a spawn is new one time in four and which one is random. The intro and Ravel/Nameless trigits stay. Fire elementals are back for this component only, not in the ambushes.
+- Alley of Dangerous Angles (2026-12-29): Krystall and Rotten William become level 6 fighters with AC 6, THAC0 15, 300 XP and 30 hp in the CRE (42 in play from the fighter constitution bonus); Krystall is given the fighter class to match William. Krystall carries the Bone, Blood and Corpse Fly Charms, Rotten William the Heart, Blood and Clot Charms, Murk and an Adder's Tear; each script uses each once and the gang scripts stay. Each of the 17 Razor Angel and 16 Darkalley Shiv spawn sections becomes three copies of the original and one mage, so one in four is a level 2 mage with two Magic Missiles. The Razor Angel Mage uses the Hive male dweller body with Razor Angel colours; the Darkalley Shiv Mage uses the townie wizard body with Shiv colours. Both keep the section's scripts and the template dialogue. Tested with `alley.lua` (Forever's own enemy-items feature off).
 
 ## Dropped. Do not bring back
 
 - Groups: Aoskar faithful (4), Dustman renegade (7), Fiend broker (10), Otyugh (11), Foundry golem (12).
-- Creatures: fire elementals, umber hulk, yochlol, small sahuagin, animals, snakes, boars, the mini golem, BG2's iron golem (IWD's may be used).
+- Creatures: fire elementals (except Ravel's Maze, 2026-12-28), umber hulk, yochlol, small sahuagin, animals, snakes, boars, the mini golem, BG2's iron golem (IWD's may be used).
 - Maps: AR9504 and AR9508.
 
 ## How the encounters changed
@@ -48,6 +51,9 @@ Do not undo these without asking. New decisions go here with a date.
 | 2026-12-28, no release yet | optional Tenement of Thugs |
 | 2026-12-28, no release yet | optional Catacombs |
 | 2026-12-28, no release yet | optional Trash Warrens thugs |
+| 2026-12-29, no release yet | Trash Warrens colours fixed; Village Mage in the Buried Village |
+| 2026-12-28, no release yet | optional Ravel's Maze elementals and shambling mound |
+| 2026-12-29, no release yet | optional Alley of Dangerous Angles leaders and gang mages |
 
 The ambushes were too strong on 2026-12-26. Every group lost one follower, and what comes before level 8 lost hp, ac and thac0. Hive Cutthroat 30/6/17 became 20/7/18, Hive Boss
 48/5/15 became 36/6/16. Spells stayed. **If it is still too hard, cut the casters' spells next.**

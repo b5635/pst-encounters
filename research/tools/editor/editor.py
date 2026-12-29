@@ -819,7 +819,7 @@ class Editor(QMainWindow):
         self.where_kind.addItem('All places', None)
         for t, k in (('Any mod state', None), ('Modded areas', 'mod'), ('Unmodded areas', 'clean')):
             self.modded.addItem(t, k)
-        self.modded.setToolTip('Modded means the Hive casters, Mausoleum, Tenement of Thugs, Catacombs, Dustman casters, Collector mages or Trash Warrens thugs component changes the area, or you placed an enemy in it.')
+        self.modded.setToolTip('Modded means the Hive casters, Mausoleum, Tenement of Thugs, Catacombs, Dustman casters, Collector mages, Trash Warrens thugs, Ravel\'s Maze, Alley of Dangerous Angles or Undersigil component changes the area, or you placed an enemy in it.')
         self.kind.addItem('All types', None)
         self.items = row_list()
         left = QWidget(objectName='side')
@@ -829,10 +829,10 @@ class Editor(QMainWindow):
             box.addWidget(w)
 
         self.view = MapView()
-        self.only_enemies, self.zones, self.single, self.blocked, self.tomb, self.tenement, self.cat, self.warren = (
+        self.only_enemies, self.zones, self.single, self.blocked, self.tomb, self.tenement, self.cat, self.warren, self.alley = (
             QPushButton(t, checkable=True) for t in ('Enemies only', 'Spawn zones', 'One-time spawns', 'Blocked ground',
                                                     'Mausoleum component', 'Tenement component', 'Catacombs component',
-                                                    'Trash Warrens component'))
+                                                    'Trash Warrens component', 'Alley component'))
         self.tomb.setChecked(True)
         self.tomb.setToolTip('On: the enemies you get with the optional Mausoleum component. Off: the ones the game has.')
         self.tomb.hide()
@@ -845,6 +845,9 @@ class Editor(QMainWindow):
         self.warren.setChecked(True)
         self.warren.setToolTip('On: the Trash Warrens thugs as the optional Trash Warrens thugs component leaves them. Off: the ones the game has.')
         self.warren.hide()
+        self.alley.setChecked(True)
+        self.alley.setToolTip('On: the Alley of Dangerous Angles as the optional Alley component leaves it. Off: the ones the game has.')
+        self.alley.hide()
         self.zones.setChecked(True)
         self.zones.setToolTip('Enemy spawn points. The game files give exact points, so the size of a zone means nothing.')
         self.single.setToolTip('Also circle enemies that never come back: "No respawn" and "Spawns once".')
@@ -869,7 +872,7 @@ class Editor(QMainWindow):
         top.setSpacing(8)
         top.addWidget(QLabel('Planescape Encounters', objectName='brand'))
         top.addSpacing(16)
-        for w in (self.only_enemies, self.zones, self.single, self.blocked, self.tomb, self.tenement, self.cat, self.warren):
+        for w in (self.only_enemies, self.zones, self.single, self.blocked, self.tomb, self.tenement, self.cat, self.warren, self.alley):
             top.addWidget(w)
         top.addSpacing(8)
         top.addWidget(self.where)
@@ -930,6 +933,7 @@ class Editor(QMainWindow):
         self.tenement.toggled.connect(self.tenement_toggled)
         self.cat.toggled.connect(self.cat_toggled)
         self.warren.toggled.connect(self.warren_toggled)
+        self.alley.toggled.connect(self.alley_toggled)
         self.view.clicked.connect(self.map_clicked)
 
     def start(self):
@@ -974,7 +978,7 @@ class Editor(QMainWindow):
         self.picker.set_creatures([c for c in self.creatures if not (D.modgen.BASE_C[c['res']]['tomb'] or D.modgen.BASE_C[c['res']]['hive']
                                                                      or D.modgen.BASE_C[c['res']]['ten'] or D.modgen.BASE_C[c['res']]['dust']
                                                                      or D.modgen.BASE_C[c['res']]['coll'] or D.modgen.BASE_C[c['res']]['cat']
-                                                                     or D.modgen.BASE_C[c['res']]['tw'])] + D.game_enemies())
+                                                                     or D.modgen.BASE_C[c['res']]['tw'] or D.modgen.BASE_C[c['res']]['under'])] + D.game_enemies())
 
     def creature(self, res):
         return next(c for c in self.creatures if c['res'] == res)
@@ -1034,7 +1038,9 @@ class Editor(QMainWindow):
                 has = f['any'] or n
                 changed = (a['area'] in D.modgen.HIVE or a['area'] in D.modgen.TOMB or a['area'] in D.modgen.TENEMENT
                            or a['area'] in D.modgen.CAT_AREAS or a['area'] in D.modgen.DUST_AREAS or a['area'] in D.modgen.COLL_AREAS
-                           or a['area'] in D.modgen.TRASH_ARE or n)
+                           or a['area'] in D.modgen.TRASH_ARE or a['area'] in D.modgen.VILLAGE_THUGS
+                           or a['area'] in D.modgen.RAVEL_AREAS or a['area'] in D.modgen.ALLEY_AREAS
+                           or a['area'] in D.modgen.UNDER_AREAS or n)
                 if ((kind == 'any' and not has) or (kind == 'none' and has) or (kind == 'back' and not f['back'])
                         or (kind == 'edited' and not n)):
                     continue
@@ -1061,6 +1067,14 @@ class Editor(QMainWindow):
                     sub.append('Collector mages')
                 if a['area'] in D.modgen.TRASH_ARE:
                     sub.append('Trash Warrens thugs')
+                if a['area'] in D.modgen.VILLAGE_THUGS:
+                    sub.append('Village mage spawns')
+                if a['area'] in D.modgen.RAVEL_AREAS:
+                    sub.append("Ravel's Maze")
+                if a['area'] in D.modgen.ALLEY_AREAS:
+                    sub.append('Alley of Dangerous Angles')
+                if a['area'] in D.modgen.UNDER_AREAS:
+                    sub.append('Undersigil component')
                 self.items.addItem(row(
                     a['area'], a['name'] or a['area'], '  ·  '.join(sub), f'{n} placed' if n else '',
                     subcolor=ZONE['visit'][0] if f['back'] else RING['enemy'] if has else None))
@@ -1118,7 +1132,8 @@ class Editor(QMainWindow):
             self.area = D.area(self.area['area'], self.tomb.isChecked(),
                                self.area['area'] in D.modgen.TENEMENT and self.tenement.isChecked(),
                                self.area['area'] in D.modgen.CAT_AREAS and self.cat.isChecked(),
-                               self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked())
+                               self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked(),
+                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked())
             self.light_up()
             if self.sel and not self.sel[1]:
                 self.sel = None  # it may not be there any more
@@ -1130,7 +1145,8 @@ class Editor(QMainWindow):
             self.area = D.area(self.area['area'], self.area['area'] in D.modgen.TOMB and self.tomb.isChecked(),
                                self.tenement.isChecked(),
                                self.area['area'] in D.modgen.CAT_AREAS and self.cat.isChecked(),
-                               self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked())
+                               self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked(),
+                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked())
             self.light_up()
             if self.sel and not self.sel[1]:
                 self.sel = None  # it may not be there any more
@@ -1142,7 +1158,8 @@ class Editor(QMainWindow):
             self.area = D.area(self.area['area'], self.area['area'] in D.modgen.TOMB and self.tomb.isChecked(),
                                self.area['area'] in D.modgen.TENEMENT and self.tenement.isChecked(),
                                self.cat.isChecked(),
-                               self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked())
+                               self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked(),
+                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked())
             self.light_up()
             if self.sel and not self.sel[1]:
                 self.sel = None  # it may not be there any more
@@ -1154,7 +1171,21 @@ class Editor(QMainWindow):
             self.area = D.area(self.area['area'], self.area['area'] in D.modgen.TOMB and self.tomb.isChecked(),
                                self.area['area'] in D.modgen.TENEMENT and self.tenement.isChecked(),
                                self.area['area'] in D.modgen.CAT_AREAS and self.cat.isChecked(),
-                               self.warren.isChecked())
+                               self.warren.isChecked(),
+                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked())
+            self.light_up()
+            if self.sel and not self.sel[1]:
+                self.sel = None  # it may not be there any more
+            self.draw_map()
+            self.show_panel()
+
+    def alley_toggled(self, _):
+        if self.area and self.area['area'] in D.modgen.ALLEY_AREAS:
+            self.area = D.area(self.area['area'], self.area['area'] in D.modgen.TOMB and self.tomb.isChecked(),
+                               self.area['area'] in D.modgen.TENEMENT and self.tenement.isChecked(),
+                               self.area['area'] in D.modgen.CAT_AREAS and self.cat.isChecked(),
+                               self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked(),
+                               self.alley.isChecked())
             self.light_up()
             if self.sel and not self.sel[1]:
                 self.sel = None  # it may not be there any more
@@ -1176,12 +1207,15 @@ class Editor(QMainWindow):
                 tenement = name in D.modgen.TENEMENT
                 cat = name in D.modgen.CAT_AREAS
                 warren = name in D.modgen.TRASH_ARE
+                alley = name in D.modgen.ALLEY_AREAS
                 self.area = D.area(name, tomb and self.tomb.isChecked(), tenement and self.tenement.isChecked(),
-                                   cat and self.cat.isChecked(), warren and self.warren.isChecked())
+                                   cat and self.cat.isChecked(), warren and self.warren.isChecked(),
+                                   alley and self.alley.isChecked())
                 self.tomb.setVisible(tomb)
                 self.tenement.setVisible(tenement)
                 self.cat.setVisible(cat)
                 self.warren.setVisible(warren)
+                self.alley.setVisible(alley)
                 picture = Picture(QPixmap(D.map_file(name)))
                 if self.picture:
                     self.view.scene().removeItem(self.picture)
@@ -1220,7 +1254,8 @@ class Editor(QMainWindow):
         withcomp = ((a['area'] in D.modgen.TOMB and self.tomb.isChecked())
                     or (a['area'] in D.modgen.TENEMENT and self.tenement.isChecked())
                     or (a['area'] in D.modgen.CAT_AREAS and self.cat.isChecked())
-                    or (a['area'] in D.modgen.TRASH_ARE and self.warren.isChecked()))
+                    or (a['area'] in D.modgen.TRASH_ARE and self.warren.isChecked())
+                    or (a['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked()))
         self.where.setText(f'Click the map to place: {D.creature_name(self.placing["cre"])}. Esc stops.' if self.placing else
                            f'{a["area"]}  ·  {len(shown)} {"with the component" if withcomp else "from the game"}  ·  {len(mine)} placed by you')
 

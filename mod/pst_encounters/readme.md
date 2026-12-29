@@ -83,20 +83,24 @@ Collectors already standing around in your save stay as they are. You'll meet th
 
 There is a [page with pictures and stats](https://b5635.github.io/pst-encounters/pst_encounters/collectors.html) on the website.
 
-## Trash Warrens thugs (optional)
+## Trash Warrens and village thugs (optional)
 
 Six of the 23 Trash Warrens Thugs in the Trash Warrens are now one of three tougher kinds, two of each. They keep the
 thugs' places, the area's own gang scripts and the thugs' dialogue, and stay neutral until a fight starts.
 
 - A level 4 Trash Warrens Mage in the Collector's robe. It begins with Blur, then has two Magic Missiles, Blindness and
   Ice Knife.
-- A level 4 Trash Warrens Priest, a male Hive dweller in blue and brown. It has Blessing, Curse, two Spiritual Hammers
-  and a Cure Light Wounds for itself.
+- A level 4 Trash Warrens Priest, a male Hive dweller with red hair and brown clothes like the other Trash Warrens
+  thugs. It has Blessing, Curse, two Spiritual Hammers and a Cure Light Wounds for itself.
 - A level 5 bariaur Trash Warrens Brute with a polearm (36 hp, armour class 6, 350 XP).
 
 The other 17 thugs, Bish and the Collectors are left alone. The two casters use their memorised spells and then fight
 by hand; the brute just fights. The six spots are fixed, not rolled each time you enter the area. In a save where you
 have already been to the Trash Warrens the thugs already in it stay as they were.
+
+In the Buried Village, each of the three Village Thug spawns has a one-in-three chance to be a Village Mage instead.
+It is the same level 4 mage as the Trash Warrens Mage, but it keeps the village thugs' scripts and dialogue. The three
+Village Thugs placed in the area are not changed.
 
 There is a [page with pictures and stats](https://b5635.github.io/pst-encounters/pst_encounters/trashwarrens.html) on
 the website.
@@ -122,10 +126,77 @@ refills them. Everything already standing in your save stays as it is.
 
 There is a [page with pictures and stats](https://b5635.github.io/pst-encounters/pst_encounters/catacombs.html) on the website.
 
+## Ravel's Maze (optional)
+
+The wandering trigits in Ravel's Maze are no longer alone. Each of the maze's 13 trigit spawn points now has a
+three-in-four chance of a Trigit and a one-in-four chance of one of six new creatures, picked at random. The trigits in
+the intro cutscene and Ravel's own trigits are left alone.
+
+- Fire Elemental (the BG2 body).
+- Air Elemental (the BG2 body).
+- Earth Elemental (the IWD body).
+- Water Elemental (the IWD body).
+- Magma Elemental (the IWD fire body), with the 8-HD stats from the Magma Paraelemental in the Planescape Monstrous
+  Compendium Appendix III: AC 3, THAC0 13, one 3d6 attack and 3,000 XP. Its heat aura is not ported.
+- Shambling Mound (the Shambling Mound body), with 70 hp, AC 0, THAC0 9, two 2d8 attacks and 9,000 XP. Its entangle and
+  suffocation are not ported.
+
+The four full elementals use the 12-HD stats from the games (84 to 96 hp, THAC0 9). The maze's own creatures stay as
+they are, and creatures already standing in your save stay as they are until the area refills.
+
+The new creatures join the maze's own spawn points, so they still patrol and attack the way the game's trigits do. They
+have no spells; they fight by hand.
+
+## Alley of Dangerous Angles (optional)
+
+The two gang leaders in the Alley of Dangerous Angles, Krystall and Rotten William, are now level 6 with AC 6, THAC0
+15 and 300 XP. They keep their bodies, names, dialogue and the game's gang scripts, and each uses a set of one-use
+items in combat:
+
+- Krystall carries a Bone Charm (+2 AC and crushing resistance), a Blood Charm (heals 18 when she is under half hit
+  points) and a Corpse Fly Charm (casts Swarm Curse at the nearest enemy).
+- Rotten William carries Heart, Blood and Clot Charms (heals 27, 18 and 9 at falling hit point thresholds), a Murk
+  bottle (casts Blacksphere at the nearest enemy) and an Adder's Tear (casts Adder's Kiss at the nearest enemy).
+
+One in four of both gangs can now be a mage. The Razor Angel Mage uses the Hive dweller male body with the Razor
+Angels' colours; the Darkalley Shiv Mage uses the townie wizard body with the Shivs' colours. Both are level 2 with
+two Magic Missiles. They keep the place, facing, dialogue and the gang scripts of the section that spawns them; only
+their own combat script casts spells. The gang members already standing in your save stay as they are, and the gang
+spawn lists change as the game refills them.
+
+There is a [page with pictures and stats](https://b5635.github.io/pst-encounters/pst_encounters/alley.html) on the website.
+
+## Undersigil (optional)
+
+The Undersigil's spawn tables are replaced with level-gated encounters. The area already uses six spawn scripts that
+cycle on each visit: three before you have been to Carceri (EA, EB, EC) and three after (A, B, C). Each script has
+fixed spawn points, and each point now rolls a squad for the party leader's level band (6 or lower, 7, 8, 9 or
+higher). The A/B/C scripts can also bring a Greater Glabrezu or Demogorgon; the others cannot.
+
+- The game's own Larval Worms, Trelons and Greater Glabrezus stay in the pools at low weight.
+- Black, copper and rhinoceros beetles, including swarms, and lone rhinoceros beetles.
+- Lizardmen, Lizardman Elites, a Lizardman Brute and a Lizardman Shaman caster.
+- Orogs, Orog Elites and an Orog Chieftain in patrols and war bands.
+- Fire Salamanders, Frost Salamanders, Minotaurs and a Minotaur Lord.
+- A Marilith and, in the A/B/C scripts at level 9 or higher, Demogorgon.
+- A black-clad human band: Undersigil Battlemages (upper-class townie man or woman), Raiders (Hive thug), Marauders
+  (large thug or bariaur) and Clerics (male or female tiefling). The squads mix a battlemage, a cleric, a marauder and
+  two raiders.
+
+The Lizardman Shaman, Undersigil Battlemage and Undersigil Cleric have memorised spells and use them up; they never use
+`ForceSpell`. The casters keep to their spawn point like the area's own creatures, then fight by hand. The six placed
+creatures in the area file - five Larval Worms and Sohmien the horse - and everything else in AR2000 are left alone.
+The new tables take effect the next time the Undersigil loads; creatures already standing in a save keep their old
+scripts until the game's usual clean-up.
+
+There is a [page with pictures and stats](https://b5635.github.io/pst-encounters/pst_encounters/undersigil.html) on
+the website.
+
 ## Options
 
 - The Mausoleum, the Hive casters, the Tenement of Thugs, the Dustman casters, the Collector mages, the Trash Warrens
-  thugs and the Catacombs are separate components. Install them with the ambushes, or on their own.
+  and village thugs, the Catacombs, Ravel's Maze, the Alley of Dangerous Angles and the Undersigil are separate
+  components. Install them with the ambushes, or on their own.
 
 - Rare, normal, frequent or very frequent ambushes (about 1 in 20, 1 in 10, 1 in 5 or 1 in 2 trips). Pick one.
   There's also "guaranteed", an ambush on every trip. That one is for testing.

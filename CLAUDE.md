@@ -24,7 +24,7 @@ Hard rules:
 - **Always install after a change to the mod** (owner, 2026-12-26), without asking: run `modgen.py` and `check.py`, then
   `powershell -File research/tools/deploy.ps1 -Game 'C:\GOG Games\Planescape Torment - Enhanced Edition' -Component N`. N is the
   ambush frequency already in that folder's `WeiDU.log`; pass `-NoMausoleum` / `-NoHiveCasters` / `-NoTenement` /
-  `-NoDustmanCasters` / `-NoCollectorMages` / `-NoCatacombs` / `-NoTrashWarrens` for each of 10-16 that is not in it.
+  `-NoDustmanCasters` / `-NoCollectorMages` / `-NoCatacombs` / `-NoTrashWarrens` / `-NoRavelsMaze` / `-NoAlley` / `-NoUndersigil` for each of 10-19 that is not in it.
   The script closes a running game: if Torment is running, ask first. Check `WeiDU.log` afterwards.
 - **Fights play naturally** (owner, 2026-12-27), in every video and every test of how a fight plays. Never change hit points, levels, stats or dice,
   the party's or the enemies' (no `PSTF_SetHp`). Refreshing spells, giving items and filling quick slots is allowed between fights, never
@@ -60,7 +60,7 @@ Hard rules:
     turn-based; run lines in their headers), for the Hive casters also `hive_casters.lua` and `hive_casters_tb.lua`, and for
     the Collector mages also `collector_mages.lua`, `collector_mages_tb.lua` and `collector_attack.lua` (spawn list:
     `collector_spawns.lua`, in a copy with only this component); for the Catacombs also `catacombs.lua` and
-    `catacombs_varg.lua`; for the Trash Warrens casters also `trash_casters.lua` (AI and spells) and `trash_warrens.lua` (the AR0108 actor counts).
+    `catacombs_varg.lua`; for the Trash Warrens and village thugs also `trash_casters.lua` (AI and spells), `village_mage.lua` (the Village Mage on its own) and `trash_warrens.lua` (the AR0108 actor counts); for Ravel's Maze also `ravels_maze.lua` (the 13 wandering trigit sections and their six new creatures); for the Alley of Dangerous Angles also `alley.lua` (the two leaders, their item use and both gang mages); for the Undersigil also `undersigil.lua` (the level-gated spawn tables in AR2000) and `undersigil_creatures.lua` (every new creature code's name), and the shared caster tests include its three casters.
 - Put repeated work in a script under `research/tools/`. Run `python -I research/tools/check.py` before ending a session.
 - `D:\pst-ee-forever` is a separate project: read it, do not change it. One exception (owner, 2026-12-18): Forever
   ships this mod's ported-creature shadow table. Whenever `research/tools/mapgen/ports.py` changes

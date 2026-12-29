@@ -29,7 +29,11 @@ cre('XQCUT', 'Hive Cutthroat', 'THUGV1', anim=0xF006, hp=20, ac=7, th=18, lvl=3,
 | `port=True` | the body is a BG2 or IWD sprite |
 | `wanim` | the weapon drawn on some ported skeletons and yuan-ti: `S0` sword, `AX` axe, `MC` mace |
 | `race`, `gen` | race and general type bytes. Copy them from a similar creature |
-| `tomb=True`, `hive=...`, `ten=True`, `cat=True`, `tw=...` | only for the Mausoleum, the Hive casters, the Tenement of Thugs, the Catacombs or the Trash Warrens thugs, never in ambushes |
+| `tomb=True`, `hive=...`, `ten=True`, `cat=True`, `tw=...`, `rav=True`, `alley=...` | only for the Mausoleum, the Hive casters, the Tenement of Thugs, the Catacombs, the Trash Warrens and village thugs, Ravel's Maze or the Alley of Dangerous Angles; never in ambushes |
+| `keepdlg=True` | keep the template's dialogue; the creature still gets its own name and death variable (the Village Mage) |
+| `keepname=True`, `keepdv=True` | keep the template's names or death variable (Krystall and Rotten William) |
+| `items=(...)` | add these items, one charge each, in inventory slots 1, 2, ... (the Alley leaders' items) |
+| `alley=dict(cls=2, int=16)` | mark it as an Alley creature and set those class/skill bytes (Krystall is a fighter; the mages are wizards with intelligence 16) |
 | `hold` | its hit can paralyse for this many seconds (the ghast) |
 
 ## How strong is strong?

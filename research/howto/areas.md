@@ -121,18 +121,76 @@ becomes a list of 12 Varg plus one each of the Catacombs Skeleton, Warrior, Prie
 sometimes fields one of them. Their own override script runs above the varg default script. Creatures are `cat=True` and never
 in the ambushes. Tests: `catacombs.lua` for AR1402/AR1403/AR1404 and the casters' spells.
 
-### B6. The Trash Warrens thugs
+### B6. The Trash Warrens and village thugs
 
-Component 16, in `TRASH_ARE`, `TRASH_CRE`, `TRASH_COMMON` and `tpa_warrens()`. AR0108 has only ARE actors; none of its 23
-`TWTHUG1A..X` thugs respawns. Six of them, at fixed spots with no specific script, become `XQTWMG` (level 4 mage,
-Collector body), `XQTMPR` (level 4 priest, Hive male in blue and brown) and `XQTMBR` (level 5 bariaur brute), two of each.
-`tpa_warrens()` patches only those actors' CRE and name; place, facing, dialogue and the area's own gang scripts stay.
-The casters' override is built from `TRASH_COMMON` (neutral until attacked or called; no spontaneous aggro, since these
-thugs can be talked to) and the Hive casters' spell blocks; the brute's override matches nothing, so its thug scripts
-run. A fact: the ARE actor cannot be rolled at runtime, so the six spots and types are fixed, not a random roll.
-All three are marked `tw`, so they stay out of the ambushes and cannot be placed in the editor. The editor has a **Trash
-Warrens component** switch and lists AR0108 under modded areas. `check.py` compares the six spots with the clean ARE.
-Tests: `trash_warrens.lua` (AR0108 counts) and `trash_casters.lua` (neutral, then spells and a heal).
+Component 16, in `TRASH_ARE`, `TRASH_CRE`, `VILLAGE_CRE`, `VILLAGE_THUGS`, `TRASH_COMMON` and `tpa_warrens()`. AR0108
+has only ARE actors; none of its 23 `TWTHUG1A..X` thugs respawns. Six of them, at fixed spots with no specific script,
+become `XQTWMG` (level 4 mage, Collector body), `XQTMPR` (level 4 priest, Hive male with red hair and brown clothes like
+the thugs) and `XQTMBR` (level 5 bariaur brute), two of each. `tpa_warrens()` patches only those actors' CRE and name;
+place, facing, dialogue and the area's own gang scripts stay. The casters' override is built from `TRASH_COMMON`
+(neutral until attacked or called; no spontaneous aggro, since these thugs can be talked to) and the Hive casters'
+spell blocks; the
+brute's override matches nothing, so its thug scripts run. The ARE actor cannot be rolled at runtime, so the six spots
+and types are fixed, not a random roll.
+
+The `XQVMAG` Village Mage is the same mage on the game's `BVTHUG1` template, with `keepdlg=True` so its `DTHUGS1`
+dialogue stays (an INI spawn has no ARE actor to carry it). `tpa_warrens()` changes the three AR0109 INI sections
+`thug1`..`thug3` from `cre_file = bvthugN` to `bvthugN,bvthugN,xqvmag`; the engine picks one at random, so one spawn in
+three is a Village Mage. `spec`, `script_name`, `script_default`, the place and the section's own 0109 scripts stay. The
+three placed village thugs (`BVTHUG5..7`, ARE actors) are left alone. All four new creatures are marked `tw`, so they
+stay out of the ambushes and cannot be placed in the editor. The editor has a **Trash Warrens component** switch for
+AR0108 and lists AR0108 and AR0109 under modded areas. `check.py` compares the six spots with the clean ARE and checks
+that the three `bvthugN` lines are in AR0109.INI. Tests: `trash_warrens.lua` (AR0108 counts), `trash_casters.lua`
+(neutral, then the Trash Warrens mage and priest cast and the priest heals) and `village_mage.lua` (the Village Mage
+casts its spells alone).
+
+### B7. Ravel's Maze
+
+Component 17, in `RAVEL`, `RAVEL_POOL`, `RAVEL_KEEP`, `RAVEL_CRE`, `BAF_RAVEL_MELEE` and `tpa_ravel()`. AR0610's
+`5min_tree_spawn` group has 13 creature sections (`trig7`..`trig19`), each with `cre_file = trigit`, `spec = trigitN`
+and a `script_name = trigitN`. The component changes only those `cre_file` lines to a 24-entry list: 18 `trigit` and
+one of each of the six new creatures (`XQRMFE` fire, `XQRMAE` air, `XQRMEE` earth, `XQRMWE` water, `XQRMMA` magma,
+`XQRSHM` shambling mound). A spawn is therefore a new creature one time in four, and which of the six is random
+(`RAVEL_KEEP == 3 * len(RAVEL_POOL)`). The intro cutscene trigits (`trig1`..`trig6`) and the Ravel/Nameless story
+trigits (`htrig1`, `htrig2`, `ftrig`) stay untouched.
+The new creatures keep the section's `script_general` (`0610tr00`) and `script_default` (`0610tr07`..`19`), so they
+still patrol the maze; their own override script `XQRMLEE` only attacks what it sees (the Catacombs' stationary melee
+block). They are `rav=True` (hostile from the start, as the trigits are), so they stay out of the ambushes and cannot
+be placed in the editor. The editor lists AR0610 under modded areas and the creatures under "Ravel's Maze".
+Tests: `ravels_maze.lua` (the 13 `trig7`..`trig19` actors and their names; a re-roll every round until all six kinds
+have appeared).
+
+### B8. Alley of Dangerous Angles
+
+Component 18, in `ALLEY`, `ALLEY_LEADERS`, `ALLEY_GANGS`, `ALLEY_SECTIONS`, `ALLEY_CRE`, `ALLEY_KRYST_ITEMS`,
+`ALLEY_WILL_ITEMS`, `alley_common`, `alley_item_script`, `baf_alley_mage` and `tpa_alley()`. The ARE actors KRYSTALL
+at (675,650) and RWILL at (2465,1876) are changed to XQKRYST and XQRWILL; their place, facing, name, dialogue, death
+variable and the game's gang scripts stay. The leaders are level 6 fighters, AC 6, THAC0 15 and 300 XP; Krystall gets
+class 2 so both get the same fighter constitution bonus. Their override scripts use the items once each with
+`UseItem`: Krystall Bone Charm, Blood Charm under half hp and Corpse Fly Charm at the nearest enemy; William Heart,
+Blood and Clot Charms under a third, half and two thirds hp, Murk and Adder's Tear at the nearest enemy. The flag check for an
+unused item is `Global("...,LOCALS",0)`, not `!Global` (the latter is false until the flag is set).
+Every one of AR0301's 17 GAThug and 16 BAThug spawn sections changes only `cre_file`, to three copies of the original
+and one mage (`xqramag` or `xqdamag`), so a spawn is the mage one time in four. The mages keep the section's place,
+facing, general and default scripts and their template dialogue, and have their own override for two Magic Missiles.
+The Razor Angel Mage is the Hive dweller male body in Razor Angel colours; the Darkalley Shiv Mage is the townie
+wizard body in Shiv colours. They are `alley=...`, so they stay out of the ambushes and cannot be placed in the editor;
+the editor lists AR0301 under modded areas and the creatures under "Alley of Dangerous Angles".
+Tests: `alley.lua` (the two leaders' stats, their item use and both mage kinds; run it with Forever's
+`gameplay.enemy_items=0`, because otherwise Forever uses the items before the script can). It changes the
+leaders' hp only to reach the healing thresholds, so do not use it to judge difficulty.
+
+### B9. Undersigil
+
+Component 19, in `UNDER`, `UNDER_SPOTS`, `UNDER_SCRIPTS`, `UNDER_ENCOUNTERS`, `UNDER_FORM`,
+`baf_under_spawn()`, `baf_under_caster()` and `tpa_undersigil()`. The clean game's six AR2000 spawn scripts
+(`AR2000A/B/C`, `AR2000EA/EB/EC`) cycle on each visit; `AR2000CH` uses the A/B/C three after `AR0901_Visited`, else
+EA/EB/EC. The component replaces those six scripts with level-gated encounter tables at the same fixed points. The
+A/B/C set adds the glabrezu and Demogorgon. Worms, Trelons and glabrezus are the game's own CREs; the other creatures
+are `under=True` and stay out of the ambushes and the editor picker. The casters (Lizardman Shaman and the two human
+caster kinds) use `baf_under_caster()` and the ordinary memorised `CASTERS` rows. The six placed ARE actors (five
+Larval Worms and Sohmien) are untouched. Tests: `undersigil.lua` (AR2000 spawns at a low-level and a level-9 save)
+and `undersigil_creatures.lua` (every new code's name).
 
 ### C. The Mausoleum
 
@@ -178,7 +236,7 @@ EXTEND_TOP ~AR0208.BCS~ ~pst_encounters/baf/tomb/XQTTRAP.baf~
 Copy how the Hive casters were done (`git show 2bb0a816`). Ask the owner first which area and what for.
 
 1. Look at the area with the tools above. Write down which of the three kinds of spawns it has.
-2. In `modgen.py`: the creatures, a table for the area, a `tpa_...()` function, a `BEGIN ... DESIGNATED <the next free number; 17 now>` in `tp2()`, its title in `tra()`, and
+2. In `modgen.py`: the creatures, a table for the area, a `tpa_...()` function, a `BEGIN ... DESIGNATED <the next free number; 20 now>` in `tp2()`, its title in `tra()`, and
    writing the files in `main()` (its `baf` folder goes in both folder lists there).
 3. In the `tpa`, use `PATCH_FAIL` when the line you want to change is not there. Another mod may have changed it.
 4. Mark its creatures so they stay out of the ambush component, as `tomb` and `hive` do.

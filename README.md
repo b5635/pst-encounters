@@ -29,19 +29,31 @@ you're back where you were.
   weaker Starved Dog recruits in its empty rooms
 - Optional: the generic Collectors that respawn in the Hive are level 2 mages, still in the Collector's robe
   ([more](https://b5635.github.io/pst-encounters/pst_encounters/collectors.html))
-- Optional: six of the Trash Warrens' thugs are a level 4 mage, a level 4 priest or a level 5 bariaur brute
+- Optional: six of the Trash Warrens' thugs are a level 4 mage, a level 4 priest or a level 5 bariaur brute, and one
+  in three Buried Village thug spawns is a Village Mage
   ([more](https://b5635.github.io/pst-encounters/pst_encounters/trashwarrens.html))
 - Optional: the Weeping Stone Catacombs gain skeletons and Large Shadows, a level 9 Ancient Skeleton Mage with
   Blacksphere and Cone of Cold, and a level 9 Ancient Skeleton Priest; the Varg packs sometimes field one instead,
   and the Underchamber's cranium rats become Skeleton Fiends
   ([more](https://b5635.github.io/pst-encounters/pst_encounters/catacombs.html))
+- Optional: in Ravel's Maze, one in four wandering trigits can be a fire, air, earth, water or magma elemental, or a
+  shambling mound
+- Optional: Krystall and Rotten William in the Alley of Dangerous Angles are now level 6; Krystall carries Bone, Blood
+  and Corpse Fly Charms, Rotten William Heart, Blood and Clot Charms, Murk and an Adder's Tear, and one in four Razor
+  Angels and
+  Darkalley Shivs is a level 2 mage
+  ([more](https://b5635.github.io/pst-encounters/pst_encounters/alley.html))
+- Optional: the Undersigil's spawn tables become level-gated encounters with the game's worms and fiends, beetles,
+  lizardmen with a shaman, orogs, salamanders, minotaurs, a marilith, Demogorgon after Carceri, and a black-clad human
+  band
+  ([more](https://b5635.github.io/pst-encounters/pst_encounters/undersigil.html))
 
 ## Install
 
 1. Download the zip for your system from the [latest release](https://github.com/b5635/pst-encounters/releases/latest).
 2. Unzip it into your game folder, next to `Torment.exe`.
 3. Run `setup-pst_encounters` and pick how often you want ambushes: rare, normal, frequent or very frequent.
-4. It also asks about the Mausoleum, the Hive casters, the Tenement of Thugs, the Dustman casters, the Collector mages, the Trash Warrens thugs and the Catacombs. Say yes or no to each, they work with or without the ambushes.
+4. It also asks about the Mausoleum, the Hive casters, the Tenement of Thugs, the Dustman casters, the Collector mages, the Trash Warrens and village thugs, the Catacombs, Ravel's Maze, the Alley of Dangerous Angles and the Undersigil. Say yes or no to each, they work with or without the ambushes.
 
 Needs the Enhanced Edition. Works with PST:EE Forever. To uninstall, run the setup again and choose uninstall.
 

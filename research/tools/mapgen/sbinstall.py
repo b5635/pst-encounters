@@ -1,7 +1,7 @@
 """(Re)install mod/pst_encounters into the SANDBOX game with WeiDU, keeping WeiDU's backup folder so a reinstall can
 uninstall the previous copy first (deleting pst_encounters/backup stacks the world-script hook; seen 2026-12-17).
 
-  python -I sbinstall.py [COMPONENTS...]     default: 1 (normal); 4 = guaranteed, for tests; 10 = the Mausoleum, 11 = the Hive casters, 12 = the Tenement of Thugs, 13 = the Dustman casters, 14 = the Collector mages, 15 = the Catacombs, 16 = the Trash Warrens thugs
+  python -I sbinstall.py [COMPONENTS...]     default: 1 (normal); 4 = guaranteed, for tests; 10 = the Mausoleum, 11 = the Hive casters, 12 = the Tenement of Thugs, 13 = the Dustman casters, 14 = the Collector mages, 15 = the Catacombs, 16 = the Trash Warrens thugs, 17 = Ravel's Maze, 18 = the Alley of Dangerous Angles, 19 = the Undersigil
   python -I sbinstall.py --uninstall
 """
 import os, shutil, subprocess, sys
@@ -37,7 +37,7 @@ def run(args):
     return r.returncode
 
 
-ALL = ['16', '15', '14', '13', '12', '11', '10', '4', '3', '2', '1', '0']  # 10 = the Mausoleum, 11 = the Hive casters, 12 = the Tenement of Thugs, 13 = the Dustman casters, 14 = the Collector mages, 15 = the Catacombs, 16 = the Trash Warrens thugs; the frequencies share one SUBCOMPONENT group: WeiDU won't swap them in place
+ALL = ['19', '18', '17', '16', '15', '14', '13', '12', '11', '10', '4', '3', '2', '1', '0']  # 10 = the Mausoleum, 11 = the Hive casters, 12 = the Tenement of Thugs, 13 = the Dustman casters, 14 = the Collector mages, 15 = the Catacombs, 16 = the Trash Warrens thugs, 17 = Ravel's Maze, 18 = the Alley of Dangerous Angles, 19 = the Undersigil; the frequencies share one SUBCOMPONENT group: WeiDU won't swap them in place
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['--uninstall']:
