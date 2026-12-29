@@ -304,9 +304,9 @@ SPELLS = {1101: 'Blessing', 1102: 'Cure Light Wounds', 1103: 'Curse', 1106: 'Pro
           2103: 'Minor Embalming', 2107: 'Magic Missile', 2115: 'Blindness', 2121: 'Reign of Anger',
           2201: "Adder's Kiss", 2202: 'Black-Barbed Curse', 2203: 'Black-Barbed Shield', 2207: 'Ice Knife',
           2212: 'Swarm Curse', 2213: 'Horror', 2216: 'Blur', 2218: 'Infernal Orb', 2301: 'Ball Lightning', 2309: 'Vampiric Touch',
-          2402: 'Confusion', 2405: 'Force Missiles', 2408: 'Shroud of Shadows'}
+          2401: 'Blacksphere', 2402: 'Confusion', 2405: 'Force Missiles', 2408: 'Shroud of Shadows', 2502: 'Cone of Cold'}
 # names from PST:EE's SPL files (spell_text.py, 2026-12-18; research/creatures/planescape/pst_spells.csv)
-WPN = {'IDAG': 'dagger', 'IMAC': 'club', 'ISWD': 'blade'}
+WPN = {'IDAG': 'dagger', 'IMAC': 'club', 'ISWD': 'blade', 'POLE': 'polearm'}
 
 # Why each group fits Sigil's streets, keyed by modgen.G group id: (reason, source line). The labels follow the
 # lore comments in modgen.G; "our idea" marks what the sources don't say outright.
@@ -465,7 +465,10 @@ def creature_card(res, label, info):
     spells = ''
     if cast:
         def listed(kind):
-            return ', '.join(SPELLS.get(x, str(x)) + (f' x{n}' if n > 1 else '') for x, n in cast[kind].items())
+            levels = {}
+            for x, n in cast[kind].items():
+                levels.setdefault(x // 100 % 10, []).append(SPELLS.get(x, str(x)) + (f' x{n}' if n > 1 else ''))
+            return '; '.join(f'Level {l}: ' + ', '.join(names) for l, names in sorted(levels.items()))
         spells = listed('attack')
         if cast['buff']:
             spells += f'. Opens with {listed("buff")}'

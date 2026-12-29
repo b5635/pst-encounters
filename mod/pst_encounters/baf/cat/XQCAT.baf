@@ -1,4 +1,17 @@
 IF
+  AreaCheck("AR1402")
+  Global("XQ_CAT_AR1402","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_CAT_AR1402","GLOBAL",1)
+    CreateCreature("XQCSHD",[600.1030],8)
+    CreateCreature("XQCSHD",[760.1030],8)
+    CreateCreature("XQCSAP",[680.1075],8)
+    Continue()
+END
+
+IF
+  AreaCheck("AR1403")
   Global("XQ_CAT_AR1403","GLOBAL",0)
 THEN
   RESPONSE #100
@@ -11,3 +24,4 @@ THEN
     CreateCreature("XQCSKW",[620.1090],0)
     Continue()
 END
+

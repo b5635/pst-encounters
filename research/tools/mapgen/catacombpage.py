@@ -55,25 +55,27 @@ Varg and one is each of those five, so a Varg pack sometimes has one of them.</l
 <h2>The new enemies</h2>
 <div class=cards>{cards}</div>
 <h2>What they cast</h2>
-<p>The Ancient Skeleton Mage is a level 9 wizard and is unarmed. It has two Blacksphere and one Cone of Cold
-memorised. The Ancient Skeleton Priest is a level 9 priest with Curse, three Spiritual Hammer and three Call
-Lightning. The Skeleton Mage has Magic Missile, Chromatic Orb and Blindness; the Skeleton Priest has Curse and three
-Spiritual Hammer. Every spell is one the game already has, memorised in the creature, so it runs out. The scripts
-use <code>HaveSpell</code> and <code>Spell</code>, never <code>ForceSpell</code>.</p>
+<p>The Ancient Skeleton Mage is a level 9 wizard and is unarmed. Its spells fill a level 9 wizard's slots (4/3/3/2/1):
+level 1 is Magic Missile x3 and Blindness; level 2 is Adder's Kiss, Ice Knife and Horror; level 3 is
+Ball Lightning x3; level 4 is Blacksphere x2; and level 5 is Cone of Cold. The Ancient Skeleton Priest is a level 9
+priest with the allowed undead priest spells at levels 1 to 3: Curse, three Spiritual Hammer and three Call Lightning.
+It has no level 4 or 5 spells because the only ones in PST are cures (which the undead do not get) and Raise Dead,
+which is not a combat spell. The Skeleton Mage has Magic Missile, Chromatic Orb and Blindness; the Skeleton Priest has
+Curse and three Spiritual Hammer. Every spell is one the game already has, memorised in the creature, so it runs out.
+The scripts use <code>HaveSpell</code> and <code>Spell</code>, never <code>ForceSpell</code>.</p>
 <p>Blacksphere is aimed and takes everything except the caster's friends. Cone of Cold is a cone from the caster
 that takes foes only. Neither hurts the caster, so neither needs the "too close" guard Call Lightning uses.</p>
 <h2>How it works</h2>
-<p>AR1402 and AR1403 have no area script in the base game, so the component gives each one a small script that creates
-its dead once, the first time the area loads with the component. AR1404's three rat actors are changed in place:
+<p>AR1402 and AR1403 themselves stay unchanged. A small block in the game's world script creates their dead once, the
+first time you're there with the component installed. AR1404's three rat actors are changed in place:
 their creature, default script and name become Skeleton Fiends; their places and facings stay. AR1400's Varg sections
 keep everything except <code>cre_file</code>, which becomes the mixed list; the new creatures bring their own
 override script, which runs above the Varg's own script.</p>
 <p>The new creatures are hostile from the start and simply wait at their posts until they can see the party. The two
 level 9 bosses use the same memorised-spell scripts as the other casters.</p>
 <h2>Your save</h2>
-<p>If you have not entered AR1402, AR1403 or AR1404 since installing the component, the crypt dead are there when
-you next arrive. AR1404's rats change as soon as the area loads; AR1400's Varg packs change when the game refills
-them. Anything already standing in the area stays as it was in an older save.</p>
+<p>The dead of AR1402 and AR1403 appear the next time you go there, also in a save where you've been there before.
+AR1404's rats only change if you haven't been there yet. AR1400's Varg packs change when the game refills them.</p>
 <p>The installer asks about this on its own, next to the Mausoleum, Hive casters, Tenement of Thugs, Dustman casters,
 Collector mages, Trash Warrens and village thugs, and it works with or without the ambushes. <a href="mausoleum.html">The
 Mausoleum</a>, <a href="hive.html">Hive casters</a>, <a href="dustmen.html">Dustman casters</a> and

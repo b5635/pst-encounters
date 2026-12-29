@@ -271,8 +271,12 @@ cre('XQCSKF', 'Skeleton Fiend', 'DN_SKEL', anim=0xEB20, hp=60, ac=2, th=12, att=
     xp=1500, wpn='IMAC1D8', port=True, ai='XQCMELEE', cat=True)
 # The two level 9 bosses the owner asked for. Ancient Skeleton Mage: IWD SKELBLAH Burning Skeleton for hp 40, ac 5,
 # thac0 15, STR 15, DEX 9, CON 9 and 1500 xp, with level 9 (owner) and one attack because it is unarmed; class mage.
+# Its spells use 2nd edition's level 9 wizard slots 4/3/3/2/1: Magic Missile x3 and Blindness; Adder's Kiss, Ice
+# Knife and Horror; Ball Lightning x3; Blacksphere x2; Cone of Cold.
 # Ancient Skeleton Priest: the mod's Skeleton Priest XQSKPR stats (hp 40, ac 4, thac0 15, level 7, 800 xp) raised to
-# level 9 and 1000 xp (owner: level 9); class cleric. Both are [INFERRED] where the source is silent.
+# level 9 and 1000 xp (owner: level 9); class cleric. It has the allowed undead priest spells at levels 1-3 (Curse,
+# Spiritual Hammer, Call Lightning); PST's only level 4 and 5 priest spells are cures, which the undead do not get, and
+# Raise Dead, which is not a combat spell. Both are [INFERRED] where the source is silent.
 cre('XQCSAM', 'Ancient Skeleton Mage', 'DN_SKEL', anim=0xEB00, hp=40, ac=5, th=15, att=1, lvl=9, st=15, dx=9, co=9,
     xp=1500, wpn=None, ai='XQCSAM', port=True, loot=2, cat=True, cls=1)
 cre('XQCSAP', 'Ancient Skeleton Priest', 'DN_SKEL', anim=0xEB10, hp=40, ac=4, th=15, lvl=9, st=14, dx=12, co=14,
@@ -303,7 +307,8 @@ CASTERS = {
     'XQTMAG': dict(attack={2107: 2, 2101: 1, 2115: 1}, buff={}, heal={}, undead=True),      # MM, Chromatic Orb, Blindness
     'XQCSKP': dict(attack={1103: 1, 1204: 3}, buff={}, heal={}, undead=True),               # Catacombs Skeleton Priest
     'XQCSMG': dict(attack={2107: 2, 2101: 1, 2115: 1}, buff={}, heal={}, undead=True),      # Catacombs Skeleton Mage
-    'XQCSAM': dict(attack={2401: 2, 2502: 1}, buff={}, heal={}, undead=True),               # Blacksphere, Cone of Cold
+    'XQCSAM': dict(attack={2107: 3, 2115: 1, 2201: 1, 2207: 1, 2213: 1,
+                           2301: 3, 2401: 2, 2502: 1}, buff={}, heal={}, undead=True),   # levels 1-5, slots 4/3/3/2/1
     'XQCSAP': dict(attack={1103: 1, 1204: 3, 1301: 3}, buff={}, heal={}, undead=True),      # Ancient Skeleton Priest
 }
 
@@ -624,8 +629,9 @@ def collector_creatures():
 collector_creatures()
 
 # ------------------------------------------------------------------ Catacombs
-# Component 15. AR1402 and AR1403 are empty crypts with no area script: the component gives each a new script that puts
-# its dead in once (global XQ_CAT_<area>). The spots are clear of the trap regions and verified walkable with
+# Component 15. AR1402 and AR1403 are empty crypts. A block on top of BALDUR.BCS (as the editor's placed enemies have) puts
+# their dead in once (global XQ_CAT_<area>). The ARE files stay as they are: Gibberlings3's EE Fixpack gives both an area
+# script, and a visited area is read from the save, where a changed ARE never arrives. The spots are clear of the trap regions and verified walkable with
 # editor_data.walkable [VERIFIED: are.py AR1402/AR1403, editor map 2026-12-28].
 # AR1404's three cranium rat actors become Skeleton Fiends at the same spots and facings. AR1400's Varg INI sections
 # keep everything (place, specific, team, varg script) and their cre_file becomes a list: 12 times Varg, once each of
@@ -637,7 +643,6 @@ CAT_SPAWN = {
     'AR1403': [('XQCSAM', 470, 930, 0), ('XQCSKP', 540, 960, 0), ('XQCSKG', 500, 1000, 0),
                ('XQCSKW', 460, 1034, 0), ('XQCSKW', 560, 1030, 0), ('XQCSKW', 620, 1090, 0)],
 }
-CAT_SCRIPTS = {'AR1402': 'XQ1402', 'AR1403': 'XQ1403'}
 CAT_ARE_REPLACE = [('AR1404', 'RAT', 'XQCSKF', 765, 1100, 12), ('AR1404', 'RAT', 'XQCSKF', 955, 880, 4),
                    ('AR1404', 'RAT', 'XQCSKF', 600, 890, 10)]
 CAT_VARG_POOL = ['XQCSKM', 'XQCSKW', 'XQCSKP', 'XQCSMG', 'XQCSHD']
@@ -2473,17 +2478,23 @@ COMPILE ~pst_encounters/baf/warrens~
     return out
 
 
-def baf_catacomb(ar):
-    """AR1402 / AR1403 are empty and have no area script: ours creates the crypt's dead once."""
-    made = ''.join(f'    CreateCreature("{cre}",[{x}.{y}],{face})\n' for cre, x, y, face in CAT_SPAWN[ar])
-    return f'''IF
+def baf_catacomb():
+    """AR1402 and AR1403: the crypts' dead, once each, the first time the party is there with the component installed. For the
+    top of BALDUR.BCS, so it also works in a save that has seen the crypts and beside a mod that gives them area scripts."""
+    out = ''
+    for ar, spots in CAT_SPAWN.items():
+        made = ''.join(f'    CreateCreature("{cre}",[{x}.{y}],{face})\n' for cre, x, y, face in spots)
+        out += f'''IF
+  AreaCheck("{ar}")
   Global("XQ_CAT_{ar}","GLOBAL",0)
 THEN
   RESPONSE #100
     SetGlobal("XQ_CAT_{ar}","GLOBAL",1)
 {made}    Continue()
 END
+
 '''
+    return out
 
 
 def tpa_catacomb():
@@ -2521,15 +2532,7 @@ COMPILE ~pst_encounters/baf/cat~
                 f'    END\n'
                 f'  END\n'
                 f'  PATCH_IF (found != 1) BEGIN PATCH_FAIL ~AR1404.ARE: the {old} at {x},{y} is missing or was changed by another mod~ END\n')
-    # AR1402 and AR1403 have no area script of their own. Fail rather than overwrite one another mod added.
-    for ar, script in CAT_SCRIPTS.items():
-        out += (f'COPY_EXISTING ~{ar}.ARE~ ~override~\n'
-                f'  READ_ASCII 0x94 old\n'
-                f'  PATCH_IF (~%old%~ STRING_EQUAL_CASE ~~) BEGIN\n'
-                f'    WRITE_ASCII 0x94 ~{script}~ #8\n'
-                f'  END ELSE BEGIN\n'
-                f'    PATCH_FAIL ~{ar}.ARE: it already has area script %old%, another mod changed it~ END\n')
-    return out
+    return out + 'EXTEND_TOP ~BALDUR.BCS~ ~pst_encounters/baf/cat/XQCAT.baf~\n'
 
 
 def tpa_ravel():
@@ -2620,7 +2623,7 @@ def tp2(maps):
 // Generated by research/tools/mapgen/modgen.py; edit that, not this file.
 BACKUP ~pst_encounters/backup~
 AUTHOR ~pst-encounters~
-VERSION ~v0.4.0~
+VERSION ~v0.5.0~
 README ~pst_encounters/readme.md~
 
 ALWAYS
@@ -2758,8 +2761,7 @@ def main():
     cat = {c['ai'] for c in C.values() if c['cat']}
     for k in cat:
         open(os.path.join(MOD, 'baf', 'cat', k + '.baf'), 'w').write(baf_cat_caster(CASTERS[k]) if k in CASTERS else BAF_CAT_MELEE)
-    for ar in CAT_SPAWN:
-        open(os.path.join(MOD, 'baf', 'cat', CAT_SCRIPTS[ar] + '.baf'), 'w').write(baf_catacomb(ar))
+    open(os.path.join(MOD, 'baf', 'cat', 'XQCAT.baf'), 'w').write(baf_catacomb())
     for k in HIVE_CRE:
         open(os.path.join(MOD, 'baf', 'hive', k + '.baf'), 'w').write(baf_hive_caster(CASTERS[k]))
     ten = {c['ai'] for c in C.values() if c['ten']}

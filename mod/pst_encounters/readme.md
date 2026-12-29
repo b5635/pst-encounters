@@ -116,13 +116,16 @@ The Weeping Stone Catacombs below the Hive get new undead and shadows:
 - In AR1400 the six Varg spawn points sometimes field a Catacombs Skeleton, Skeleton Warrior, Skeleton Priest,
   Skeleton Mage or Large Shadow instead of a Varg; everything else in the spawn stays the same.
 
-The Ancient Skeleton Mage is a level 9 wizard on the Skeleton Monster body and is unarmed. It has two Blacksphere
-and one Cone of Cold memorised. The Ancient Skeleton Priest is a level 9 priest with Curse, three Spiritual Hammer and
-three Call Lightning. All of them use the game's own spells, have a set number memorised and run out; they never use
+The Ancient Skeleton Mage is a level 9 wizard on the Skeleton Monster body and is unarmed. Its memorised spells fill a
+level 9 wizard's slots: Magic Missile x3 and Blindness; Adder's Kiss, Ice Knife and Horror; Ball
+Lightning x3; Blacksphere x2; Cone of Cold. The Ancient Skeleton Priest is a level 9 priest with the allowed undead
+priest spells at levels 1 to 3: Curse, three Spiritual Hammer and three Call Lightning. It has no level 4 or 5 spells
+because PST's only priest spells at those levels are cures, which the undead do not get, and Raise Dead, which is not a
+combat spell. All of them use the game's own spells, have a set number memorised and run out; they never use
 ForceSpell. The crypts' own contents, traps and containers are unchanged.
 
-The new crypt dead appear the next time you enter AR1402, AR1403 or AR1404; AR1400's Varg packs change when the game
-refills them. Everything already standing in your save stays as it is.
+The new dead in AR1402 and AR1403 appear the next time you go there, also in a save where you've been there before.
+AR1404's rats only change if you haven't been there yet. AR1400's Varg packs change when the game refills them.
 
 There is a [page with pictures and stats](https://b5635.github.io/pst-encounters/pst_encounters/catacombs.html) on the website.
 

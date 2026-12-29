@@ -115,9 +115,12 @@ the game's per-section default script still sits below for patrol. The same over
 `CAT_SPAWN`, `CAT_ARE_REPLACE`, `tpa_catacomb()` and `baf_cat_caster` make the Catacombs component's casters. The component
 has its own skeleton copies and a Large Shadow from IWD `SUMSHAD` (hp 24, ac 7, thac0 17, level 4, 420 xp, ported body
 0xEA20). The two bosses are level 9: the Ancient Skeleton Mage is a class 1 wizard on the Skeleton Monster body, unarmed,
-with two Blacksphere and one Cone of Cold memorised; the Ancient Skeleton Priest is a class 3 priest on the Skeleton Warrior
-body with Curse, three Spiritual Hammer and three Call Lightning. Their `ai` is their own code, their scripts are in
-`baf/cat`, and they are hostile from the start without the ambush or Mausoleum bookkeeping. `catacombs.lua` is their test.
+with the 2nd edition level 9 wizard slots 4/3/3/2/1 filled with allowed spells (Magic Missile x3, Blindness;
+Adder's Kiss, Ice Knife, Horror; Ball Lightning x3; Blacksphere x2; Cone of Cold); the Ancient Skeleton Priest
+is a class 3 priest on the Skeleton Warrior body with the allowed undead priest spells at levels 1-3 (Curse, three
+Spiritual Hammer, three Call Lightning; PST has no usable level 4 or 5 priest spell for the undead). Their `ai` is their
+own code, their scripts are in `baf/cat`, and they are hostile from the start without the ambush or Mausoleum bookkeeping.
+`catacombs.lua` is their test.
 `SPELL_LIST` now allows 2401 Blacksphere and 2502 Cone of Cold only for `XQCSAM` (owner, 2026-12-28); neither has a
 `SELF_HIT` row because Blacksphere takes all but friends and Cone of Cold only foes.
 

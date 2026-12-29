@@ -32,8 +32,9 @@ you're back where you were.
 - Optional: six of the Trash Warrens' thugs are a level 4 mage, a level 4 priest or a level 5 bariaur brute, and one
   in three Buried Village thug spawns is a Village Mage
   ([more](https://b5635.github.io/pst-encounters/pst_encounters/trashwarrens.html))
-- Optional: the Weeping Stone Catacombs gain skeletons and Large Shadows, a level 9 Ancient Skeleton Mage with
-  Blacksphere and Cone of Cold, and a level 9 Ancient Skeleton Priest; the Varg packs sometimes field one instead,
+- Optional: the Weeping Stone Catacombs gain skeletons and Large Shadows, a level 9 Ancient Skeleton Mage with a
+  full level 9 wizard's spells (levels 1-5, including Blacksphere and Cone of Cold), and a level 9 Ancient Skeleton
+  Priest; the Varg packs sometimes field one instead,
   and the Underchamber's cranium rats become Skeleton Fiends
   ([more](https://b5635.github.io/pst-encounters/pst_encounters/catacombs.html))
 - Optional: in Ravel's Maze, one in four wandering trigits can be a fire, air, earth, water or magma elemental, or a

@@ -125,7 +125,7 @@ def cat_rows(area_name):
             if key in changed:
                 r['cre'] = changed[key]
     for cre, x, y, _face in modgen.CAT_SPAWN.get(area_name, []):
-        rows.append(dict(cre=cre, side='enemy', comes='once', n=1, points=[[x, y]], script=modgen.CAT_SCRIPTS[area_name]))
+        rows.append(dict(cre=cre, side='enemy', comes='once', n=1, points=[[x, y]], script='XQCAT'))
     return rows
 
 

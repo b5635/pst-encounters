@@ -217,6 +217,18 @@ COPY_EXISTING ~DN_SKEL.CRE~ ~override/XQCSAM.CRE~
   FOR (i = 0xA4; i < 0x234; i += 4) BEGIN WRITE_LONG i (0 - 1) END
   REMOVE_KNOWN_SPELLS
   REMOVE_MEMORIZED_SPELLS
+  ADD_KNOWN_SPELL ~SPWI107~ #0 ~wizard~
+  ADD_MEMORIZED_SPELL ~SPWI107~ #0 ~wizard~ (3)
+  ADD_KNOWN_SPELL ~SPWI115~ #0 ~wizard~
+  ADD_MEMORIZED_SPELL ~SPWI115~ #0 ~wizard~ (1)
+  ADD_KNOWN_SPELL ~SPWI201~ #1 ~wizard~
+  ADD_MEMORIZED_SPELL ~SPWI201~ #1 ~wizard~ (1)
+  ADD_KNOWN_SPELL ~SPWI207~ #1 ~wizard~
+  ADD_MEMORIZED_SPELL ~SPWI207~ #1 ~wizard~ (1)
+  ADD_KNOWN_SPELL ~SPWI213~ #1 ~wizard~
+  ADD_MEMORIZED_SPELL ~SPWI213~ #1 ~wizard~ (1)
+  ADD_KNOWN_SPELL ~SPWI301~ #2 ~wizard~
+  ADD_MEMORIZED_SPELL ~SPWI301~ #2 ~wizard~ (3)
   ADD_KNOWN_SPELL ~SPWI401~ #3 ~wizard~
   ADD_MEMORIZED_SPELL ~SPWI401~ #3 ~wizard~ (2)
   ADD_KNOWN_SPELL ~SPWI502~ #4 ~wizard~
@@ -319,15 +331,4 @@ COPY_EXISTING ~AR1404.ARE~ ~override~
     END
   END
   PATCH_IF (found != 1) BEGIN PATCH_FAIL ~AR1404.ARE: the RAT at 600,890 is missing or was changed by another mod~ END
-COPY_EXISTING ~AR1402.ARE~ ~override~
-  READ_ASCII 0x94 old
-  PATCH_IF (~%old%~ STRING_EQUAL_CASE ~~) BEGIN
-    WRITE_ASCII 0x94 ~XQ1402~ #8
-  END ELSE BEGIN
-    PATCH_FAIL ~AR1402.ARE: it already has area script %old%, another mod changed it~ END
-COPY_EXISTING ~AR1403.ARE~ ~override~
-  READ_ASCII 0x94 old
-  PATCH_IF (~%old%~ STRING_EQUAL_CASE ~~) BEGIN
-    WRITE_ASCII 0x94 ~XQ1403~ #8
-  END ELSE BEGIN
-    PATCH_FAIL ~AR1403.ARE: it already has area script %old%, another mod changed it~ END
+EXTEND_TOP ~BALDUR.BCS~ ~pst_encounters/baf/cat/XQCAT.baf~
