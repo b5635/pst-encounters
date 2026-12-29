@@ -31,6 +31,7 @@ PORTED = {0xED00: ('bam', 'MYU1SD', 1), 0xED10: ('bam', 'MYU2SD', 1),
           0xEB00: ('bam', 'MSKTSD', 2), 0xEB10: ('bam', 'MSKASD', 1), 0xEB20: ('bam', 'MSKBSD', 1),
           0xE700: ('bam', 'MNO1SD', 1), 0xE710: ('bam', 'MNO2SD', 1), 0xE720: ('bam', 'MNO3SD', 1),
           0xE240: ('bam', 'MANISD', 1), 0xE241: ('bam', 'MAN2SD', 1), 0xE242: ('bam', 'MAN3SD', 1),
+          0xEA20: ('bam', 'MSH2SD', 1),
           0x7300: ('bam', 'MEAEG1', 10),
           0x7301: ('bam', 'MEASG1', 10), 0x7320: ('bam', 'MAIRG1', 10), 0x7321: ('bam', 'MAISG1', 10)}
 CYCLE = 1  # stand animations have 5 cycles: 0 faces the camera, 4 faces away; 1 is a three-quarter view

@@ -4,7 +4,8 @@
 
 Pages: index (what the mod is), maps (the ambush maps in the mod, with every file made for them), unused (9B maps
 we made and left out), process (how a map is made), ambushes (groups, creatures, stats, how an ambush starts), mausoleum
-(tombpage.py), hive casters (hivepage.py).
+(tombpage.py), hive casters (hivepage.py), dustman casters (dustpage.py), collector mages (collectorpage.py),
+Trash Warrens thugs (warrenpage.py).
 Reads E:/pst-mapgen (art, mod_build, hd, pages/shots from pageshots.py) and modgen.py's roster; writes JPG/PNG
 copies small enough to commit into docs/pst_encounters/img/.
 """
@@ -42,7 +43,9 @@ code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-si
 
 PAGES = [('index.html', 'Planescape Torment Encounters'), ('maps.html', 'Maps in the mod'), ('unused.html', 'Maps we left out'),
          ('process.html', 'How a map is made'), ('ambushes.html', 'Ambushes'), ('mausoleum.html', 'The Mausoleum'),
-         ('hive.html', 'Hive casters')]
+         ('hive.html', 'Hive casters'), ('dustmen.html', 'Dustman casters'),
+         ('collectors.html', 'Collector mages'), ('trashwarrens.html', 'Trash Warrens thugs'),
+         ('catacombs.html', 'Catacombs')]
 
 
 def page(name, title, body):
@@ -115,6 +118,14 @@ triggered.</li>
 before and after.</li>
 <li><a href="hive.html">Hive casters</a>: the optional part where about one in three of the returning Hive Thugs
 is a priest or a wizard.</li>
+<li><a href="dustmen.html">Dustman casters</a>: the optional part where about one in three of the generic Dustmen in
+the Mortuary and Hive is a priest or a wizard, and two Dustmen in the Mortuary yard are fixed casters.</li>
+<li><a href="collectors.html">Collector mages</a>: the optional part where the generic Collectors in the Hive are
+level 2 mages in the Collector's robe.</li>
+<li><a href="trashwarrens.html">Trash Warrens thugs</a>: the optional part where six of the Trash Warrens' thugs are a
+mage, a priest or a bariaur brute.</li>
+<li><a href="catacombs.html">Catacombs</a>: the optional part with new skeletons and shadows in the Weeping Stone
+Catacombs, and the Varg packs there sometimes fielding one instead.</li>
 </ul>
 <h2>Installing</h2>
 <p>It's a WeiDU mod (<code>setup-pst_encounters.exe</code>). You pick how often ambushes happen: rare (about 1 trip in
@@ -379,6 +390,8 @@ def melee(res):
     tpl = d['cre'].parse(d['g'], c['tpl'])
     strength = tpl['str'] if c['keep'] else c['st']
     wpn = c['wpn']
+    if not c['keep'] and wpn is None:
+        return None
     if c['keep']:
         eq = [x for x in modgen_row(c['tpl'], 'equipped').split(';') if x.startswith('Weapon1=')]
         if not eq:
@@ -425,9 +438,16 @@ def creature_card(res, label, info):
         im.save(os.path.join(IMG, f'cre_{res.lower()}.png'), optimize=True)
         img = f'<img class=spr src="img/cre_{res.lower()}.png" alt="{E(c["name"])}">'
     wpn = c['wpn']
-    weapon = 'natural weapons' if c['keep'] else WPN.get(wpn[:4], wpn[:4])
-    if c['tomb']:
-        weapon = {'MC': 'mace', 'AX': 'axe', 'S0': 'sword'}.get(c['wanim'], 'dagger' if c['wpn'].startswith('IDAG') else 'claws' if c['hold'] or res == 'XQTFND' else 'fists')
+    weapon = 'natural weapons' if c['keep'] else ('unarmed' if wpn is None else WPN.get(wpn[:4], wpn[:4]))
+    if c['keep'] and (c['dust'] or c['coll']):
+        # The Dustman and Collector cards keep the game's own weapon; the rats and ghouls above keep the same slot but
+        # count as natural weapons. Read the real item's name so the card says "Jagged Knife", not "natural weapons".
+        eq = [x for x in modgen_row(c['tpl'], 'equipped').split(';') if x.startswith('Weapon1=')]
+        if eq:
+            item = eq[0].split('=', 1)[1]
+            weapon = pst()['itm'].parse_itm(pst()['g'], item).get('name_id') or WPN.get(item[:4], item)
+    if (c['tomb'] or c['cat']) and not c['keep']:
+        weapon = {'MC': 'mace', 'AX': 'axe', 'S0': 'sword'}.get(c['wanim'], 'dagger' if (c['wpn'] or '').startswith('IDAG') else 'claws' if c['hold'] or res in ('XQTFND', 'XQCSKF') else 'fists')
     m = melee(res)
     if m:
         dice, kind, strength, hit = m
@@ -558,6 +578,14 @@ def main():
     tombpage.build()
     import hivepage
     hivepage.build()
+    import dustpage
+    dustpage.build()
+    import collectorpage
+    collectorpage.build()
+    import warrenpage
+    warrenpage.build()
+    import catacombpage
+    catacombpage.build()
     size = sum(os.path.getsize(os.path.join(IMG, f)) for f in os.listdir(IMG))
     print(OUT, len(os.listdir(IMG)), 'images', round(size / 2 ** 20, 1), 'MB')
 

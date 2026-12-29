@@ -29,7 +29,7 @@ cre('XQCUT', 'Hive Cutthroat', 'THUGV1', anim=0xF006, hp=20, ac=7, th=18, lvl=3,
 | `port=True` | the body is a BG2 or IWD sprite |
 | `wanim` | the weapon drawn on some ported skeletons and yuan-ti: `S0` sword, `AX` axe, `MC` mace |
 | `race`, `gen` | race and general type bytes. Copy them from a similar creature |
-| `tomb=True`, `hive=...` | only for the Mausoleum or the Hive casters, never in ambushes |
+| `tomb=True`, `hive=...`, `ten=True`, `cat=True`, `tw=...` | only for the Mausoleum, the Hive casters, the Tenement of Thugs, the Catacombs or the Trash Warrens thugs, never in ambushes |
 | `hold` | its hit can paralyse for this many seconds (the ghast) |
 
 ## How strong is strong?

@@ -23,6 +23,9 @@ Do not undo these without asking. New decisions go here with a date.
 - Mausoleum: no more than one ghast per group, two Bone Fiends and one guardian in the sanctum, and the necromancer stays dead once killed.
 - What replaces one of the game's creatures faces the way the original did.
 - Hive casters: one in three thugs. The priest has a male Hive dweller's body in brown and black, 2 Cure Moderate Wounds and 1 Spiritual Hammer.
+- Tenement of Thugs: two Starved Dog Veterans become a level 5 Starved Dog Mage (Hive female dweller, black and orange); two empty rooms get groups of six weaker level 2 Starved Dog Recruits, since they are weak. The mage's skin is PAL32 row 78, not the orange-looking row 6.
+- Catacombs (2026-12-28): AR1402 gets two Large Shadows (IWD `SUMSHAD` stats, ported 0xEA20) and a level 9 Ancient Skeleton Priest; AR1403 gets a Skeleton Priest, a Skeleton Guardian, three Skeleton Warriors and a level 9 Ancient Skeleton Mage (Skeleton Monster body, unarmed, two Blacksphere and one Cone of Cold); AR1404's three cranium rats become Skeleton Fiends; AR1400's Varg packs sometimes field a Catacombs skeleton, mage, priest or Large Shadow instead of a Varg. The Ancient Skeleton Mage and Priest are our new bosses [INFERRED]; tested in game with `catacombs.lua` and `catacombs_varg.lua`.
+- Trash Warrens thugs (2026-12-28): six of AR0108's 23 placed thugs become two level 4 mages (Collector body), two level 4 priests (Hive male in blue and brown) and two level 5 bariaur brutes, at fixed spots. The ARE actor cannot roll at runtime, so it is a fixed quarter; the other 17 and Bish stay.
 
 ## Dropped. Do not bring back
 
@@ -42,6 +45,9 @@ Do not undo these without asking. New decisions go here with a date.
 | v0.3.0 | optional Mausoleum, spell list, editor |
 | 2026-12-26, no release yet | optional Hive casters, and weaker ambushes |
 | 2026-12-27, no release yet | no ambush on leaving a building |
+| 2026-12-28, no release yet | optional Tenement of Thugs |
+| 2026-12-28, no release yet | optional Catacombs |
+| 2026-12-28, no release yet | optional Trash Warrens thugs |
 
 The ambushes were too strong on 2026-12-26. Every group lost one follower, and what comes before level 8 lost hp, ac and thac0. Hive Cutthroat 30/6/17 became 20/7/18, Hive Boss
 48/5/15 became 36/6/16. Spells stayed. **If it is still too hard, cut the casters' spells next.**

@@ -58,10 +58,10 @@ C = {}
 
 def cre(res, name, tpl, anim=None, hp=20, ac=7, th=18, att=1, lvl=3, st=15, dx=14, co=14, xp=100, wpn='IDAG1D6',
         ai='XQMELEE', keep=False, race=None, gen=None, port=False, loot=None, colors=None, wanim=None, tomb=False, hold=0,
-        hive=None):
+        hive=None, ten=False, dust=None, coll=None, cat=False, cls=None, tw=None):
     C[res] = dict(name=name, tpl=tpl, anim=anim, hp=hp, ac=ac, th=th, att=att, lvl=lvl, st=st, dx=dx, co=co, xp=xp,
                   wpn=wpn, ai=ai, keep=keep, race=race, gen=gen, port=port, loot=loot, colors=colors, wanim=wanim, tomb=tomb, hold=hold,
-                  hive=hive)
+                  hive=hive, ten=ten, dust=dust, coll=coll, cat=cat, cls=cls, tw=tw)
 
 
 # Female PST bodies (ANIMATE.IDS / RESDATA.INI names). Putting one on a male template leaves the template's gender in the
@@ -75,7 +75,7 @@ FEMALE_BODIES = {0xF00A, 0xF013, 0xF019, 0xF03D, 0xF03F, 0xF04B, 0xF053, 0xF059}
 # their sections are negative ([-2304] for 0xE700) and never meet PST's own. Codes follow PST bodies (pages.ARMOUR):
 # 1 leather, 2 plate (guards, Harmonium), 3 stone, 4 bone (skeleton workers), 5 hide (abishai), 6 spirit.
 PORT_ARMOR = {0xEB00: 4, 0xEB10: 2, 0xEB20: 4, 0xE240: 2, 0xE241: 2, 0xE242: 2, 0x7300: 3, 0x7301: 3, 0x7320: 6,
-              0x7321: 6, 0xE700: 1, 0xE710: 2, 0xE720: 2, 0xED00: 5, 0xED10: 5}
+              0x7321: 6, 0xE700: 1, 0xE710: 2, 0xE720: 2, 0xED00: 5, 0xED10: 5, 0xEA20: 6}
 
 
 def weapon(c):
@@ -230,6 +230,49 @@ cre('XQHPRI', 'Hive Priest', 'THUGB1A', anim=0xF03E, hp=18, ac=8, th=20, lvl=3, 
 cre('XQHWIZ', 'Hive Wizard', 'THUGB1A', anim=0xF05C, hp=12, ac=8, th=20, lvl=3, st=9, dx=14, co=10, xp=120, wpn='IDAG1D4',
     ai='XQHWIZ', loot=1, colors=[7, 5, 40, 8], hive=dict(cls=1, int=16))
 
+# Tenement of Thugs, an optional component of its own (TENEMENT below). In AR0403 some of the game's Starved Dog Veterans
+# (SDVET) become a Starved Dog Mage, and sparse rooms get groups of Starved Dog Recruits. Templates are the game's own
+# SDMAGE and SDTHUG1: mage and fighter class, Xaositect faction and human race stay. The bodies are the Hive dwellers, female
+# 0xF03D and male 0xF03E (the latter is the Hive Priest's body). Colours: black hair (row 5), tan skin (row 78), an orange top
+# (PAL32 row 74) over a black skirt, or a black top over a brown skirt (row 8). Level 5 mage slots are 4/2/1: four level 1
+# spells, Ice Knife and Blur at level 2, Ball Lightning at level 3. The game's Starved Dog Mage is level 6 with 42 hp, ac 3,
+# 650 xp.
+cre('XQSDMAG', 'Starved Dog Mage', 'SDMAGE', anim=0xF03D, hp=24, ac=8, th=19, lvl=5, st=9, dx=14, co=10, xp=400,
+    wpn='IDAG1D4', ai='XQSDMAG', loot=2, colors=[5, 78, 74, 5], ten=True)
+# The recruit is weaker than the game's Starved Dog Barking Thug (SDTHUG1: 28 hp, ac 3, thac0 15, 175 xp): 18/7/18, 65 xp.
+# It keeps the game's own 0403GANG script, so it joins the tenement's alarm and call for help like the other Starved Dogs.
+cre('XQSDREC', 'Starved Dog Recruit', 'SDTHUG1', anim=0xF03E, hp=18, ac=7, th=18, lvl=2, st=13, dx=13, co=12, xp=65,
+    wpn='IDAG1D6', ai='0403GANG', loot=1, colors=[5, 78, 5, 8], ten=True)
+
+# Weeping Stone Catacombs, an optional component of its own (CATACOMBS below): cat=True keeps these out of the ambushes.
+# The skeleton bodies and stats follow the mod's Mausoleum set (XQTPRI, XQTGUS, XQTSKS, XQTFND), built from IWD KTSKT2
+# (hp 16, ac 7, thac0 18), KTTGA2 (hp 25, ac 6, thac0 17), KTTAS2 (hp 24, ac 7, thac0 17) and BON8005 (hp 50, ac -4,
+# thac0 9). The large shadow is IWD SUMSHAD (Shadow): hp 24, ac 7, thac0 17, 1 attack, level 4, 420 xp, STR/DEX/CON 9;
+# the body is allowed_creatures.md's Shadow Large (IWD MSH2, 0xEA20). Its IWD items and scripts are not ported, so it
+# keeps PST's own SHADOW (weapon SHADOW1, PLUS1IM, REGEN01) as the base of the shadow [INFERRED].
+cre('XQCSHD', 'Large Shadow', 'SHADOW', anim=0xEA20, hp=24, ac=7, th=17, lvl=4, st=9, dx=9, co=9, xp=420,
+    keep=True, ai='XQCMELEE', port=True, cat=True)
+cre('XQCSKM', 'Skeleton', 'DN_SKEL', anim=0xEB00, hp=18, ac=7, th=18, lvl=2, st=13, dx=13, xp=65, wpn='ISWD1D6',
+    port=True, wanim='S0', ai='XQCMELEE', cat=True)
+cre('XQCSKW', 'Skeleton Warrior', 'DN_SKEL', anim=0xEB10, hp=30, ac=5, th=16, lvl=4, st=17, dx=13, co=16, xp=225,
+    wpn='ISWD1D8', port=True, wanim='AX', ai='XQCMELEE', cat=True)
+cre('XQCSKG', 'Skeleton Guardian', 'DN_SKEL', anim=0xEB10, hp=26, ac=5, th=17, lvl=4, st=15, dx=13, co=14, xp=150,
+    wpn='ISWD1D8', port=True, wanim='S0', ai='XQCMELEE', cat=True)
+cre('XQCSKP', 'Skeleton Priest', 'DN_SKEL', anim=0xEB10, hp=26, ac=5, th=17, lvl=4, st=13, dx=12, co=14, xp=250,
+    wpn='IMAC1D6', ai='XQCSKP', port=True, wanim='MC', loot=1, cat=True)
+cre('XQCSMG', 'Skeleton Mage', 'DN_SKEL', anim=0xEB00, hp=18, ac=7, th=19, lvl=4, st=10, dx=14, co=12, xp=250,
+    wpn='IMAC1D4', ai='XQCSMG', port=True, loot=1, cat=True)
+cre('XQCSKF', 'Skeleton Fiend', 'DN_SKEL', anim=0xEB20, hp=60, ac=2, th=12, att=2, lvl=8, st=18, dx=14, co=18,
+    xp=1500, wpn='IMAC1D8', port=True, ai='XQCMELEE', cat=True)
+# The two level 9 bosses the owner asked for. Ancient Skeleton Mage: IWD SKELBLAH Burning Skeleton for hp 40, ac 5,
+# thac0 15, STR 15, DEX 9, CON 9 and 1500 xp, with level 9 (owner) and one attack because it is unarmed; class mage.
+# Ancient Skeleton Priest: the mod's Skeleton Priest XQSKPR stats (hp 40, ac 4, thac0 15, level 7, 800 xp) raised to
+# level 9 and 1000 xp (owner: level 9); class cleric. Both are [INFERRED] where the source is silent.
+cre('XQCSAM', 'Ancient Skeleton Mage', 'DN_SKEL', anim=0xEB00, hp=40, ac=5, th=15, att=1, lvl=9, st=15, dx=9, co=9,
+    xp=1500, wpn=None, ai='XQCSAM', port=True, loot=2, cat=True, cls=1)
+cre('XQCSAP', 'Ancient Skeleton Priest', 'DN_SKEL', anim=0xEB10, hp=40, ac=4, th=15, lvl=9, st=14, dx=12, co=14,
+    xp=1000, wpn='IMAC1D8', ai='XQCSAP', port=True, wanim='MC', loot=2, cat=True, cls=3)
+
 # caster AI: what each caster has memorised, {spell: times} (1xxx priest, 2xxx wizard; the hundreds digit is the spell level).
 # attack = cast at the nearest enemy in random order until used up, then it fights by hand; buff = once at the start of
 # the fight; heal = on itself under half hp. Counts follow the 2nd edition slots for the CRE's level (mage 6: 4/2/2, 7:
@@ -250,13 +293,18 @@ CASTERS = {
     'XQTNEC': dict(attack={2309: 2, 2213: 1, 2201: 2, 2115: 1, 2107: 2}, buff={2408: 1}, heal={}),  # the same
     'XQHPRI': dict(attack={1103: 1, 1204: 1}, buff={1101: 1}, heal={1202: 2}),              # Curse, Hammer, Blessing, Cure Moderate
     'XQHWIZ': dict(attack={2201: 1, 2107: 2, 2115: 1}, buff={2102: 1}, heal={}),            # Adder's Kiss, MM, Blindness, Armor
+    'XQSDMAG': dict(attack={2107: 2, 2115: 1, 2101: 1, 2207: 1, 2301: 1}, buff={2216: 1}, heal={}),
     'XQTPRI': dict(attack={1103: 1, 1204: 3}, buff={}, heal={}, undead=True),               # Curse, Sp. Hammer
     'XQTMAG': dict(attack={2107: 2, 2101: 1, 2115: 1}, buff={}, heal={}, undead=True),      # MM, Chromatic Orb, Blindness
+    'XQCSKP': dict(attack={1103: 1, 1204: 3}, buff={}, heal={}, undead=True),               # Catacombs Skeleton Priest
+    'XQCSMG': dict(attack={2107: 2, 2101: 1, 2115: 1}, buff={}, heal={}, undead=True),      # Catacombs Skeleton Mage
+    'XQCSAM': dict(attack={2401: 2, 2502: 1}, buff={}, heal={}, undead=True),               # Blacksphere, Cone of Cold
+    'XQCSAP': dict(attack={1103: 1, 1204: 3, 1301: 3}, buff={}, heal={}, undead=True),      # Ancient Skeleton Priest
 }
 
 # The spells this mod's casters may have (owner, 2026-12-26: a list to pick from; reasons in research/encounters/caster_spells.md).
 # {spell: (use, lowest caster level, highest or None, who)}. who: '' = anybody, 'living' = not the undead, or the creatures it
-# belongs to. All of them have been cast in game (casters.lua). check_spells() stops the build at anything else.
+# belongs to. All of them have been cast in game (casters.lua; catacombs.lua for Blacksphere and Cone of Cold). check_spells() stops the build at anything else.
 SPELL_LIST = {
     1103: ('attack', 1, None, ''), 1204: ('attack', 3, None, ''), 1301: ('attack', 5, None, ''),      # Curse, Hammer, Lightning
     2107: ('attack', 1, None, ''), 2115: ('attack', 1, None, ''),                                     # Magic Missile, Blindness
@@ -265,6 +313,7 @@ SPELL_LIST = {
     2218: ('attack', 3, None, ('XQTIFH',)), 2212: ('attack', 3, None, ('XQRATL', 'XQRATH')),          # Infernal Orb, Swarm Curse
     2301: ('attack', 5, None, ''), 2309: ('attack', 5, None, ('XQNECR', 'XQTNEC')),                            # Ball Lightning, Vampiric T.
     2402: ('attack', 7, None, ''), 2405: ('attack', 7, None, ''),                                     # Confusion, Force Missiles
+    2401: ('attack', 7, None, ('XQCSAM',)), 2502: ('attack', 9, None, ('XQCSAM',)),                  # Blacksphere, Cone of Cold
     1101: ('buff', 1, None, 'living'), 1201: ('buff', 3, None, 'living'),                             # Blessing, Aid
     2102: ('buff', 1, None, 'living'), 2216: ('buff', 3, None, ''), 2408: ('buff', 7, None, ''),      # Armor, Blur, Shroud
     1102: ('heal', 1, None, 'living'), 1202: ('heal', 3, None, 'living')}                             # Cure Light, Moderate
@@ -462,6 +511,163 @@ HIVE = ['AR0100', 'AR0200', 'AR0300', 'AR0400']
 HIVE_CRE = ['XQHPRI', 'XQHWIZ']
 HIVE_THUGS = 4  # to one of each caster
 
+# ------------------------------------------------------------------ Tenement of Thugs
+# Component 12, AR0403. Its 28 ARE actors include six SDVET; the two replaced here are the one in the GANG group at
+# 1041,2000 (0403GANG gives the spot SPECIFIC 64) and the one in GGNG at 4289,1980. The game's own Starved Dog Mage
+# (SDMAGE) stays. Recruits go in rooms with nobody in them: the warehouse's upper-left room and the bottom-right
+# building's left room ([VERIFIED: are.py AR0403, editor map 2026-12-28]). The recruit groups of 6 are bigger than the
+# game's 2-4 per room because a recruit (18 hp, ac 7, thac0 18, 1d6) is weaker than the Barking Thug (28, ac 3, 15, 1d8).
+TENEMENT = {'AR0403': dict(
+    replace=[('SDVET', 'XQSDMAG', 1041, 2000, 64), ('SDVET', 'XQSDMAG', 4289, 1980, 0)],
+    groups=[('XQSDREC', [(2248, 2346, 14), (2200, 2370, 6), (2232, 2250, 14), (2312, 2346, 14), (2184, 2418, 6),
+                         (2376, 2346, 14)]),
+            ('XQSDREC', [(3576, 2238, 0), (3640, 2154, 0), (3688, 2010, 0), (3672, 2070, 0), (3496, 2226, 0),
+                         (3624, 2202, 0)])])}
+
+# ------------------------------------------------------------------ Dustman casters
+# Component 13: one in three of the generic Dustmen that respawn in the Mortuary and the Hive is a level 1 wizard or
+# priest instead; the guards (Dustman Guard 7 hp, Gate Guard 8 hp, a plain Dustman 4) are level 2 casters. Each group
+# lists the game's templates that are the same creature in everything we carry over (name, body, dialogue, stats, items,
+# faction and team; checked against cre_full.csv at build time). The caster is copied from the first template, so it
+# keeps that name, dialogue, items, body and gender. Only its class, level and memorised spells change. The game's own
+# Dustman script stays in the default slot and still talks, patrols, runs under half hp and fights by hand once the spells
+# are gone; our script (baf_dust_caster) sits above it, takes the AttackedBy/Help turn before it and casts while spells
+# are left. Same arrangement as the Hive casters. DUST_INI is every generic Dustman section in those areas (AR0300's
+# nine are the game's orphan sections; they cost nothing and would work if another mod ever spawned them).
+DUST_GROUPS = [
+    # (the game's generic templates, mage, priest, caster level)
+    (('DUSTMB', 'DUSTMB2', 'DUSTMB3', 'DUSTMB4', 'DUSTMB5', 'DUSTMB6'), 'XQDM1', 'XQDP1', 1),  # open-air male
+    (('DUSTFB', 'DUSTFB2', 'DUSTFB3'), 'XQDM2', 'XQDP2', 1),                                   # open-air female
+    (('0201MD1', '0203MD1', '0203MD2', '0203MD3'), 'XQDM3', 'XQDP3', 1),                       # Mortuary robed male
+    (('0203FD1', '0203FD2'), 'XQDM4', 'XQDP4', 1),                                             # Mortuary robed female
+    (('DUSTMBAR', 'DUSTMBR2', 'DUSTMBR3', 'DUSTMBR4', 'DUSTMBR5'), 'XQDM5', 'XQDP5', 1),      # Gathering Dust bar male
+    (('DUSTFBAR', 'DUSTFBR2', 'DUSTFBR3'), 'XQDM6', 'XQDP6', 1),                               # Gathering Dust bar female
+    (('0201GD1', '0201GD2'), 'XQDM7', 'XQDP7', 2),                                             # Dustman Guard
+    (('DUSTHGG',), 'XQDM8', 'XQDP8', 2),                                                       # Dustman Gate Guard
+]
+DUST_INI = {
+    'AR0100': ['DUSTMB'],
+    'AR0200': ['DUSTHGG', 'DUSTMB', 'DUSTMB2', 'DUSTMB4', 'DUSTMB5', 'DUSTMB6', 'DUSTFB2', 'DUSTFB3'],
+    'AR0201': ['0201GD1', '0201GD2', '0201MD1'],
+    'AR0203': ['0203FD1', '0203FD2', '0203MD1', '0203MD2', '0203MD3'],
+    'AR0205': ['DUSTFBAR', 'DUSTFBR2', 'DUSTFBR3', 'DUSTMBAR', 'DUSTMBR2', 'DUSTMBR3', 'DUSTMBR4', 'DUSTMBR5'],
+    'AR0300': ['DUSTMB', 'DUSTMB2', 'DUSTMB3', 'DUSTMB4', 'DUSTMB5', 'DUSTMB6', 'DUSTFB', 'DUSTFB2', 'DUSTFB3'],
+}
+# Two of the six generic Dustmen placed in AR0200 (a third) are fixed casters; the other ARE actors keep their face.
+DUST_ARE = {
+    'AR0200': [
+        ('DUSTMB', 'XQDM1', 1149, 2990),  # male, mage
+        ('DUSTFB', 'XQDP2', 1166, 3208),  # female, priest
+    ],
+}
+DUST = {t: (m, p) for ts, m, p, _ in DUST_GROUPS for t in ts}
+DUST_CRE = [r for _, m, p, _ in DUST_GROUPS for r in (m, p)]
+DUST_LEVEL = {r: lvl for _, m, p, lvl in DUST_GROUPS for r in (m, p)}
+DUST_AREAS = sorted(DUST_INI)
+DUST_CSV = os.path.join(ROOT, 'research', 'creatures', 'planescape', 'cre_full.csv')
+
+
+def dust_creatures():
+    """Add the Dustman caster variants to C and CASTERS, with the templates' own stats (cre_full.csv)."""
+    rows = {r['cre'].upper(): r for r in csv.DictReader(open(DUST_CSV, encoding='utf-8'))}
+    same = ('long_name', 'animation_id', 'dialog', 'hp_max', 'ac_natural', 'thac0', 'attacks', 'xp',
+            'equipped', 'items', 'saves', 'faction', 'team', 'alignment', 'class')
+    for templates, mage, priest, lvl in DUST_GROUPS:
+        t0 = templates[0].upper()
+        r = rows[t0]
+        for t in templates[1:]:
+            x = rows[t.upper()]
+            for k in same:
+                if x[k] != r[k]:
+                    raise SystemExit(f'DUST_GROUPS: {t} and {t0} differ in {k}; they cannot share a caster')
+        for res, cls, attack, heal in ((mage, 1, {2107: lvl}, {}),
+                                       (priest, 3, {1103: 1}, {1102: 1} if lvl >= 2 else {})):
+            cre(res, r['long_name'], t0, hp=int(r['hp_max']), ac=int(r['ac_natural']), th=int(r['thac0']),
+                att=int(r['attacks']), lvl=lvl, xp=int(r['xp']), keep=True, ai=res, dust=dict(cls=cls))
+            CASTERS[res] = dict(attack=attack, buff={}, heal=heal)
+
+
+dust_creatures()
+
+# ------------------------------------------------------------------ Collector mages
+# Component 14. The generic Collectors that respawn in the Hive streets are the game's COLLECTH in 22 INI sections
+# (AR0100, AR0101, AR0300 and AR0400) [VERIFIED: research/planescape/areas/spawn_index.csv]. This component makes each
+# of them one of three random level 2 mages. They keep the template's name, body (the Collector's robe, 0xF005), colour,
+# items, saves, dialogue (DCOLLECH) and empty script slots; only the class, level and the combat script with its memorised
+# spells change. Level 2 wizard slots are two first-level spells (the same 2nd edition table as the other casters).
+# AR0103C's quest guards (COLLECT, script 0109RAIL) and the named Collectors in the ARE files are not touched.
+COLL_AREAS = ['AR0100', 'AR0101', 'AR0300', 'AR0400']
+COLL_TPL = 'COLLECTH'
+COLL_MAGES = [
+    ('XQCMAG', dict(attack={2107: 2}, buff={}, heal={})),                 # two Magic Missiles
+    ('XQCMG2', dict(attack={2101: 1, 2115: 1}, buff={}, heal={})),       # Chromatic Orb, Blindness
+    ('XQCMG3', dict(attack={2107: 1}, buff={2102: 1}, heal={})),         # Armor, then Magic Missile
+]
+COLL_CRE = [r for r, _ in COLL_MAGES]
+
+
+def collector_creatures():
+    """Add the three Collector mage variants, with the template's own stats."""
+    rows = {r['cre'].upper(): r for r in csv.DictReader(open(DUST_CSV, encoding='utf-8'))}
+    r = rows[COLL_TPL]
+    for res, spells in COLL_MAGES:
+        cre(res, r['long_name'], COLL_TPL, hp=int(r['hp_max']), ac=int(r['ac_natural']), th=int(r['thac0']),
+            att=int(r['attacks']), lvl=2, xp=int(r['xp']), keep=True, ai=res, coll=dict(cls=1, int=16))
+        CASTERS[res] = spells
+
+
+collector_creatures()
+
+# ------------------------------------------------------------------ Catacombs
+# Component 15. AR1402 and AR1403 are empty crypts with no area script: the component gives each a new script that puts
+# its dead in once (global XQ_CAT_<area>). The spots are clear of the trap regions and verified walkable with
+# editor_data.walkable [VERIFIED: are.py AR1402/AR1403, editor map 2026-12-28].
+# AR1404's three cranium rat actors become Skeleton Fiends at the same spots and facings. AR1400's Varg INI sections
+# keep everything (place, specific, team, varg script) and their cre_file becomes a list: 12 times Varg, once each of
+# the Catacombs Skeleton, Warrior, Priest, Mage and the Large Shadow, so a Varg pack sometimes has one of them instead
+# [INFERRED: the owner asked for the Vargouilles to be replaced sometimes]. The two orphan Varg sections take the list
+# too, but they are not in critters and never spawn.
+CAT_SPAWN = {
+    'AR1402': [('XQCSHD', 600, 1030, 8), ('XQCSHD', 760, 1030, 8), ('XQCSAP', 680, 1075, 8)],
+    'AR1403': [('XQCSAM', 470, 930, 0), ('XQCSKP', 540, 960, 0), ('XQCSKG', 500, 1000, 0),
+               ('XQCSKW', 460, 1034, 0), ('XQCSKW', 560, 1030, 0), ('XQCSKW', 620, 1090, 0)],
+}
+CAT_SCRIPTS = {'AR1402': 'XQ1402', 'AR1403': 'XQ1403'}
+CAT_ARE_REPLACE = [('AR1404', 'RAT', 'XQCSKF', 765, 1100, 12), ('AR1404', 'RAT', 'XQCSKF', 955, 880, 4),
+                   ('AR1404', 'RAT', 'XQCSKF', 600, 890, 10)]
+CAT_VARG_POOL = ['XQCSKM', 'XQCSKW', 'XQCSKP', 'XQCSMG', 'XQCSHD']
+CAT_VARG_KEEP = 12
+CAT_AREAS = ['AR1400', 'AR1402', 'AR1403', 'AR1404']
+CAT_CRE = [r for r, c in C.items() if c['cat']]
+
+# ------------------------------------------------------------------ Trash Warrens thugs
+# Component 16, AR0108. The 23 Trash Warrens Thugs (TWTHUG1A..X) are ARE actors with the game's cluster scripts and
+# dialogue. Six of them, at fixed spots with no specific script, become one of three new types, two of each; the other
+# 17, Bish and the Collectors stay as they are. The new ones keep the thug template's team, faction, alignment and ARE
+# dialogue. Their stats: the mage (18 hp, ac 8, thac0 20, 250 xp) follows the mod's level 4 Skeleton Mage XQTMAG; the
+# priest (20 hp, ac 8, thac0 18, 250 xp) is the Hive Priest XQHPRI at level 4, with 2nd edition's level 4 priest thac0;
+# the brute (36 hp, ac 6, thac0 15, 350 xp) is the mod's Bariaur Bounty Hunter XQBHBA at level 5 (stats from PST's
+# BARIA, hp/ac/thac0/xp as XQBHBA). Level 4 mage and priest slots are 3/2: the mage has Blur, 2 Magic Missiles,
+# Blindness and Ice Knife; the priest has Blessing, Curse, 2 Spiritual Hammers and Cure Light Wounds.
+TRASH_ARE = {'AR0108': [
+    ('TWTHUG1C', 'XQTWMG', 826, 576),    # cluster CMP1, by the two talkers
+    ('TWTHUG1L', 'XQTMPR', 2199, 1480),  # cluster CMP4
+    ('TWTHUG1A', 'XQTMBR', 3663, 2764),  # cluster CMP5
+    ('TWTHUG1I', 'XQTWMG', 4112, 2475),  # cluster CMP6
+    ('TWTHUG1K', 'XQTMPR', 4119, 2527),  # cluster CMP6
+    ('TWTHUG1B', 'XQTMBR', 630, 1736),   # the three-thug cluster at the bottom
+]}
+TRASH_CRE = ['XQTWMG', 'XQTMPR', 'XQTMBR']
+cre('XQTWMG', 'Trash Warrens Mage', 'TWTHUG1A', anim=0xF005, hp=18, ac=8, th=20, lvl=4, st=9, dx=14, co=10, xp=250,
+    wpn='IDAG1D4', ai='XQTWMG', loot=2, colors=[20, 31, 31, 7], tw=dict(cls=1, int=16))
+cre('XQTMPR', 'Trash Warrens Priest', 'TWTHUG1A', anim=0xF03E, hp=20, ac=8, th=18, lvl=4, st=12, dx=10, co=12, xp=250,
+    wpn='IMAC1D6', ai='XQTMPR', loot=1, colors=[6, 5, 69, 8], tw=dict(cls=3, wis=16))
+# The brute uses the Bariaur race and monster general type (BARIA) on the thug template, so it stays in the thugs' team.
+cre('XQTMBR', 'Trash Warrens Brute', 'TWTHUG1A', anim=0xF056, hp=36, ac=6, th=15, lvl=5, st=16, dx=11, co=16, xp=350,
+    wpn='POLEARM', ai='XQTMBR', loot=1, colors=[91, 41, 130, 6], race=73, gen=255, tw=True)
+CASTERS['XQTWMG'] = dict(attack={2107: 2, 2115: 1, 2207: 1}, buff={2216: 1}, heal={})   # Blur, MM x2, Blindness, Ice Knife
+CASTERS['XQTMPR'] = dict(attack={1103: 1, 1204: 2}, buff={1101: 1}, heal={1102: 1})     # Blessing, Curse, Hammer x2, Cure Light
+
 # ------------------------------------------------------------------ changes made in the editor
 # mod/editor_changes.json (the editor writes it) holds only what differs from the tables above:
 #   creatures  {CRE: {field: value, "spells": {"attack": {"2107": 2}, "buff": {}, "heal": {}}}}   fields: STATS + EXTRA
@@ -515,7 +721,7 @@ def weapons(res):
     """Weapons a creature can be given: PST's generic damage items. A sprite with its own weapon layer keeps its damage type
     (the mod's copy of the item is named by layer and dice only)."""
     c = BASE_C[res]
-    if c['keep']:
+    if c['keep'] or c['wpn'] is None:
         return []
     dice = ['1D4', '1D6', '1D7', '1D8', '1D10', '1D12', '2D8', '2D10', '3D6', '3D8', '3D10', '4D10']
     out = [f + d for f in ([c['wpn'][:4]] if c['wanim'] or c['hold'] else ['IDAG', 'IMAC', 'ISWD']) for d in dice]
@@ -571,6 +777,14 @@ def check_changes(ch):
             bad.append(f'{who}: {p["cre"]} belongs to the optional Mausoleum component and cannot be placed')
         elif BASE_C.get(p['cre'], {}).get('hive'):
             bad.append(f'{who}: {p["cre"]} belongs to the optional Hive casters component and cannot be placed')
+        elif BASE_C.get(p['cre'], {}).get('ten'):
+            bad.append(f'{who}: {p["cre"]} belongs to the optional Tenement of Thugs component and cannot be placed')
+        elif BASE_C.get(p['cre'], {}).get('dust'):
+            bad.append(f'{who}: {p["cre"]} belongs to the optional Dustman casters component and cannot be placed')
+        elif BASE_C.get(p['cre'], {}).get('coll'):
+            bad.append(f'{who}: {p["cre"]} belongs to the optional Collector mages component and cannot be placed')
+        elif BASE_C.get(p['cre'], {}).get('cat'):
+            bad.append(f'{who}: {p["cre"]} belongs to the optional Catacombs component and cannot be placed')
         elif p['cre'] not in BASE_C and not game_cre(p['cre']):
             bad.append(f'{who}: neither the mod nor the game has a creature {p["cre"]}')
         if not re.fullmatch(r'AR\w{4,6}', str(p['area'])):
@@ -623,7 +837,12 @@ def tra():
          13: 'Frequent ambushes (about 1 in 5 trips)', 14: 'Very frequent ambushes (about 1 in 2 trips)',
          15: 'Guaranteed ambushes (every trip, for testing)',
          20: 'Mausoleum: new undead and bigger groups',
-         21: 'Hive casters: some Hive Thugs are priests or wizards'}
+         21: 'Hive casters: some Hive Thugs are priests or wizards',
+         22: 'Tenement of Thugs: a Starved Dog mage and recruits',
+         23: 'Dustman casters: some Dustmen are priests or wizards',
+         24: 'Collector mages: generic Collectors are level 2 wizards',
+         25: 'Weeping Stone Catacombs: skeletons and shadows in the crypts',
+         26: 'Trash Warrens thugs: some are a mage, a priest or a bariaur brute'}
     for i, (res, c) in enumerate(sorted(C.items()), 100):
         c['tra'] = i
         t[i] = c['name']
@@ -1157,11 +1376,30 @@ def baf_tomb_caster(c):
     return common + s[len(head):tail].replace(SEES[0], SEES[0].replace(',40)', f',{TOMB_SIGHT})'))
 
 
-def baf_caster(c):
+# Catacombs creatures are hostile from the start (CRE EA 255), so they need none of the ambush or Mausoleum
+# bookkeeping. They stand at their posts and act on what they can see.
+BAF_CAT_MELEE = f'''IF
+{SEES_BAF}
+THEN
+  RESPONSE #100
+    Attack(NearestEnemyOf(Myself))
+END
+'''
+
+
+def baf_cat_caster(c):
+    """baf_caster()'s spell blocks and stand-and-fight fallback, without the ambush part in front or the walk to Player1."""
+    s = baf_caster(c)
+    head, tail = BAF_COMMON, s.rindex('\nIF\n  True()\n')
+    assert s.startswith(head)
+    return s[len(head):tail]
+
+
+def caster_blocks(c):
     # SetInterrupt(FALSE) .. (TRUE) round every cast: the engine may re-read the script while an action runs.
     # XQ_BUFF (or a timer) is already set by then, so during the casting time the cast block no longer matched, the attack
     # block won and the queued spell was dropped: most casts were lost and the casters just fought hand to hand.
-    s = (RATS_DIE if c.get('pack') else '') + BAF_COMMON
+    s = ''
 
     def block(triggers, before, target, sp):
         first = f'    {before}\n' if before else ''
@@ -1205,7 +1443,12 @@ THEN
   RESPONSE #100
 {rush}    AttackReevaluate(NearestEnemyOf(Myself),30)
 END
+'''
+    return s
 
+
+def baf_caster(c):
+    return (RATS_DIE if c.get('pack') else '') + BAF_COMMON + caster_blocks(c) + '''
 IF
   True()
 THEN
@@ -1213,7 +1456,6 @@ THEN
     AttackReevaluate(Player1,30)
 END
 '''
-    return s
 
 
 # What the 18 scripts of the Hive Thugs (0100THG1 ... 0400THG5) share, without their Attack: that runs until the target is dead, so
@@ -1293,6 +1535,190 @@ def baf_hive_caster(c):
     return out
 
 
+# The generic Dustmen are neutral until the party (or a Mortuary alert, or the bar's Angry global) turns them hostile.
+# Their own script, still in the default slot, does the talking, patrol, running away under half hp and the fight by hand.
+# It must not start Attack while our caster still has spells: Attack would run until the target dies and we would never
+# cast. So our override takes that turn itself, as the Hive casters do, and reproduces the side effects the game's own
+# scripts have on the hit that turns a Dustman hostile (the Mortuary alert and the Gathering Dust Bar's Angry global).
+DUST_COMMON = '''IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([PC],DEFAULT)
+  OR(2)
+    AreaCheck("AR0201")
+    AreaCheck("AR0203")
+THEN
+  RESPONSE #100
+    SetGlobal("Mortuary_Alert","GLOBAL",1)
+    Enemy()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([PC],DEFAULT)
+  AreaCheck("AR0205")
+THEN
+  RESPONSE #100
+    Enemy()
+    SetGlobal("0205_Angry","AR0205",1)
+    Help()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([PC],DEFAULT)
+  !AreaCheck("AR0201")
+  !AreaCheck("AR0203")
+  !AreaCheck("AR0205")
+THEN
+  RESPONSE #100
+    Enemy()
+    Help()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  Help([ANYONE])
+  Team(LastTrigger,DUSTMAN)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  AreaCheck("AR0205")
+  Help([ANYONE])
+  !Help([PC])
+THEN
+  RESPONSE #100
+    Enemy()
+END
+'''
+
+
+def baf_dust_caster(c):
+    """Only the spells: DUST_COMMON takes the turn when the Dustman turns hostile; the game's script stays below and
+    handles talk, patrol, running away and melee once the spells are used up. Attack spells are not gated by hp: a 4 hp
+    Dustman loses half from one hit and would otherwise never cast. The game's own script still runs it away after the
+    spell is spent."""
+    body = caster_blocks(c)
+    fallback = '\nIF\n' + SEES_BAF + '\nTHEN'
+    cut = body.rfind(fallback)
+    if cut >= 0:  # caster_blocks' own stand-and-fight fallback; the game's script is below us for that
+        body = body[:cut]
+    out = DUST_COMMON
+    for block in body.split('\nIF\n')[1:]:
+        out += f'\nIF\n  Allegiance(Myself,ENEMY)\n{block}'
+    return out
+
+
+# Collector mages (component 14). The game's generic Collectors stay neutral and talk until someone hits them; ours keep
+# that, and the game's per-section default script (0101CL1 etc.) still sits below for patrol. A Collector's team is
+# unaligned, so this override does not call Help(): only the one that was attacked turns hostile and casts. Once its two
+# spells are spent, the ordinary caster fallback fights with its knife.
+COLL_COMMON = '''IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([PC],DEFAULT)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+'''
+
+
+def baf_collector_caster(c):
+    """COLL_COMMON and the spell blocks, every one of them only while hostile, then the stand-and-fight fallback."""
+    out = COLL_COMMON
+    for block in caster_blocks(c).split('\nIF\n')[1:]:
+        out += f'\nIF\n  Allegiance(Myself,ENEMY)\n{block}'
+    return out
+
+
+# The Starved Dog Mage of the Tenement of Thugs (component 12). Its CRE is hostile from the start (EA 255, as the game's
+# SDVET), so it needs none of the ambush XQ_IN / XQ_GEN bookkeeping. It keeps the old veteran's kill global and its
+# SPECIFIC at 1041,2000 (0403GANG gave SPECIFIC 64 to the speaker's list), calls for help like the gang scripts, and
+# casts before fighting by hand. The call for help ends in Continue() so it does not cost the first spell a pass.
+def tenement_common():
+    out = '''IF
+  Die()
+THEN
+  RESPONSE #100
+    IncrementGlobal("GLOBALKill_SDThug","GLOBAL",1)
+END
+
+'''
+    for t in TENEMENT.values():
+        for old, new, x, y, spec in t['replace']:
+            if spec:
+                out += f'''IF
+  OnCreation()
+  NearLocation(Myself,{x},{y},0)
+THEN
+  RESPONSE #100
+    ChangeSpecifics(Myself,{spec})
+END
+
+'''
+    return out + f'''IF
+{SEES_BAF}
+THEN
+  RESPONSE #100
+    Help()
+    Continue()
+END
+
+'''
+
+
+TENEMENT_COMMON = tenement_common()
+
+
+def baf_tenement_caster(c):
+    """The tenement mage: TENEMENT_COMMON, the caster blocks, then the gang's help and alarm reactions (no running at Player1
+    from across the map: it stays at its post until it sees the party or is called)."""
+    return TENEMENT_COMMON + caster_blocks(c) + '''
+IF
+  AttackedBy([PC],DEFAULT)
+THEN
+  RESPONSE #100
+    Enemy()
+    Help()
+    AttackReevaluate(LastAttackerOf(Myself),30)
+END
+
+IF
+  Help([ANYONE])
+  Faction(LastTrigger,8)
+THEN
+  RESPONSE #100
+    Enemy()
+    Help()
+    MoveToObject(Protagonist)
+    AttackReevaluate(NearestEnemyOf(LastHelp),30)
+END
+
+IF
+  GlobalGT("AR0403Tenement_Alarm","GLOBAL",0)
+  !Global("GLOBALSybil_Betrayed","GLOBAL",1)
+THEN
+  RESPONSE #100
+    Enemy()
+    Help()
+    MoveToObject(Protagonist)
+    AttackReevaluate(NearestEnemyOf(LastHelp),30)
+END
+
+IF
+  !NearSavedLocationPST(0)
+  !LOS(NearestEnemyOf(Myself),40)
+THEN
+  RESPONSE #100
+    ReturnToSavedPlace()
+END
+'''
+
+
 def tp2_spells(c):
     '''The caster's memorised spells, in place of the template's.'''
     out = ['  REMOVE_KNOWN_SPELLS', '  REMOVE_MEMORIZED_SPELLS']
@@ -1304,31 +1730,93 @@ def tp2_spells(c):
     return out
 
 
+# Trash Warrens thugs (component 16). The new casters sit in the override slot above the area's own thug scripts,
+# which stay in their slots for dialogue, help, running and the walk back. They stay neutral until attacked or called
+# by another thug (no spontaneous aggro: the thugs in AR0108 can be talked to). While hostile they call Help once; the
+# rest is the Hive casters' spell logic, including no attack spells under half hp so the priest can heal first.
+TRASH_COMMON = '''IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([PC],DEFAULT)
+THEN
+  RESPONSE #100
+    Enemy()
+    Help()
+END
+
+''' + ''.join(f'''IF
+  Allegiance(Myself,NEUTRAL)
+  Help([ANYONE])
+  Team(LastTrigger,THUGS)
+  {no}LOS(LastAttackerOf(LastHelp),40)
+THEN
+  RESPONSE #100
+    Enemy()
+{walk}END
+
+''' for no, walk in (('', ''), ('!', '    AttackReevaluate(LastAttackerOf(LastHelp),30)\n'))) + '''IF
+  Allegiance(Myself,ENEMY)
+  Global("XQ_CALL","LOCALS",0)
+''' + SEES_BAF + '''
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_CALL","LOCALS",1)
+    Help()
+    Continue()
+END
+'''
+
+# The brute has no casting to do: this override matches nothing, so the thug's own area scripts run as they did.
+TRASH_MELEE = '''IF
+  Global("XQ_TRASH_NEVER","GLOBAL",1)
+THEN
+  RESPONSE #100
+    Continue()
+END
+'''
+
+
+def baf_trash_caster(c):
+    """TRASH_COMMON and the Hive casters' spell blocks: hostile only, attack spells above half hp, heals below."""
+    s = baf_caster(c)
+    assert s.startswith(BAF_COMMON)
+    out = TRASH_COMMON
+    for block in s[len(BAF_COMMON):s.rindex('\nIF\n  True()\n')].split('\nIF\n')[1:]:
+        well = '' if 'HPPercentLT(Myself,50)' in block else '  !HPPercentLT(Myself,50)\n'
+        out += f'\nIF\n  Allegiance(Myself,ENEMY)\n{well}{block}'
+    return out
+
+
 # ------------------------------------------------------------------ tp2
 SAVES = {1: 16, 2: 15, 3: 15, 4: 14, 5: 13, 6: 13, 7: 12, 8: 11, 9: 11, 10: 10}
 
 
 def tp2_creature(res, c):
     sv = SAVES.get(c['lvl'], 10)
+    own = c['hive'] or c['dust'] or c['coll']  # the Hive Thugs, Dustmen and Collectors keep the template's second name, dialogue and death variable
     p = [f'COPY_EXISTING ~{c["tpl"]}.CRE~ ~override/{res}.CRE~',
-         f'  SAY NAME1 @{c["tra"]}', *([] if c['hive'] else [f'  SAY NAME2 @{c["tra"]}']),
+         f'  SAY NAME1 @{c["tra"]}', *([] if own else [f'  SAY NAME2 @{c["tra"]}']),
          f'  WRITE_LONG 0x14 {c["xp"]}', f'  WRITE_SHORT 0x24 {c["hp"]}', f'  WRITE_SHORT 0x26 {c["hp"]}',
          f'  WRITE_SHORT 0x46 {c["ac"] & 65535}', f'  WRITE_SHORT 0x48 {c["ac"] & 65535}',
          f'  WRITE_BYTE 0x52 {c["th"] & 255}', f'  WRITE_BYTE 0x53 {c["att"]}',
-         f'  FOR (i = 0x54; i < 0x59; ++i) BEGIN WRITE_BYTE i {sv} END',
+         *([] if c['dust'] or c['coll'] else [f'  FOR (i = 0x54; i < 0x59; ++i) BEGIN WRITE_BYTE i {sv} END']),  # Dustmen and Collectors keep the template's saves
          f'  WRITE_BYTE 0x234 {c["lvl"]}',
-         f'  WRITE_BYTE 0x270 {255 if c["tomb"] else 128}',  # an ambusher is neutral until the script's Enemy() (XQ_HOLD)
+         f'  WRITE_BYTE 0x270 {255 if c["tomb"] or c["ten"] or c["cat"] else 128}',  # hostile: the Mausoleum's dead, the Tenement's dogs and the Catacombs' dead; an ambusher is neutral until the script's Enemy() (XQ_HOLD)
          f'  WRITE_ASCII 0x248 ~{c["ai"]}~ #8',
          '  FOR (i = 0x250; i < 0x270; i += 8) BEGIN WRITE_ASCII i ~~ #8 END',
          ]
-    if c['hive']:  # still the thug: his dialogue, his second name ("Hive Townsperson") and no death variable of its own
-        p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in c['hive'].items()]
+    if own:  # still the thug/Dustman/Collector: its dialogue, its second name and no death variable of its own
+        p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in own.items()]
     else:
         p += ['  WRITE_ASCII 0x2CC ~~ #8', f'  WRITE_ASCII 0x280 ~{res}~ #32']
+    if c.get('cls') is not None:
+        p.append(f'  WRITE_BYTE 0x273 {c["cls"]}')  # class: 1 mage, 3 cleric
+    if isinstance(c.get('tw'), dict):
+        p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in c['tw'].items()]
     if not c['keep']:
         p += [f'  WRITE_BYTE 0x238 {c["st"]}', f'  WRITE_BYTE 0x23C {c["dx"]}', f'  WRITE_BYTE 0x23D {c["co"]}',
-              '  REMOVE_CRE_ITEMS',
-              f'  ADD_CRE_ITEM ~{weapon(c)}~ #0 #0 #0 ~NONE~ ~WEAPON1~ EQUIP']
+              '  REMOVE_CRE_ITEMS']
+        if c['wpn'] is not None:  # wpn=None is the unarmed boss: no weapon item at all
+            p.append(f'  ADD_CRE_ITEM ~{weapon(c)}~ #0 #0 #0 ~NONE~ ~WEAPON1~ EQUIP')
         if c['loot']:
             # PST's own random treasure: the engine swaps RNDTRE0n for a d20 pick from row n of RNDTREAS.2DA
             p.append(f'  ADD_CRE_ITEM ~RNDTRE0{c["loot"]}~ #0 #0 #0 ~NONE~ ~INV5~')
@@ -1356,10 +1844,17 @@ def tp2_creature(res, c):
     return '\n'.join(p) + '\n'
 
 
-def tp2_items(tomb):
-    """The mod's own weapons: with a sprite layer (wanim), or with a hit that paralyses half the time (hold seconds, save against death)."""
+def tp2_items(which):
+    """The mod's own weapons: with a sprite layer (wanim), or with a hit that paralyses half the time (hold seconds, save against death).
+    which: True the Mausoleum, False the ambush component, 'cat' the Catacombs component."""
+    if which == 'cat':
+        sel = lambda c: c['cat']
+    elif which is True:
+        sel = lambda c: c['tomb']
+    else:
+        sel = lambda c: not c['tomb'] and not c['cat']
     out = ''
-    for w, c in {weapon(c): c for c in C.values() if c['tomb'] == tomb and (c['wanim'] or c['hold'])}.items():
+    for w, c in {weapon(c): c for c in C.values() if sel(c) and (c['wanim'] or c['hold'])}.items():
         out += f'COPY_EXISTING ~{c["wpn"]}.ITM~ ~override/{w}.ITM~\n'
         if c['wanim']:
             out += f'  WRITE_ASCII 0x22 ~{c["wanim"]}~ #2\n'
@@ -1450,13 +1945,200 @@ COMPILE ~pst_encounters/baf/hive~
     return out
 
 
+def tpa_dust():
+    out = '''// Optional component: one in three respawning generic Dustmen is a priest or a wizard. Generated by research/tools/mapgen/modgen.py.
+COMPILE ~pst_encounters/baf/dust~
+''' + ''.join(tp2_creature(r, C[r]) for r in DUST_CRE)
+    for area, templates in DUST_INI.items():
+        out += f'COPY_EXISTING ~{area}.INI~ ~override~\n'
+        for tmpl in templates:
+            mage, priest = DUST[tmpl]
+            find = f'~^cre_file[ %TAB%]*=[ %TAB%]*\\({tmpl}\\)[ %TAB%]*\\([%WNL%]\\)~'
+            new = 'cre_file = ' + ','.join(['\\1'] * 4 + [mage.lower(), priest.lower()]) + '\\2'
+            out += (f'  SET n = INDEX_BUFFER(CASE_INSENSITIVE {find})\n'
+                    f'  PATCH_IF (n < 0) BEGIN PATCH_FAIL ~{area}.INI: no cre_file for {tmpl}, another mod changed it~ END\n'
+                    f'  REPLACE_TEXTUALLY CASE_INSENSITIVE {find} ~{new}~\n')
+    # Two of the generic Dustmen placed in AR0200 (a third) are fixed casters. Their place, facing, name and scripts
+    # stay; only the CRE changes, and its own override script takes over the casting.
+    out += 'COPY_EXISTING ~AR0200.ARE~ ~override~\n  READ_LONG 0x54 actors\n  READ_SHORT 0x58 actor_count\n'
+    for old, new, x, y in DUST_ARE['AR0200']:
+        out += (f'  SET found = 0\n'
+                f'  FOR (i = 0; i < actor_count; ++i) BEGIN\n'
+                f'    SET off = actors + i * 0x110\n'
+                f'    SET o = off + 0x80\n'
+                f'    READ_ASCII o cre\n'
+                f'    SET o = off + 0x20\n'
+                f'    READ_SHORT o ax\n'
+                f'    SET o = off + 0x22\n'
+                f'    READ_SHORT o ay\n'
+                f'    PATCH_IF (~%cre%~ STRING_EQUAL_CASE ~{old}~) AND (ax = {x}) AND (ay = {y}) BEGIN\n'
+                f'      SET o = off + 0x80\n'
+                f'      WRITE_ASCII o ~{new}~ #8\n'
+                f'      SET found = found + 1\n'
+                f'    END\n'
+                f'  END\n'
+                f'  PATCH_IF (found != 1) BEGIN PATCH_FAIL ~AR0200.ARE: the {old} at {x},{y} is missing or was changed by another mod~ END\n')
+    return out
+
+
+def tpa_collector():
+    out = '''// Optional component: the Hive's generic Collectors are random level 2 mages. Generated by research/tools/mapgen/modgen.py.
+COMPILE ~pst_encounters/baf/collector~
+''' + ''.join(tp2_creature(r, C[r]) for r in COLL_CRE)
+    find = '~^cre_file[ %TAB%]*=[ %TAB%]*\\(collecth\\)[ %TAB%]*\\([%WNL%]\\)~'
+    new = 'cre_file = ' + ','.join(r.lower() for r in COLL_CRE) + '\\2'
+    for ar in COLL_AREAS:
+        out += (f'COPY_EXISTING ~{ar}.INI~ ~override~\n'
+                f'  SET n = INDEX_BUFFER(CASE_INSENSITIVE {find})\n'
+                f'  PATCH_IF (n < 0) BEGIN PATCH_FAIL ~{ar}.INI: no generic Collector (collecth) in it, another mod changed them~ END\n'
+                f'  REPLACE_TEXTUALLY CASE_INSENSITIVE {find} ~{new}~\n')
+    return out
+
+
+def baf_tenement():
+    """AR0403's once-only recruits. Each area's block sets its own global, so it also works in a save where the party
+    already stood in the tenement: the game runs the block the next time the area is loaded."""
+    out = ''
+    for ar, t in TENEMENT.items():
+        made = ''.join(f'    CreateCreature("{cre}",[{x}.{y}],{face})\n' for cre, spots in t['groups'] for x, y, face in spots)
+        out += f'''IF
+  Global("XQ_TENEMENT_{ar}","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_TENEMENT_{ar}","GLOBAL",1)
+{made}    Continue()
+END
+
+'''
+    return out
+
+
+def tpa_tenement():
+    t = TENEMENT['AR0403']
+    used = sorted({e[1] for e in t['replace']} | {g[0] for g in t['groups']})
+    out = '''// Optional component: the Starved Dogs of the Tenement of Thugs (AR0403). Generated by research/tools/mapgen/modgen.py.
+COMPILE ~pst_encounters/baf/tenement~
+''' + ''.join(tp2_creature(r, C[r]) for r in used)
+    # Replace game actors in the ARE file. Their place, facing and SPECIFIC stay; the CRE, default script and name change.
+    out += 'COPY_EXISTING ~AR0403.ARE~ ~override~\n  READ_LONG 0x54 actors\n  READ_SHORT 0x58 actor_count\n'
+    for old, new, x, y, spec in t['replace']:
+        out += (f'  SET found = 0\n'
+                f'  FOR (i = 0; i < actor_count; ++i) BEGIN\n'
+                f'    SET off = actors + i * 0x110\n'
+                f'    SET o = off + 0x80\n'
+                f'    READ_ASCII o cre\n'
+                f'    SET o = off + 0x20\n'
+                f'    READ_SHORT o ax\n'
+                f'    SET o = off + 0x22\n'
+                f'    READ_SHORT o ay\n'
+                f'    PATCH_IF (~%cre%~ STRING_EQUAL_CASE ~{old}~) AND (ax = {x}) AND (ay = {y}) BEGIN\n'
+                f'      SET o = off + 0x80\n'
+                f'      WRITE_ASCII o ~{new}~ #8\n'
+                f'      SET o = off + 0x70\n'
+                f'      WRITE_ASCII o ~{C[new]["ai"]}~ #8\n'
+                f'      WRITE_ASCII off ~{C[new]["name"]}~ #32\n'
+                f'      SET found = found + 1\n'
+                f'    END\n'
+                f'  END\n'
+                f'  PATCH_IF (found != 1) BEGIN PATCH_FAIL ~AR0403.ARE: the {old} at {x},{y} is missing or was changed by another mod~ END\n')
+    return out + 'EXTEND_TOP ~AR0403.BCS~ ~pst_encounters/baf/tenement/XQTEN.baf~\n'
+
+
+def tpa_warrens():
+    out = '''// Optional component: six of the Trash Warrens' placed thugs (AR0108) are a mage, a priest and a bariaur brute. Generated by research/tools/mapgen/modgen.py.
+COMPILE ~pst_encounters/baf/warrens~
+''' + ''.join(tp2_creature(r, C[r]) for r in TRASH_CRE)
+    for area, reps in TRASH_ARE.items():
+        out += f'COPY_EXISTING ~{area}.ARE~ ~override~\n  READ_LONG 0x54 actors\n  READ_SHORT 0x58 actor_count\n'
+        for old, new, x, y in reps:
+            out += (f'  SET found = 0\n'
+                    f'  FOR (i = 0; i < actor_count; ++i) BEGIN\n'
+                    f'    SET off = actors + i * 0x110\n'
+                    f'    SET o = off + 0x80\n'
+                    f'    READ_ASCII o cre\n'
+                    f'    SET o = off + 0x20\n'
+                    f'    READ_SHORT o ax\n'
+                    f'    SET o = off + 0x22\n'
+                    f'    READ_SHORT o ay\n'
+                    f'    PATCH_IF (~%cre%~ STRING_EQUAL_CASE ~{old}~) AND (ax = {x}) AND (ay = {y}) BEGIN\n'
+                    f'      SET o = off + 0x80\n'
+                    f'      WRITE_ASCII o ~{new}~ #8\n'
+                    f'      WRITE_ASCII off ~{C[new]["name"]}~ #32\n'
+                    f'      SET found = found + 1\n'
+                    f'    END\n'
+                    f'  END\n'
+                    f'  PATCH_IF (found != 1) BEGIN PATCH_FAIL ~{area}.ARE: the {old} at {x},{y} is missing or was changed by another mod~ END\n')
+    return out
+
+
+def baf_catacomb(ar):
+    """AR1402 / AR1403 are empty and have no area script: ours creates the crypt's dead once."""
+    made = ''.join(f'    CreateCreature("{cre}",[{x}.{y}],{face})\n' for cre, x, y, face in CAT_SPAWN[ar])
+    return f'''IF
+  Global("XQ_CAT_{ar}","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_CAT_{ar}","GLOBAL",1)
+{made}    Continue()
+END
+'''
+
+
+def tpa_catacomb():
+    out = '''// Optional component: the Weeping Stone Catacombs' new dead and shadows (AR1400, AR1402, AR1403, AR1404). Generated by research/tools/mapgen/modgen.py.
+INCLUDE ~pst_encounters/lib/ports.tpa~
+COMPILE ~pst_encounters/baf/cat~
+''' + tp2_items('cat') + ''.join(tp2_creature(r, C[r]) for r in CAT_CRE)
+    # AR1400: every Varg spawn section can instead spawn one of the catacomb dead. The section's place, specific, team,
+    # respawn variable and varg default script stay; our creatures' own override scripts run.
+    find = '~^cre_file[ %TAB%]*=[ %TAB%]*\\(varg\\)[ %TAB%]*\\([%WNL%]\\)~'
+    pool = ','.join(['varg'] * CAT_VARG_KEEP + [r.lower() for r in CAT_VARG_POOL])
+    out += (f'COPY_EXISTING ~AR1400.INI~ ~override~\n'
+            f'  SET n = INDEX_BUFFER(CASE_INSENSITIVE {find})\n'
+            f'  PATCH_IF (n < 0) BEGIN PATCH_FAIL ~AR1400.INI: no Varg spawn sections, another mod changed them~ END\n'
+            f'  REPLACE_TEXTUALLY CASE_INSENSITIVE {find} ~cre_file = {pool}\\2~\n')
+    # AR1404: the three cranium rat actors become Skeleton Fiends at the same spots and facings.
+    out += 'COPY_EXISTING ~AR1404.ARE~ ~override~\n  READ_LONG 0x54 actors\n  READ_SHORT 0x58 actor_count\n'
+    for _area, old, new, x, y, _face in CAT_ARE_REPLACE:
+        out += (f'  SET found = 0\n'
+                f'  FOR (i = 0; i < actor_count; ++i) BEGIN\n'
+                f'    SET off = actors + i * 0x110\n'
+                f'    SET o = off + 0x80\n'
+                f'    READ_ASCII o cre\n'
+                f'    SET o = off + 0x20\n'
+                f'    READ_SHORT o ax\n'
+                f'    SET o = off + 0x22\n'
+                f'    READ_SHORT o ay\n'
+                f'    PATCH_IF (~%cre%~ STRING_EQUAL_CASE ~{old}~) AND (ax = {x}) AND (ay = {y}) BEGIN\n'
+                f'      SET o = off + 0x80\n'
+                f'      WRITE_ASCII o ~{new}~ #8\n'
+                f'      SET o = off + 0x70\n'
+                f'      WRITE_ASCII o ~{C[new]["ai"]}~ #8\n'
+                f'      WRITE_ASCII off ~{C[new]["name"]}~ #32\n'
+                f'      SET found = found + 1\n'
+                f'    END\n'
+                f'  END\n'
+                f'  PATCH_IF (found != 1) BEGIN PATCH_FAIL ~AR1404.ARE: the {old} at {x},{y} is missing or was changed by another mod~ END\n')
+    # AR1402 and AR1403 have no area script of their own. Fail rather than overwrite one another mod added.
+    for ar, script in CAT_SCRIPTS.items():
+        out += (f'COPY_EXISTING ~{ar}.ARE~ ~override~\n'
+                f'  READ_ASCII 0x94 old\n'
+                f'  PATCH_IF (~%old%~ STRING_EQUAL_CASE ~~) BEGIN\n'
+                f'    WRITE_ASCII 0x94 ~{script}~ #8\n'
+                f'  END ELSE BEGIN\n'
+                f'    PATCH_FAIL ~{ar}.ARE: it already has area script %old%, another mod changed it~ END\n')
+    return out
+
+
 def tp2(maps):
     used = sorted({c['anim'] for c in C.values() if c['port']})
     missing = [f'0x{a:04X}' for a in used if a not in PORT_ARMOR]
     assert not missing, f'ported sprites without an armour code: {missing}'
     armor = ''.join(f'APPEND ~RESDATA.INI~ ~[{a - 0xF000}]%LNL%armor={PORT_ARMOR[a]}~ UNLESS ~^\\[{a - 0xF000}\\]~\n'
                     for a in used)
-    creatures = tp2_items(False) + ''.join(tp2_creature(r, c) for r, c in sorted(C.items()) if not c['tomb'] and not c['hive'])
+    creatures = tp2_items(False) + ''.join(tp2_creature(r, c) for r, c in sorted(C.items())
+                                           if not c['tomb'] and not c['hive'] and not c['ten'] and not c['dust']
+                                           and not c['coll'] and not c['cat'] and not c['tw'])
     creatures += tp2_placed()
     anim = open(os.path.join(MOD, 'lib', 'animate_ids.txt')).read().split('\n')
     appends = ''.join(f'APPEND ~ANIMATE.IDS~ ~{l}~ UNLESS ~{l.split()[0]}~\n' for l in anim if l.strip())
@@ -1527,6 +2209,26 @@ BEGIN @21 DESIGNATED 11
 LABEL ~pst_encounters_hive_casters~
 INCLUDE ~pst_encounters/lib/hive.tpa~
 
+BEGIN @22 DESIGNATED 12
+LABEL ~pst_encounters_tenement~
+INCLUDE ~pst_encounters/lib/tenement.tpa~
+
+BEGIN @23 DESIGNATED 13
+LABEL ~pst_encounters_dustman_casters~
+INCLUDE ~pst_encounters/lib/dustman.tpa~
+
+BEGIN @24 DESIGNATED 14
+LABEL ~pst_encounters_collector_mages~
+INCLUDE ~pst_encounters/lib/collector.tpa~
+
+BEGIN @25 DESIGNATED 15
+LABEL ~pst_encounters_catacombs~
+INCLUDE ~pst_encounters/lib/catacomb.tpa~
+
+BEGIN @26 DESIGNATED 16
+LABEL ~pst_encounters_trash_warrens~
+INCLUDE ~pst_encounters/lib/warrens.tpa~
+
 ''', f'''// The BG2/IWD sprites and sounds, shared by the ambushes and the Mausoleum. Installing it twice changes nothing.
 ACTION_IF DIRECTORY_EXISTS ~pst_encounters/ports~ THEN BEGIN
   COPY ~pst_encounters/ports~ ~override~
@@ -1553,9 +2255,9 @@ def main():
         meta['party'] = areagen.party_spots(walk, meta['start'])
         maps.append(meta)
     t = tra()
-    for d in ('tra/english', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive', 'areas', 'lib'):
+    for d in ('tra/english', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive', 'baf/tenement', 'baf/dust', 'baf/collector', 'baf/cat', 'baf/warrens', 'areas', 'lib'):
         os.makedirs(os.path.join(MOD, d), exist_ok=True)
-    for d in ('areas', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive'):  # the map set changes: no files of dropped maps may stay behind
+    for d in ('areas', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive', 'baf/tenement', 'baf/dust', 'baf/collector', 'baf/cat', 'baf/warrens'):  # the map set changes: no files of dropped maps may stay behind
         for f in os.listdir(os.path.join(MOD, d)):
             os.remove(os.path.join(MOD, d, f))
     with open(os.path.join(MOD, 'tra', 'english', 'setup.tra'), 'w', encoding='utf-8') as f:
@@ -1571,9 +2273,26 @@ def main():
     for k in tomb:
         open(os.path.join(MOD, 'baf', 'tomb', k + '.baf'), 'w').write(baf_tomb_caster(CASTERS[k]) if k in CASTERS else BAF_TOMB_MELEE)
     open(os.path.join(MOD, 'baf', 'tomb', 'XQTTRAP.baf'), 'w').write(baf_tomb_trap())
+    cat = {c['ai'] for c in C.values() if c['cat']}
+    for k in cat:
+        open(os.path.join(MOD, 'baf', 'cat', k + '.baf'), 'w').write(baf_cat_caster(CASTERS[k]) if k in CASTERS else BAF_CAT_MELEE)
+    for ar in CAT_SPAWN:
+        open(os.path.join(MOD, 'baf', 'cat', CAT_SCRIPTS[ar] + '.baf'), 'w').write(baf_catacomb(ar))
     for k in HIVE_CRE:
         open(os.path.join(MOD, 'baf', 'hive', k + '.baf'), 'w').write(baf_hive_caster(CASTERS[k]))
-    for k, c in {**{k: c for k, c in CASTERS.items() if k not in tomb and k not in HIVE_CRE}, **placed_scripts()}.items():
+    ten = {c['ai'] for c in C.values() if c['ten']}
+    for k in ten:
+        if k in CASTERS:
+            open(os.path.join(MOD, 'baf', 'tenement', k + '.baf'), 'w').write(baf_tenement_caster(CASTERS[k]))
+    open(os.path.join(MOD, 'baf', 'tenement', 'XQTEN.baf'), 'w').write(baf_tenement())
+    for k in DUST_CRE:
+        open(os.path.join(MOD, 'baf', 'dust', k + '.baf'), 'w').write(baf_dust_caster(CASTERS[k]))
+    for k in COLL_CRE:
+        open(os.path.join(MOD, 'baf', 'collector', k + '.baf'), 'w').write(baf_collector_caster(CASTERS[k]))
+    for k in TRASH_CRE:
+        open(os.path.join(MOD, 'baf', 'warrens', k + '.baf'), 'w').write(
+            baf_trash_caster(CASTERS[k]) if k in CASTERS else TRASH_MELEE)
+    for k, c in {**{k: c for k, c in CASTERS.items() if k not in tomb and k not in cat and k not in HIVE_CRE and k not in ten and k not in DUST_CRE and k not in COLL_CRE and k not in TRASH_CRE}, **placed_scripts()}.items():
         open(os.path.join(MOD, 'baf', 'ai', k + '.baf'), 'w').write(with_placed(baf_caster(c)))
     src = os.path.join(MOD, 'ports', 'animate_ids.txt')
     if os.path.exists(src):
@@ -1584,6 +2303,11 @@ def main():
     open(os.path.join(MOD, 'lib', 'main.tpa'), 'w').write(main_tpa)
     open(os.path.join(MOD, 'lib', 'mausoleum.tpa'), 'w').write(tpa_mausoleum())
     open(os.path.join(MOD, 'lib', 'hive.tpa'), 'w').write(tpa_hive())
+    open(os.path.join(MOD, 'lib', 'tenement.tpa'), 'w').write(tpa_tenement())
+    open(os.path.join(MOD, 'lib', 'dustman.tpa'), 'w').write(tpa_dust())
+    open(os.path.join(MOD, 'lib', 'collector.tpa'), 'w').write(tpa_collector())
+    open(os.path.join(MOD, 'lib', 'catacomb.tpa'), 'w').write(tpa_catacomb())
+    open(os.path.join(MOD, 'lib', 'warrens.tpa'), 'w').write(tpa_warrens())
     # area files
     for m in maps:
         a = m['area']

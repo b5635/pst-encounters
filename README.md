@@ -22,13 +22,26 @@ you're back where you were.
 - Optional: about one in three of the Hive Thugs that respawn in the streets is a level 3 priest or wizard instead
   ([more](https://b5635.github.io/pst-encounters/pst_encounters/hive.html),
   [watch a clip](https://www.youtube.com/shorts/AIkZKpZfAzo))
+- Optional: about one in three of the generic Dustmen who respawn in the Mortuary and Hive is a level 1 priest or wizard
+  (the guards are level 2), and two of the generic Dustmen in the Mortuary yard are fixed casters; they keep the same
+  dialogue, scripts and items ([more](https://b5635.github.io/pst-encounters/pst_encounters/dustmen.html))
+- Optional: the Tenement of Thugs gains a level 5 Starved Dog mage in place of two veterans, and two bigger groups of
+  weaker Starved Dog recruits in its empty rooms
+- Optional: the generic Collectors that respawn in the Hive are level 2 mages, still in the Collector's robe
+  ([more](https://b5635.github.io/pst-encounters/pst_encounters/collectors.html))
+- Optional: six of the Trash Warrens' thugs are a level 4 mage, a level 4 priest or a level 5 bariaur brute
+  ([more](https://b5635.github.io/pst-encounters/pst_encounters/trashwarrens.html))
+- Optional: the Weeping Stone Catacombs gain skeletons and Large Shadows, a level 9 Ancient Skeleton Mage with
+  Blacksphere and Cone of Cold, and a level 9 Ancient Skeleton Priest; the Varg packs sometimes field one instead,
+  and the Underchamber's cranium rats become Skeleton Fiends
+  ([more](https://b5635.github.io/pst-encounters/pst_encounters/catacombs.html))
 
 ## Install
 
 1. Download the zip for your system from the [latest release](https://github.com/b5635/pst-encounters/releases/latest).
 2. Unzip it into your game folder, next to `Torment.exe`.
 3. Run `setup-pst_encounters` and pick how often you want ambushes: rare, normal, frequent or very frequent.
-4. It also asks about the Mausoleum and the Hive casters. Say yes or no to each, they work with or without the ambushes.
+4. It also asks about the Mausoleum, the Hive casters, the Tenement of Thugs, the Dustman casters, the Collector mages, the Trash Warrens thugs and the Catacombs. Say yes or no to each, they work with or without the ambushes.
 
 Needs the Enhanced Edition. Works with PST:EE Forever. To uninstall, run the setup again and choose uninstall.
 

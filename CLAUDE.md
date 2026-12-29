@@ -23,7 +23,8 @@ Hard rules:
   may change is `sandbox/`. Exception: installing this mod in the owner's GOG install, next rule.
 - **Always install after a change to the mod** (owner, 2026-12-26), without asking: run `modgen.py` and `check.py`, then
   `powershell -File research/tools/deploy.ps1 -Game 'C:\GOG Games\Planescape Torment - Enhanced Edition' -Component N`. N is the
-  ambush frequency already in that folder's `WeiDU.log`; pass `-NoMausoleum` / `-NoHiveCasters` if 10 / 11 are not in it.
+  ambush frequency already in that folder's `WeiDU.log`; pass `-NoMausoleum` / `-NoHiveCasters` / `-NoTenement` /
+  `-NoDustmanCasters` / `-NoCollectorMages` / `-NoCatacombs` / `-NoTrashWarrens` for each of 10-16 that is not in it.
   The script closes a running game: if Torment is running, ask first. Check `WeiDU.log` afterwards.
 - **Fights play naturally** (owner, 2026-12-27), in every video and every test of how a fight plays. Never change hit points, levels, stats or dice,
   the party's or the enemies' (no `PSTF_SetHp`). Refreshing spells, giving items and filling quick slots is allowed between fights, never
@@ -56,7 +57,10 @@ Hard rules:
   - A creature that replaces one of the game's own faces the way the original did (the `:n` of its `spawn_point`, or the ARE
     actor's orientation; owner, 2026-12-26). `check.py` compares the Mausoleum's with the game. Pictures of it must show that facing too.
   - After any change to caster scripts or spells, run `research/tools/ingame/casters.lua`, `casters_own.lua`, `casters_approach.lua` and `rats.lua` (real time and
-    turn-based; run lines in their headers), for the Hive casters also `hive_casters.lua` and `hive_casters_tb.lua`.
+    turn-based; run lines in their headers), for the Hive casters also `hive_casters.lua` and `hive_casters_tb.lua`, and for
+    the Collector mages also `collector_mages.lua`, `collector_mages_tb.lua` and `collector_attack.lua` (spawn list:
+    `collector_spawns.lua`, in a copy with only this component); for the Catacombs also `catacombs.lua` and
+    `catacombs_varg.lua`; for the Trash Warrens casters also `trash_casters.lua` (AI and spells) and `trash_warrens.lua` (the AR0108 actor counts).
 - Put repeated work in a script under `research/tools/`. Run `python -I research/tools/check.py` before ending a session.
 - `D:\pst-ee-forever` is a separate project: read it, do not change it. One exception (owner, 2026-12-18): Forever
   ships this mod's ported-creature shadow table. Whenever `research/tools/mapgen/ports.py` changes

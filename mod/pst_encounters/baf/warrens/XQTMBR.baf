@@ -1,0 +1,6 @@
+IF
+  Global("XQ_TRASH_NEVER","GLOBAL",1)
+THEN
+  RESPONSE #100
+    Continue()
+END

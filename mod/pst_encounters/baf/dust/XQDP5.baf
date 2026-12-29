@@ -1,0 +1,80 @@
+IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([PC],DEFAULT)
+  OR(2)
+    AreaCheck("AR0201")
+    AreaCheck("AR0203")
+THEN
+  RESPONSE #100
+    SetGlobal("Mortuary_Alert","GLOBAL",1)
+    Enemy()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([PC],DEFAULT)
+  AreaCheck("AR0205")
+THEN
+  RESPONSE #100
+    Enemy()
+    SetGlobal("0205_Angry","AR0205",1)
+    Help()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([PC],DEFAULT)
+  !AreaCheck("AR0201")
+  !AreaCheck("AR0203")
+  !AreaCheck("AR0205")
+THEN
+  RESPONSE #100
+    Enemy()
+    Help()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  Help([ANYONE])
+  Team(LastTrigger,DUSTMAN)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  AreaCheck("AR0205")
+  Help([ANYONE])
+  !Help([PC])
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  RandomNum(1,1)
+  HaveSpell(1103)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),1103)
+    SetInterrupt(TRUE)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  HaveSpell(1103)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),1103)
+    SetInterrupt(TRUE)
+END

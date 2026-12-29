@@ -9,6 +9,11 @@
 *{box-sizing:border-box}
 body{margin:0;background:#141312;color:#e6dfd2;font:17px/1.6 "Segoe UI",system-ui,sans-serif}
 a{color:#e0a54e}
+nav{background:#0f0e0d;border-bottom:1px solid #2c2822;padding:10px 20px;
+  display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px}
+nav a{text-decoration:none;color:#b5ab99}
+nav a:hover{color:#e0a54e}
+nav a.on{color:#f3ead9;font-weight:600}
 h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:#f3ead9}
 .hero{position:relative;padding:90px 24px 70px;text-align:center;
   background:linear-gradient(rgba(20,19,18,.55),#141312 96%),url(pst_encounters/img/ar9505.jpg) center/cover}
@@ -42,6 +47,21 @@ footer{max-width:980px;margin:0 auto;padding:24px;border-top:1px solid #2c2822;f
 </style>
 </head>
 <body>
+
+<nav>
+  <a href="index.html" class="on">PST encounters</a>
+  <a href="pst_encounters/index.html">Planescape Torment Encounters</a>
+  <a href="pst_encounters/maps.html">Maps in the mod</a>
+  <a href="pst_encounters/unused.html">Maps we left out</a>
+  <a href="pst_encounters/process.html">How a map is made</a>
+  <a href="pst_encounters/ambushes.html">Ambushes</a>
+  <a href="pst_encounters/mausoleum.html">The Mausoleum</a>
+  <a href="pst_encounters/hive.html">Hive casters</a>
+  <a href="pst_encounters/dustmen.html">Dustman casters</a>
+  <a href="pst_encounters/collectors.html">Collector mages</a>
+  <a href="pst_encounters/trashwarrens.html">Trash Warrens thugs</a>
+  <a href="pst_encounters/catacombs.html">Catacombs</a>
+</nav>
 
 <header class="hero">
   <h1>Planescape Torment Encounters</h1>
@@ -107,7 +127,7 @@ footer{max-width:980px;margin:0 auto;padding:24px;border-top:1px solid #2c2822;f
   <ol>
     <li>Download the zip for your system from the <a href="https://github.com/b5635/pst-encounters/releases/latest">latest release</a>.</li>
     <li>Unzip it into your game folder, next to <code>Torment.exe</code>.</li>
-    <li>Run <code>setup-pst_encounters</code> and pick how often you want ambushes. It also asks if you want the new Mausoleum and the Hive casters.</li>
+    <li>Run <code>setup-pst_encounters</code> and pick how often you want ambushes. It also asks if you want the new Mausoleum, the Hive casters, the Tenement of Thugs, the Dustman casters, the Collector mages, the Trash Warrens thugs or the Catacombs.</li>
   </ol>
   <p>Needs the Enhanced Edition. Works with PST:EE Forever. To uninstall, run the setup again.</p>
 </section>
@@ -126,6 +146,10 @@ footer{max-width:980px;margin:0 auto;padding:24px;border-top:1px solid #2c2822;f
     <a href="pst_encounters/ambushes.html"><b>Ambushes</b><span>Groups, stats and spells</span></a>
     <a href="pst_encounters/mausoleum.html"><b>The Mausoleum</b><span>Every room, before and after</span></a>
     <a href="pst_encounters/hive.html"><b>Hive casters</b><span>One thug in three casts</span></a>
+    <a href="pst_encounters/dustmen.html"><b>Dustman casters</b><span>One Dustman in three casts</span></a>
+    <a href="pst_encounters/collectors.html"><b>Collector mages</b><span>The Hive's Collectors cast spells</span></a>
+    <a href="pst_encounters/trashwarrens.html"><b>Trash Warrens thugs</b><span>A mage, a priest and a bariaur brute</span></a>
+    <a href="pst_encounters/catacombs.html"><b>Catacombs</b><span>Skeletons, shadows and two level 9 bosses</span></a>
     <a href="editor/index.html"><b>Encounter editor</b><span>See spawns, place enemies</span></a>
     <a href="pst_encounters/process.html"><b>How the maps were made</b><span>Step by step</span></a>
     <a href="pst_encounters/unused.html"><b>Maps we left out</b><span>And why</span></a>

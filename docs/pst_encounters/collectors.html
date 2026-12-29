@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Collector mages</title><style>body{background:#17171a;color:#e8e6e1;font:16px/1.55 "Segoe UI",system-ui,sans-serif;margin:0}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}a{color:#d9a24a}
+nav{background:#101012;border-bottom:1px solid #333;padding:10px 20px}nav a{margin-right:18px;text-decoration:none}
+nav a.on{color:#fff;font-weight:600}h1{margin:.2em 0 .3em}h2{margin-top:2em;border-bottom:1px solid #333;padding-bottom:4px}
+p,li{max-width:820px}img{max-width:100%;display:block;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.grid figure{margin:0}figcaption{font-size:14px;color:#aaa;margin-top:4px}
+.map{border:1px solid #333;border-radius:6px;padding:16px;margin:26px 0;background:#1d1d21}
+.map h3{margin:0 0 8px}.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.small{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+table{border-collapse:collapse;margin:10px 0;font-size:15px}td,th{border:1px solid #3a3a40;padding:4px 9px;text-align:left}
+th{background:#26262b}.tag{display:inline-block;background:#2c2c33;border-radius:3px;padding:0 6px;font-size:13px;margin-right:4px}
+code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}.cre{display:flex;gap:16px;align-items:flex-end;margin:0;padding:8px;background:#232328;border-radius:4px}
+.cre img.spr{image-rendering:pixelated;width:auto;max-height:230px;flex:none}.cre h4{margin:0 0 4px}.stats{margin:2px 0}
+.short{margin:18px 0}.short iframe{display:block;width:min(320px,100%);aspect-ratio:9/16;height:auto;border:0;border-radius:6px;background:#000}
+@media(max-width:760px){.row,.small{grid-template-columns:1fr}}</style></head><body><nav><a href="../index.html">PST encounters</a><a href="index.html">Planescape Torment Encounters</a><a href="maps.html">Maps in the mod</a><a href="unused.html">Maps we left out</a><a href="process.html">How a map is made</a><a href="ambushes.html">Ambushes</a><a href="mausoleum.html">The Mausoleum</a><a href="hive.html">Hive casters</a><a href="dustmen.html">Dustman casters</a><a href="collectors.html" class=on>Collector mages</a><a href="trashwarrens.html">Trash Warrens thugs</a><a href="catacombs.html">Catacombs</a></nav><main><h1>Collector mages</h1>
+<p>Collectors drag corpses to the Mortuary for the Dustmen, and the Hive's streets keep filling back up with them. This
+optional part changes what comes back: each generic Collector is now a level 2 mage, in the same brown robe and with
+the same name and the same things to say.</p>
+<p>They keep the Collector's body, colour, items, saves and dialogue. The game's own per-section script still walks its
+rounds, and the new combat script takes over when somebody starts a fight. They stay neutral until attacked, and only
+the Collector that was attacked turns hostile; the others do not call for help.</p>
+<p class=note>Sources: PST's AR0100, AR0101, AR0300 and AR0400 respawn sections, the COLLECTH creature, its DCOLLECH
+dialogue and the per-section scripts (research/planescape/areas/hive.md, research/creatures/planescape/cre_full.csv),
+VERIFIED; making the generic Collectors into three level 2 mages is our idea, INFERRED.</p>
+<h2>What they cast</h2>
+<p>Every variant has two level 1 spells, as a level 2 mage does in second edition. All are spells the game already has,
+and they run out like any other caster.</p>
+<div class=cards><div class=cre><img class=spr src="img/cre_xqcmag.png" alt="Collector"><div><h4>Collector <span class=tag>two Magic Missiles</span></h4>
+<p class=stats>Level 2 · HP 5 · AC 9 · THAC0 20 · 1 attack
+per round · dagger 1d6 piercing · 15 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile x2</p></div></div><div class=cre><img class=spr src="img/cre_xqcmg2.png" alt="Collector"><div><h4>Collector <span class=tag>Chromatic Orb and Blindness</span></h4>
+<p class=stats>Level 2 · HP 5 · AC 9 · THAC0 20 · 1 attack
+per round · dagger 1d6 piercing · 15 XP · armour sound: cloth</p>
+<p class=stats>Spells: Chromatic Orb, Blindness</p></div></div><div class=cre><img class=spr src="img/cre_xqcmg3.png" alt="Collector"><div><h4>Collector <span class=tag>Armor and Magic Missile</span></h4>
+<p class=stats>Level 2 · HP 5 · AC 9 · THAC0 20 · 1 attack
+per round · dagger 1d6 piercing · 15 XP · armour sound: cloth</p>
+<p class=stats>Spells: Magic Missile. Opens with Armor</p></div></div></div>
+<h2>How it works</h2>
+<p>Respawning enemies are entries in the area's INI spawn lists. The 22 generic Collector entries in the four street
+areas have <code>cre_file = collecth</code>. The component replaces that with <code>xqcmag,xqcmg2,xqcmg3</code>, so the
+game picks one of the three mages at random. Where they stand, which way they face and how often they refill stay as
+they were. Only the creature file changes: its name, body, items, saves and dialogue stay, and its class, level, combat
+script and memorised spells are the new part.</p>
+<p>The quest guards in AR0103C and the named Collectors placed in the game's areas are left alone.</p>
+<h2>Your save</h2>
+<p>Collectors already standing in your save stay as they are. You'll meet the new mages once the game refills the
+streets.</p>
+<p>The installer asks about this on its own, next to the Mausoleum, Hive casters, Tenement of Thugs and Dustman casters,
+and it works with or without the ambushes. <a href="mausoleum.html">The Mausoleum</a>, <a href="hive.html">Hive
+casters</a> and <a href="dustmen.html">Dustman casters</a> have pages of their own too.</p>
+<p class=note>Source: <code>research/tools/mapgen/modgen.py</code>, which writes the installer.</p></main></body></html>

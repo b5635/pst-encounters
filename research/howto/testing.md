@@ -32,8 +32,8 @@ Owner's rule, 2026-12-27, for every video and every test of how a fight plays:
 - The enemies are hostile first. The party never jumps on a group that stands about peacefully.
 - No Swarm Curse and no Fly Charm (`CFLYCHRM`) in the videos. `natural_clip.lua` takes the charm away before the fight.
 
-`mausoleum.lua` and the caster scripts below are older. They raise hit points so that every caster lives long enough to use every spell.
-That only checks scripts. Don't film with them or judge difficulty by them.
+`mausoleum.lua`, the four shared caster tests and the Hive, Dustman and Collector caster tests are script checks. They
+raise hit points so that every caster lives long enough to use every spell. Don't film with them or judge difficulty by them.
 
 ## Automatic tests
 
@@ -49,6 +49,11 @@ tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\cas
 | numbers, names, groups | nothing, or force the group once and look |
 | any caster's spells or scripts | `casters.lua`, `casters_own.lua`, `casters_approach.lua`, `rats.lua`, in real time and turn-based |
 | Hive casters | the four above, `hive_casters.lua`, `hive_casters_tb.lua`. For the ratio: `hive_spawns.lua` |
+| Tenement of Thugs | `tenement.lua` and `tenement_recruits.lua` (real time, save 000700032; no hit points or stats changed) |
+| Dustman casters | the four caster tests above, `dust_casters.lua`, `dust_casters_tb.lua` |
+| Collector mages | the four caster tests above, `collector_mages.lua`, `collector_mages_tb.lua`, `collector_attack.lua`; for the spawn list `collector_spawns.lua` in a copy with only this component (no ambushes) |
+| Catacombs | `catacombs.lua` (AR1402, AR1403, AR1404; the Ancient Skeleton Mage and Priest cast their memorised spells) and `catacombs_varg.lua` (AR1400's Varg spawn lists field one of the new creatures) |
+| Trash Warrens thugs | the four caster tests above, `trash_casters.lua` (neutral, then the mage and priest cast and the priest heals) and `trash_warrens.lua` (AR0108 actor counts) |
 | Mausoleum | `mausoleum.lua`. The necromancer: `mausoleum_necromancer.lua` |
 | placed enemies | `placed.lua` |
 

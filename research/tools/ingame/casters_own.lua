@@ -6,9 +6,9 @@
 -- Other casters in turn-based mode: change the three in LIST below.
 -- Fails when a caster casts nothing or more than it has memorised, or when a spell goes off with no casting time.
 -- modgen.py CASTERS: all memorised spells of each
-local MAX = {XQHEDG = 6, XQHEDG2 = 11, XQXMAG = 8, XQTIFH = 6, XQWRCL = 7, XQRATL = 5, XQRATH = 9, XQNECR = 9, XQSKPR = 6, XQBHMG = 8, XQBHCL = 8, XQTPRI = 4, XQTMAG = 4}
+local MAX = {XQHEDG = 6, XQHEDG2 = 11, XQXMAG = 8, XQTIFH = 6, XQWRCL = 7, XQRATL = 5, XQRATH = 9, XQNECR = 9, XQSKPR = 6, XQBHMG = 8, XQBHCL = 8, XQTPRI = 4, XQTMAG = 4, XQSDMAG = 7}
 local ALL_NINE = false  -- true for the real-time run: all of them (else three when Forever's turn-based switch is on)
-local LIST = {'XQHEDG', 'XQHEDG2', 'XQXMAG', 'XQTIFH', 'XQWRCL', 'XQNECR', 'XQSKPR', 'XQBHMG', 'XQBHCL', 'XQRATL', 'XQRATH'}  -- XQTPRI, XQTMAG: see mausoleum.lua
+local LIST = {'XQHEDG', 'XQHEDG2', 'XQXMAG', 'XQTIFH', 'XQWRCL', 'XQNECR', 'XQSKPR', 'XQBHMG', 'XQBHCL', 'XQRATL', 'XQRATH', 'XQSDMAG'}  -- XQTPRI, XQTMAG: see mausoleum.lua
 local END = 1300
 local n, tno, X, Y, before, C, mode = 0, nil, 0, 0, {}, {}, 0
 local function note(s) PSTF_Note('casters_own: ' .. s) end

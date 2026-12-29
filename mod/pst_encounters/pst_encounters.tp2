@@ -54,3 +54,23 @@ BEGIN @21 DESIGNATED 11
 LABEL ~pst_encounters_hive_casters~
 INCLUDE ~pst_encounters/lib/hive.tpa~
 
+BEGIN @22 DESIGNATED 12
+LABEL ~pst_encounters_tenement~
+INCLUDE ~pst_encounters/lib/tenement.tpa~
+
+BEGIN @23 DESIGNATED 13
+LABEL ~pst_encounters_dustman_casters~
+INCLUDE ~pst_encounters/lib/dustman.tpa~
+
+BEGIN @24 DESIGNATED 14
+LABEL ~pst_encounters_collector_mages~
+INCLUDE ~pst_encounters/lib/collector.tpa~
+
+BEGIN @25 DESIGNATED 15
+LABEL ~pst_encounters_catacombs~
+INCLUDE ~pst_encounters/lib/catacomb.tpa~
+
+BEGIN @26 DESIGNATED 16
+LABEL ~pst_encounters_trash_warrens~
+INCLUDE ~pst_encounters/lib/warrens.tpa~
+

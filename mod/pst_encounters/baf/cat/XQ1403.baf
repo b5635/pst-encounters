@@ -1,0 +1,13 @@
+IF
+  Global("XQ_CAT_AR1403","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_CAT_AR1403","GLOBAL",1)
+    CreateCreature("XQCSAM",[470.930],0)
+    CreateCreature("XQCSKP",[540.960],0)
+    CreateCreature("XQCSKG",[500.1000],0)
+    CreateCreature("XQCSKW",[460.1034],0)
+    CreateCreature("XQCSKW",[560.1030],0)
+    CreateCreature("XQCSKW",[620.1090],0)
+    Continue()
+END

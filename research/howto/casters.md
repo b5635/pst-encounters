@@ -51,8 +51,10 @@ Spells come from PST only. None are ported from BG2 or IWD.
 
 ## If you have to change the scripts
 
-They are made by `baf_caster` (ambushes), `baf_tomb_caster` (Mausoleum) and `baf_hive_caster` (Hive). `BAF_COMMON`, `HIVE_COMMON` and
-`TOMB_COMMON` are the blocks at the front. Try to solve it in the tables first. One cast looks like this, and it should stay like this:
+They are made by `baf_caster` (ambushes), `baf_tomb_caster` (Mausoleum), `baf_hive_caster` (Hive), `baf_dust_caster`
+(Dustmen), `baf_collector_caster` (Collectors), `baf_trash_caster` (Trash Warrens thugs) and `baf_cat_caster` (Catacombs).
+The blocks at the front are `BAF_COMMON`, `TOMB_COMMON`, `HIVE_COMMON`, `DUST_COMMON`, `COLL_COMMON`, `TRASH_COMMON` and
+the Catacombs' own. Try to solve it in the tables first. One cast looks like this, and it should stay like this:
 
 ```
 IF
@@ -79,3 +81,55 @@ END
 | A block that only sets a variable or calls `Help()` ends in `Continue()` | in turn-based mode it hits first instead of casting |
 
 `check.py` catches several of these. After any script change run all caster tests.
+
+## Dustman casters (component 13)
+
+`DUST_GROUPS` lists the game's generic Dustman templates in groups that are one creature in everything carried over
+(name, body, dialogue, stats, items, team and faction; checked against `cre_full.csv` at build time) and the level and
+mage/priest codes of the copy made from the first template. The copy keeps the group's dialogue, name, body, gender and
+items; only its class, level and memorised spells change. Plain Dustmen are level 1, the Dustman Guards (hp 7 and 8) are
+level 2. `DUST_INI` names the INI sections changed: `orig x4, mage, priest` makes one in three a caster (`4` in
+`tpa_dust()` is the number of plain copies). `DUST_ARE` also makes two of the six generic Dustmen placed in the Mortuary
+yard (`AR0200`) fixed casters: the male `DUSTMB` at (1149,2990) becomes the mage `XQDM1` and
+the female `DUSTFB` at (1166,3208) the priest `XQDP2`. Only the actor's CRE changes, so its place, facing and own scripts
+stay; the four mourners and every other placed Dustman are left alone. The CRE's override is `baf_dust_caster`; the game's
+own Dustman script stays in a lower slot for talk, patrol, running away and fighting by hand. `DUST_COMMON` takes the turn
+on `AttackedBy`/`Help` before the game's script can start `Attack`, and sets the same side-effect globals as the game's own
+scripts (`Mortuary_Alert` and the bar's area-scoped `0205_Angry`). The spells are in `CASTERS` like every other caster.
+The four shared caster tests do not cover the Dustmen (they are neutral until the game's own script is attacked);
+`dust_casters.lua` and `dust_casters_tb.lua` are their script checks.
+
+## Collector mages (component 14)
+
+`COLL_MAGES` holds the three level 2 variants and their spells; `COLL_TPL` is the game's generic `COLLECTH`, and
+`tpa_collector()` changes `cre_file = collecth` in the 22 respawning sections in `COLL_AREAS` to
+`xqcmag,xqcmg2,xqcmg3`. Each copy keeps the Collector's name, body, colour, items, saves and dialogue; only its class
+(1 = mage), intelligence, level, combat script and memorised spells change. `baf_collector_caster` uses `COLL_COMMON`:
+it stays neutral and does not cast until attacked, then does not call `Help` because the Collector's team is unaligned;
+the game's per-section default script still sits below for patrol. The same override ends with the ordinary
+`AttackReevaluate` fallback. Tests: `collector_mages.lua`, `collector_mages_tb.lua`, `collector_attack.lua` and
+`collector_spawns.lua`.
+
+## Catacombs casters (component 15)
+
+`CAT_SPAWN`, `CAT_ARE_REPLACE`, `tpa_catacomb()` and `baf_cat_caster` make the Catacombs component's casters. The component
+has its own skeleton copies and a Large Shadow from IWD `SUMSHAD` (hp 24, ac 7, thac0 17, level 4, 420 xp, ported body
+0xEA20). The two bosses are level 9: the Ancient Skeleton Mage is a class 1 wizard on the Skeleton Monster body, unarmed,
+with two Blacksphere and one Cone of Cold memorised; the Ancient Skeleton Priest is a class 3 priest on the Skeleton Warrior
+body with Curse, three Spiritual Hammer and three Call Lightning. Their `ai` is their own code, their scripts are in
+`baf/cat`, and they are hostile from the start without the ambush or Mausoleum bookkeeping. `catacombs.lua` is their test.
+`SPELL_LIST` now allows 2401 Blacksphere and 2502 Cone of Cold only for `XQCSAM` (owner, 2026-12-28); neither has a
+`SELF_HIT` row because Blacksphere takes all but friends and Cone of Cold only foes.
+
+## Trash Warrens casters (component 16)
+
+`TRASH_ARE`, `TRASH_CRE`, `TRASH_COMMON` and `baf_trash_caster` make the casters among the six replaced Trash Warrens
+thugs in AR0108: `XQTWMG` (level 4 mage, Collector body, Blur, 2 Magic Missiles, Blindness, Ice Knife) and `XQTMPR`
+(level 4 priest, male Hive dweller in blue and brown, Blessing, Curse, 2 Spiritual Hammers, Cure Light Wounds). Both
+use the `TWTHUG1A` template's team, faction and ARE dialogue; only class, body, stats, override script and memorised
+spells differ. They stay neutral until attacked or called by another `THUGS` creature (the AR0108 thugs can be talked
+to, so `TRASH_COMMON` has no spontaneous aggro). The game's own thug scripts stay in the area's slots below the
+override for help, running and walking back. `baf_trash_caster` uses the Hive casters' spell blocks, so attack spells
+stop under half hp and the priest heals itself there. Tests: `trash_casters.lua` (neutral, then the spells and the
+heal) and `trash_warrens.lua` (actor counts in AR0108); the four shared caster tests do not cover these neutral
+casters.

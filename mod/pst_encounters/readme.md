@@ -46,9 +46,86 @@ where the thug would have stood, say the same things and pick fights for the sam
 Like the thugs, they run when they're badly hurt. Thugs already standing around in your save stay thugs. You'll meet the
 new ones once the game refills the streets.
 
+## Dustman casters (optional)
+
+About one in three of the generic Dustmen who keep coming back in the Mortuary (including the Gathering Dust Bar) and the
+Hive is now a level 1 wizard or priest. They keep the same name, body, items, dialogue and scripts as the Dustman they
+replace; they only cast while they have spells and then fight by hand (or run, as they did). The plain Dustmen are level 1,
+with one Magic Missile or one Curse. The Dustman Guards (7 hp) and Dustman Gate Guards (8 hp) are level 2: the wizard has
+two Magic Missiles, the priest Curse and one Cure Light Wounds for itself.
+Two of the six generic Dustmen placed in the Mortuary yard are fixed casters as well: the man is a wizard, the woman a
+priest.
+
+On an older save, the respawning Dustmen change once the game refills the area; the two fixed yard Dustmen only change in
+a new game. Dustmen already standing around stay as they are.
+
+## Tenement of Thugs (optional)
+
+In the Tenement of Thugs, two of the Starved Dog Veterans are now a Starved Dog Mage, a level 5 mage in the Hive's female
+dweller look with orange and black clothes. She has Blur, two Magic Missiles, Blindness, Chromatic Orb, Ice Knife and
+Ball Lightning.
+
+Two of the tenement's empty rooms hold groups of six Starved Dog Recruits. They are level 2 and weaker than the Barking
+Thugs (18 hp, armour class 7, 65 XP), in black and brown, and they fight with the tenement's own gang scripts.
+
+## Collector mages (optional)
+
+The generic Collectors who keep coming back to the Hive's streets are now level 2 mages. They keep the Collector's robe,
+name, items and the same things to say. Each one is one of three mages:
+
+- one with two Magic Missiles;
+- one with Chromatic Orb and Blindness;
+- one with Armor and a Magic Missile.
+
+They stay neutral until attacked, then cast until their two spells are spent and fight with a knife.
+
+Collectors already standing around in your save stay as they are. You'll meet the new ones once the game refills the area.
+
+There is a [page with pictures and stats](https://b5635.github.io/pst-encounters/pst_encounters/collectors.html) on the website.
+
+## Trash Warrens thugs (optional)
+
+Six of the 23 Trash Warrens Thugs in the Trash Warrens are now one of three tougher kinds, two of each. They keep the
+thugs' places, the area's own gang scripts and the thugs' dialogue, and stay neutral until a fight starts.
+
+- A level 4 Trash Warrens Mage in the Collector's robe. It begins with Blur, then has two Magic Missiles, Blindness and
+  Ice Knife.
+- A level 4 Trash Warrens Priest, a male Hive dweller in blue and brown. It has Blessing, Curse, two Spiritual Hammers
+  and a Cure Light Wounds for itself.
+- A level 5 bariaur Trash Warrens Brute with a polearm (36 hp, armour class 6, 350 XP).
+
+The other 17 thugs, Bish and the Collectors are left alone. The two casters use their memorised spells and then fight
+by hand; the brute just fights. The six spots are fixed, not rolled each time you enter the area. In a save where you
+have already been to the Trash Warrens the thugs already in it stay as they were.
+
+There is a [page with pictures and stats](https://b5635.github.io/pst-encounters/pst_encounters/trashwarrens.html) on
+the website.
+
+## Catacombs (optional)
+
+The Weeping Stone Catacombs below the Hive get new undead and shadows:
+
+- AR1402, the Mosaic Crypt, holds two Large Shadows and a level 9 Ancient Skeleton Priest.
+- AR1403, the Dismembered Crypt, holds a Skeleton Priest, a Skeleton Guardian, three Skeleton Warriors and a level 9
+  Ancient Skeleton Mage.
+- AR1404, the Underchamber, has its three cranium rats replaced by Skeleton Fiends.
+- In AR1400 the six Varg spawn points sometimes field a Catacombs Skeleton, Skeleton Warrior, Skeleton Priest,
+  Skeleton Mage or Large Shadow instead of a Varg; everything else in the spawn stays the same.
+
+The Ancient Skeleton Mage is a level 9 wizard on the Skeleton Monster body and is unarmed. It has two Blacksphere
+and one Cone of Cold memorised. The Ancient Skeleton Priest is a level 9 priest with Curse, three Spiritual Hammer and
+three Call Lightning. All of them use the game's own spells, have a set number memorised and run out; they never use
+ForceSpell. The crypts' own contents, traps and containers are unchanged.
+
+The new crypt dead appear the next time you enter AR1402, AR1403 or AR1404; AR1400's Varg packs change when the game
+refills them. Everything already standing in your save stays as it is.
+
+There is a [page with pictures and stats](https://b5635.github.io/pst-encounters/pst_encounters/catacombs.html) on the website.
+
 ## Options
 
-- The Mausoleum and the Hive casters are separate components. Install them with the ambushes, or on their own.
+- The Mausoleum, the Hive casters, the Tenement of Thugs, the Dustman casters, the Collector mages, the Trash Warrens
+  thugs and the Catacombs are separate components. Install them with the ambushes, or on their own.
 
 - Rare, normal, frequent or very frequent ambushes (about 1 in 20, 1 in 10, 1 in 5 or 1 in 2 trips). Pick one.
   There's also "guaranteed", an ambush on every trip. That one is for testing.

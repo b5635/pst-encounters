@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catacombs</title><style>body{background:#17171a;color:#e8e6e1;font:16px/1.55 "Segoe UI",system-ui,sans-serif;margin:0}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}a{color:#d9a24a}
+nav{background:#101012;border-bottom:1px solid #333;padding:10px 20px}nav a{margin-right:18px;text-decoration:none}
+nav a.on{color:#fff;font-weight:600}h1{margin:.2em 0 .3em}h2{margin-top:2em;border-bottom:1px solid #333;padding-bottom:4px}
+p,li{max-width:820px}img{max-width:100%;display:block;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.grid figure{margin:0}figcaption{font-size:14px;color:#aaa;margin-top:4px}
+.map{border:1px solid #333;border-radius:6px;padding:16px;margin:26px 0;background:#1d1d21}
+.map h3{margin:0 0 8px}.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.small{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+table{border-collapse:collapse;margin:10px 0;font-size:15px}td,th{border:1px solid #3a3a40;padding:4px 9px;text-align:left}
+th{background:#26262b}.tag{display:inline-block;background:#2c2c33;border-radius:3px;padding:0 6px;font-size:13px;margin-right:4px}
+code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}.cre{display:flex;gap:16px;align-items:flex-end;margin:0;padding:8px;background:#232328;border-radius:4px}
+.cre img.spr{image-rendering:pixelated;width:auto;max-height:230px;flex:none}.cre h4{margin:0 0 4px}.stats{margin:2px 0}
+.short{margin:18px 0}.short iframe{display:block;width:min(320px,100%);aspect-ratio:9/16;height:auto;border:0;border-radius:6px;background:#000}
+@media(max-width:760px){.row,.small{grid-template-columns:1fr}}</style></head><body><nav><a href="../index.html">PST encounters</a><a href="index.html">Planescape Torment Encounters</a><a href="maps.html">Maps in the mod</a><a href="unused.html">Maps we left out</a><a href="process.html">How a map is made</a><a href="ambushes.html">Ambushes</a><a href="mausoleum.html">The Mausoleum</a><a href="hive.html">Hive casters</a><a href="dustmen.html">Dustman casters</a><a href="collectors.html">Collector mages</a><a href="trashwarrens.html">Trash Warrens thugs</a><a href="catacombs.html" class=on>Catacombs</a></nav><main><h1>Catacombs</h1>
+<p>The Weeping Stone Catacombs below the Hive are mostly quiet in the base game: two crypts are empty and the
+Underchamber holds three cranium rats. This optional part fills them with new undead and shadows, and lets the Varg
+packs in the main hall sometimes field one of them instead.</p>
+<p>The new enemies keep to the crypts and do not join the street ambushes. Their game is Planescape: Torment's own
+spells and bodies; the Large Shadow is Icewind Dale's Shadow Large sprite with the stats of Icewind Dale's Shadow,
+and the skeletons use the mod's ported skeleton sprites.</p>
+<p class=note>Sources: PST AR1400, AR1402, AR1403 and AR1404 (research/planescape/areas/catacombs_and_nations.md),
+VERIFIED; the Large Shadow's sprite is allowed_creatures.md's Shadow Large (IWD MSH2, 0xEA20) and its stats are
+Icewind Dale: Enhanced Edition's SUMSHAD (Shadow), VERIFIED; the Ancient Skeleton Mage and Priest are the owner's
+new level 9 bosses, INFERRED where the source is silent.</p>
+<h2>What is in each crypt</h2>
+<ul>
+<li><b>AR1402, Mosaic Crypt:</b> two Large Shadows and a level 9 Ancient Skeleton Priest.</li>
+<li><b>AR1403, Dismembered Crypt:</b> a Skeleton Priest, a Skeleton Guardian, three Skeleton Warriors and a level 9
+Ancient Skeleton Mage.</li>
+<li><b>AR1404, Underchamber:</b> the three cranium rats are replaced by Skeleton Fiends at the same spots and
+facings.</li>
+<li><b>AR1400, Weeping Stone Catacombs:</b> each of the six Varg spawn points can instead be a Catacombs Skeleton,
+Skeleton Warrior, Skeleton Priest, Skeleton Mage or Large Shadow. The engine picks at random: twelve entries are
+Varg and one is each of those five, so a Varg pack sometimes has one of them.</li>
+</ul>
+<h2>The new enemies</h2>
+<div class=cards><div class=cre><img class=spr src="img/cre_xqcshd.png" alt="Large Shadow"><div><h4>Large Shadow <span class=tag>large shadow</span></h4>
+<p class=stats>Level 4 · HP 24 · AC 7 · THAC0 17 · 1 attack
+per round · natural weapons 2d4 slashing · 420 XP · armour sound: spirit</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqcskm.png" alt="Skeleton"><div><h4>Skeleton <span class=tag>skeleton</span></h4>
+<p class=stats>Level 2 · HP 18 · AC 7 · THAC0 18 · 1 attack
+per round · sword 1d6 slashing · 65 XP · armour sound: bone</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqcskw.png" alt="Skeleton Warrior"><div><h4>Skeleton Warrior <span class=tag>warrior</span></h4>
+<p class=stats>Level 4 · HP 30 · AC 5 · THAC0 16 · 1 attack
+per round · axe 1d8+1 slashing (+1 to hit) · 225 XP · armour sound: plate</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqcskg.png" alt="Skeleton Guardian"><div><h4>Skeleton Guardian <span class=tag>guardian</span></h4>
+<p class=stats>Level 4 · HP 26 · AC 5 · THAC0 17 · 1 attack
+per round · sword 1d8 slashing · 150 XP · armour sound: plate</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqcskp.png" alt="Skeleton Priest"><div><h4>Skeleton Priest <span class=tag>priest</span></h4>
+<p class=stats>Level 4 · HP 26 · AC 5 · THAC0 17 · 1 attack
+per round · mace 1d6 crushing · 250 XP · armour sound: plate</p>
+<p class=stats>Spells: Curse, Spiritual Hammer x3</p></div></div><div class=cre><img class=spr src="img/cre_xqcsmg.png" alt="Skeleton Mage"><div><h4>Skeleton Mage <span class=tag>mage</span></h4>
+<p class=stats>Level 4 · HP 18 · AC 7 · THAC0 19 · 1 attack
+per round · fists 1d4 crushing · 250 XP · armour sound: bone</p>
+<p class=stats>Spells: Magic Missile x2, Chromatic Orb, Blindness</p></div></div><div class=cre><img class=spr src="img/cre_xqcskf.png" alt="Skeleton Fiend"><div><h4>Skeleton Fiend <span class=tag>fiend</span></h4>
+<p class=stats>Level 8 · HP 60 · AC 2 · THAC0 12 · 2 attacks
+per round · claws 1d8+2 crushing (+1 to hit) · 1500 XP · armour sound: bone</p>
+</div></div><div class=cre><img class=spr src="img/cre_xqcsam.png" alt="Ancient Skeleton Mage"><div><h4>Ancient Skeleton Mage <span class=tag>level 9 boss</span></h4>
+<p class=stats>Level 9 · HP 40 · AC 5 · THAC0 15 · 1 attack
+per round · fists · 1500 XP · armour sound: bone</p>
+<p class=stats>Spells: 2401 x2, 2502</p></div></div><div class=cre><img class=spr src="img/cre_xqcsap.png" alt="Ancient Skeleton Priest"><div><h4>Ancient Skeleton Priest <span class=tag>level 9 boss</span></h4>
+<p class=stats>Level 9 · HP 40 · AC 4 · THAC0 15 · 1 attack
+per round · mace 1d8 crushing · 1000 XP · armour sound: plate</p>
+<p class=stats>Spells: Curse, Spiritual Hammer x3, Call Lightning x3</p></div></div></div>
+<h2>What they cast</h2>
+<p>The Ancient Skeleton Mage is a level 9 wizard and is unarmed. It has two Blacksphere and one Cone of Cold
+memorised. The Ancient Skeleton Priest is a level 9 priest with Curse, three Spiritual Hammer and three Call
+Lightning. The Skeleton Mage has Magic Missile, Chromatic Orb and Blindness; the Skeleton Priest has Curse and three
+Spiritual Hammer. Every spell is one the game already has, memorised in the creature, so it runs out. The scripts
+use <code>HaveSpell</code> and <code>Spell</code>, never <code>ForceSpell</code>.</p>
+<p>Blacksphere is aimed and takes everything except the caster's friends. Cone of Cold is a cone from the caster
+that takes foes only. Neither hurts the caster, so neither needs the "too close" guard Call Lightning uses.</p>
+<h2>How it works</h2>
+<p>AR1402 and AR1403 have no area script in the base game, so the component gives each one a small script that creates
+its dead once, the first time the area loads with the component. AR1404's three rat actors are changed in place:
+their creature, default script and name become Skeleton Fiends; their places and facings stay. AR1400's Varg sections
+keep everything except <code>cre_file</code>, which becomes the mixed list; the new creatures bring their own
+override script, which runs above the Varg's own script.</p>
+<p>The new creatures are hostile from the start and simply wait at their posts until they can see the party. The two
+level 9 bosses use the same memorised-spell scripts as the other casters.</p>
+<h2>Your save</h2>
+<p>If you have not entered AR1402, AR1403 or AR1404 since installing the component, the crypt dead are there when
+you next arrive. AR1404's rats change as soon as the area loads; AR1400's Varg packs change when the game refills
+them. Anything already standing in the area stays as it was in an older save.</p>
+<p>The installer asks about this on its own, next to the Mausoleum, Hive casters, Tenement of Thugs, Dustman casters,
+Collector mages and Trash Warrens thugs, and it works with or without the ambushes. <a href="mausoleum.html">The
+Mausoleum</a>, <a href="hive.html">Hive casters</a>, <a href="dustmen.html">Dustman casters</a> and
+<a href="collectors.html">Collector mages</a> have pages of their own too.</p>
+<p class=note>Source: <code>research/tools/mapgen/modgen.py</code>, which writes the installer.</p></main></body></html>

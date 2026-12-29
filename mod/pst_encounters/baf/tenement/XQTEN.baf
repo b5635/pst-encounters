@@ -1,0 +1,20 @@
+IF
+  Global("XQ_TENEMENT_AR0403","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_TENEMENT_AR0403","GLOBAL",1)
+    CreateCreature("XQSDREC",[2248.2346],14)
+    CreateCreature("XQSDREC",[2200.2370],6)
+    CreateCreature("XQSDREC",[2232.2250],14)
+    CreateCreature("XQSDREC",[2312.2346],14)
+    CreateCreature("XQSDREC",[2184.2418],6)
+    CreateCreature("XQSDREC",[2376.2346],14)
+    CreateCreature("XQSDREC",[3576.2238],0)
+    CreateCreature("XQSDREC",[3640.2154],0)
+    CreateCreature("XQSDREC",[3688.2010],0)
+    CreateCreature("XQSDREC",[3672.2070],0)
+    CreateCreature("XQSDREC",[3496.2226],0)
+    CreateCreature("XQSDREC",[3624.2202],0)
+    Continue()
+END
+

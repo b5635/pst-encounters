@@ -27,13 +27,18 @@ param(
   [string]$Component = '4',   # tp2 component: 0 rare, 1 normal, 2 frequent, 3 very frequent, 4 guaranteed
   [switch]$NoMausoleum,         # leave the optional Mausoleum component (10) out
   [switch]$NoHiveCasters,       # leave the optional Hive casters component (11) out
+  [switch]$NoTenement,          # leave the optional Tenement of Thugs component (12) out
+  [switch]$NoDustmanCasters,    # leave the optional Dustman casters component (13) out
+  [switch]$NoCollectorMages,     # leave the optional Collector mages component (14) out
+  [switch]$NoCatacombs,          # leave the optional Catacombs component (15) out
+  [switch]$NoTrashWarrens,       # leave the optional Trash Warrens thugs component (16) out
   [switch]$Remove
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # D:\pst-encounters
 $src  = Join-Path $root 'mod\pst_encounters'
-$all  = @('11', '10', '4', '3', '2', '1', '0')   # uninstall order: every component
+$all  = @('16', '15', '14', '13', '12', '11', '10', '4', '3', '2', '1', '0')   # uninstall order: every component
 
 if (-not (Test-Path (Join-Path $src 'pst_encounters.tp2'))) { Write-Host "missing mod source: $src"; exit 1 }
 
@@ -104,6 +109,11 @@ foreach ($g in $Game) {
   if ($Remove) { Write-Host '  removed'; continue }
   $want = @($Component); if (-not $NoMausoleum) { $want += '10' }
   if (-not $NoHiveCasters) { $want += '11' }
+  if (-not $NoTenement) { $want += '12' }
+  if (-not $NoDustmanCasters) { $want += '13' }
+  if (-not $NoCollectorMages) { $want += '14' }
+  if (-not $NoCatacombs) { $want += '15' }
+  if (-not $NoTrashWarrens) { $want += '16' }
   $code = Invoke-WeiDU $g (@('--force-install-list') + $want)
   if ($code -ne 0) { Write-Host "  install failed (exit $code)"; $failed = $true; continue }
   Write-Host "  ok (components $($want -join ', '))"

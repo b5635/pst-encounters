@@ -811,26 +811,40 @@ class Editor(QMainWindow):
         self.tabs.addTab('Creatures')
         self.tabs.setExpanding(True)
         self.search = QLineEdit(placeholderText='Search', clearButtonEnabled=True)
-        self.which, self.where_kind, self.source, self.kind = Drop(), Drop(), Drop(), Drop()
+        self.which, self.where_kind, self.modded, self.source, self.kind = Drop(), Drop(), Drop(), Drop(), Drop()
         for t, k in (('Added by the mod', 'mod'), ('Edited', 'edited'), ('From the game', 'game'), ('Mod and game', 'all')):
             self.source.addItem(t, k)
         for t, k in (('All areas', None), ('Areas with fights', 'any'), ('Areas without fights', 'none'), ('Areas with respawns', 'back'), ('Edited areas', 'edited')):
             self.which.addItem(t, k)
         self.where_kind.addItem('All places', None)
+        for t, k in (('Any mod state', None), ('Modded areas', 'mod'), ('Unmodded areas', 'clean')):
+            self.modded.addItem(t, k)
+        self.modded.setToolTip('Modded means the Hive casters, Mausoleum, Tenement of Thugs, Catacombs, Dustman casters, Collector mages or Trash Warrens thugs component changes the area, or you placed an enemy in it.')
         self.kind.addItem('All types', None)
         self.items = row_list()
         left = QWidget(objectName='side')
         box = QVBoxLayout(left)
         box.setContentsMargins(8, 8, 8, 8)
-        for w in (self.tabs, self.search, self.where_kind, self.which, self.source, self.kind, self.items):
+        for w in (self.tabs, self.search, self.where_kind, self.which, self.modded, self.source, self.kind, self.items):
             box.addWidget(w)
 
         self.view = MapView()
-        self.only_enemies, self.zones, self.single, self.blocked, self.tomb = (
-            QPushButton(t, checkable=True) for t in ('Enemies only', 'Spawn zones', 'One-time spawns', 'Blocked ground', 'Mausoleum component'))
+        self.only_enemies, self.zones, self.single, self.blocked, self.tomb, self.tenement, self.cat, self.warren = (
+            QPushButton(t, checkable=True) for t in ('Enemies only', 'Spawn zones', 'One-time spawns', 'Blocked ground',
+                                                    'Mausoleum component', 'Tenement component', 'Catacombs component',
+                                                    'Trash Warrens component'))
         self.tomb.setChecked(True)
         self.tomb.setToolTip('On: the enemies you get with the optional Mausoleum component. Off: the ones the game has.')
         self.tomb.hide()
+        self.tenement.setChecked(True)
+        self.tenement.setToolTip('On: the Starved Dogs as the optional Tenement of Thugs component leaves them. Off: the ones the game has.')
+        self.tenement.hide()
+        self.cat.setChecked(True)
+        self.cat.setToolTip('On: the catacombs as the optional Catacombs component leaves them. Off: the ones the game has.')
+        self.cat.hide()
+        self.warren.setChecked(True)
+        self.warren.setToolTip('On: the Trash Warrens thugs as the optional Trash Warrens thugs component leaves them. Off: the ones the game has.')
+        self.warren.hide()
         self.zones.setChecked(True)
         self.zones.setToolTip('Enemy spawn points. The game files give exact points, so the size of a zone means nothing.')
         self.single.setToolTip('Also circle enemies that never come back: "No respawn" and "Spawns once".')
@@ -855,7 +869,7 @@ class Editor(QMainWindow):
         top.setSpacing(8)
         top.addWidget(QLabel('Planescape Encounters', objectName='brand'))
         top.addSpacing(16)
-        for w in (self.only_enemies, self.zones, self.single, self.blocked, self.tomb):
+        for w in (self.only_enemies, self.zones, self.single, self.blocked, self.tomb, self.tenement, self.cat, self.warren):
             top.addWidget(w)
         top.addSpacing(8)
         top.addWidget(self.where)
@@ -900,6 +914,7 @@ class Editor(QMainWindow):
         self.search.textChanged.connect(lambda _: self.fill_list())
         self.which.currentIndexChanged.connect(lambda _: self.fill_list())
         self.where_kind.currentIndexChanged.connect(lambda _: self.fill_list())
+        self.modded.currentIndexChanged.connect(lambda _: self.fill_list())
         self.source.currentIndexChanged.connect(lambda _: self.fill_list())
         self.kind.currentIndexChanged.connect(lambda _: self.fill_list())
         self.page_tabs.tabBarClicked.connect(self.page_clicked)
@@ -912,6 +927,9 @@ class Editor(QMainWindow):
         self.single.toggled.connect(lambda _: self.draw_map())
         self.blocked.toggled.connect(lambda _: self.draw_map())
         self.tomb.toggled.connect(self.tomb_toggled)
+        self.tenement.toggled.connect(self.tenement_toggled)
+        self.cat.toggled.connect(self.cat_toggled)
+        self.warren.toggled.connect(self.warren_toggled)
         self.view.clicked.connect(self.map_clicked)
 
     def start(self):
@@ -953,7 +971,10 @@ class Editor(QMainWindow):
 
     def refresh(self):
         self.creatures, self.placed = D.mod_creatures(), D.placed()
-        self.picker.set_creatures([c for c in self.creatures if not (D.modgen.BASE_C[c['res']]['tomb'] or D.modgen.BASE_C[c['res']]['hive'])] + D.game_enemies())
+        self.picker.set_creatures([c for c in self.creatures if not (D.modgen.BASE_C[c['res']]['tomb'] or D.modgen.BASE_C[c['res']]['hive']
+                                                                     or D.modgen.BASE_C[c['res']]['ten'] or D.modgen.BASE_C[c['res']]['dust']
+                                                                     or D.modgen.BASE_C[c['res']]['coll'] or D.modgen.BASE_C[c['res']]['cat']
+                                                                     or D.modgen.BASE_C[c['res']]['tw'])] + D.game_enemies())
 
     def creature(self, res):
         return next(c for c in self.creatures if c['res'] == res)
@@ -997,25 +1018,52 @@ class Editor(QMainWindow):
         areas, words = self.tabs.currentIndex() == 0, self.search.text().lower()
         self.which.setVisible(areas)
         self.where_kind.setVisible(areas)
+        self.modded.setVisible(areas)
         self.source.setVisible(not areas)
         self.kind.setVisible(not areas)
         at = self.items.verticalScrollBar().value() if getattr(self, 'listed', None) == areas else 0
         self.listed = areas
         self.items.clear()
         if areas:
-            key, kind = self.area and self.area['area'], self.which.currentData()
+            key, kind, mod = self.area and self.area['area'], self.which.currentData(), self.modded.currentData()
             for a in self.areas:
                 f = a['fights']
-                if words not in f'{a["area"]} {a["name"]}'.lower() or kind in ('any', 'back') and not f[kind]:
-                    continue
-                if kind == 'none' and f['any'] or self.where_kind.currentData() not in (None, a['place']):
+                if words not in f'{a["area"]} {a["name"]}'.lower():
                     continue
                 n = sum(p['area'] == a['area'] for p in self.placed)
-                if kind == 'edited' and not n:
+                has = f['any'] or n
+                changed = (a['area'] in D.modgen.HIVE or a['area'] in D.modgen.TOMB or a['area'] in D.modgen.TENEMENT
+                           or a['area'] in D.modgen.CAT_AREAS or a['area'] in D.modgen.DUST_AREAS or a['area'] in D.modgen.COLL_AREAS
+                           or a['area'] in D.modgen.TRASH_ARE or n)
+                if ((kind == 'any' and not has) or (kind == 'none' and has) or (kind == 'back' and not f['back'])
+                        or (kind == 'edited' and not n)):
                     continue
+                if (mod == 'mod' and not changed) or (mod == 'clean' and changed):
+                    continue
+                if self.where_kind.currentData() not in (None, a['place']):
+                    continue
+                sub = [a['area']]
+                if f['back']:
+                    sub.append('↻ respawns')
+                elif has:
+                    sub.append('fights')
+                if a['area'] in D.modgen.HIVE:
+                    sub.append('Hive casters')
+                if a['area'] in D.modgen.TOMB:
+                    sub.append('Mausoleum')
+                if a['area'] in D.modgen.TENEMENT:
+                    sub.append('Tenement component')
+                if a['area'] in D.modgen.CAT_AREAS:
+                    sub.append('Catacombs component')
+                if a['area'] in D.modgen.DUST_AREAS:
+                    sub.append('Dustman casters')
+                if a['area'] in D.modgen.COLL_AREAS:
+                    sub.append('Collector mages')
+                if a['area'] in D.modgen.TRASH_ARE:
+                    sub.append('Trash Warrens thugs')
                 self.items.addItem(row(
-                    a['area'], a['name'] or a['area'], a['area'] + ('  ·  ↻ respawns' if f['back'] else '  ·  fights' if f['any'] else ''),
-                    f'{n} placed' if n else '', subcolor=ZONE['visit'][0] if f['back'] else RING['enemy'] if f['any'] else None))
+                    a['area'], a['name'] or a['area'], '  ·  '.join(sub), f'{n} placed' if n else '',
+                    subcolor=ZONE['visit'][0] if f['back'] else RING['enemy'] if has else None))
         else:
             key = self.draft['res'] if self.draft else self.sel and self.sel[0]['cre']
             source, kind = self.source.currentData(), self.kind.currentData()
@@ -1067,7 +1115,46 @@ class Editor(QMainWindow):
     # -------------------------------------------------------------- middle: the map
     def tomb_toggled(self, _):
         if self.area and self.area['area'] in D.modgen.TOMB:
-            self.area = D.area(self.area['area'], self.tomb.isChecked())
+            self.area = D.area(self.area['area'], self.tomb.isChecked(),
+                               self.area['area'] in D.modgen.TENEMENT and self.tenement.isChecked(),
+                               self.area['area'] in D.modgen.CAT_AREAS and self.cat.isChecked(),
+                               self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked())
+            self.light_up()
+            if self.sel and not self.sel[1]:
+                self.sel = None  # it may not be there any more
+            self.draw_map()
+            self.show_panel()
+
+    def tenement_toggled(self, _):
+        if self.area and self.area['area'] in D.modgen.TENEMENT:
+            self.area = D.area(self.area['area'], self.area['area'] in D.modgen.TOMB and self.tomb.isChecked(),
+                               self.tenement.isChecked(),
+                               self.area['area'] in D.modgen.CAT_AREAS and self.cat.isChecked(),
+                               self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked())
+            self.light_up()
+            if self.sel and not self.sel[1]:
+                self.sel = None  # it may not be there any more
+            self.draw_map()
+            self.show_panel()
+
+    def cat_toggled(self, _):
+        if self.area and self.area['area'] in D.modgen.CAT_AREAS:
+            self.area = D.area(self.area['area'], self.area['area'] in D.modgen.TOMB and self.tomb.isChecked(),
+                               self.area['area'] in D.modgen.TENEMENT and self.tenement.isChecked(),
+                               self.cat.isChecked(),
+                               self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked())
+            self.light_up()
+            if self.sel and not self.sel[1]:
+                self.sel = None  # it may not be there any more
+            self.draw_map()
+            self.show_panel()
+
+    def warren_toggled(self, _):
+        if self.area and self.area['area'] in D.modgen.TRASH_ARE:
+            self.area = D.area(self.area['area'], self.area['area'] in D.modgen.TOMB and self.tomb.isChecked(),
+                               self.area['area'] in D.modgen.TENEMENT and self.tenement.isChecked(),
+                               self.area['area'] in D.modgen.CAT_AREAS and self.cat.isChecked(),
+                               self.warren.isChecked())
             self.light_up()
             if self.sel and not self.sel[1]:
                 self.sel = None  # it may not be there any more
@@ -1086,8 +1173,15 @@ class Editor(QMainWindow):
             QApplication.processEvents()
             try:
                 tomb = name in D.modgen.TOMB
-                self.area = D.area(name, tomb and self.tomb.isChecked())
+                tenement = name in D.modgen.TENEMENT
+                cat = name in D.modgen.CAT_AREAS
+                warren = name in D.modgen.TRASH_ARE
+                self.area = D.area(name, tomb and self.tomb.isChecked(), tenement and self.tenement.isChecked(),
+                                   cat and self.cat.isChecked(), warren and self.warren.isChecked())
                 self.tomb.setVisible(tomb)
+                self.tenement.setVisible(tenement)
+                self.cat.setVisible(cat)
+                self.warren.setVisible(warren)
                 picture = Picture(QPixmap(D.map_file(name)))
                 if self.picture:
                     self.view.scene().removeItem(self.picture)
@@ -1123,8 +1217,12 @@ class Editor(QMainWindow):
         if self.sel and not self.sel[1] and len(self.sel[0]['points']) > 1:
             c = self.sel[0]  # one creature with several points gets them joined; a whole group does not
             scene.addItem(Spotlight(a, [dict(at=c['points'])] if 'x' in c else [dict(at=[q]) for q in c['points']], '#ffffff', shade=False))
+        withcomp = ((a['area'] in D.modgen.TOMB and self.tomb.isChecked())
+                    or (a['area'] in D.modgen.TENEMENT and self.tenement.isChecked())
+                    or (a['area'] in D.modgen.CAT_AREAS and self.cat.isChecked())
+                    or (a['area'] in D.modgen.TRASH_ARE and self.warren.isChecked()))
         self.where.setText(f'Click the map to place: {D.creature_name(self.placing["cre"])}. Esc stops.' if self.placing else
-                           f'{a["area"]}  ·  {len(shown)} {"with the component" if a["area"] in D.modgen.TOMB and self.tomb.isChecked() else "from the game"}  ·  {len(mine)} placed by you')
+                           f'{a["area"]}  ·  {len(shown)} {"with the component" if withcomp else "from the game"}  ·  {len(mine)} placed by you')
 
     def draw_zones(self):
         """Every spot where somebody who can fight turns up, one colour for each way they come."""
@@ -1471,7 +1569,10 @@ class Editor(QMainWindow):
         else:
             weapon = text('Fights with its own natural weapon.', dim=True)
         top = [save, reset]
-        if self.area and not (S.BASE_C[self.draft['res']]['tomb'] or S.BASE_C[self.draft['res']]['hive']):
+        if self.area and not (S.BASE_C[self.draft['res']]['tomb'] or S.BASE_C[self.draft['res']]['hive']
+                              or S.BASE_C[self.draft['res']]['ten'] or S.BASE_C[self.draft['res']]['dust']
+                              or S.BASE_C[self.draft['res']]['coll'] or S.BASE_C[self.draft['res']]['cat']
+                              or S.BASE_C[self.draft['res']]['tw']):
             top.append(button(f'Place in {self.area["area"]}', self.place_draft))
         extra = {k: r[1:] for k, r in S.EXTRA.items()}
         self.set_panel(

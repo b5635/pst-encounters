@@ -17,6 +17,23 @@ def where(res):
             out.append(f'Mausoleum {ar}')
     if res in m.HIVE_CRE:
         out.append('Hive thugs')
+    if res in m.DUST_CRE:
+        out.append('Dustmen')
+    for ar, changes in m.DUST_ARE.items():
+        if any(new == res for _, new, _, _ in changes):
+            out.append(f'Mortuary yard ({ar})')
+    if res in m.COLL_CRE:
+        out.append('generic Collectors (Hive streets)')
+    for ar, t in m.TENEMENT.items():
+        if any(e[1] == res for e in t['replace']) or any(g[0] == res for g in t['groups']):
+            out.append(f'Tenement {ar}')
+    for ar, spots in m.CAT_SPAWN.items():
+        if any(e[0] == res for e in spots):
+            out.append(f'Catacombs {ar}')
+    for ar in sorted({ar for ar, _old, new, _x, _y, _face in m.CAT_ARE_REPLACE if new == res}):
+        out.append(f'Catacombs {ar}')
+    if res in m.CAT_VARG_POOL:
+        out.append('Varg packs (AR1400)')
     out += [f'placed in {p["area"]}' for p in m.PLACED if p['cre'] == res]
     return ', '.join(out) or 'nowhere'
 
@@ -25,7 +42,7 @@ def creatures(word):
     names = m.spell_table()
     for r, c in m.C.items():
         line = (f'{r:8} {c["name"]:24} hp {c["hp"]:<3} ac {c["ac"]:<2} thac0 {c["th"]:<2} attacks {c["att"]} level {c["lvl"]:<2} '
-                f'xp {c["xp"]:<5} {"own weapon" if c["keep"] else c["wpn"]:10} | {where(r)}')
+                f'xp {c["xp"]:<5} {"own weapon" if c["keep"] else (c["wpn"] or "unarmed"):10} | {where(r)}')
         if word and word not in line.lower():
             continue
         print(line)

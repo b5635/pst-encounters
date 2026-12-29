@@ -35,7 +35,8 @@ PORTS = {0xED00: ('MYU1', 'YUAN_TI', 'bg2ee'), 0xED10: ('MYU2', 'YUAN_TI_ELITE',
          0x7300: ('MEAE', 'ELEMENTAL_EARTH', 'bg2ee'), 0x7301: ('MEAS', 'ELEMENTAL_EARTH_SMALL', 'bg2ee'),
          0x7320: ('MAIR', 'ELEMENTAL_AIR', 'bg2ee'), 0x7321: ('MAIS', 'ELEMENTAL_AIR_SMALL', 'bg2ee'),
          0xE240: ('MANI', 'ANIMATED_PLATE', 'iwdee'), 0xE241: ('MAN2', 'ANIMATED_PLATE_DARK', 'iwdee'),
-         0xE242: ('MAN3', 'ANIMATED_PLATE_GREEN', 'iwdee')}
+         0xE242: ('MAN3', 'ANIMATED_PLATE_GREEN', 'iwdee'),
+         0xEA20: ('MSH2', 'SHADOW_LARGE', 'iwdee')}
 # Sequences only the other game has: {id: (game, sequences)}. BG2's skeleton warrior has no casting frames (CA cast, SP conjure);
 # Icewind Dale's is the same sprite, pixel for pixel, and has them for the body and all three weapon layers.
 EXTRA_SEQ = {0xEB10: ('iwdee', ('CA', 'SP'))}
