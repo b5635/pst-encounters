@@ -814,7 +814,7 @@ UNDER_FORM = {
     6: [(-32, -16), (0, -16), (32, -16), (-32, 16), (0, 16), (32, 16)],
 }
 # (name, weight, first band, last band, only in the post-Carceri scripts, creature codes in spawn order)
-# Bands are party leader level <=6, 7, 8, 9+. The old Undersigil creatures (WORM, GEHERLX, GLABREZX) stay in the pools:
+# Bands are party level (LevelPartyGT: average, highest class) <=6, 7, 8, 9+. The old Undersigil creatures (WORM, GEHERLX, GLABREZX) stay in the pools:
 # they are the game's own spawns and use its 2000CATI script. The glabrezu only appears after Carceri, as in the clean game.
 UNDER_ENCOUNTERS = [
     ('Worms', 4, 6, 9, False, ['WORM'] * 4),
@@ -1301,6 +1301,11 @@ THEN
 GENS = 10  # spawn generations: each creature keeps the one it was born in; others clean up (BAF_COMMON)
 BANDS = [('  !LevelGT(Player1,6)\n', 6), ('  LevelGT(Player1,6)\n  !LevelGT(Player1,7)\n', 7),
          ('  LevelGT(Player1,7)\n  !LevelGT(Player1,8)\n', 8), ('  LevelGT(Player1,8)\n', 9)]
+# The Undersigil bands use the party's level, not Player1's (his first class level stays low when he switches class;
+# the ambush bands above are unchanged). IESDP psteetriggers.htm: LevelPartyGT uses the average party level, with only
+# the highest level of a dual/multi-class character counted.
+UNDER_BANDS = [('  !LevelPartyGT(6)\n', 6), ('  LevelPartyGT(6)\n  !LevelPartyGT(7)\n', 7),
+               ('  LevelPartyGT(7)\n  !LevelPartyGT(8)\n', 8), ('  LevelPartyGT(8)\n', 9)]
 
 
 def face(p, to):
@@ -1768,13 +1773,13 @@ END
 
 def baf_under_spawn(name):
     """One of the six AR2000 spawn scripts. Every fixed point creates one squad from the encounters open at the
-    party leader's level band; the last block advances AR2000Spawn_Set and hands the area back to AR2000, as the
-    game's own scripts do."""
+    party's level band (LevelPartyGT); the last block advances AR2000Spawn_Set and hands the area back to AR2000, as
+    the game's own scripts do."""
     spec = UNDER_SCRIPTS[name]
     deep = spec['deep']
     out = []
     for px, py in UNDER_SPOTS[spec['spots']]:
-        for cond, band in BANDS:
+        for cond, band in UNDER_BANDS:
             enc = [e for e in UNDER_ENCOUNTERS if e[2] <= band <= e[3] and (deep or not e[4])]
             assert enc, f'{name}: no encounters at level {band}'
             out.append('IF\n  True()\n' + cond + 'THEN\n')

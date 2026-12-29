@@ -64,8 +64,9 @@ AR2000EA, EB or EC before you have been to Carceri, and AR2000A, B or C after yo
 The chosen script creates one squad at each of its fixed points, advances <code>AR2000Spawn_Set</code> to the next of
 0, 1, 2, and puts AR2000 back. The next visit therefore uses the next of the three scripts, and the three points sets A,
 B and C rotate.</p>
-<p>Each fixed point now rolls one of the squads below for the party leader's level band. Bands are level 6 or lower,
-7, 8 and 9 or higher, the same bands the ambushes use. Higher-level squads only start at their level; low-level squads
+<p>Each fixed point now rolls one of the squads below for the party's level band: the average of the party's levels,
+counting a character's highest class level. Bands are level 6 or lower, 7, 8 and 9 or higher, the same four bands the
+ambushes use. Higher-level squads only start at their level; low-level squads
 stay in the pool. The A/B/C set (after Carceri) adds the Greater Glabrezu and Demogorgon. The game's own worms and
 Trelons stay in every pool, at low weight.</p>
 <table><tr><th>Squad</th><th>Creatures</th><th>Party level</th><th>Scripts</th><th>Weight</th></tr>{rows}</table>

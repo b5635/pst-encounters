@@ -170,8 +170,9 @@ There is a [page with pictures and stats](https://b5635.github.io/pst-encounters
 
 The Undersigil's spawn tables are replaced with level-gated encounters. The area already uses six spawn scripts that
 cycle on each visit: three before you have been to Carceri (EA, EB, EC) and three after (A, B, C). Each script has
-fixed spawn points, and each point now rolls a squad for the party leader's level band (6 or lower, 7, 8, 9 or
-higher). The A/B/C scripts can also bring a Greater Glabrezu or Demogorgon; the others cannot.
+fixed spawn points, and each point now rolls a squad for the party's level band: the average of the party's levels,
+counting each character's highest class level (bands are 6 or lower, 7, 8, 9 or higher). The A/B/C scripts can also
+bring a Greater Glabrezu or Demogorgon; the others cannot.
 
 - The game's own Larval Worms, Trelons and Greater Glabrezus stay in the pools at low weight.
 - Black, copper and rhinoceros beetles, including swarms, and lone rhinoceros beetles.

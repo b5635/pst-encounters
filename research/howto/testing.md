@@ -58,7 +58,7 @@ tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\cas
 | Trash Warrens and village thugs | the four caster tests above, `trash_casters.lua` (neutral, then the Trash Warrens mage and priest cast; the priest heals), `village_mage.lua` (the Village Mage casts its spells alone) and `trash_warrens.lua` (AR0108 actor counts) |
 | Ravel's Maze | `ravels_maze.lua` (the 13 `trig7`..`trig19` sections field the six new creatures; re-rolls until all six appear) |
 | Alley of Dangerous Angles | `alley.lua` (the two leaders' stats, their Bone/Blood/Corpse Fly and Heart/Blood/Clot/Murk/Adder's Tear use, and both gang mages). Run it with `tools\with_ini.ps1 -Set 'gameplay.enemy_items=0' -Run { ... }` so Forever's enemy-items feature does not use the items before the script does |
-| Undersigil | `undersigil.lua` (the level-gated spawn tables in AR2000, run with a low-level save and with 000000990 for the level-9 pool) and `undersigil_creatures.lua` (every new creature code's name) |
+| Undersigil | `undersigil.lua` (the level-gated spawn tables in AR2000, run with a low-level save and with 000000990 for the level-9 pool), `undersigil_creatures.lua` (every new creature code's name), `undersigil_casters_approach.lua` (its three casters stay back and cast, real time) and `undersigil_casters_tb.lua` (the same casters in turn-based combat) |
 | Mausoleum | `mausoleum.lua`. The necromancer: `mausoleum_necromancer.lua` |
 | placed enemies | `placed.lua` |
 

@@ -189,8 +189,11 @@ EA/EB/EC. The component replaces those six scripts with level-gated encounter ta
 A/B/C set adds the glabrezu and Demogorgon. Worms, Trelons and glabrezus are the game's own CREs; the other creatures
 are `under=True` and stay out of the ambushes and the editor picker. The casters (Lizardman Shaman and the two human
 caster kinds) use `baf_under_caster()` and the ordinary memorised `CASTERS` rows. The six placed ARE actors (five
-Larval Worms and Sohmien) are untouched. Tests: `undersigil.lua` (AR2000 spawns at a low-level and a level-9 save)
-and `undersigil_creatures.lua` (every new code's name).
+Larval Worms and Sohmien) are untouched. `UNDER_BANDS` uses `LevelPartyGT` (the average party level, counting each
+character's highest class level) so the Nameless One's other class levels count; the ambushes' `BANDS` are
+unchanged. Tests: `undersigil.lua` (AR2000 spawns at a low-level and a level-9 save), `undersigil_creatures.lua`
+(every new code's name), `undersigil_casters_approach.lua` (its casters stay back and cast) and
+`undersigil_casters_tb.lua` (its casters in turn-based combat).
 
 ### C. The Mausoleum
 
