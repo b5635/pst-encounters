@@ -54,7 +54,7 @@ tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\cas
 | Tenement of Thugs | `tenement.lua` and `tenement_recruits.lua` (real time, save 000700032; no hit points or stats changed) |
 | Dustman casters | the four caster tests above, `dust_casters.lua`, `dust_casters_tb.lua` |
 | Collector mages | the four caster tests above, `collector_mages.lua`, `collector_mages_tb.lua`, `collector_attack.lua`; for the spawn list `collector_spawns.lua` in a copy with only this component (no ambushes) |
-| Catacombs | `catacombs.lua` (AR1402, AR1403, AR1404; the Ancient Skeleton Mage and Priest cast their memorised spells) and `catacombs_varg.lua` (AR1400's Varg spawn lists field one of the new creatures) |
+| Catacombs | `catacombs.lua` (AR1402, AR1403, AR1404; the party is held, the Ancient Skeleton Mage is watched through all 13 memorised spells and the Ancient Skeleton Priest casts its own) and `catacombs_varg.lua` (AR1400's Varg spawn lists field one of the new creatures) |
 | Trash Warrens and village thugs | the four caster tests above, `trash_casters.lua` (neutral, then the Trash Warrens mage and priest cast; the priest heals), `village_mage.lua` (the Village Mage casts its spells alone) and `trash_warrens.lua` (AR0108 actor counts) |
 | Ravel's Maze | `ravels_maze.lua` (the 13 `trig7`..`trig19` sections field the six new creatures; re-rolls until all six appear) |
 | Alley of Dangerous Angles | `alley.lua` (the two leaders' stats, their Bone/Blood/Corpse Fly and Heart/Blood/Clot/Murk/Adder's Tear use, and both gang mages). Run it with `tools\with_ini.ps1 -Set 'gameplay.enemy_items=0' -Run { ... }` so Forever's enemy-items feature does not use the items before the script does |
