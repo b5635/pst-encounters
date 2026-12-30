@@ -86,3 +86,19 @@ BEGIN @29 DESIGNATED 19
 LABEL ~pst_encounters_undersigil~
 INCLUDE ~pst_encounters/lib/undersigil.tpa~
 
+BEGIN @30 DESIGNATED 20
+LABEL ~pst_encounters_curst~
+INCLUDE ~pst_encounters/lib/curst.tpa~
+
+BEGIN @31 DESIGNATED 21
+LABEL ~pst_encounters_wererat_shamans~
+INCLUDE ~pst_encounters/lib/wererats.tpa~
+
+BEGIN @32 DESIGNATED 22
+LABEL ~pst_encounters_wererat_mages~
+INCLUDE ~pst_encounters/lib/wereratmages.tpa~
+
+BEGIN @33 DESIGNATED 23
+LABEL ~pst_encounters_baator~
+INCLUDE ~pst_encounters/lib/baator.tpa~
+

@@ -2,7 +2,7 @@ IF
   Die()
 THEN
   RESPONSE #100
-    IncrementGlobal("GLOBALKill_SDThug","GLOBAL",1)
+    IncrementGlobal("Kill_SDThug","GLOBAL",1)
 END
 
 IF
@@ -192,8 +192,8 @@ THEN
 END
 
 IF
-  GlobalGT("AR0403Tenement_Alarm","GLOBAL",0)
-  !Global("GLOBALSybil_Betrayed","GLOBAL",1)
+  GlobalGT("Tenement_Alarm","AR0403",0)
+  !Global("Sybil_Betrayed","GLOBAL",1)
 THEN
   RESPONSE #100
     Enemy()

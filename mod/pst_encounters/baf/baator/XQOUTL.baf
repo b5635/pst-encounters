@@ -1,0 +1,35 @@
+IF
+  AreaCheck("AR1100")
+  Global("XQ_OUTL_FIRE","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_OUTL_FIRE","GLOBAL",1)
+    CreateCreature("XQBFIR",[1440.2350],8)
+    CreateCreature("XQBFIR",[1560.2380],8)
+    Continue()
+END
+
+IF
+  AreaCheck("AR1100")
+  Global("XQ_OUTL_PATROL","GLOBAL",0)
+  Global("AR1000_Visited","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_OUTL_PATROL","GLOBAL",1)
+    CreateCreature("XQBHRN",[1700.1150],12)
+    CreateCreature("AbishaR1",[1620.1210],12)
+    CreateCreature("AbishaR1",[1780.1210],12)
+    Continue()
+END
+
+IF
+  AreaCheck("AR1100")
+  Global("XQ_OUTL_MARI","GLOBAL",0)
+  Global("AR1000_Visited","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_OUTL_MARI","GLOBAL",1)
+    CreateCreature("XQBMAR",[2700.2150],8)
+    Continue()
+END
+

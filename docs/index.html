@@ -41,6 +41,7 @@ code{background:#24211d;padding:1px 6px;border-radius:3px;font-size:15px}
 .more a{display:block;padding:14px 16px;background:#1b1a18;border:1px solid #2c2822;border-radius:6px;text-decoration:none;color:#e6dfd2}
 .more a:hover{border-color:#e0a54e}
 .more b{display:block;color:#e0a54e;font-weight:600}
+.more i{display:block;font-size:13px;color:#cfc5b2;font-style:normal}
 .more span{font-size:14px;color:#a89f8f}
 footer{max-width:980px;margin:0 auto;padding:24px;border-top:1px solid #2c2822;font-size:14px;color:#8f8676}
 @media(max-width:640px){.maps{grid-template-columns:1fr}.hero{padding-top:60px}}
@@ -54,15 +55,20 @@ footer{max-width:980px;margin:0 auto;padding:24px;border-top:1px solid #2c2822;f
   <a href="pst_encounters/unused.html">Maps we left out</a>
   <a href="pst_encounters/process.html">How a map is made</a>
   <a href="pst_encounters/ambushes.html">Ambushes</a>
-  <a href="pst_encounters/mausoleum.html">The Mausoleum</a>
+  <a href="pst_encounters/mausoleum.html">Mausoleum</a>
   <a href="pst_encounters/hive.html">Hive casters</a>
   <a href="pst_encounters/tenement.html">Tenement of Thugs</a>
   <a href="pst_encounters/dustmen.html">Dustman casters</a>
   <a href="pst_encounters/collectors.html">Collector mages</a>
-  <a href="pst_encounters/trashwarrens.html">Trash Warrens and village thugs</a>
   <a href="pst_encounters/catacombs.html">Catacombs</a>
+  <a href="pst_encounters/trashwarrens.html">Trash Warrens and village thugs</a>
+  <a href="pst_encounters/ravel.html">Ravel&#x27;s Maze</a>
   <a href="pst_encounters/alley.html">Alley of Dangerous Angles</a>
   <a href="pst_encounters/undersigil.html">Undersigil</a>
+  <a href="pst_encounters/curst.html">Curst</a>
+  <a href="pst_encounters/wererats.html">Wererat shamans</a>
+  <a href="pst_encounters/wereratmages.html">Wererat mages</a>
+  <a href="pst_encounters/baator.html">Baator and the Outlands</a>
 </nav>
 
 <header class="hero">
@@ -79,18 +85,11 @@ footer{max-width:980px;margin:0 auto;padding:24px;border-top:1px solid #2c2822;f
   You end up in a Hive back alley and have to fight your way out. Once they're all dead, walk off the edge of
   the map and you're back where you were.</p>
   <ul class="facts">
-    <li>11 ambush groups, from knife gangs and Collectors to yuan-ti flesh traders and a necromancer with skeletons</li>
+    <li>12 ambush groups, from knife gangs and Collectors to yuan-ti flesh traders and a necromancer with skeletons</li>
     <li>8 new back-alley maps</li>
     <li>Tougher groups show up as you level, and some only come out at night</li>
     <li>You pick how often it happens: rare, normal, frequent or very frequent</li>
-    <li>Optional: a tougher Mausoleum, with skeleton guardians, a skeleton priest and mage, a ghast, a necromancer and two Bone Fiends.
-      <a href="pst_encounters/mausoleum.html">See it before and after</a></li>
-    <li>Optional: a level 5 Starved Dog mage replaces two veterans in the Tenement of Thugs, and groups of weaker recruits
-      wait in its empty rooms. <a href="pst_encounters/tenement.html">See the mage and recruits</a></li>
-    <li>Optional: stronger leaders with one-use items, and mages among the gangs, in the Alley of Dangerous Angles.
-      <a href="pst_encounters/alley.html">See the leaders and mages</a></li>
-    <li>Optional: level-gated spawn tables in the Undersigil, from beetles and lizardmen to a marilith.
-      <a href="pst_encounters/undersigil.html">See the creatures and spawn rules</a></li>
+    <li>14 optional parts that change who lives in the game's own areas, from the Mausoleum to Baator</li>
   </ul>
 </section>
 
@@ -121,13 +120,31 @@ footer{max-width:980px;margin:0 auto;padding:24px;border-top:1px solid #2c2822;f
   <p><a href="pst_encounters/ambushes.html">Every group, with stats and spells</a></p>
 </section>
 
-<section>
-  <h2>The new Mausoleum</h2>
+<section id="parts">
+  <h2>Optional parts</h2>
+  <p>The installer asks about each one. Every page has the map, who was there before and who you meet now. The levels are roughly
+  what the Nameless One had there in our own saves.</p>
   <div class="maps">
-    <a href="pst_encounters/mausoleum.html"><img src="pst_encounters/img/tomb_10_before.jpg" alt="Strahan's sanctum in the original game, with skeleton workers" loading="lazy"></a>
-    <a href="pst_encounters/mausoleum.html"><img src="pst_encounters/img/tomb_10_after.jpg" alt="Strahan's sanctum with two Bone Fiends, a guardian and a priest" loading="lazy"></a>
+    <img src="pst_encounters/img/tomb_10_before.jpg" alt="Strahan's sanctum in the original game, with skeleton workers" loading="lazy">
+    <img src="pst_encounters/img/tomb_10_after.jpg" alt="Strahan's sanctum with two Bone Fiends, a guardian and a priest" loading="lazy">
   </div>
-  <p>Strahan's sanctum before and after. This part is optional. <a href="pst_encounters/mausoleum.html">See every room and who's in it</a>.</p>
+  <p>Strahan's sanctum in the Mausoleum, before and after.</p>
+  <div class="more">
+    <a href="pst_encounters/mausoleum.html"><b>Mausoleum</b><i>Level 3-4</i><span>Armed skeletons, guardians, two priests, a mage, a ghast and two Bone Fiends in place of plain skeleton workers</span></a>
+    <a href="pst_encounters/hive.html"><b>Hive casters</b><i>Level 3+</i><span>One Hive Thug in three is a priest or a wizard</span></a>
+    <a href="pst_encounters/dustmen.html"><b>Dustman casters</b><i>Level 3+</i><span>One nameless Dustman in three casts a spell or two</span></a>
+    <a href="pst_encounters/collectors.html"><b>Collector mages</b><i>Level 3+</i><span>The nameless Collectors are level 2 mages, and still peaceful</span></a>
+    <a href="pst_encounters/alley.html"><b>Alley of Dangerous Angles</b><i>Level 3-5</i><span>Both gang leaders are level 6 with one-use charms, and one gang member in four is a mage</span></a>
+    <a href="pst_encounters/tenement.html"><b>Tenement of Thugs</b><i>Level 6-8</i><span>Two Starved Dog Veterans are mages, and two empty rooms hold six recruits each</span></a>
+    <a href="pst_encounters/trashwarrens.html"><b>Trash Warrens and village thugs</b><i>Level about 6</i><span>Two mages, two priests and two bariaur brutes among the thugs, and sometimes a mage in the Buried Village</span></a>
+    <a href="pst_encounters/catacombs.html"><b>Catacombs</b><i>Level 6-7, more for the crypts</i><span>Two empty crypts get undead and a level 9 boss each, and Skeleton Fiends replace three rats</span></a>
+    <a href="pst_encounters/wererats.html"><b>Wererat shamans</b><i>Level about 7</i><span>One wererat in four in the Warrens of Thought is a priest</span></a>
+    <a href="pst_encounters/wereratmages.html"><b>Wererat mages</b><i>Level about 8</i><span>Three of the ten wererats in Lothar&#x27;s dungeon are mages</span></a>
+    <a href="pst_encounters/undersigil.html"><b>Undersigil</b><i>Level 8+</i><span>Beetles, lizardmen, orogs, salamanders, minotaurs, humans and a marilith join the worms and Trelons</span></a>
+    <a href="pst_encounters/ravel.html"><b>Ravel&#x27;s Maze</b><i>Level 11-12</i><span>One wandering trigit in four is an elemental or a shambling mound</span></a>
+    <a href="pst_encounters/curst.html"><b>Curst</b><i>Level 12-13</i><span>Some guards in the town and its prison are mage officers, and a captain guards Vhailor</span></a>
+    <a href="pst_encounters/baator.html"><b>Baator and the Outlands</b><i>Level 14</i><span>Horned devils, pit fiends, mariliths and fire elementals join the fiends</span></a>
+  </div>
 </section>
 
 <section>
@@ -135,7 +152,7 @@ footer{max-width:980px;margin:0 auto;padding:24px;border-top:1px solid #2c2822;f
   <ol>
     <li>Download the zip for your system from the <a href="https://github.com/b5635/pst-encounters/releases/latest">latest release</a>.</li>
     <li>Unzip it into your game folder, next to <code>Torment.exe</code>.</li>
-    <li>Run <code>setup-pst_encounters</code> and pick how often you want ambushes. It also asks if you want the new Mausoleum, the Hive casters, the Tenement of Thugs, the Dustman casters, the Collector mages, the Trash Warrens and village thugs, the Catacombs, Ravel's Maze, the Alley of Dangerous Angles or the Undersigil.</li>
+    <li>Run <code>setup-pst_encounters</code> and pick how often you want ambushes. Then say yes or no to each optional part.</li>
   </ol>
   <p>Needs the Enhanced Edition. Works with PST:EE Forever. To uninstall, run the setup again.</p>
 </section>
@@ -152,15 +169,6 @@ footer{max-width:980px;margin:0 auto;padding:24px;border-top:1px solid #2c2822;f
   <div class="more">
     <a href="pst_encounters/maps.html"><b>The maps</b><span>All 8 ambush maps</span></a>
     <a href="pst_encounters/ambushes.html"><b>Ambushes</b><span>Groups, stats and spells</span></a>
-    <a href="pst_encounters/mausoleum.html"><b>The Mausoleum</b><span>Every room, before and after</span></a>
-    <a href="pst_encounters/hive.html"><b>Hive casters</b><span>One thug in three casts</span></a>
-    <a href="pst_encounters/tenement.html"><b>Tenement of Thugs</b><span>A mage and bigger groups of recruits</span></a>
-    <a href="pst_encounters/dustmen.html"><b>Dustman casters</b><span>One Dustman in three casts</span></a>
-    <a href="pst_encounters/collectors.html"><b>Collector mages</b><span>The Hive's Collectors cast spells</span></a>
-    <a href="pst_encounters/trashwarrens.html"><b>Trash Warrens and village thugs</b><span>A mage, a priest, a brute and a Village Mage</span></a>
-    <a href="pst_encounters/catacombs.html"><b>Catacombs</b><span>Skeletons, shadows and two level 9 bosses</span></a>
-    <a href="pst_encounters/alley.html"><b>Alley of Dangerous Angles</b><span>One-use items for the leaders, mages in both gangs</span></a>
-    <a href="pst_encounters/undersigil.html"><b>Undersigil</b><span>Level-gated spawns, from beetles to a marilith</span></a>
     <a href="editor/index.html"><b>Encounter editor</b><span>See spawns, place enemies</span></a>
     <a href="pst_encounters/process.html"><b>How the maps were made</b><span>Step by step</span></a>
     <a href="pst_encounters/unused.html"><b>Maps we left out</b><span>And why</span></a>

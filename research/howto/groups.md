@@ -22,7 +22,8 @@ grp(1, 'Cutthroats', 12, None,
 `grp(id, name, weight, gate, flavours...)`
 
 - weight: chance compared to the other groups. 12 comes twice as often as 6.
-- gate: `None` always, `'night'` only at night, or a number: from that leader level on (7, 8 or 9). When the group cannot come, Cutthroats come in its place.
+- gate: `None` always, `'night'` only at night, `'murder'` only while the game's `Murder` count is above `MURDER` (12; below that
+  the group is left out of the draw and nothing takes its place), or a number: from that leader level on (7, 8 or 9). When the group cannot come, Cutthroats come in its place.
 
 `fl(bosses, followers, size, second=..., always=..., grow=..., name=...)` is one version of the group. Groups with several pick one at random.
 
@@ -31,6 +32,7 @@ grp(1, 'Cutthroats', 12, None,
 - `second`: who can be the second boss. Left out = same as the bosses. `()` = never one.
 - `always`: exactly one creature from this list on top.
 - `grow`: extra followers at higher levels. Left out = `GROW`. Strong groups use `grow=ONLY9`.
+- `casters`: at most this many casters; one too many becomes the first creature in the follower list. Left out = no limit.
 
 Number of enemies = boss + maybe a second boss + `always` + size + grow, 10 at most (`MAXN`).
 
@@ -50,7 +52,7 @@ Make sure level 6 has somebody: a group whose followers all start at 8 sends onl
 ## Add a group
 
 1. All its creatures must exist ([creatures.md](creatures.md)).
-2. Add a `grp(...)` to `G` with an **unused id**. Next free: 17. Ids 4, 7, 10, 11 and 12 belonged to dropped groups, so do not reuse them.
+2. Add a `grp(...)` to `G` with an **unused id**. Next free: 18. Ids 4, 7, 10, 11 and 12 belonged to dropped groups, so do not reuse them.
 3. Write a comment under it: why this group is on a Sigil street, with a book page or game file, or the label `INFERRED`.
 4. Add the same reason to `WHY` in `research/tools/mapgen/pages.py` under that id, or the website shows the group without one.
 5. Add its name and code to the `ValidateSet` and `$codes` in `research/tools/force_ambush.ps1`. The code is id * 10.

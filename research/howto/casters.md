@@ -196,3 +196,50 @@ Blur and the female with Shroud of Shadows. The male gives the marauder or raide
 Both have Fire and Ice in the 5th-level slot (`ALONE`). They have 13 spells each. Tests: `undersigil_casters_approach.lua` and `undersigil_casters_tb.lua`; the shared
 `casters.lua` and `casters_own.lua` include them. `undersigil_casters_tb.lua` keys the shared "Undersigil Battlemage"
 display name to 13.
+
+## Curst casters (component 20)
+
+`XQCOFF` is the Curst Officer: a level 9 wizard (hp 36, AC 7, THAC0 18, 900 xp, DEX 15, CON 13), the same benchmark as
+the Hedge Wizard Adept, on the upper-class townie male body (0xF040) in brown and dark grey. It has Shield, Magic
+Missile x2, Blindness, Adder's Kiss, Ice Knife, Horror, Ball Lightning x2, Tasha's Unbearable Derisive Laughter, Confusion,
+Force Missiles and Fire and Ice (4/3/3/2/1). `XQCRMA`, `XQCRMB` and `XQCRMC` are the Curst Mages: level 6 wizards (hp
+24, AC 8, THAC0 19, 400 xp) on the Merchant body (0xF02A), with Shield, Magic Missile x2, Blindness and Ice Knife. They
+are copied from `CRSTTHG`, `CRSTTHG2` and `CRSTTHG3` so each keeps one of the three Curst Thug dialogues. `XQCCAP` is
+the single Curst Guard Captain: the game's `CRSTCAPT` template on the Curst Guard body (0xF009), grey armour (PAL32
+row 85), level 12 cleric with class 3 and WIS 16, hp 65, AC 1, THAC0 11, one attack, 1,675 xp. It has Curse, Spiritual
+Hammer x2, Call Lightning, Halo of Lesser Revelation, Blessing, Aid, Prayer, Cure Serious Wounds x2, Cure Critical
+Wounds and Heal. The body has no casting animation. The spells are in `CASTERS` and memorised in the CREs like every
+other caster. See [areas.md](areas.md#b10-curst).
+
+The game's Curst guards and thugs are neutral until attacked, called or, for the guards, until they see the party;
+`CURST_COMMON` in `baf_curst_caster()` takes that turn itself (and copies the AR0702 `ChangeTeam(Myself,49)`) so the
+actor's own general/default scripts cannot start `Attack` before the first spell. The ordinary spell blocks follow,
+gated on `Allegiance(Myself,ENEMY)`; they leave melee to the actor's scripts and, for the creatures made by
+CreateCreature, to CRE default `0702GARD`. The Captain's extra blocks heal `LastHelp` when a team-49 or team-31 guard
+calls for help and is under half hit points, using the same `heal` spells that also let it heal itself. Tests:
+`curst_casters.lua` (the three kinds cast; the Captain heals a hurt guard that calls Help). See
+[testing.md](testing.md).
+
+## Wererat shamans (component 21)
+
+`XQWSHM` is the new level 4 priest: the game's wererat (hp 25, AC 6, THAC0 17, 270 xp) with class 3 and WIS 16, blue
+clothing. It has Blessing, Curse, Cure Light Wounds and two Spiritual Hammers (the level 4 priest's 3/2 slots). It is
+neutral until the game's wererat scripts turn it hostile; `baf_wrat_caster()` wraps the usual spell blocks in
+`Allegiance(Myself,ENEMY)` and has no fallback because the section's general/default scripts still fight by hand. It
+keeps `DWERERAT`. See [areas.md](areas.md#b11-wererat-shamans). Test: `wererats.lua`.
+
+## Wererat mages (component 22)
+
+`XQWRMG` is the new level 5 wizard in Lothar's dungeon: the game's wererat (hp 25, AC 6, THAC0 17, 270 xp) with class
+1, INT 16 and red clothing. It has Shield, Magic Missile x2 and Blindness; Adder's Kiss and Black-Barbed Curse; Ball
+Lightning (the level 5 wizard's 4/2/1 slots). It is neutral until the actor's 0508WRAT script turns it hostile;
+`baf_wrat_caster()` wraps the usual spell blocks in `Allegiance(Myself,ENEMY)` and has no fallback because that script
+still fights by hand. It keeps `DWERERAT` and its wererat items. See
+[areas.md](areas.md#b12-wererat-mages). Test: `wererat_mages.lua`.
+
+## Pit Fiend (component 23)
+
+`XQBPIT` in Baator has Horror, Blindness, two Ball Lightnings, and Fire and Ice, then fights by hand. `baf_baat_caster()` is
+the Undersigil's caster script with a shorter sight (`BAAT_SIGHT`) and Baator's own clean-up variable. It stays at its
+spot until it sees the party. See [areas.md](areas.md#b13-baator-and-the-outlands). Tests: `baator_pitfiend.lua`,
+`casters.lua`, `casters_own.lua`.

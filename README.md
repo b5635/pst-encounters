@@ -10,51 +10,41 @@ you're back where you were.
 
 ## What's in it
 
-- 11 ambush groups: knife gangs, Collectors, a hedge wizard with animated armour or elementals, Xaositects,
+- 12 ambush groups: knife gangs, Collectors, a hedge wizard with animated armour or elementals, Xaositects,
   tieflings, cranium rats and wererats, a necromancer with skeletons, bounty hunters, shadows and ghouls, and
   yuan-ti flesh traders
 - 8 new back-alley maps
 - Tougher groups show up as you level, and some only come out at night
 - Groups mix up their members, so the same gang isn't identical every time
-- Optional: a tougher Mausoleum, with skeleton guardians, a skeleton priest and mage, a ghast, a necromancer, and two Bone Fiends at
-  Strahan's side ([before and after](https://b5635.github.io/pst-encounters/pst_encounters/mausoleum.html),
-  [watch a clip](https://www.youtube.com/shorts/-VniRwP0V60))
-- Optional: about one in three of the Hive Thugs that respawn in the streets is a level 3 priest or wizard instead
-  ([more](https://b5635.github.io/pst-encounters/pst_encounters/hive.html),
-  [watch a clip](https://www.youtube.com/shorts/AIkZKpZfAzo))
-- Optional: about one in three of the generic Dustmen who respawn in the Mortuary and Hive is a level 1 priest or wizard
-  (the guards are level 2), and two of the generic Dustmen in the Mortuary yard are fixed casters; they keep the same
-  dialogue, scripts and items ([more](https://b5635.github.io/pst-encounters/pst_encounters/dustmen.html))
-- Optional: the Tenement of Thugs gains a level 5 Starved Dog mage in place of two veterans, and two bigger groups of
-  weaker Starved Dog recruits in its empty rooms
-  ([more](https://b5635.github.io/pst-encounters/pst_encounters/tenement.html))
-- Optional: the generic Collectors that respawn in the Hive are level 2 mages, still in the Collector's robe
-  ([more](https://b5635.github.io/pst-encounters/pst_encounters/collectors.html))
-- Optional: six of the Trash Warrens' thugs are a level 4 mage, a level 4 priest or a level 5 bariaur brute, and one
-  in three Buried Village thug spawns is a Village Mage
-  ([more](https://b5635.github.io/pst-encounters/pst_encounters/trashwarrens.html))
-- Optional: the Weeping Stone Catacombs gain skeletons and Large Shadows, a level 9 Ancient Skeleton Mage with a
-  full level 9 wizard's spells (levels 1-5, including Blacksphere and Enoll Eva's Duplication), and a level 9 Ancient Skeleton
-  Priest; the Varg packs sometimes field one instead,
-  and the Underchamber's cranium rats become Skeleton Fiends
-  ([more](https://b5635.github.io/pst-encounters/pst_encounters/catacombs.html))
-- Optional: in Ravel's Maze, one in four wandering trigits can be a fire, air, earth, water or magma elemental, or a
-  shambling mound
-- Optional: Krystall and Rotten William in the Alley of Dangerous Angles are now level 6; Krystall carries Bone, Blood
-  and Corpse Fly Charms, Rotten William Heart, Blood and Clot Charms, Murk and an Adder's Tear, and one in four Razor
-  Angels and
-  Darkalley Shivs is a level 2 mage
-  ([more](https://b5635.github.io/pst-encounters/pst_encounters/alley.html))
-- Optional: the Undersigil's spawn tables become level-gated encounters with the game's worms and fiends, beetles,
-  lizardmen with a shaman, orogs, salamanders, minotaurs, a marilith and a black-clad human band
-  ([more](https://b5635.github.io/pst-encounters/pst_encounters/undersigil.html))
+
+## Optional parts
+
+The installer asks about each of these on its own. They work with or without the ambushes. The levels are roughly what our own saves had in each place.
+Each name links to a page with the map, who was there before and who you meet now.
+
+| Part | Nameless One's level | What changes |
+| --- | --- | --- |
+| [Mausoleum](https://b5635.github.io/pst-encounters/pst_encounters/mausoleum.html) | 3-4 | Armed skeletons, guardians, two priests, a mage, a ghast and two Bone Fiends in place of plain skeleton workers |
+| [Hive casters](https://b5635.github.io/pst-encounters/pst_encounters/hive.html) | 3+ | One Hive Thug in three is a priest or a wizard |
+| [Dustman casters](https://b5635.github.io/pst-encounters/pst_encounters/dustmen.html) | 3+ | One nameless Dustman in three casts a spell or two |
+| [Collector mages](https://b5635.github.io/pst-encounters/pst_encounters/collectors.html) | 3+ | The nameless Collectors are level 2 mages, and still peaceful |
+| [Alley of Dangerous Angles](https://b5635.github.io/pst-encounters/pst_encounters/alley.html) | 3-5 | Both gang leaders are level 6 with one-use charms, and one gang member in four is a mage |
+| [Tenement of Thugs](https://b5635.github.io/pst-encounters/pst_encounters/tenement.html) | 6-8 | Two Starved Dog Veterans are mages, and two empty rooms hold six recruits each |
+| [Trash Warrens and village thugs](https://b5635.github.io/pst-encounters/pst_encounters/trashwarrens.html) | about 6 | Two mages, two priests and two bariaur brutes among the thugs, and sometimes a mage in the Buried Village |
+| [Catacombs](https://b5635.github.io/pst-encounters/pst_encounters/catacombs.html) | 6-7, more for the crypts | Two empty crypts get undead and a level 9 boss each, and Skeleton Fiends replace three rats |
+| [Wererat shamans](https://b5635.github.io/pst-encounters/pst_encounters/wererats.html) | about 7 | One wererat in four in the Warrens of Thought is a priest |
+| [Wererat mages](https://b5635.github.io/pst-encounters/pst_encounters/wereratmages.html) | about 8 | Three of the ten wererats in Lothar's dungeon are mages |
+| [Undersigil](https://b5635.github.io/pst-encounters/pst_encounters/undersigil.html) | 8+ | Beetles, lizardmen, orogs, salamanders, minotaurs, humans and a marilith join the worms and Trelons |
+| [Ravel's Maze](https://b5635.github.io/pst-encounters/pst_encounters/ravel.html) | 11-12 | One wandering trigit in four is an elemental or a shambling mound |
+| [Curst](https://b5635.github.io/pst-encounters/pst_encounters/curst.html) | 12-13 | Some guards in the town and its prison are mage officers, and a captain guards Vhailor |
+| [Baator and the Outlands](https://b5635.github.io/pst-encounters/pst_encounters/baator.html) | 14 | Horned devils, pit fiends, mariliths and fire elementals join the fiends |
 
 ## Install
 
 1. Download the zip for your system from the [latest release](https://github.com/b5635/pst-encounters/releases/latest).
 2. Unzip it into your game folder, next to `Torment.exe`.
 3. Run `setup-pst_encounters` and pick how often you want ambushes: rare, normal, frequent or very frequent.
-4. It also asks about the Mausoleum, the Hive casters, the Tenement of Thugs, the Dustman casters, the Collector mages, the Trash Warrens and village thugs, the Catacombs, Ravel's Maze, the Alley of Dangerous Angles and the Undersigil. Say yes or no to each, they work with or without the ambushes.
+4. Say yes or no to each of the optional parts.
 
 Needs the Enhanced Edition. Works with PST:EE Forever. To uninstall, run the setup again and choose uninstall.
 

@@ -25,7 +25,7 @@ def caster_problems():
   mod, out = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters"), []
   src = open(os.path.join(HERE, "mapgen", "modgen.py"), encoding="utf-8").read()
   self_hit = {int(k): int(v) for k, v in re.findall(r"(\d+): (\d+)", re.search(r"^SELF_HIT = \{(.*?)\}", src, re.M | re.S)[1])}
-  scripts = {os.path.basename(f)[:-4]: f for d in ("ai", "tomb", "hive", "tenement", "dust", "collector", "cat", "warrens", "ravel", "alley", "undersigil") for f in sorted(glob.glob(os.path.join(mod, "baf", d, "*.baf")))}
+  scripts = {os.path.basename(f)[:-4]: f for d in ("ai", "tomb", "hive", "tenement", "dust", "collector", "cat", "warrens", "ravel", "alley", "undersigil", "curst", "wererats", "wereratmages", "baator") for f in sorted(glob.glob(os.path.join(mod, "baf", d, "*.baf")))}
   for f in scripts.values():
     name = os.path.basename(f)
     for block in re.split(r"^END\s*$", open(f, encoding="utf-8").read(), flags=re.M):
@@ -44,7 +44,7 @@ def caster_problems():
         if f'  Range("{who}",4)' not in block or not re.search(r'XQ_HOLD","GLOBAL",1|^  !LOS\(NearestEnemyOf', block, re.M):
           out.append(f"{name}: spell {sp} on {who} must wait for him beside the caster and before the fight, or it runs after him")
         if f"cre('{who}'" not in src: out.append(f"{name}: spell {sp} on {who}, who is no creature of the mod")
-  tpa = "".join(open(os.path.join(mod, "lib", f + ".tpa"), encoding="utf-8").read() for f in ("main", "mausoleum", "hive", "tenement", "dustman", "collector", "catacomb", "warrens", "ravel", "alley", "undersigil"))
+  tpa = "".join(open(os.path.join(mod, "lib", f + ".tpa"), encoding="utf-8").read() for f in ("main", "mausoleum", "hive", "tenement", "dustman", "collector", "catacomb", "warrens", "ravel", "alley", "undersigil", "curst", "wererats", "wereratmages", "baator"))
   for part in tpa.split("COPY_EXISTING ")[1:]:  # every spell a script casts is memorised by its CRE, and asked for first
     ai = re.search(r"WRITE_ASCII 0x248 ~(\w+)~", part)
     f = scripts.get(ai[1] if ai else "")
@@ -256,6 +256,64 @@ def alley_problems(g):
   return bad
 
 
+def part_problems():
+  """modgen.PARTS (the editor's modded filter) lists every area the written component files change, and no other."""
+  import glob, re
+  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE]
+  import modgen
+  mod, bad = os.path.join(HERE, "..", "..", "mod", "pst_encounters"), []
+  tp2 = open(os.path.join(mod, "pst_encounters.tp2"), encoding="utf-8").read()
+  files = {int(n): f for n, f in re.findall(r"DESIGNATED (\d+)\s+(?:(?!BEGIN).)*?INCLUDE ~pst_encounters/lib/(\w+)\.tpa~", tp2, re.S)}
+  parts = {n: set(areas) for n, _t, areas in modgen.PARTS}
+  for n, f in files.items():
+    if n < 10: continue
+    if n not in parts:
+      bad.append(f"component {n} ({f}.tpa) is not in modgen.PARTS: the editor would call its areas untouched")
+      continue
+    text = open(os.path.join(mod, "lib", f + ".tpa"), encoding="utf-8").read()
+    names = set(re.findall(r"~(AR\d{4})\.(?:ARE|INI|BCS)~", text))
+    for d in re.findall(r"COMPILE ~pst_encounters/(baf/\w+)~", text):
+      for b in glob.glob(os.path.join(mod, d, "*.baf")):
+        m = re.match(r"(AR\d{4})\w*\.baf$", os.path.basename(b))
+        names |= {m[1]} if m else set()
+    for b in re.findall(r"EXTEND_TOP ~BALDUR\.BCS~ ~pst_encounters/([\w/]+\.baf)~", text):
+      names |= set(re.findall(r'AreaCheck\("(AR\d{4})"\)', open(os.path.join(mod, b), encoding="utf-8").read()))
+    if names != parts[n]:
+      bad.append(f"modgen.PARTS {n}: lists {sorted(parts[n])}, but {f}.tpa changes {sorted(names)}")
+  return bad
+
+
+def spawn_name_problems():
+  """Every creature of ours that a spawn list or script names is one the mod builds. The game skips a wrong name without a word:
+  until 2026-12-30 the wererat lists said xqwrshm for XQWSHM, and one wererat in four was simply missing."""
+  import glob, re
+  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE]
+  import modgen
+  mod, bad = os.path.join(HERE, "..", "..", "mod", "pst_encounters"), []
+  have = {c.upper() for c in modgen.C}
+  for f in glob.glob(os.path.join(mod, "lib", "*.tpa")):  # and the copies of them, such as the Mausoleum's trap skeletons
+    have |= {n.upper() for n in re.findall(r"override/(\w+)\.CRE", open(f, encoding="utf-8").read(), re.I)}
+  for f in glob.glob(os.path.join(mod, "lib", "*.tpa")) + glob.glob(os.path.join(mod, "baf", "**", "*.baf"), recursive=True):
+    text = open(f, encoding="utf-8", errors="replace").read()
+    names = set(re.findall(r'CreateCreature\w*\("(xq\w+)"', text, re.I))
+    for line in text.splitlines():
+      if "cre_file" in line.lower():
+        names |= set(re.findall(r"(?<=[,=~ ])(xq\w+)", line.split("cre_file")[-1], re.I))
+    for n in sorted({n.upper() for n in names} - have):
+      bad.append(f"{os.path.relpath(f, mod)}: spawns {n}, which the mod does not build")
+  return bad
+
+
+def scope_problems():
+  """An area's own variable written as a GLOBAL one is another variable, which the game never reads (Undersigil, 2026-12-30)."""
+  import glob, re
+  bad = []
+  for f in glob.glob(os.path.join(HERE, "..", "..", "mod", "pst_encounters", "baf", "**", "*.baf"), recursive=True):
+    for v in sorted(set(re.findall(r'"(AR\d{4}[A-Za-z]\w*|GLOBAL\w+)","GLOBAL"', open(f, encoding="utf-8").read()))):
+      bad.append(f'{os.path.basename(f)}: {v} names its scope twice: write ("{v[6:]}","{v[:6]}")')
+  return bad
+
+
 def under_problems(g):
   """Undersigil component: the fixed points are the game's, every offset is walkable, and nobody moves into an ambush."""
   sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE, os.path.join(HERE, "editor")]
@@ -311,6 +369,179 @@ def under_problems(g):
   for name in list(modgen.UNDER_SCRIPTS) + list(modgen.UNDER_AI):
     if not os.path.exists(os.path.join(mod, "baf", "undersigil", name + ".baf")):
       bad.append(f"Undersigil: no script {name}.baf was generated")
+  return bad
+
+
+def wrat_problems(g):
+  """Wererat shamans component: the 22 generic wererats of AR1600, not the named guards, and nobody comes in an ambush."""
+  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE]
+  import modgen
+  bad = []
+  text = g.text(modgen.WRAT, "INI")
+  sections = {}
+  for m in re.finditer(r"^\[wererat(\d+)\][^\n]*\n(.*?)(?=^\[|\Z)", text, re.M | re.S):
+    n, body = int(m.group(1)), m.group(2)
+    sp = re.search(r"^spec[ \t]*=[ \t]*\[0\.0\.0\.0\.0\.0\.(\d+)\]", body, re.M)
+    cf = re.search(r"^cre_file[ \t]*=[ \t]*([^\r\n]+)", body, re.M)
+    sections[n] = (int(sp.group(1)) if sp else None, cf.group(1).strip().lower() if cf else "",
+                   bool(re.search(r"^dialog[ \t]*=", body, re.M | re.I)))
+  got = {n: s for n, (s, _cf, _d) in sections.items() if s is not None}
+  if got != modgen.WRAT_SHM:
+    bad.append(f"{modgen.WRAT}.INI: the generic wererat sections/specs differ from WRAT_SHM: {got}")
+  for n in modgen.WRAT_SHM:
+    if n not in sections or not sections[n][1].startswith("wrat"):
+      bad.append(f"{modgen.WRAT}.INI: wererat{n} has no wrat cre_file")
+  for n in (8, 9):
+    if n not in sections or not sections[n][2]:
+      bad.append(f"{modgen.WRAT}.INI: named guard wererat{n} is missing or has no dialogue")
+  if 8 in modgen.WRAT_SHM or 9 in modgen.WRAT_SHM:
+    bad.append("WRAT_SHM includes a named guard (wererat8/9)")
+  for r in modgen.WRAT_CRE:
+    if not modgen.C.get(r, {}).get("wshm"):
+      bad.append(f"Wererat shamans: {r} has no wshm marker")
+  for x in modgen.G:
+    for r in modgen.members(x):
+      if modgen.C.get(r, {}).get("wshm"):
+        bad.append(f"group {x['id']} ({x['name']}): {r} belongs to the Wererat shamans component and must not be in an ambush")
+  mod = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters")
+  tpa = open(os.path.join(mod, "lib", "wererats.tpa"), encoding="utf-8").read()
+  for r in modgen.WRAT_CRE:
+    if f"~override/{r}.CRE~" not in tpa:
+      bad.append(f"Wererat shamans: {r} is not installed by lib/wererats.tpa")
+  if not os.path.exists(os.path.join(mod, "baf", "wererats", "XQWSHM.baf")):
+    bad.append("Wererat shamans: no script baf/wererats/XQWSHM.baf was generated")
+  return bad
+
+
+def wrmg_problems(g):
+  """Wererat mages component: three of AR0508's ten wererats are at the spots the installer changes, and nobody comes in an ambush."""
+  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE]
+  import are, modgen
+  bad = []
+  a = are.parse_area(g, modgen.WRMG)
+  have = {}
+  for x in a["actors"]:
+    have.setdefault((x["cre"] or "").upper(), set()).add((x["x"], x["y"]))
+  for old, new, x, y in modgen.WRMG_ARE:
+    if (x, y) not in have.get(old, set()):
+      bad.append(f"{modgen.WRMG}: the game has no {old} at {x},{y} for the Wererat mages component")
+    if new not in modgen.C:
+      bad.append(f"{modgen.WRMG}: Wererat mage replace uses unknown creature {new}")
+    elif not modgen.C[new].get("wrmg"):
+      bad.append(f"{modgen.WRMG}: {new} is not a Wererat mages component creature")
+  n = sum(1 for x in a["actors"] if (x["cre"] or "").upper() == "WERERAT")
+  if n != 10:
+    bad.append(f"{modgen.WRMG}: found {n} WERERAT actors, expected 10 for the Wererat mages component")
+  for r in modgen.WRMG_CRE:
+    if not modgen.C.get(r, {}).get("wrmg"):
+      bad.append(f"Wererat mages: {r} has no wrmg marker")
+  for x in modgen.G:
+    for r in modgen.members(x):
+      if modgen.C.get(r, {}).get("wrmg"):
+        bad.append(f"group {x['id']} ({x['name']}): {r} belongs to the Wererat mages component and must not be in an ambush")
+  mod = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters")
+  tpa = open(os.path.join(mod, "lib", "wereratmages.tpa"), encoding="utf-8").read()
+  for r in modgen.WRMG_CRE:
+    if f"~override/{r}.CRE~" not in tpa:
+      bad.append(f"Wererat mages: {r} is not installed by lib/wereratmages.tpa")
+  if not os.path.exists(os.path.join(mod, "baf", "wereratmages", "XQWRMG.baf")):
+    bad.append("Wererat mages: no script baf/wereratmages/XQWRMG.baf was generated")
+  return bad
+
+
+def baat_problems(g):
+  """Baator and Outlands component: the fixed points are the game's, every spot is walkable, the squads exist, no ambush has its creatures."""
+  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE, os.path.join(HERE, "editor")]
+  import editor_data, modgen, scripts
+  bad, mod = [], os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters")
+  for name, spec in modgen.BAAT_SCRIPTS.items():
+    blocks = scripts.load(g, name)
+    text = scripts.text(blocks) if blocks is not None else ""
+    out = open(os.path.join(mod, "baf", "baator", name + ".baf"), encoding="utf-8").read()
+    if f'SetGlobal("Spawn_Set","AR1000",{spec["next"]})' not in out:
+      bad.append(f"{name}: does not advance AR1000's own Spawn_Set")
+    for x, y in modgen.BAAT_SPOTS[spec["spots"]]:
+      if f"[{x}.{y}]" not in text:
+        bad.append(f"{name}: the game has no spawn point {x},{y} for the Baator component")
+      for _n, _w, codes in modgen.BAAT_SQUADS[spec["hard"]]:
+        for dx, dy in modgen.BAAT_FORM[len(codes)] if codes[0] in modgen.C else [(0, 0)]:
+          if not editor_data.walkable(modgen.BAAT, x + dx, y + dy):
+            bad.append(f"{name}: Baator spawn {codes[0]} at {x + dx},{y + dy} is not walkable")
+  used = {c for sq in modgen.BAAT_SQUADS.values() for *_, codes in sq for c in codes}
+  for var, _t, spots in modgen.OUTL_ONCE:
+    for r, x, y, _f in spots:
+      used.add(r)
+      if not editor_data.walkable(modgen.OUTL, x, y):
+        bad.append(f"{var}: Outlands spawn {r} at {x},{y} is not walkable")
+  for hard, sq in modgen.BAAT_SQUADS.items():
+    if sum(w for _n, w, _c in sq) != 100:
+      bad.append(f"Baator squads ({'hard' if hard else 'light'}): the weights do not add up to 100")
+  for r in used:
+    if r not in modgen.C and not g.where(r.upper(), "CRE"):
+      bad.append(f"Baator component: unknown creature {r}")
+  tpa = open(os.path.join(mod, "lib", "baator.tpa"), encoding="utf-8").read()
+  for r in modgen.BAAT_CRE:
+    if r not in used:
+      bad.append(f"Baator creature {r} never appears")
+    if f"~override/{r}.CRE~" not in tpa:
+      bad.append(f"Baator: {r} is not installed by lib/baator.tpa")
+    if modgen.C[r]["rearm"] and not g.where(modgen.C[r]["rearm"], "ITM"):
+      bad.append(f"{r}: the game has no weapon {modgen.C[r]['rearm']}")
+  for x in modgen.G:
+    for r in modgen.members(x):
+      if modgen.C.get(r, {}).get("baat"):
+        bad.append(f"group {x['id']} ({x['name']}): {r} belongs to the Baator component and must not be in an ambush")
+  return bad
+
+
+def curst_problems(g):
+  """Curst component: its replaced and removed actors are in the clean game, its added pair stands on walkable ground,
+  and none of its creatures can come in an ambush."""
+  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE, os.path.join(HERE, "editor")]
+  import are, editor_data, modgen
+  bad = []
+  for area, reps in modgen.CURST_ARE.items():
+    a = are.parse_area(g, area)
+    have = {}
+    for x in a["actors"]:
+      have.setdefault((x["cre"] or "").upper(), set()).add((x["x"], x["y"]))
+    for old, new, x, y in reps:
+      if (x, y) not in have.get(old, set()):
+        bad.append(f"{area}: the game has no {old} at {x},{y} for the Curst component")
+      if new not in modgen.C:
+        bad.append(f"{area}: Curst replace uses unknown creature {new}")
+      elif not modgen.C[new].get("curst"):
+        bad.append(f"{area}: {new} is not a Curst component creature")
+    for old, x, y in modgen.CURST_GONE.get(area, []):
+      if (x, y) not in have.get(old, set()):
+        bad.append(f"{area}: the game has no {old} at {x},{y} for the Curst component to remove")
+  for area, t in modgen.CURST_ADD.items():
+    for cre, x, y, _face in t["spots"]:
+      if cre not in modgen.C and not g.where(cre, "CRE"):
+        bad.append(f"{area}: Curst add uses unknown creature {cre}")
+      if not editor_data.walkable(area, x, y):
+        bad.append(f"{area}: Curst add {cre} at {x},{y} is not walkable")
+  for r, c in modgen.C.items():
+    if c.get("curst") and r not in modgen.CURST_CRE:
+      bad.append(f"Curst creature {r} is not in CURST_CRE")
+  for r in modgen.CURST_CRE:
+    if not modgen.C.get(r, {}).get("curst"):
+      bad.append(f"Curst creature {r} has no curst marker")
+  for x in modgen.G:
+    for r in modgen.members(x):
+      if modgen.C.get(r, {}).get("curst"):
+        bad.append(f"group {x['id']} ({x['name']}): {r} belongs to the Curst component and must not be in an ambush")
+  mod = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters")
+  tpa = open(os.path.join(mod, "lib", "curst.tpa"), encoding="utf-8").read()
+  baf = open(os.path.join(mod, "baf", "curst", "XQCRST.baf"), encoding="utf-8").read()
+  for area, t in modgen.CURST_ADD.items():
+    for cre, x, y, face in t["spots"]:
+      if f'CreateCreature("{cre}",[{x}.{y}],{face})' not in baf:
+        bad.append(f"{area}: baf/curst/XQCRST.baf does not create {cre} at {x},{y} with facing {face}")
+  if "EXTEND_TOP ~BALDUR.BCS~ ~pst_encounters/baf/curst/XQCRST.baf~" not in tpa:
+    bad.append("Curst: lib/curst.tpa does not put XQCRST.baf on BALDUR.BCS")
+  if "XQCRSGON" not in tpa:
+    bad.append("Curst: lib/curst.tpa does not use the removal script XQCRSGON")
   return bad
 
 
@@ -376,6 +607,13 @@ def main(a):
   bad += ravel_problems(game("pstee_clean"))
   bad += alley_problems(game("pstee_clean"))
   bad += under_problems(game("pstee_clean"))
+  bad += scope_problems()
+  bad += part_problems()
+  bad += spawn_name_problems()
+  bad += curst_problems(game("pstee_clean"))
+  bad += wrat_problems(game("pstee_clean"))
+  bad += wrmg_problems(game("pstee_clean"))
+  bad += baat_problems(game("pstee_clean"))
   n = {s: sum(v == s for v in state.values()) for s in ("done", "in progress", "skeleton")}
   print("documents:", ", ".join(f"{v} {k}" for k, v in n.items()))
   if "--todo" in a:

@@ -11,9 +11,9 @@ from PySide6.QtGui import (
     QBrush, QColor, QFont, QFontMetricsF, QImageReader, QPainter, QPainterPath, QPalette, QPen, QPixmap,
     QRadialGradient)
 from PySide6.QtWidgets import (
-    QApplication, QComboBox, QFrame, QGraphicsItem, QGraphicsScene, QGraphicsView, QGridLayout, QHBoxLayout, QLabel,
-    QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMessageBox, QPushButton, QScrollArea, QSizePolicy, QSpinBox, QSplitter,
-    QStackedWidget, QStyle, QStyledItemDelegate, QTabBar, QVBoxLayout, QWidget)
+    QApplication, QComboBox, QDoubleSpinBox, QFrame, QGraphicsItem, QGraphicsScene, QGraphicsView, QGridLayout,
+    QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMessageBox, QPushButton, QScrollArea,
+    QSizePolicy, QSpinBox, QSplitter, QStackedWidget, QStyle, QStyledItemDelegate, QTabBar, QVBoxLayout, QWidget)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 D = None  # editor_data, loaded once the window is up: reading the game's scripts takes a few seconds
@@ -61,7 +61,7 @@ QScrollBar::handle:vertical:hover {{ background: #7a6738 }}
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {{ background: none; height: 0 }}
 QToolTip {{ background: {CARD}; color: {TEXT}; border: 1px solid {ACCENT}; padding: 4px }}
 '''
-LABEL = dict(hp='HP', ac='AC', th='THAC0', att='Attacks', lvl='Level', st='Strength', dx='Dexterity', co='Constitution', xp='XP',
+LABEL = dict(hp='HP', ac='AC', th='THAC0', att='Attacks/round', lvl='Level', st='Strength', dx='Dexterity', co='Constitution', xp='XP',
              save_death='Death', save_wands='Wands', save_poly='Polymorph', save_breath='Breath', save_spells='Spells',
              res_fire='Fire', res_cold='Cold', res_elec='Electricity', res_acid='Acid', res_magic='Magic', res_slash='Slashing',
              res_crush='Crushing', res_pierce='Piercing', res_missile='Missile')
@@ -481,6 +481,19 @@ class Spin(QSpinBox):
         e.ignore()
 
 
+class SpinF(QDoubleSpinBox):
+    """A half-step number box for attacks per round; the wheel does not change it."""
+    def __init__(self, lo, hi, v):
+        super().__init__()
+        self.setDecimals(1)
+        self.setSingleStep(0.5)
+        self.setRange(min(lo, v), max(hi, v))
+        self.setValue(v)
+
+    def wheelEvent(self, e):
+        e.ignore()
+
+
 class Drop(QComboBox):
     """The style sheet takes the arrow away: draw it."""
     def paintEvent(self, e):
@@ -538,6 +551,15 @@ def card(title, *widgets, colour=None):
     for x in widgets:
         box.addWidget(x)
     return w
+
+
+def dialogue_card(opening):
+    """The first dialogue of a creature: (resref, text) or None."""
+    if not opening:
+        return None
+    name, words = opening
+    words = words.replace('\r\n', '\n').replace('\r', '\n')
+    return card(f'First dialogue ({esc(name)})', text(esc(words).replace('\n', '<br>')))
 
 
 def lines(items):
@@ -817,9 +839,9 @@ class Editor(QMainWindow):
         for t, k in (('All areas', None), ('Areas with fights', 'any'), ('Areas without fights', 'none'), ('Areas with respawns', 'back'), ('Edited areas', 'edited')):
             self.which.addItem(t, k)
         self.where_kind.addItem('All places', None)
-        for t, k in (('Any mod state', None), ('Modded areas', 'mod'), ('Unmodded areas', 'clean')):
+        for t, k in (('Modded or not', None), ('Modded: all', 'mod'), ('Modded: enemies changed', 'enemies'), ('Modded: ambushes only', 'ambush'), ('Untouched by the mod', 'clean')):
             self.modded.addItem(t, k)
-        self.modded.setToolTip('Modded means the Hive casters, Mausoleum, Tenement of Thugs, Catacombs, Dustman casters, Collector mages, Trash Warrens thugs, Ravel\'s Maze, Alley of Dangerous Angles or Undersigil component changes the area, or you placed an enemy in it.')
+        self.modded.setToolTip('Enemies changed: a component replaces or adds somebody there, or you placed an enemy.\nAmbushes only: ambushes can start there, but everybody in the area is the game\'s own.\nEvery component counts, installed or not.')
         self.kind.addItem('All types', None)
         self.items = row_list()
         left = QWidget(objectName='side')
@@ -829,10 +851,10 @@ class Editor(QMainWindow):
             box.addWidget(w)
 
         self.view = MapView()
-        self.only_enemies, self.zones, self.single, self.blocked, self.tomb, self.tenement, self.cat, self.warren, self.alley = (
+        self.only_enemies, self.zones, self.single, self.blocked, self.tomb, self.tenement, self.cat, self.warren, self.alley, self.curst = (
             QPushButton(t, checkable=True) for t in ('Enemies only', 'Spawn zones', 'One-time spawns', 'Blocked ground',
                                                     'Mausoleum component', 'Tenement component', 'Catacombs component',
-                                                    'Trash Warrens component', 'Alley component'))
+                                                    'Trash Warrens component', 'Alley component', 'Curst component'))
         self.tomb.setChecked(True)
         self.tomb.setToolTip('On: the enemies you get with the optional Mausoleum component. Off: the ones the game has.')
         self.tomb.hide()
@@ -848,6 +870,9 @@ class Editor(QMainWindow):
         self.alley.setChecked(True)
         self.alley.setToolTip('On: the Alley of Dangerous Angles as the optional Alley component leaves it. Off: the ones the game has.')
         self.alley.hide()
+        self.curst.setChecked(True)
+        self.curst.setToolTip('On: Curst with its officers, captain and mages from the optional Curst component. Off: the guard posts the game has.')
+        self.curst.hide()
         self.zones.setChecked(True)
         self.zones.setToolTip('Enemy spawn points. The game files give exact points, so the size of a zone means nothing.')
         self.single.setToolTip('Also circle enemies that never come back: "No respawn" and "Spawns once".')
@@ -872,7 +897,7 @@ class Editor(QMainWindow):
         top.setSpacing(8)
         top.addWidget(QLabel('Planescape Encounters', objectName='brand'))
         top.addSpacing(16)
-        for w in (self.only_enemies, self.zones, self.single, self.blocked, self.tomb, self.tenement, self.cat, self.warren, self.alley):
+        for w in (self.only_enemies, self.zones, self.single, self.blocked, self.tomb, self.tenement, self.cat, self.warren, self.alley, self.curst):
             top.addWidget(w)
         top.addSpacing(8)
         top.addWidget(self.where)
@@ -934,6 +959,7 @@ class Editor(QMainWindow):
         self.cat.toggled.connect(self.cat_toggled)
         self.warren.toggled.connect(self.warren_toggled)
         self.alley.toggled.connect(self.alley_toggled)
+        self.curst.toggled.connect(self.curst_toggled)
         self.view.clicked.connect(self.map_clicked)
 
     def start(self):
@@ -978,7 +1004,9 @@ class Editor(QMainWindow):
         self.picker.set_creatures([c for c in self.creatures if not (D.modgen.BASE_C[c['res']]['tomb'] or D.modgen.BASE_C[c['res']]['hive']
                                                                      or D.modgen.BASE_C[c['res']]['ten'] or D.modgen.BASE_C[c['res']]['dust']
                                                                      or D.modgen.BASE_C[c['res']]['coll'] or D.modgen.BASE_C[c['res']]['cat']
-                                                                     or D.modgen.BASE_C[c['res']]['tw'] or D.modgen.BASE_C[c['res']]['under'])] + D.game_enemies())
+                                                                     or D.modgen.BASE_C[c['res']]['tw'] or D.modgen.BASE_C[c['res']]['under']
+                                                                     or D.modgen.BASE_C[c['res']]['curst'] or D.modgen.BASE_C[c['res']]['wshm'] or D.modgen.BASE_C[c['res']]['wrmg']
+                                                                     or D.modgen.BASE_C[c['res']]['baat'])] + D.game_enemies())
 
     def creature(self, res):
         return next(c for c in self.creatures if c['res'] == res)
@@ -1035,16 +1063,12 @@ class Editor(QMainWindow):
                 if words not in f'{a["area"]} {a["name"]}'.lower():
                     continue
                 n = sum(p['area'] == a['area'] for p in self.placed)
-                has = f['any'] or n
-                changed = (a['area'] in D.modgen.HIVE or a['area'] in D.modgen.TOMB or a['area'] in D.modgen.TENEMENT
-                           or a['area'] in D.modgen.CAT_AREAS or a['area'] in D.modgen.DUST_AREAS or a['area'] in D.modgen.COLL_AREAS
-                           or a['area'] in D.modgen.TRASH_ARE or a['area'] in D.modgen.VILLAGE_THUGS
-                           or a['area'] in D.modgen.RAVEL_AREAS or a['area'] in D.modgen.ALLEY_AREAS
-                           or a['area'] in D.modgen.UNDER_AREAS or n)
+                labels, state = D.mod_state(a['area'])
+                has = f['any'] or n or state == 'enemies'  # two crypts are empty until the mod fills them
                 if ((kind == 'any' and not has) or (kind == 'none' and has) or (kind == 'back' and not f['back'])
                         or (kind == 'edited' and not n)):
                     continue
-                if (mod == 'mod' and not changed) or (mod == 'clean' and changed):
+                if (mod == 'mod' and not state) or (mod == 'clean' and state) or (mod in ('enemies', 'ambush') and state != mod):
                     continue
                 if self.where_kind.currentData() not in (None, a['place']):
                     continue
@@ -1053,30 +1077,9 @@ class Editor(QMainWindow):
                     sub.append('↻ respawns')
                 elif has:
                     sub.append('fights')
-                if a['area'] in D.modgen.HIVE:
-                    sub.append('Hive casters')
-                if a['area'] in D.modgen.TOMB:
-                    sub.append('Mausoleum')
-                if a['area'] in D.modgen.TENEMENT:
-                    sub.append('Tenement component')
-                if a['area'] in D.modgen.CAT_AREAS:
-                    sub.append('Catacombs component')
-                if a['area'] in D.modgen.DUST_AREAS:
-                    sub.append('Dustman casters')
-                if a['area'] in D.modgen.COLL_AREAS:
-                    sub.append('Collector mages')
-                if a['area'] in D.modgen.TRASH_ARE:
-                    sub.append('Trash Warrens thugs')
-                if a['area'] in D.modgen.VILLAGE_THUGS:
-                    sub.append('Village mage spawns')
-                if a['area'] in D.modgen.RAVEL_AREAS:
-                    sub.append("Ravel's Maze")
-                if a['area'] in D.modgen.ALLEY_AREAS:
-                    sub.append('Alley of Dangerous Angles')
-                if a['area'] in D.modgen.UNDER_AREAS:
-                    sub.append('Undersigil component')
+                sub += labels
                 self.items.addItem(row(
-                    a['area'], a['name'] or a['area'], '  ·  '.join(sub), f'{n} placed' if n else '',
+                    a['area'], a['name'] or a['area'], '  ·  '.join(sub), f'{n} placed' if n else 'modded' if state == 'enemies' else 'ambushes' if state else '',
                     subcolor=ZONE['visit'][0] if f['back'] else RING['enemy'] if has else None))
         else:
             key = self.draft['res'] if self.draft else self.sel and self.sel[0]['cre']
@@ -1133,7 +1136,8 @@ class Editor(QMainWindow):
                                self.area['area'] in D.modgen.TENEMENT and self.tenement.isChecked(),
                                self.area['area'] in D.modgen.CAT_AREAS and self.cat.isChecked(),
                                self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked(),
-                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked())
+                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked(),
+                               self.area['area'] in D.modgen.CURST_AREAS and self.curst.isChecked())
             self.light_up()
             if self.sel and not self.sel[1]:
                 self.sel = None  # it may not be there any more
@@ -1146,7 +1150,8 @@ class Editor(QMainWindow):
                                self.tenement.isChecked(),
                                self.area['area'] in D.modgen.CAT_AREAS and self.cat.isChecked(),
                                self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked(),
-                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked())
+                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked(),
+                               self.area['area'] in D.modgen.CURST_AREAS and self.curst.isChecked())
             self.light_up()
             if self.sel and not self.sel[1]:
                 self.sel = None  # it may not be there any more
@@ -1159,7 +1164,8 @@ class Editor(QMainWindow):
                                self.area['area'] in D.modgen.TENEMENT and self.tenement.isChecked(),
                                self.cat.isChecked(),
                                self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked(),
-                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked())
+                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked(),
+                               self.area['area'] in D.modgen.CURST_AREAS and self.curst.isChecked())
             self.light_up()
             if self.sel and not self.sel[1]:
                 self.sel = None  # it may not be there any more
@@ -1172,7 +1178,8 @@ class Editor(QMainWindow):
                                self.area['area'] in D.modgen.TENEMENT and self.tenement.isChecked(),
                                self.area['area'] in D.modgen.CAT_AREAS and self.cat.isChecked(),
                                self.warren.isChecked(),
-                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked())
+                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked(),
+                               self.area['area'] in D.modgen.CURST_AREAS and self.curst.isChecked())
             self.light_up()
             if self.sel and not self.sel[1]:
                 self.sel = None  # it may not be there any more
@@ -1185,7 +1192,22 @@ class Editor(QMainWindow):
                                self.area['area'] in D.modgen.TENEMENT and self.tenement.isChecked(),
                                self.area['area'] in D.modgen.CAT_AREAS and self.cat.isChecked(),
                                self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked(),
-                               self.alley.isChecked())
+                               self.alley.isChecked(),
+                               self.area['area'] in D.modgen.CURST_AREAS and self.curst.isChecked())
+            self.light_up()
+            if self.sel and not self.sel[1]:
+                self.sel = None  # it may not be there any more
+            self.draw_map()
+            self.show_panel()
+
+    def curst_toggled(self, _):
+        if self.area and self.area['area'] in D.modgen.CURST_AREAS:
+            self.area = D.area(self.area['area'], self.area['area'] in D.modgen.TOMB and self.tomb.isChecked(),
+                               self.area['area'] in D.modgen.TENEMENT and self.tenement.isChecked(),
+                               self.area['area'] in D.modgen.CAT_AREAS and self.cat.isChecked(),
+                               self.area['area'] in D.modgen.TRASH_ARE and self.warren.isChecked(),
+                               self.area['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked(),
+                               self.curst.isChecked())
             self.light_up()
             if self.sel and not self.sel[1]:
                 self.sel = None  # it may not be there any more
@@ -1208,14 +1230,16 @@ class Editor(QMainWindow):
                 cat = name in D.modgen.CAT_AREAS
                 warren = name in D.modgen.TRASH_ARE
                 alley = name in D.modgen.ALLEY_AREAS
+                curst = name in D.modgen.CURST_AREAS
                 self.area = D.area(name, tomb and self.tomb.isChecked(), tenement and self.tenement.isChecked(),
                                    cat and self.cat.isChecked(), warren and self.warren.isChecked(),
-                                   alley and self.alley.isChecked())
+                                   alley and self.alley.isChecked(), curst and self.curst.isChecked())
                 self.tomb.setVisible(tomb)
                 self.tenement.setVisible(tenement)
                 self.cat.setVisible(cat)
                 self.warren.setVisible(warren)
                 self.alley.setVisible(alley)
+                self.curst.setVisible(curst)
                 picture = Picture(QPixmap(D.map_file(name)))
                 if self.picture:
                     self.view.scene().removeItem(self.picture)
@@ -1255,7 +1279,8 @@ class Editor(QMainWindow):
                     or (a['area'] in D.modgen.TENEMENT and self.tenement.isChecked())
                     or (a['area'] in D.modgen.CAT_AREAS and self.cat.isChecked())
                     or (a['area'] in D.modgen.TRASH_ARE and self.warren.isChecked())
-                    or (a['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked()))
+                    or (a['area'] in D.modgen.ALLEY_AREAS and self.alley.isChecked())
+                    or (a['area'] in D.modgen.CURST_AREAS and self.curst.isChecked()))
         self.where.setText(f'Click the map to place: {D.creature_name(self.placing["cre"])}. Esc stops.' if self.placing else
                            f'{a["area"]}  ·  {len(shown)} {"with the component" if withcomp else "from the game"}  ·  {len(mine)} placed by you')
 
@@ -1440,9 +1465,12 @@ class Editor(QMainWindow):
         where = f' at {c["x"]}, {c["y"]}' if 'x' in c else f' at {points[0][0]}, {points[0][1]}' if len(points) == 1 else f' · {len(points)} spawn points' if points else ''
         cards = [header(i['name'], i['sprite'], side, ' · '.join(x for x in (i['race'], i['cls']) if x != 'No class'),
                         c['cre'] + where, *([f'One of {c["variants"]} variants here'] if c.get('variants', 1) > 1 else [])),
-                 *([across(button(f'Place in {self.area["area"]}', lambda: self.place_from(c['cre'])))] if place else []),
-                 card('Combat', tiles(i['stats'], 3, big=True)), card('Abilities', tiles(i['abilities'], 6)),
-                 card('Saving throws (lower is better)', tiles(i['saves'], 5))]
+                 *([across(button(f'Place in {self.area["area"]}', lambda: self.place_from(c['cre'])))] if place else [])]
+        opening = dialogue_card((D.game_dialogue(c.get('dialog')) if c.get('dialog') else None) or i.get('dialogue'))
+        if opening is not None:
+            cards.append(opening)
+        cards += [card('Combat', tiles(i['stats'], 3, big=True)), card('Abilities', tiles(i['abilities'], 6)),
+                  card('Saving throws (lower is better)', tiles(i['saves'], 5))]
         if resist:
             cards.append(card('Resistances', Bars(resist)))
         for title, key in (('Items', 'items'), ('Memorised spells', 'spells'), ('Scripts', 'scripts')):
@@ -1523,13 +1551,26 @@ class Editor(QMainWindow):
 
         def number(k, lo, hi):
             base, name = c['base'][k], QLabel(LABEL[k])
-            spin = Spin(lo, hi, v.get(k, base))
-            spin.setToolTip(f'Normally {base}')
+            if k == 'att':
+                spin = SpinF(0.5, 5, D.attacks_per_round(v.get(k, base)))
+                spin.setToolTip(f'Normally {D.attacks_text(base)}')
+            else:
+                spin = Spin(lo, hi, v.get(k, base))
+                spin.setToolTip(f'Normally {base}')
 
             def colour():
                 name.setStyleSheet(f'color: {ACCENT}; font-weight: bold' if k in v else '')
 
             def changed(n):
+                if k == 'att':
+                    n = round(n * 2) / 2
+                    if abs(n - spin.value()) > 1e-9:
+                        spin.blockSignals(True)
+                        spin.setValue(n)
+                        spin.blockSignals(False)
+                    n = D.attacks_raw(n)
+                    if n is None:
+                        return
                 if n == base:
                     v.pop(k, None)
                 else:
@@ -1610,9 +1651,11 @@ class Editor(QMainWindow):
                               or S.BASE_C[self.draft['res']]['tw']):
             top.append(button(f'Place in {self.area["area"]}', self.place_draft))
         extra = {k: r[1:] for k, r in S.EXTRA.items()}
+        opening = dialogue_card(D.mod_dialogue(c['res']))
         self.set_panel(
             header(c['name'], c['sprite'], None, f'{c["res"]} · {c["kind"]}', 'In: ' + ', '.join(c['groups']) if c['groups'] else 'In no group'),
             across(*top), edits, text('Changed values are gold. Changes count everywhere this creature appears.', dim=True),
+            *([opening] if opening is not None else []),
             block('Combat', S.STATS), card('Weapon', weapon),
             card('Spells', text('Attack: at the nearest enemy. Buff: on itself when the fight starts. Heal: on itself under half HP. '
                                 'Ally: before the fight, on the fighter beside it. '
@@ -1646,7 +1689,11 @@ class Editor(QMainWindow):
     def delta(self):
         """What the creature being edited has that the original does not: [(what, original, now)]."""
         c, v = self.creature(self.draft['res']), self.draft['v']
-        out = [(LABEL.get(k, 'Weapon'), *(weapon_name(str(x)) if k == 'wpn' else str(x) for x in (c['base'][k], v[k])))
+
+        def shown(k, x):
+            return D.attacks_text(x) if k == 'att' else weapon_name(str(x)) if k == 'wpn' else str(x)
+
+        out = [(LABEL.get(k, 'Weapon'), *(shown(k, x) for x in (c['base'][k], v[k])))
                for k in ('wpn', *LABEL) if k in v]
         was = {(int(n), u): t for u, sp in c['spells'].items() for n, t in sp.items()}
         now = {(r['n'], r['use']): r['t'] for r in v['spells']}

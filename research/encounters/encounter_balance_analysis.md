@@ -107,3 +107,19 @@ the ones the casters.lua scripts must cover first.
   future waylay-style encounters follow the same bounded pattern.
 - Q55 (safe distances to protected scenes) is UNKNOWN until playtested; it is a placement-safety
   question, not a balance one, and every candidate carries it.
+
+## Audit of the installed components (2026-12-30)
+
+Averages per spawn point from the CREs, weighted by the spawn odds: hit points / damage per round if everything hits / XP. Party levels are read from the
+owner's saves: the Nameless One's level, then the party's median average. Both are VERIFIED counts; the verdicts are INFERRED.
+
+| Component | Level in saves | Original | Now | Verdict |
+|---|---|---|---|---|
+| Mausoleum | 3-4, 3.7 | skeleton workers, 10-15 hp | level 7 necromancer at the last door | hard at the end, owner's own redo |
+| Hive, Dustmen, Collectors, Alley, Trash Warrens, Tenement, Wererats | 3-8 | - | - | fine |
+| Catacombs | 6-7, 5.9 | two empty crypts | two level 9 bosses; three Skeleton Fiends at 60 hp | hard, but optional; owner's choice |
+| Ravel's Maze | 11-12, 8.6 | Trigit 49 hp, 750 XP | one in four: about 81 hp, 6,000 XP | harder, well paid, fine |
+| Curst | 12-13, 9.6-10.8 | Guard 55 hp, 3,250 XP | Officer 36 hp, 900 XP, casts | dies faster and pays less than the guard |
+| Undersigil | no save; AR0600 next door 9-11, 8.1 | 360 / 65 / 25,000 | level 6-7 about 165 / 26 / 6,000; level 8-9 about 265 / 50 / 13,500 | a bit easier than the original (first version: 128 / 21 / 4,000) |
+| Baator, with Annah or Grace | 14, 11 | 249 / 37 / 26,800 | 213 / 37 / 23,100 | fine |
+| Baator, without them | 14, 11 | 139 / 12 / 10,100 | 135 / 16 / 11,200 | fine |

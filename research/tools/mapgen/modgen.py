@@ -34,6 +34,25 @@ BUILD = 'E:/pst-mapgen/mod_build'
 # Sigil outdoor areas (ARE area-type bits outdoors + hive/clerk's/lower ward, read from pstee_clean 2026-12-17)
 SIGIL = ['AR0100', 'AR0101', 'AR0200', 'AR0300', 'AR0301', 'AR0400', 'AR0500', 'AR0600']
 
+
+def attacks_per_round(raw):
+    """PST's CRE attack byte as attacks per round: 0-5 are that many, 6-10 are 0.5-4.5 (raw - 5.5), more is none."""
+    if raw > 10:
+        return 0.0
+    return raw - 5.5 if raw >= 6 else float(raw)
+
+
+def attacks_text(raw):
+    return f'{attacks_per_round(raw):g}'
+
+
+def attacks_raw(apr):
+    """The CRE attack byte for whole or half attacks per round, or None when it cannot be stored."""
+    for raw in range(1, 11):
+        if abs(attacks_per_round(raw) - apr) < 1e-9:
+            return raw
+    return None
+
 # ------------------------------------------------------------------ creatures
 # name tra id, template CRE (PST), animation id override, hp, ac, thac0, attacks, level, str, dex, con, xp,
 # weapon (PST generic damage items: IDAG pierce, IMAC crush, ISWD slash), AI script, keep_items (natives keep theirs),
@@ -59,17 +78,19 @@ C = {}
 def cre(res, name, tpl, anim=None, hp=20, ac=7, th=18, att=1, lvl=3, st=15, dx=14, co=14, xp=100, wpn='IDAG1D6',
         ai='XQMELEE', keep=False, race=None, gen=None, port=False, loot=None, colors=None, wanim=None, tomb=False, hold=0,
         hive=None, ten=False, dust=None, coll=None, cat=False, cls=None, tw=None, rav=False, keepdlg=False,
-        alley=False, items=(), keepname=False, keepdv=False, under=False):
+        alley=False, items=(), keepname=False, keepdv=False, under=False, curst=None, wshm=None, wrmg=None, dflt=None, mind=None,
+        baat=False, rearm=None, own=(), extra=None):
     C[res] = dict(name=name, tpl=tpl, anim=anim, hp=hp, ac=ac, th=th, att=att, lvl=lvl, st=st, dx=dx, co=co, xp=xp,
                   wpn=wpn, ai=ai, keep=keep, race=race, gen=gen, port=port, loot=loot, colors=colors, wanim=wanim, tomb=tomb, hold=hold,
                   hive=hive, ten=ten, dust=dust, coll=coll, cat=cat, cls=cls, tw=tw, rav=rav, keepdlg=keepdlg,
-                  alley=alley, items=list(items), keepname=keepname, keepdv=keepdv, under=under)
+                  alley=alley, items=list(items), keepname=keepname, keepdv=keepdv, under=under, curst=curst, wshm=wshm,
+                  wrmg=wrmg, dflt=dflt, mind=mind, baat=baat, rearm=rearm, own=list(own), extra=dict(extra or {}))
 
 
 # Female PST bodies (ANIMATE.IDS / RESDATA.INI names). Putting one on a male template leaves the template's gender in the
 # CRE, and the casting voice goes by it: tp2_creature writes the gender of every body it swaps in (GENDER.IDS 1 / 2 at
 # 0x275, and the sex byte 0x237).
-FEMALE_BODIES = {0xF00A, 0xF013, 0xF019, 0xF03D, 0xF03F, 0xF04B, 0xF053, 0xF059}
+FEMALE_BODIES = {0xF00A, 0xF013, 0xF019, 0xF037, 0xF03D, 0xF03F, 0xF04B, 0xF053, 0xF059}
 
 # Armour hit sound of the ported sprites. PST:EE's CPlanescape::EffectDamageDecodeHitSound (Torment.exe RVA 0x2503F0,
 # disassembled 2026-12-18) formats the target's animation id - 0xF000 with "%d", reads key "armor" from that RESDATA.INI
@@ -80,7 +101,7 @@ PORT_ARMOR = {0xEB00: 4, 0xEB10: 2, 0xEB20: 4, 0xE240: 2, 0xE241: 2, 0xE242: 2, 
               0x7321: 6, 0xE700: 1, 0xE710: 2, 0xE720: 2, 0xED00: 5, 0xED10: 5, 0xEA20: 6,
               0x7302: 5, 0x7310: 6, 0xE24B: 3, 0xE24C: 3, 0xE24D: 6,
               0x1300: 5, 0xE020: 5, 0xE220: 5, 0xE200: 5, 0xE230: 5, 0xE900: 6, 0xE910: 6,
-              0xE070: 5, 0xE510: 5, 0xE500: 5, 0xE520: 5}
+              0xE070: 5, 0xE510: 5, 0xE500: 5, 0xE520: 5, 0xE256: 5, 0x7F2E: 5}
 
 
 def weapon(c):
@@ -192,6 +213,16 @@ cre('XQBHBA', 'Bariaur Bounty Hunter', 'BARIA', hp=36, ac=6, th=15, lvl=5, st=16
     wpn='POLEARM', loot=1)
 cre('XQBHGZ', 'Githzerai Sellsword', 'CRSDSTL', hp=36, ac=3, th=15, lvl=5, st=15, dx=17, co=14, xp=350,
     wpn='ISWD1D10', loot=1)
+# Mercykillers (owner, 2026-12-30). The fighter is PST's own Mercykiller Patron SCMKRS as he is: hp 35, ac 5, thac0 15, level 5,
+# 120 xp, ISWD1D12 [VERIFIED: cre_full.csv]. The mage and the cleric are the same CRE, so faction, team and lawful neutral
+# alignment stay, made into a level 7 caster on another body: the Hive dweller woman (0xF03D) and the merchant (0xF02A, which
+# hits with bare hands, so IMAC1D4). The patron's sprite has no colour ramps; olive (76) and dark red-brown (46) are picked by eye to match it.
+# hp, ac, thac0 and xp are those of the mod's other level 7 casters, XQXMAG and XQBHCL. mind = class and its ability score.
+cre('XQMKF', 'Mercykiller', 'SCMKRS', hp=35, ac=5, th=15, lvl=5, xp=120, keep=True)
+cre('XQMKM', 'Mercykiller Mage', 'SCMKRS', anim=0xF03D, hp=30, ac=7, th=18, lvl=7, st=10, dx=15, co=12, xp=600,
+    wpn='IDAG1D4', ai='XQMKM', loot=2, colors=[5, 76, 41, 46], mind=dict(cls=1, int=16))
+cre('XQMKC', 'Mercykiller Cleric', 'SCMKRS', anim=0xF02A, hp=36, ac=5, th=16, lvl=7, st=13, dx=12, co=14, xp=600,
+    wpn='IMAC1D4', ai='XQMKC', loot=2, colors=[8, 76, 41, 46], mind=dict(cls=3, wis=16))
 cre('XQYUAN', 'Yuan-ti Flesh Trader', 'THUGV1', anim=0xED00, hp=40, ac=3, th=14, att=2, lvl=6, st=17, dx=16,
     co=15, xp=1200, wpn='ISWD1D10', race=47, gen=255, port=True, loot=2, wanim='S0')
 cre('XQYUAE', 'Yuan-ti Abomination', 'THUGV1', anim=0xED10, hp=90, ac=0, th=9, att=2, lvl=10, st=19, dx=16,
@@ -304,6 +335,10 @@ CASTERS = {
                    ally={2211: 1}),  # Hold Undead for Morte, MM, Ice Knife, Blindness, Ball L., Elysium's Tears, Blur; Strength
     'XQBHCL': dict(attack={1301: 1, 1204: 3, 1105: 1}, buff={1303: 1}, heal={1401: 1},
                    ally={1201: 1}),  # Call Lightning, Sp. Hammer, Halo, Prayer, Cure Serious; Aid
+    'XQMKM': dict(attack={2107: 2, 2115: 1, 2202: 1, 2301: 1, 2402: 1}, buff={2203: 1}, heal={},
+                  ally={2211: 1}),  # MM, Blindness, Black-Barbed Curse, Ball L., Confusion, Black-Barbed Shield; Strength
+    'XQMKC': dict(attack={1103: 1, 1204: 2, 1301: 1}, buff={1303: 1}, heal={1401: 1},
+                  ally={1201: 1}),  # Curse, Sp. Hammer, Call Lightning, Prayer, Cure Serious; Aid
     'XQTNEC': dict(attack={2309: 2, 2213: 1, 2201: 2, 2115: 1, 2107: 2}, buff={2408: 1}, heal={}),  # the same with Shroud
     'XQHPRI': dict(attack={1103: 1, 1204: 1}, buff={1101: 1}, heal={1202: 2}),              # Curse, Hammer, Blessing, Cure Moderate
     'XQHWIZ': dict(attack={2201: 1, 2107: 2, 2115: 1}, buff={2102: 1}, heal={}),            # Adder's Kiss, MM, Blindness, Armor
@@ -326,7 +361,8 @@ ALLY_SPELLS = {1201, 2211, 2406}  # Aid, Strength, Improved Strength
 ALLIES = {
     'XQHEDG': ('XQBRAV', 'XQPLAB', 'XQPLAD'), 'XQHEDG2': ('XQPLAG', 'XQPLAB', 'XQPLAD', 'XQBRAV'),
     'XQXMAG': ('XQXBRW', 'XQXBRM', 'XQXTHG'), 'XQBHMG': ('XQOROG', 'XQBHTK', 'XQBHGZ'),
-    'XQBHCL': ('XQBHTK', 'XQBHGZ', 'XQOROG', 'XQOROE', 'XQBHBA'), 'XQUBM1': ('XQUMRD', 'XQURDR')}
+    'XQBHCL': ('XQBHTK', 'XQBHGZ', 'XQOROG', 'XQOROE', 'XQBHBA'), 'XQUBM1': ('XQUMRD', 'XQURDR'),
+    'XQMKM': ('XQMKF',), 'XQMKC': ('XQMKF',)}
 ALLY_REACH = 4   # Range() at which the fighter stands beside the caster
 ALLY_STEP = 32   # px between the two in an ambush: inside the 2 cells areagen.spawn_points keeps free round every point
 
@@ -421,19 +457,22 @@ TOUCH = {2309}  # Vampiric Touch
 # levels) and a rank-and-file pool; pool entries are (CRE, weight, lowest level band[, highest band]). At build time
 # every area script gets VARIANTS fixed rolls of each group per level band (seeded, so a rebuild gives the same mod),
 # so two ambushes by the same group differ, but a group always looks like itself. Level bands: party leader level <=6, 7, 8, 9+.
-# gate: None | 'night' | lowest level band. The lore line is the reason the group is on a Hive street.
+# gate: None | 'night' | lowest level band | 'murder' (only while Murder is above MURDER; before that the group is not in the
+# draw at all, so nothing takes its place). The lore line is the reason the group is on a Hive street.
 VARIANTS = 3
 SECOND = {6: 0.0, 7: 0.25, 8: 0.5, 9: 0.75}  # chance of a second boss, if the flavour has a second-boss pool
 GROW = {6: 0, 7: 0, 8: 1, 9: 2}               # rank and file added on top of the flavour's size roll (sizes one lower since 2026-12-26: owner)
+MURDER = 12  # the game's own Mercykillers attack from here on: GlobalGT("Murder","GLOBAL",12) in DMERKIL1-3 [VERIFIED: global_values.csv]
 ONLY9 = {6: 0, 7: 0, 8: 0, 9: 1}            # the stronger groups: fewer of them, one more only at 9+ (owner, 2026-12-26)
 MAXN = 10                                     # 12 spawn points per map (areagen); keep a margin
 
 
-def fl(boss=(), pool=(), size=(3, 3), second=None, name='', grow=None, always=()):
+def fl(boss=(), pool=(), size=(3, 3), second=None, name='', grow=None, always=(), casters=None):
     """One flavour of a group. second: None = same pool as boss, () = never a second boss. grow: GROW override.
-    always: pool that gives exactly one creature on top of the rest."""
+    always: pool that gives exactly one creature on top of the rest. casters: at most this many; a caster too many becomes the
+    first creature of the pool, which must not be one."""
     return dict(boss=list(boss), pool=list(pool), size=size, second=list(boss if second is None else second),
-                name=name, grow=grow or GROW, always=list(always))
+                name=name, grow=grow or GROW, always=list(always), casters=casters)
 
 
 def grp(gid, name, w, gate, *flavours):
@@ -490,6 +529,11 @@ G = [
            name='mixed company')),
     # someone in Sigil put a price on the Nameless One's head; hired orogs and planar sellswords collect
     # [INFERRED; PST Thokola, Bariaur, Githzerai bodies VERIFIED: pst_bodies.csv]
+    grp(17, 'Mercykillers', 12, 'murder',
+        fl([], [('XQMKF', 3, 6), ('XQMKM', 1, 6), ('XQMKC', 1, 6)], (1, 2), always=[('XQMKF', 1, 6)],
+           grow={6: 0, 7: 1, 8: 2, 9: 3}, casters=2)),  # two casters at most (owner, 2026-12-30)
+    # the faction that hunts criminals comes for a murderer (owner, 2026-12-30); the three in the Smoldering Corpse Bar turn on
+    # him at the same count [VERIFIED: DMERKIL1-3]; hunting him in the street is our idea [INFERRED]
 ]
 FALLBACK = 1  # gated group not available -> cutthroats
 
@@ -523,7 +567,12 @@ def roll(g, band, rng, flavours=None):
     out.append(pick(f['always']))
     n = rng.randint(*f['size']) + f['grow'][band]
     out += [pick(f['pool']) for _ in range(n)]
-    return [r for r in out if r][:MAXN]
+    out = [r for r in out if r]
+    if f['casters'] is not None:
+        spare = [i for i, r in enumerate(out) if C[r]['ai'] in CASTERS][f['casters']:]
+        for i in spare:
+            out[i] = f['pool'][0][0]
+    return out[:MAXN]
 
 
 # ------------------------------------------------------------------ the Mausoleum
@@ -575,8 +624,8 @@ HIVE_THUGS = 4  # to one of each caster
 # game's 2-4 per room because a recruit (18 hp, ac 7, thac0 18, 1d6) is weaker than the Barking Thug (28, ac 3, 15, 1d8).
 TENEMENT = {'AR0403': dict(
     replace=[('SDVET', 'XQSDMAG', 1041, 2000, 64), ('SDVET', 'XQSDMAG', 4289, 1980, 0)],
-    groups=[('XQSDREC', [(2248, 2346, 14), (2200, 2370, 6), (2232, 2250, 14), (2312, 2346, 14), (2184, 2418, 6),
-                         (2376, 2346, 14)]),
+    groups=[('XQSDREC', [(2232, 2250, 14), (2180, 2080, 6), (2120, 2060, 14), (2215, 2150, 14), (2290, 2245, 6),
+                         (2165, 2140, 14)]),
             ('XQSDREC', [(3576, 2238, 0), (3640, 2154, 0), (3688, 2010, 0), (3672, 2070, 0), (3496, 2226, 0),
                          (3624, 2202, 0)])])}
 
@@ -684,10 +733,11 @@ collector_creatures()
 # the Catacombs Skeleton, Warrior, Priest, Mage and the Large Shadow, so a Varg pack sometimes has one of them instead
 # [INFERRED: the owner asked for the Vargouilles to be replaced sometimes]. The two orphan Varg sections take the list
 # too, but they are not in critters and never spawn.
+# Moved on 2026-12-30: walkable ground reaches under the black round these maps, and the first spots of AR1402 were in it.
 CAT_SPAWN = {
-    'AR1402': [('XQCSHD', 600, 1030, 8), ('XQCSHD', 760, 1030, 8), ('XQCSAP', 680, 1075, 8)],
-    'AR1403': [('XQCSAM', 470, 930, 0), ('XQCSKP', 540, 960, 0), ('XQCSKG', 500, 1000, 0),
-               ('XQCSKW', 460, 1034, 0), ('XQCSKW', 560, 1030, 0), ('XQCSKW', 620, 1090, 0)],
+    'AR1402': [('XQCSHD', 560, 790, 8), ('XQCSHD', 820, 920, 8), ('XQCSAP', 870, 760, 6)],
+    'AR1403': [('XQCSAM', 520, 920, 0), ('XQCSKP', 745, 920, 0), ('XQCSKG', 660, 1060, 0),
+               ('XQCSKW', 560, 1000, 0), ('XQCSKW', 720, 1120, 0), ('XQCSKW', 800, 1060, 0)],
 }
 CAT_ARE_REPLACE = [('AR1404', 'RAT', 'XQCSKF', 765, 1100, 12), ('AR1404', 'RAT', 'XQCSKF', 955, 880, 4),
                    ('AR1404', 'RAT', 'XQCSKF', 600, 890, 10)]
@@ -835,7 +885,7 @@ ALLEY_WILL_ITEMS = [
 # ------------------------------------------------------------------ Undersigil
 # Component 19, AR2000. The game's area script swaps in one of six spawn scripts (AR2000A/B/C or AR2000EA/EB/EC) on
 # each visit. AR2000CH picks the A/B/C set once AR0901_Visited is 1 (after Carceri), otherwise the EA/EB/EC set; each
-# script creates its waves at fixed points and then advances AR2000Spawn_Set (0 -> 1 -> 2 -> 0) and swaps AR2000 back.
+# script creates its waves at fixed points and then advances Spawn_Set, a variable of the area AR2000 and not a GLOBAL one (0 -> 1 -> 2 -> 0), and swaps AR2000 back.
 # Sources: AR2000.BCS, AR2000CH.BCS, AR2000A/B/C.BCS and AR2000EA/EB/EC.BCS in pstee_clean, read with scripts.py dump
 # (VERIFIED, 2026-12-29). The fixed points are the game's own and are checked against editor_data.walkable for every
 # creature offset. The component replaces those six scripts only; the six placed ARE actors and the horse are untouched.
@@ -868,26 +918,34 @@ UNDER_FORM = {
 # (name, weight, first band, last band, only in the post-Carceri scripts, creature codes in spawn order)
 # Bands are party level (LevelPartyGT: average, highest class) <=6, 7, 8, 9+. The old Undersigil creatures (WORM, GEHERLX, GLABREZX) stay in the pools:
 # they are the game's own spawns and use its 2000CATI script. The glabrezu only appears after Carceri, as in the clean game.
+# Rebalanced 2026-12-30: the game's own squads average 360 hp and 25,000 xp per point, and the way in is from the Clerk's
+# Ward, where the owner's saves have the Nameless One at level 9-11 and the party at 8 on average. The first tables averaged
+# 128 hp, so the squads grew with the level and the worms and Trelons came back in number.
 UNDER_ENCOUNTERS = [
-    ('Worms', 4, 6, 9, False, ['WORM'] * 4),
-    ('Trelons', 4, 6, 9, False, ['GEHERLX'] * 2),
-    ('Glabrezu', 1, 9, 9, True, ['GLABREZX']),
-    ('Black beetle swarm', 7, 6, 9, False, ['XQBBET'] * 5),
-    ('Copper beetle swarm', 6, 6, 9, False, ['XQCBEET'] * 4),
-    ('Mixed beetle swarm', 6, 6, 9, False, ['XQBBET'] * 3 + ['XQCBEET'] * 2),
-    ('Rhinoceros beetle', 5, 8, 9, False, ['XQRHINO']),
-    ('Lizardman patrol', 7, 6, 9, False, ['XQLIZM'] * 3 + ['XQLIZE']),
-    ('Lizardman shaman band', 5, 7, 9, False, ['XQLIZM'] * 2 + ['XQLIZE', 'XQLIZS']),
-    ('Lizardman warband', 5, 8, 9, False, ['XQLIZE'] * 2 + ['XQLIZB'] + ['XQLIZM'] * 2),
-    ('Orog patrol', 5, 7, 9, False, ['XQUORO'] * 2 + ['XQUOROE'] * 2),
-    ('Orog warband', 4, 7, 9, False, ['XQUOROC'] + ['XQUOROE'] * 2 + ['XQUORO'] * 2),
-    ('Fire salamanders', 5, 7, 9, False, ['XQSALF'] * 3),
-    ('Frost salamanders', 5, 7, 9, False, ['XQSALC'] * 3),
-    ('Minotaur herd', 4, 7, 9, False, ['XQMINO'] * 2),
-    ('Human raiders', 6, 6, 9, False, ['XQURDR'] * 4),
-    ('Human band, male leaders', 4, 7, 9, False, ['XQUBM1', 'XQUCL1', 'XQUMRD', 'XQURDR', 'XQURDR']),
-    ('Human band, female leaders', 4, 7, 9, False, ['XQUBM2', 'XQUCL2', 'XQUMRB', 'XQURDR', 'XQURDR']),
-    ('Marilith', 2, 9, 9, False, ['XQMARI']),
+    ('Worms', 9, 6, 9, False, ['WORM'] * 4),
+    ('Worm nest', 7, 8, 9, False, ['WORM'] * 6),
+    ('Trelons', 9, 6, 7, False, ['GEHERLX'] * 3),
+    ('Trelon pack', 9, 8, 9, False, ['GEHERLX'] * 6),
+    ('Glabrezu', 6, 9, 9, True, ['GLABREZX']),
+    ('Black beetle swarm', 7, 6, 7, False, ['XQBBET'] * 6),
+    ('Copper beetle swarm', 6, 6, 7, False, ['XQCBEET'] * 5),
+    ('Mixed beetle swarm', 5, 6, 9, False, ['XQBBET'] * 3 + ['XQCBEET'] * 3),
+    ('Rhinoceros beetles', 7, 8, 9, False, ['XQRHINO'] * 2),
+    ('Lizardman patrol', 7, 6, 7, False, ['XQLIZM'] * 3 + ['XQLIZE'] * 2),
+    ('Lizardman shaman band', 5, 7, 7, False, ['XQLIZM'] * 2 + ['XQLIZE'] * 2 + ['XQLIZS']),
+    ('Lizardman warband', 7, 8, 9, False, ['XQLIZE'] * 3 + ['XQLIZB'] * 2 + ['XQLIZS']),
+    ('Orog patrol', 5, 7, 7, False, ['XQUORO'] * 2 + ['XQUOROE'] * 2),
+    ('Orog warband', 6, 7, 9, False, ['XQUOROC'] + ['XQUOROE'] * 3 + ['XQUORO'] * 2),
+    ('Fire salamanders', 5, 7, 7, False, ['XQSALF'] * 3),
+    ('Frost salamanders', 5, 7, 7, False, ['XQSALC'] * 3),
+    ('Fire salamander pack', 6, 8, 9, False, ['XQSALF'] * 5),
+    ('Frost salamander pack', 6, 8, 9, False, ['XQSALC'] * 5),
+    ('Minotaurs', 4, 7, 7, False, ['XQMINO'] * 2),
+    ('Minotaur herd', 7, 8, 9, False, ['XQMINO'] * 4),
+    ('Human raiders', 6, 6, 7, False, ['XQURDR'] * 4),
+    ('Human band, male leaders', 5, 7, 9, False, ['XQUBM1', 'XQUCL1', 'XQUMRD', 'XQUMRD', 'XQURDR', 'XQURDR']),
+    ('Human band, female leaders', 5, 7, 9, False, ['XQUBM2', 'XQUCL2', 'XQUMRB', 'XQUMRB', 'XQURDR', 'XQURDR']),
+    ('Marilith', 5, 9, 9, False, ['XQMARI']),
 ]
 # Kept built and installed (CRE, sprite, scripts), but left out of the spawn tables for now.
 UNDER_UNUSED = ('XQDEMO', 'XQMINL')
@@ -929,17 +987,18 @@ cre('XQLIZS', 'Lizardman Shaman', 'THUGV1', anim=0xE500, hp=30, ac=4, th=17, att
     xp=850, wpn='IMAC2D8', wanim='CL', ai='XQLIZS', race=47, gen=255, port=True, loot=2, cls=3, under=True)
 cre('XQMARI', 'Marilith', 'THUGV1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=16, xp=23000,
     wpn='ISWD1D8', race=62, gen=255, port=True, loot=4, ai='XQUMELEE', under=True)
-# The Undersigil's own people. Bodies: PST upper-class townie male/female (the nobleman/noblewoman look), the thug
+# The Undersigil's own people. Bodies: the battlemages are the Merchant (0xF02A) and the Harlot (0xF037, UCHO1; no casting art, so
+# she casts stiffly), both bare-handed, so a crushing weapon (owner, 2026-12-30; before that the upper-class townies), the raider the thug
 # (0xF006), the thug boss (0xF054) or bariaur (0xF056), and male/female tieflings (0xF055/0xF053). Clothes are black
 # (PAL32 row 5) or dark grey (row 197). Stats are ours [INFERRED], kept near PST's Hive thug and Thug Boss range:
 # the mod's level 2 Hive thug is hp 16 ac 8 thac0 19, a level 4 raider hp 26 ac 5 thac0 16, a level 6 marauder
 # hp 44 ac 4 thac0 14 with two attacks, a level 9 battlemage hp 36 ac 7 thac0 18 and a level 6 cleric hp 30 ac 6
 # thac0 17. Templates CHOSMAGE and AOLA give the mage and priest classes and casting art; BVTIEF/AOLA are not used as
-# bodies because the look follows the chosen upper-class / tiefling animation (the female ones are in FEMALE_BODIES).
-cre('XQUBM1', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF040, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13,
-    xp=900, wpn='IDAG1D4', ai='XQUBM1', loot=2, colors=[9, 197, 40, 5], under=True)
-cre('XQUBM2', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF03F, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13,
-    xp=900, wpn='IDAG1D4', ai='XQUBM2', loot=2, colors=[7, 197, 40, 5], under=True)
+# bodies because the look follows the chosen merchant / harlot / tiefling animation (the female ones are in FEMALE_BODIES).
+cre('XQUBM1', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF02A, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13,
+    xp=900, wpn='IMAC1D4', ai='XQUBM1', loot=2, colors=[9, 197, 40, 5], under=True)
+cre('XQUBM2', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF037, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13,
+    xp=900, wpn='IMAC1D4', ai='XQUBM2', loot=2, colors=[7, 197, 40, 5], under=True)
 cre('XQUCL1', 'Undersigil Cleric', 'AOLA', anim=0xF055, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=450,
     wpn='IMAC1D8', ai='XQUCL1', loot=2, colors=[6, 5, 40, 197], race=64, under=True)
 cre('XQUCL2', 'Undersigil Cleric', 'AOLA', anim=0xF053, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=450,
@@ -962,6 +1021,198 @@ CASTERS['XQLIZS'] = dict(attack={1103: 1, 1204: 3}, buff={1303: 1}, heal={1102: 
 UNDER_CRE = [r for r, c in C.items() if c['under']]
 UNDER_AI = sorted({c['ai'] for c in C.values() if c['under'] and c['ai'] in CASTERS})
 
+# ------------------------------------------------------------------ Curst
+# Component 20, Curst town and prison (AR0700, AR0701, AR0702). A fixed quarter of the generic Curst Guard actors
+# (0700GUAR / 0701GUAR / 0702GARD) become level 9 mage officers; a fixed quarter of the town Curst Thugs (CRSTTHG
+# family in AR0700/AR0701) become level 6 mages. The ARE actor cannot roll at runtime, so the quarter is fixed, as the
+# Trash Warrens component does (decisions.md). The gate guards (0700GRD1/2), the tavern's pimp and Poth, the Vhailor
+# section and the two existing Trias guards keep their roles and are not in the random sets. Curst Gone and Carceri
+# (AR0900, AR0901, AR3015, AR3016) are left alone: their guards and thugs belong to the executions and the
+# administration scenes.
+# Stats are the mod's level 9 wizard (XQHEDG2 / XQUBM1: hp 36, ac 7, thac0 18, 900 xp) and level 6 wizard (XQHEDG:
+# hp 24, ac 8, thac0 19, 400 xp) benchmarks. The captain is the game's CRSTCAPT (hp 65, ac 1, thac0 11, sword and
+# RNDTRE03 kept) turned into a level 12 cleric with 1 attack; its XP stays the game's 1675. The Officer is the
+# upper-class townie male (0xF040) and the Mage the Merchant (0xF02A, the Curst merchant's body). Both use the
+# Curst brown and dark grey palette: hair 7, cloth 77, skin 39/40, second cloth 197. The captain is the Curst Guard
+# body (0xF009) in grey armour: colours 85 in all four key ramps; that body has no casting animation.
+# Every new Curst creature keeps the template's dialogue (keepdlg) and, for the guards, its death variable
+# (keepdv), so Help("CrstGrd") still finds the officers and the captain. Their own override script is the combat
+# script; the actor's general and default scripts stay in their slots for patrol, Die() globals and melee. The
+# officer/captain/mage CRE default is 0702GARD for the ones made by CreateCreature near Trias (those have no ARE
+# actor above them); on an ARE actor the actor's default script wins.
+CURST_ARE = {
+    'AR0700': [
+        ('CRSTGRD', 'XQCOFF', 2534, 1494), ('CRSTGRD', 'XQCOFF', 622, 1655), ('CRSTGRD', 'XQCOFF', 402, 443),
+        ('CRSTTHG', 'XQCRMA', 1941, 649), ('CRSTTHG2', 'XQCRMB', 1838, 1000), ('CRSTTHG5', 'XQCRMC', 1722, 827),
+    ],
+    'AR0701': [
+        ('CRSTGRD', 'XQCOFF', 3934, 1629), ('CRSTGRD', 'XQCOFF', 902, 2682),
+        ('CRSTTHG5', 'XQCRMC', 3369, 1835),
+    ],
+    'AR0702': [
+        ('CRSTGRD', 'XQCCAP', 4227, 846),  # the captain takes the post of the two guards in front of Vhailor
+        ('CRSTGRD', 'XQCOFF', 2208, 760), ('CRSTGRD', 'XQCOFF', 1828, 1863),
+        ('CRSTGRD', 'XQCOFF', 1158, 2281), ('CRSTGRD', 'XQCOFF', 629, 1645),
+        ('CRSTGRD', 'XQCOFF', 1579, 1960), ('CRSTGRD', 'XQCOFF', 1634, 2307),
+        ('CRSTGRD', 'XQCOFF', 1147, 2888), ('CRSTGRD', 'XQCOFF', 2259, 1163),
+        ('CRSTGRD', 'XQCOFF', 2116, 958), ('CRSTGRD', 'XQCOFF', 1156, 2982),
+        ('CRSTGRD', 'XQCOFF', 191, 2090),
+    ],
+}
+# The other guard in front of Vhailor, and the two more removed from that section (all three get XQCRSGON).
+CURST_GONE = {'AR0702': [('CRSTGRD', 4177, 806), ('CRSTGRD', 3894, 741), ('CRSTGRD', 3894, 851)]}
+# Near the two existing guards above Trias's cage: one more guard and two officers, once per save.
+CURST_ADD = {'AR0702': dict(global_name='XQ_CURST_AR0702',
+                            spots=[('XQCOFF', 2860, 2340, 8), ('XQCOFF', 2860, 2480, 8), ('CRSTGRD', 2730, 2417, 8)])}
+CURST_AREAS = sorted(set(CURST_ARE) | set(CURST_GONE) | set(CURST_ADD))
+cre('XQCOFF', 'Curst Officer', 'CRSTGRD', anim=0xF040, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13, xp=900,
+    wpn='IDAG1D4', ai='XQCOFF', loot=2, colors=[7, 77, 39, 197], keepdlg=True, keepdv=True, dflt='0702GARD',
+    curst=dict(cls=1, int=16))
+cre('XQCCAP', 'Curst Guard Captain', 'CRSTCAPT', hp=65, ac=1, th=11, lvl=12, xp=1675, ai='XQCCAP', keep=True,
+    keepdlg=True, keepdv=True, colors=[85, 85, 85, 85], dflt='0702GARD', curst=dict(cls=3, wis=16))
+for _res, _tpl in (('XQCRMA', 'CRSTTHG'), ('XQCRMB', 'CRSTTHG2'), ('XQCRMC', 'CRSTTHG3')):
+    cre(_res, 'Curst Mage', _tpl, anim=0xF02A, hp=24, ac=8, th=19, lvl=6, st=9, dx=14, co=10, xp=400,
+        wpn='IDAG1D4', ai=_res, loot=2, colors=[7, 77, 39, 197], keepdlg=True, dflt='0702GARD',
+        curst=dict(cls=1, int=16))
+CURST_CRE = [r for r, c in C.items() if c['curst']]
+CASTERS['XQCOFF'] = dict(attack={2107: 2, 2115: 1, 2201: 1, 2207: 1, 2213: 1, 2301: 2, 2308: 1, 2402: 1,
+                                 2405: 1, 2506: 1}, buff={2111: 1}, heal={})
+CASTERS['XQCCAP'] = dict(attack={1103: 1, 1204: 2, 1301: 1, 1105: 1}, buff={1101: 1, 1201: 1, 1303: 1},
+                         heal={1401: 2, 1501: 1, 1601: 1})
+for _res in ('XQCRMA', 'XQCRMB', 'XQCRMC'):
+    CASTERS[_res] = dict(attack={2107: 2, 2115: 1, 2207: 1}, buff={2111: 1}, heal={})
+
+# ------------------------------------------------------------------ Wererat shamans
+# Component 21, the Warrens of Thought (AR1600). The 22 generic wererats that the [wererats] group spawns are the game's
+# WRAT01..WRAT10 (hp 25, AC 6, THAC0 17, level 4, 270 xp, dialogue DWERERAT). Each of their sections keeps its SPECIFIC,
+# team, general and default scripts and its spawn point; only cre_file gets one more choice, so one in four is a Wererat
+# Shaman. The two named guards in [guards] (wererat8/9: Shad and Raimon, DShad/DRaimon) are left alone. Sources:
+# AR1600.INI sections wererat1..7 and 12..26 (VERIFIED, pstee_clean); WERERAT/WRAT01 CRE fields (VERIFIED).
+# The shaman is the game's wererat made a level 4 priest (2e slots 3/2: Blessing, Curse, Cure Light Wounds and two
+# Spiritual Hammers), with blue clothing: the wererat body has one recolourable ramp, its hood, set to PAL32 row 69
+# (blue). Its own override script only casts while the game's wererat AI has made it hostile; the actor's own scripts
+# stay for patrol, call for help and the fight by hand once the spells are spent. Stats stay the game's.
+WRAT = 'AR1600'
+WRAT_AREAS = [WRAT]
+# section number -> SPECIFIC number in AR1600.INI (wererat8/9 are the named guards and not in this table)
+WRAT_SHM = {1: 21, 2: 90, 3: 91, 4: 92, 5: 93, 6: 94, 7: 95, 12: 103, 13: 104, 14: 105, 15: 106, 16: 107,
+            17: 108, 18: 109, 19: 110, 20: 111, 21: 112, 22: 113, 23: 114, 24: 115, 25: 116, 26: 117}
+cre('XQWSHM', 'Wererat Shaman', 'WERERAT', hp=25, ac=6, th=17, lvl=4, xp=270, keep=True, ai='XQWSHM', keepdlg=True,
+    colors=[77, 31, 31, 69], wshm=dict(cls=3, wis=16))
+CASTERS['XQWSHM'] = dict(attack={1103: 1, 1204: 2}, buff={1101: 1}, heal={1102: 1})  # Blessing, Curse, 2 Hammers, Cure Light
+WRAT_CRE = [r for r, c in C.items() if c['wshm']]
+WRAT_AI = sorted({c['ai'] for c in C.values() if c['wshm'] and c['ai'] in CASTERS})
+
+# ------------------------------------------------------------------ Wererat mages
+# Component 22, Lothar's dungeon (AR0508). Ten WERERAT actors guard the den (script 0508WRAT); three of them are
+# replaced by XQWRMG at their existing places and keep the actor's 0508WRAT script, DWERERAT dialogue and items. Same
+# wererat body and stats (hp 25, AC 6, THAC0 17, 270 xp), class 1 mage, INT 16, level 5, red clothing (PAL32 row 64
+# on the body's single ramp). Level 5 wizard slots are 4/2/1: Shield, Magic Missile x2 and Blindness; Adder's Kiss and
+# Black-Barbed Curse; Ball Lightning. The override only casts while the game's 0508WRAT script has made the mage
+# hostile; that script stays in the actor slot for the alert, patrol, help and melee. The three chosen spots are
+# actors 0, 4 and 8 in the clean ARE order (three of ten, a quarter rounded up). Sources: AR0508.ARE actors and
+# 0508WRAT.BCS (VERIFIED, pstee_clean); WERERAT/WRAT01 CRE fields (VERIFIED).
+WRMG = 'AR0508'
+WRMG_AREAS = [WRMG]
+WRMG_ARE = [('WERERAT', 'XQWRMG', 1584, 3055), ('WERERAT', 'XQWRMG', 1006, 3084), ('WERERAT', 'XQWRMG', 991, 3494)]
+cre('XQWRMG', 'Wererat Mage', 'WERERAT', hp=25, ac=6, th=17, lvl=5, xp=270, keep=True, ai='XQWRMG', keepdlg=True,
+    colors=[77, 31, 31, 64], wrmg=dict(cls=1, int=16))
+CASTERS['XQWRMG'] = dict(attack={2107: 2, 2115: 1, 2201: 1, 2202: 1, 2301: 1}, buff={2111: 1}, heal={})
+WRMG_CRE = [r for r, c in C.items() if c['wrmg']]
+WRMG_AI = sorted({c['ai'] for c in C.values() if c['wrmg'] and c['ai'] in CASTERS})
+
+# ------------------------------------------------------------------ Baator and the Outlands
+# Component 23, AR1000 and AR1100. AR1000CH hands Baator to one of four spawn scripts on each visit: AR1000DA/DB while
+# Annah or Fall-from-Grace is in the party, the lighter AR1000EA/EB otherwise. Each rolls one squad at each of its six
+# fixed points and advances Spawn_Set, a variable of the area AR1000 (not a GLOBAL one). The component replaces the four
+# scripts with the same points, the game's own squads at lower weights and the new squads. Sources: AR1000.BCS,
+# AR1000CH.BCS, AR1000DA/DB/EA/EB.BCS, 1000FNDS.BCS in pstee_clean (VERIFIED, 2026-12-30). Left alone: the Damsel ambush and
+# the cornugon captain in AR1000.INI, the Pillar of Skulls (AR1001) and Fhjull's home (AR1101), which are story scenes.
+# In the Outlands (AR1100) three squads are created once each, away from the Gronk and Grillig packs. The baatezu patrol and
+# the marilith only come once the party has been to Baator (GLOBAL AR1000_Visited).
+# Stats:
+#   Horned Devil   PST's own Cornugon (CORNUG1: hp 73 ac -2 thac0 11, 3 attacks 3d10, level 10, 10000 xp) with every item and
+#                  resistance kept; horned devil is the cornugon's common name. IWD's Belhifet sprite (owner, 2026-12-30).
+#   Pit Fiend      BG2 DEMPIT01: hp 80 ac -5 thac0 7, 5 attacks, level 13, 9000 xp, STR 18, fire 100, magic 50 (VERIFIED). Its 3d4+4
+#                  becomes 2d8 (PST has no 3d4). BG2's Raver sprite, which BG2 itself uses for DEMPIT01 (VERIFIED). The book's
+#                  powers (Planescape MC Appendix I printed p. 28) on the allowed list: fear -> Horror, fireball -> Ball
+#                  Lightning, pyrotechnics -> Blindness, wall of fire -> Fire and Ice [INFERRED].
+#   Marilith       BG2 DEMOSUM1, as in the Undersigil. Tanar'ri, so a Blood War raider here and always on her own [INFERRED].
+#   Fire Elemental BG2 ELFIR01, as in Ravel's Maze, with its fire resistance.
+# The pit fiend and the marilith are built on CORNUG1 for its fiend resistances (fire 100, cold 50, electricity 100, magic 50),
+# regeneration ring and immunity to plain weapons, which BG2's own have too in about the same amounts.
+BAAT = 'AR1000'
+OUTL = 'AR1100'
+BAAT_AREAS = [BAAT, OUTL]
+BAAT_SPOTS = {
+    'A': [(2026, 778), (3608, 2183), (1574, 2653), (2326, 1745), (3021, 316), (4445, 992)],
+    'B': [(1201, 535), (2908, 1066), (3882, 484), (952, 2384), (2731, 2463), (2014, 1336)],
+}
+BAAT_SCRIPTS = {
+    'AR1000DA': dict(spots='A', next=1, hard=True),
+    'AR1000DB': dict(spots='B', next=0, hard=True),
+    'AR1000EA': dict(spots='A', next=1, hard=False),
+    'AR1000EB': dict(spots='B', next=0, hard=False),
+}
+# (name, weight, creature codes) for the hard scripts (True) and the light ones (False). The game's own squads keep their size and
+# appear on the point itself, as in the game; ours are spread out by BAAT_FORM.
+BAAT_SQUADS = {
+    True: [('Horned devil', 10, ['XQBHRN']), ('Horned devil and red abishai', 7, ['XQBHRN', 'AbishaR1', 'AbishaR1']),
+           ('Fire elementals', 8, ['XQBFIR'] * 2), ('Pit fiend', 5, ['XQBPIT']), ('Marilith', 5, ['XQBMAR']),
+           ('Cornugon', 8, ['Cornug1']), ('Red abishai', 18, ['AbishaR1'] * 3), ('Green abishai', 17, ['AbishaG1'] * 5),
+           ('Black abishai', 12, ['AbishaB1'] * 6), ('Nupperibos', 6, ['Nupper1'] * 8), ('Lemures', 4, ['Lemure1'] * 8)],
+    False: [('Horned devil', 8, ['XQBHRN']), ('Fire elemental', 6, ['XQBFIR']), ('Pit fiend', 2, ['XQBPIT']),
+            ('Marilith', 2, ['XQBMAR']),
+            ('Red abishai', 5, ['AbishaR1']), ('Green abishai', 15, ['AbishaG1'] * 3), ('Black abishai', 18, ['AbishaB1'] * 4),
+            ('Nupperibos', 22, ['Nupper1'] * 6), ('Lemures', 22, ['Lemure1'] * 6)],
+}
+BAAT_FORM = {1: [(0, 0)], 2: [(-60, 0), (60, 0)], 3: [(0, -30), (-70, 30), (70, 30)]}
+# (global, extra trigger, [(creature, x, y, facing)]): created once in the Outlands
+OUTL_ONCE = [
+    ('XQ_OUTL_FIRE', None, [('XQBFIR', 1440, 2350, 8), ('XQBFIR', 1560, 2380, 8)]),
+    ('XQ_OUTL_PATROL', 'Global("AR1000_Visited","GLOBAL",1)',
+     [('XQBHRN', 1700, 1150, 12), ('AbishaR1', 1620, 1210, 12), ('AbishaR1', 1780, 1210, 12)]),
+    ('XQ_OUTL_MARI', 'Global("AR1000_Visited","GLOBAL",1)', [('XQBMAR', 2700, 2150, 8)]),
+]
+BAAT_SIGHT = 30  # LOS(), in place of the 40 of the ambushes: open plains, and the next squad must not come along
+cre('XQBHRN', 'Horned Devil', 'CORNUG1', anim=0xE256, hp=73, ac=-2, th=11, att=3, lvl=10, xp=10000, keep=True, port=True,
+    ai='XQBMELEE', baat=True)
+cre('XQBPIT', 'Pit Fiend', 'CORNUG1', anim=0x7F2E, hp=80, ac=-5, th=7, att=5, lvl=13, st=18, xp=9000, keep=True, port=True,
+    rearm='ISWD2D8', cls=1, mind=dict(int=17), ai='XQBPIT', baat=True)
+cre('XQBMAR', 'Marilith', 'CORNUG1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=16, xp=23000,
+    keep=True, port=True, own=('st', 'dx', 'co'), rearm='ISWD1D8', race=62, gen=255, ai='XQBMELEE', baat=True)
+cre('XQBFIR', 'Fire Elemental', 'THUGV1', anim=0x7310, hp=96, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
+    wpn='IMAC3D8', race=47, gen=255, port=True, ai='XQBMELEE', extra=dict(res_fire=100), baat=True)
+CASTERS['XQBPIT'] = dict(attack={2213: 1, 2115: 1, 2301: 2, 2506: 1}, buff={}, heal={})
+BAAT_CRE = [r for r, c in C.items() if c['baat']]
+BAAT_AI = sorted({c['ai'] for c in C.values() if c['baat'] and c['ai'] in CASTERS})
+
+# ------------------------------------------------------------------ which part changes which area
+# (component, title, the areas whose enemies it changes). The editor's modded filter, the website and check.py read this, so a
+# new component only needs a row here. check.py compares it with the areas the written .tpa and .baf files name.
+PARTS = [
+    (10, 'Mausoleum', sorted(TOMB)),
+    (11, 'Hive casters', HIVE),
+    (12, 'Tenement of Thugs', sorted(TENEMENT)),
+    (13, 'Dustman casters', DUST_AREAS),
+    (14, 'Collector mages', COLL_AREAS),
+    (15, 'Catacombs', CAT_AREAS),
+    (16, 'Trash Warrens and village thugs', sorted([*TRASH_ARE, *VILLAGE_THUGS])),
+    (17, "Ravel's Maze", RAVEL_AREAS),
+    (18, 'Alley of Dangerous Angles', ALLEY_AREAS),
+    (19, 'Undersigil', UNDER_AREAS),
+    (20, 'Curst', CURST_AREAS),
+    (21, 'Wererat shamans', WRAT_AREAS),
+    (22, 'Wererat mages', WRMG_AREAS),
+    (23, 'Baator and the Outlands', BAAT_AREAS),
+]
+
+
+def parts_of(area):
+    """Titles of the components that change who stands in this area."""
+    return [title for _, title, areas in PARTS if area in areas]
+
+
 # ------------------------------------------------------------------ changes made in the editor
 # mod/editor_changes.json (the editor writes it) holds only what differs from the tables above:
 #   creatures  {CRE: {field: value, "spells": {"attack": {"2107": 2}, "buff": {}, "heal": {}}}}   fields: STATS + EXTRA
@@ -971,7 +1222,7 @@ UNDER_AI = sorted({c['ai'] for c in C.values() if c['under'] and c['ai'] in CAST
 # With no changes the mod comes out exactly as the tables say, so deleting an entry (or the file) is a full reset.
 CHANGES = os.path.join(ROOT, 'mod', 'editor_changes.json')
 SPELL_CSV = os.path.join(ROOT, 'research', 'creatures', 'planescape', 'pst_spells.csv')
-STATS = {'hp': (1, 999), 'ac': (-20, 20), 'th': (-20, 25), 'att': (1, 5), 'lvl': (1, 30), 'st': (1, 25), 'dx': (1, 25),
+STATS = {'hp': (1, 999), 'ac': (-20, 20), 'th': (-20, 25), 'att': (1, 10), 'lvl': (1, 30), 'st': (1, 25), 'dx': (1, 25),
          'co': (1, 25), 'xp': (0, 1000000)}
 # one byte each, not in the tables: written only when changed. {field: (CRE offset, lowest, highest)} (research/tools/cre.py)
 EXTRA = {'save_death': (0x54, 0, 20), 'save_wands': (0x55, 0, 20), 'save_poly': (0x56, 0, 20), 'save_breath': (0x57, 0, 20),
@@ -1087,6 +1338,8 @@ def check_changes(ch):
             bad.append(f'{who}: {p["cre"]} belongs to the optional Alley of Dangerous Angles component and cannot be placed')
         elif BASE_C.get(p['cre'], {}).get('under'):
             bad.append(f'{who}: {p["cre"]} belongs to the optional Undersigil component and cannot be placed')
+        elif BASE_C.get(p['cre'], {}).get('curst'):
+            bad.append(f'{who}: {p["cre"]} belongs to the optional Curst component and cannot be placed')
         elif p['cre'] not in BASE_C and not game_cre(p['cre']):
             bad.append(f'{who}: neither the mod nor the game has a creature {p["cre"]}')
         if not re.fullmatch(r'AR\w{4,6}', str(p['area'])):
@@ -1115,9 +1368,9 @@ def apply_changes(ch):
     for res, e in ch.get('creatures', {}).items():
         c = C[res]
         c.update({k: v for k, v in e.items() if k in STATS or k == 'wpn'})
-        c['extra'] = {k: v for k, v in e.items() if k in EXTRA}
+        c['extra'] = {**c['extra'], **{k: v for k, v in e.items() if k in EXTRA}}
         if c['keep']:  # these keep the template's abilities unless changed here
-            c['own'] = [k for k in ('st', 'dx', 'co') if k in e]
+            c['own'] = [k for k in ('st', 'dx', 'co') if k in e or k in c['own']]
         if 'spells' in e:
             sp = {u: {int(n): t for n, t in e['spells'].get(u, {}).items()} for u in SPELL_USE}
             if any(sp.values()) or res in BASE_CASTERS:
@@ -1147,7 +1400,11 @@ def tra():
          26: 'Trash Warrens and village thugs: some are mages, priests or brutes',
          27: "Ravel's Maze: wandering trigits can be elementals or a shambling mound",
          28: 'Alley of Dangerous Angles: stronger gang leaders and mage gang members',
-         29: 'Undersigil: new spawn tables for the caves under Sigil'}
+         29: 'Undersigil: new spawn tables for the caves under Sigil',
+         30: 'Curst: guard officers, a guard captain and Curst Mages',
+         31: 'Wererat shamans: some of the Warrens of Thought wererats are priests',
+         32: "Wererat mages: some of Lothar's wererats are level 5 mages",
+         33: 'Baator and the Outlands: horned devils, pit fiends, mariliths and fire elementals'}
     for i, (res, c) in enumerate(sorted(C.items()), 100):
         c['tra'] = i
         t[i] = c['name']
@@ -1403,7 +1660,7 @@ def baf_area(m):
     the string carries a white colour code. Player1 shows the line: the game reads a creature field from whoever owns the
     text, and with the area as owner it crashed at Torment.exe+161F0A. One block per
     day/night and level band holds every group, each as VARIANTS fixed rolls (roll()); a group the band can't have
-    spawns the fallback group instead."""
+    spawns the fallback group instead. A group with the gate 'murder' is only in a second set of blocks, tried first."""
     sp = m['spawns'] * 3
     byid = {g['id']: g for g in G}
     stop = ''.join(f'    ActionOverride(Player{i},ClearActions(Myself))\n' for i in range(1, 7))
@@ -1454,15 +1711,19 @@ THEN
 ''' + ''.join(response(10, g['id'], roll(g, band, rng, flavours)).replace(
                 '    SetGlobal("XQ_CLEAN"', '    SetGlobal("XQ_FORCE","GLOBAL",0)\n    SetGlobal("XQ_CLEAN"')
                 for _ in range(VARIANTS)) + 'END\n\n')
-    for night, ncond in ((True, '  TimeOfDay(NIGHT)\n'), (False, '  !TimeOfDay(NIGHT)\n')):
+    for murder, night, ncond in ((True, True, '  TimeOfDay(NIGHT)\n'), (True, False, '  !TimeOfDay(NIGHT)\n'),
+                                 (False, True, '  TimeOfDay(NIGHT)\n'), (False, False, '  !TimeOfDay(NIGHT)\n')):
+        mcond = f'  GlobalGT("Murder","GLOBAL",{MURDER})\n' if murder else ''
         for lcond, lvl in BANDS:
             out.append(f'''IF
   Global("XQ_SPAWN","GLOBAL",7)
-{ncond}{lcond}THEN
+{mcond}{ncond}{lcond}THEN
 ''')
             for g in G:
                 gate = g['gate']
-                ok = gate is None or (gate == 'night' and night) or (isinstance(gate, int) and lvl >= gate)
+                if gate == 'murder' and not murder:
+                    continue
+                ok = gate in (None, 'murder') or (gate == 'night' and night) or (isinstance(gate, int) and lvl >= gate)
                 use = g if ok else byid[FALLBACK]
                 rng = random.Random(f'{m["area"]}/{g["id"]}/{lvl}/{int(night)}')
                 for _ in range(VARIANTS):
@@ -1878,7 +2139,7 @@ END
 
 def baf_under_spawn(name):
     """One of the six AR2000 spawn scripts. Every fixed point creates one squad from the encounters open at the
-    party's level band (LevelPartyGT); the last block advances AR2000Spawn_Set and hands the area back to AR2000, as
+    party's level band (LevelPartyGT); the last block advances the area's Spawn_Set and hands the area back to AR2000, as
     the game's own scripts do."""
     spec = UNDER_SCRIPTS[name]
     deep = spec['deep']
@@ -1899,8 +2160,8 @@ def baf_under_spawn(name):
   True()
 THEN
   RESPONSE #100
-    SetGlobal("AR2000Spawn_Set","GLOBAL",{spec["next"]})
-    SetGlobal("AR2000Destroy_Cattys","GLOBAL",0)
+    SetGlobal("Spawn_Set","AR2000",{spec["next"]})
+    SetGlobal("Destroy_Cattys","AR2000",0)
     ChangeAIScript("ar2000",7)
 END
 ''')
@@ -1908,7 +2169,7 @@ END
 
 
 # The hostiles of the Undersigil are made by the area script, so they need no ambush bookkeeping. Like the game's 2000CATI
-# creatures they keep to their spawn point, and go when the area script clears the last wave (AR2000Destroy_Cattys).
+# creatures they keep to their spawn point, and go when the area script clears the last wave (the area's Destroy_Cattys).
 UNDER_START = '''IF
   OnCreation()
 THEN
@@ -1917,7 +2178,7 @@ THEN
 END
 
 IF
-  Global("AR2000Destroy_Cattys","GLOBAL",1)
+  Global("Destroy_Cattys","AR2000",1)
   !Range([PC],30)
 THEN
   RESPONSE #100
@@ -1949,6 +2210,52 @@ def baf_under_caster(c):
     ally = ally_blocks(c, ['!LOS(NearestEnemyOf(Myself),40)'])
     start = UNDER_START.replace('    SavePlace()\n', '    SavePlace()\n    Continue()\n') if ally else UNDER_START
     return start + ally + caster_blocks(c) + UNDER_POST
+
+
+def baf_baat_spawn(name):
+    """One of Baator's four spawn scripts: a squad at each fixed point, then the hand-over, as the game's own do it.
+    Spawn_Set belongs to the area AR1000, not to GLOBAL: AR1000CH reads it there."""
+    spec, out = BAAT_SCRIPTS[name], []
+    for px, py in BAAT_SPOTS[spec['spots']]:
+        out.append('IF\n  True()\nTHEN\n')
+        for _n, w, codes in BAAT_SQUADS[spec['hard']]:
+            offs = BAAT_FORM[len(codes)] if codes[0] in C else [(0, 0)] * len(codes)
+            out.append(f'  RESPONSE #{w}\n')
+            for code, (dx, dy) in zip(codes, offs):
+                out.append(f'    CreateCreature("{code}",[{px + dx}.{py + dy}],0)\n')
+            out.append('    Continue()\n')
+        out.append('END\n\n')
+    out.append(f'''IF
+  True()
+THEN
+  RESPONSE #100
+    SetGlobal("Spawn_Set","AR1000",{spec["next"]})
+    ChangeAIScript("ar1000",7)
+END
+''')
+    return ''.join(out)
+
+
+# What the game's 1000FNDS gives Baator's fiends, except that ours look all round (LOS, not See): they keep to their spawn
+# point and go when AR1000 clears the last wave (Destroy_Fiends, a variable of that area; it is never set in the Outlands).
+BAAT_START = UNDER_START.replace('Global("Destroy_Cattys","AR2000",1)', 'Global("Destroy_Fiends","AR1000",1)')
+BAAT_POST = UNDER_POST.replace('NearSavedLocationPST(5)', 'NearSavedLocationPST(10)')
+assert BAAT_START != UNDER_START and BAAT_POST != UNDER_POST
+BAF_BAAT_MELEE = (BAAT_START + BAF_CAT_MELEE + BAAT_POST).replace(',40)', f',{BAAT_SIGHT})')
+
+
+def baf_baat_caster(c):
+    return (BAAT_START + caster_blocks(c) + BAAT_POST).replace(',40)', f',{BAAT_SIGHT})')
+
+
+def baf_outlands():
+    """The Outlands squads, once each, on top of BALDUR.BCS."""
+    out = ''
+    for var, extra, spots in OUTL_ONCE:
+        made = ''.join(f'    CreateCreature("{r}",[{x}.{y}],{face})\n' for r, x, y, face in spots)
+        out += (f'IF\n  AreaCheck("{OUTL}")\n  Global("{var}","GLOBAL",0)\n' + (f'  {extra}\n' if extra else '')
+                + f'THEN\n  RESPONSE #100\n    SetGlobal("{var}","GLOBAL",1)\n{made}    Continue()\nEND\n\n')
+    return out
 
 
 # What the 18 scripts of the Hive Thugs (0100THG1 ... 0400THG5) share, without their Attack: that runs until the target is dead, so
@@ -2137,7 +2444,7 @@ def tenement_common():
   Die()
 THEN
   RESPONSE #100
-    IncrementGlobal("GLOBALKill_SDThug","GLOBAL",1)
+    IncrementGlobal("Kill_SDThug","GLOBAL",1)
 END
 
 '''
@@ -2192,8 +2499,8 @@ THEN
 END
 
 IF
-  GlobalGT("AR0403Tenement_Alarm","GLOBAL",0)
-  !Global("GLOBALSybil_Betrayed","GLOBAL",1)
+  GlobalGT("Tenement_Alarm","AR0403",0)
+  !Global("Sybil_Betrayed","GLOBAL",1)
 THEN
   RESPONSE #100
     Enemy()
@@ -2279,6 +2586,125 @@ def baf_trash_caster(c):
     return out
 
 
+# Curst casters (component 20). The game's Curst guards and thugs are neutral until attacked, called or (guards) they
+# see the party, and their own scripts then start Attack, which runs until the target is dead and never lets a caster
+# get to a spell. Our override takes that transition itself and casts while hostile; the actor's own general/default
+# scripts stay below for patrol, Die() globals and fighting by hand once the spells are gone. The AR0702 guards are
+# moved to team 49 by their script; copy that here because an override block can take the OnCreation pass first.
+CURST_COMMON = '''IF
+  OnCreation()
+  AreaCheck("AR0702")
+THEN
+  RESPONSE #100
+    ChangeTeam(Myself,49)
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([PC],DEFAULT)
+THEN
+  RESPONSE #100
+    Enemy()
+    Help()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  Help([ANYONE])
+  !Help([PC])
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+''' + SEES_BAF + '''
+THEN
+  RESPONSE #100
+    Enemy()
+    Help()
+END
+
+'''
+
+# The Curst Guard Captain heals a guard who has called for help (the actor's own AI already makes a hurt guard call
+# Help() when it is struck). LastHelp is the guard, and Team 49 is the prison's guard team and 31 the town guard team.
+# The same heal spells are also in the generic self-heal blocks below.
+def curst_heal_blocks(c):
+    out = ''
+    for sp in c['heal']:
+        out += f'''IF
+  Allegiance(Myself,ENEMY)
+  Help([ANYONE])
+  LOS(LastHelp,40)
+  OR(2)
+    Team(LastHelp,49)
+    Team(LastHelp,31)
+  HPPercentLT(LastHelp,50)
+  HaveSpell({sp})
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(LastHelp)
+    Spell(LastHelp,{sp})
+    SetInterrupt(TRUE)
+END
+'''
+    return out
+
+
+def baf_curst_caster(c):
+    """CURST_COMMON, the captain's heal-another-guard blocks, then the usual spell blocks while hostile."""
+    s = baf_caster(c)
+    assert s.startswith(BAF_COMMON)
+    out = CURST_COMMON + curst_heal_blocks(c)
+    for block in s[len(BAF_COMMON):s.rindex('\nIF\n  True()\n')].split('\nIF\n')[1:]:
+        well = '' if 'HPPercentLT(Myself,50)' in block else '  !HPPercentLT(Myself,50)\n'
+        out += f'\nIF\n  Allegiance(Myself,ENEMY)\n{well}{block}'
+    return out
+
+
+def baf_wrat_caster(c):
+    """The Wererat Shaman: the usual spell blocks, only while the game's own wererat AI has made it hostile. That AI stays
+    in the section's script slots for patrol, calls for help, and the fight by hand once the spells are spent, so there is
+    no fallback here and no ambush bookkeeping. Under half hp it heals before attacking."""
+    s = baf_caster(c)
+    assert s.startswith(BAF_COMMON)
+    out = ''
+    for block in s[len(BAF_COMMON):s.rindex('\nIF\n  True()\n')].split('\nIF\n')[1:]:
+        well = '' if 'HPPercentLT(Myself,50)' in block else '  !HPPercentLT(Myself,50)\n'
+        out += f'\nIF\n  Allegiance(Myself,ENEMY)\n{well}{block}'
+    return out
+
+
+CURST_GONE_SCRIPT = '''IF
+  True()
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+'''
+
+
+def baf_curst_add():
+    """The one-time guard and two officers near Trias's cage (AR0702), on top of BALDUR.BCS."""
+    out = ''
+    for ar, t in CURST_ADD.items():
+        made = ''.join(f'    CreateCreature("{cre}",[{x}.{y}],{face})\n' for cre, x, y, face in t['spots'])
+        out += f'''IF
+  AreaCheck("{ar}")
+  Global("{t['global_name']}","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("{t['global_name']}","GLOBAL",1)
+{made}    Continue()
+END
+
+'''
+    return out
+
+
 # ------------------------------------------------------------------ tp2
 SAVES = {1: 16, 2: 15, 3: 15, 4: 14, 5: 13, 6: 13, 7: 12, 8: 11, 9: 11, 10: 10}
 
@@ -2296,10 +2722,12 @@ def tp2_creature(res, c):
           f'  WRITE_BYTE 0x52 {c["th"] & 255}', f'  WRITE_BYTE 0x53 {c["att"]}',
           *([] if c['dust'] or c['coll'] else [f'  FOR (i = 0x54; i < 0x59; ++i) BEGIN WRITE_BYTE i {sv} END']),  # Dustmen and Collectors keep the template's saves
           f'  WRITE_BYTE 0x234 {c["lvl"]}',
-          f'  WRITE_BYTE 0x270 {255 if c["tomb"] or c["ten"] or c["cat"] or c["rav"] or c["under"] else 128}',  # hostile: the Mausoleum's dead, the Tenement's dogs, the Catacombs' dead, Ravel's Maze and the Undersigil; an ambusher is neutral until the script's Enemy() (XQ_HOLD)
+          f'  WRITE_BYTE 0x270 {255 if c["tomb"] or c["ten"] or c["cat"] or c["rav"] or c["under"] or c["baat"] else 128}',  # hostile: the Mausoleum's dead, the Tenement's dogs, the Catacombs' dead, Ravel's Maze, the Undersigil and Baator; an ambusher is neutral until the script's Enemy() (XQ_HOLD)
           f'  WRITE_ASCII 0x248 ~{c["ai"]}~ #8',
           '  FOR (i = 0x250; i < 0x270; i += 8) BEGIN WRITE_ASCII i ~~ #8 END',
           ]
+    if c.get('dflt'):  # the script an actor made by CreateCreature runs (no ARE actor above it)
+        p.append(f'  WRITE_ASCII 0x268 ~{c["dflt"]}~ #8')
     if own:  # still the thug/Dustman/Collector: its dialogue, its second name and no death variable of its own
         p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in own.items()]
     else:
@@ -2313,6 +2741,14 @@ def tp2_creature(res, c):
         p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in c['tw'].items()]
     if isinstance(c.get('alley'), dict):
         p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in c['alley'].items()]
+    if isinstance(c.get('curst'), dict):
+        p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in c['curst'].items()]
+    if isinstance(c.get('wshm'), dict):
+        p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in c['wshm'].items()]
+    if isinstance(c.get('wrmg'), dict):
+        p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in c['wrmg'].items()]
+    if c.get('mind'):
+        p += [f'  WRITE_BYTE 0x{dict(cls=0x273, int=0x23A, wis=0x23B)[k]:X} {v}' for k, v in c['mind'].items()]
     if not c['keep']:
         p += [f'  WRITE_BYTE 0x238 {c["st"]}', f'  WRITE_BYTE 0x23C {c["dx"]}', f'  WRITE_BYTE 0x23D {c["co"]}',
               '  REMOVE_CRE_ITEMS']
@@ -2321,6 +2757,8 @@ def tp2_creature(res, c):
         if c['loot']:
             # PST's own random treasure: the engine swaps RNDTRE0n for a d20 pick from row n of RNDTREAS.2DA
             p.append(f'  ADD_CRE_ITEM ~RNDTRE0{c["loot"]}~ #0 #0 #0 ~NONE~ ~INV5~')
+    if c['rearm']:  # the template's items, but this weapon
+        p.append(f'  REPLACE_CRE_ITEM ~{c["rearm"]}~ #0 #0 #0 ~NONE~ ~WEAPON1~ EQUIP')
     for i, item in enumerate(c.get('items', ()), 1):
         # the Alley's charms and Murk bottle are one-use items: one charge, as CHOSMAGE and APPRENT2 carry theirs
         p.append(f'  ADD_CRE_ITEM ~{item}~ #1 #0 #0 ~NONE~ ~INV{i}~')
@@ -2358,7 +2796,7 @@ def tp2_items(which):
     elif which is True:
         sel = lambda c: c['tomb']
     else:
-        sel = lambda c: not c['tomb'] and not c['cat'] and not c['alley'] and not c['under']
+        sel = lambda c: not c['tomb'] and not c['cat'] and not c['alley'] and not c['under'] and not c['curst'] and not c['wshm'] and not c['wrmg'] and not c['baat']
     out = ''
     for w, c in {weapon(c): c for c in C.values() if sel(c) and (c['wanim'] or c['hold'])}.items():
         out += f'COPY_EXISTING ~{c["wpn"]}.ITM~ ~override/{w}.ITM~\n'
@@ -2696,6 +3134,98 @@ COMPILE ~pst_encounters/baf/alley~
     return out
 
 
+def tpa_curst():
+    out = '''// Optional component: Curst's officers, a guard captain and Curst Mages (AR0700, AR0701, AR0702). Generated by research/tools/mapgen/modgen.py.
+COMPILE ~pst_encounters/baf/curst~
+''' + ''.join(tp2_creature(r, C[r]) for r in CURST_CRE)
+    for ar in CURST_AREAS:
+        out += f'COPY_EXISTING ~{ar}.ARE~ ~override~\n  READ_LONG 0x54 actors\n  READ_SHORT 0x58 actor_count\n'
+        for old, new, x, y in CURST_ARE.get(ar, []):
+            out += (f'  SET found = 0\n'
+                    f'  FOR (i = 0; i < actor_count; ++i) BEGIN\n'
+                    f'    SET off = actors + i * 0x110\n'
+                    f'    SET o = off + 0x80\n'
+                    f'    READ_ASCII o cre\n'
+                    f'    SET o = off + 0x20\n'
+                    f'    READ_SHORT o ax\n'
+                    f'    SET o = off + 0x22\n'
+                    f'    READ_SHORT o ay\n'
+                    f'    PATCH_IF (~%cre%~ STRING_EQUAL_CASE ~{old}~) AND (ax = {x}) AND (ay = {y}) BEGIN\n'
+                    f'      SET o = off + 0x80\n'
+                    f'      WRITE_ASCII o ~{new}~ #8\n'
+                    f'      WRITE_ASCII off ~{C[new]["name"]}~ #32\n'
+                    f'      SET found = found + 1\n'
+                    f'    END\n'
+                    f'  END\n'
+                    f'  PATCH_IF (found != 1) BEGIN PATCH_FAIL ~{ar}.ARE: the {old} at {x},{y} is missing or was changed by another mod~ END\n')
+        for old, x, y in CURST_GONE.get(ar, []):
+            out += (f'  SET found = 0\n'
+                    f'  FOR (i = 0; i < actor_count; ++i) BEGIN\n'
+                    f'    SET off = actors + i * 0x110\n'
+                    f'    SET o = off + 0x80\n'
+                    f'    READ_ASCII o cre\n'
+                    f'    SET o = off + 0x20\n'
+                    f'    READ_SHORT o ax\n'
+                    f'    SET o = off + 0x22\n'
+                    f'    READ_SHORT o ay\n'
+                    f'    PATCH_IF (~%cre%~ STRING_EQUAL_CASE ~{old}~) AND (ax = {x}) AND (ay = {y}) BEGIN\n'
+                    f'      SET o = off + 0x50\n'
+                    f'      WRITE_ASCII o ~XQCRSGON~ #8\n'
+                    f'      SET found = found + 1\n'
+                    f'    END\n'
+                    f'  END\n'
+                    f'  PATCH_IF (found != 1) BEGIN PATCH_FAIL ~{ar}.ARE: the {old} at {x},{y} is missing or was changed by another mod~ END\n')
+    return out + 'EXTEND_TOP ~BALDUR.BCS~ ~pst_encounters/baf/curst/XQCRST.baf~\n'
+
+
+def tpa_wererats():
+    out = '''// Optional component: some of the Warrens of Thought's wererats (AR1600) are wererat shamans. Generated by research/tools/mapgen/modgen.py.
+COMPILE ~pst_encounters/baf/wererats~
+''' + ''.join(tp2_creature(r, C[r]) for r in WRAT_CRE)
+    out += 'COPY_EXISTING ~AR1600.INI~ ~override~\n'
+    for section, spec in WRAT_SHM.items():
+        find = (rf'~\(spec[ %TAB%]*=[ %TAB%]*\[0\.0\.0\.0\.0\.0\.{spec}\]'
+                rf'[%WNL%]*cre_file[ %TAB%]*=[ %TAB%]*\)\(wrat[0-9][0-9]\)~')
+        new = r'~\1\2,\2,\2,xqwshm~'
+        out += (f'  SET n = INDEX_BUFFER(CASE_INSENSITIVE {find})\n'
+                f'  PATCH_IF (n < 0) BEGIN PATCH_FAIL ~AR1600.INI: wererat section {section} (SPECIFIC {spec}) is missing or another mod changed its cre_file~ END\n'
+                f'  REPLACE_TEXTUALLY CASE_INSENSITIVE {find} {new}\n')
+    return out
+
+
+def tpa_wererat_mages():
+    out = '''// Optional component: three of Lothar's dungeon wererats (AR0508) are wererat mages. Generated by research/tools/mapgen/modgen.py.
+COMPILE ~pst_encounters/baf/wereratmages~
+''' + ''.join(tp2_creature(r, C[r]) for r in WRMG_CRE)
+    out += 'COPY_EXISTING ~AR0508.ARE~ ~override~\n  READ_LONG 0x54 actors\n  READ_SHORT 0x58 actor_count\n'
+    for old, new, x, y in WRMG_ARE:
+        out += (f'  SET found = 0\n'
+                f'  FOR (i = 0; i < actor_count; ++i) BEGIN\n'
+                f'    SET off = actors + i * 0x110\n'
+                f'    SET o = off + 0x80\n'
+                f'    READ_ASCII o cre\n'
+                f'    SET o = off + 0x20\n'
+                f'    READ_SHORT o ax\n'
+                f'    SET o = off + 0x22\n'
+                f'    READ_SHORT o ay\n'
+                f'    PATCH_IF (~%cre%~ STRING_EQUAL_CASE ~{old}~) AND (ax = {x}) AND (ay = {y}) BEGIN\n'
+                f'      SET o = off + 0x80\n'
+                f'      WRITE_ASCII o ~{new}~ #8\n'
+                f'      WRITE_ASCII off ~{C[new]["name"]}~ #32\n'
+                f'      SET found = found + 1\n'
+                f'    END\n'
+                f'  END\n'
+                f'  PATCH_IF (found != 1) BEGIN PATCH_FAIL ~AR0508.ARE: the {old} at {x},{y} is missing or was changed by another mod~ END\n')
+    return out
+
+
+def tpa_baator():
+    return '''// Optional component: new fiends in Baator (AR1000) and the Outlands (AR1100). Generated by research/tools/mapgen/modgen.py.
+INCLUDE ~pst_encounters/lib/ports.tpa~
+COMPILE ~pst_encounters/baf/baator~
+''' + ''.join(tp2_creature(r, C[r]) for r in BAAT_CRE) + 'EXTEND_TOP ~BALDUR.BCS~ ~pst_encounters/baf/baator/XQOUTL.baf~\n'
+
+
 def tpa_undersigil():
     out = '''// Optional component: new spawn tables for the Undersigil (AR2000). Generated by research/tools/mapgen/modgen.py.
 INCLUDE ~pst_encounters/lib/ports.tpa~
@@ -2713,7 +3243,8 @@ def tp2(maps):
     creatures = tp2_items(False) + ''.join(tp2_creature(r, c) for r, c in sorted(C.items())
                                            if not c['tomb'] and not c['hive'] and not c['ten'] and not c['dust']
                                            and not c['coll'] and not c['cat'] and not c['tw'] and not c['rav']
-                                           and not c['alley'] and not c['under'])
+                                           and not c['alley'] and not c['under'] and not c['curst'] and not c['wshm'] and not c['wrmg']
+                                           and not c['baat'])
     creatures += tp2_placed()
     anim = open(os.path.join(MOD, 'lib', 'animate_ids.txt')).read().split('\n')
     appends = ''.join(f'APPEND ~ANIMATE.IDS~ ~{l}~ UNLESS ~{l.split()[0]}~\n' for l in anim if l.strip())
@@ -2816,6 +3347,22 @@ BEGIN @29 DESIGNATED 19
 LABEL ~pst_encounters_undersigil~
 INCLUDE ~pst_encounters/lib/undersigil.tpa~
 
+BEGIN @30 DESIGNATED 20
+LABEL ~pst_encounters_curst~
+INCLUDE ~pst_encounters/lib/curst.tpa~
+
+BEGIN @31 DESIGNATED 21
+LABEL ~pst_encounters_wererat_shamans~
+INCLUDE ~pst_encounters/lib/wererats.tpa~
+
+BEGIN @32 DESIGNATED 22
+LABEL ~pst_encounters_wererat_mages~
+INCLUDE ~pst_encounters/lib/wereratmages.tpa~
+
+BEGIN @33 DESIGNATED 23
+LABEL ~pst_encounters_baator~
+INCLUDE ~pst_encounters/lib/baator.tpa~
+
 ''', f'''// The BG2/IWD sprites and sounds, shared by the ambushes and the Mausoleum. Installing it twice changes nothing.
 ACTION_IF DIRECTORY_EXISTS ~pst_encounters/ports~ THEN BEGIN
   COPY ~pst_encounters/ports~ ~override~
@@ -2842,9 +3389,9 @@ def main():
         meta['party'] = areagen.party_spots(walk, meta['start'])
         maps.append(meta)
     t = tra()
-    for d in ('tra/english', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive', 'baf/tenement', 'baf/dust', 'baf/collector', 'baf/cat', 'baf/warrens', 'baf/ravel', 'baf/alley', 'baf/undersigil', 'areas', 'lib'):
+    for d in ('tra/english', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive', 'baf/tenement', 'baf/dust', 'baf/collector', 'baf/cat', 'baf/warrens', 'baf/ravel', 'baf/alley', 'baf/undersigil', 'baf/curst', 'baf/wererats', 'baf/wereratmages', 'baf/baator', 'areas', 'lib'):
         os.makedirs(os.path.join(MOD, d), exist_ok=True)
-    for d in ('areas', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive', 'baf/tenement', 'baf/dust', 'baf/collector', 'baf/cat', 'baf/warrens', 'baf/ravel', 'baf/alley', 'baf/undersigil'):  # the map set changes: no files of dropped maps may stay behind
+    for d in ('areas', 'baf/areas', 'baf/ai', 'baf/tomb', 'baf/hive', 'baf/tenement', 'baf/dust', 'baf/collector', 'baf/cat', 'baf/warrens', 'baf/ravel', 'baf/alley', 'baf/undersigil', 'baf/curst', 'baf/wererats', 'baf/wereratmages', 'baf/baator'):  # the map set changes: no files of dropped maps may stay behind
         for f in os.listdir(os.path.join(MOD, d)):
             os.remove(os.path.join(MOD, d, f))
     with open(os.path.join(MOD, 'tra', 'english', 'setup.tra'), 'w', encoding='utf-8') as f:
@@ -2890,7 +3437,21 @@ def main():
     open(os.path.join(MOD, 'baf', 'undersigil', 'XQUMELEE.baf'), 'w').write(BAF_UNDER_MELEE)
     for k in UNDER_AI:
         open(os.path.join(MOD, 'baf', 'undersigil', k + '.baf'), 'w').write(baf_under_caster(CASTERS[k]))
-    for k, c in {**{k: c for k, c in CASTERS.items() if k not in tomb and k not in cat and k not in HIVE_CRE and k not in ten and k not in DUST_CRE and k not in COLL_CRE and k not in TRASH_ALL and k not in ALLEY_CRE and k not in UNDER_AI}, **placed_scripts()}.items():
+    for k in CURST_CRE:
+        open(os.path.join(MOD, 'baf', 'curst', k + '.baf'), 'w').write(baf_curst_caster(CASTERS[k]))
+    open(os.path.join(MOD, 'baf', 'curst', 'XQCRSGON.baf'), 'w').write(CURST_GONE_SCRIPT)
+    open(os.path.join(MOD, 'baf', 'curst', 'XQCRST.baf'), 'w').write(baf_curst_add())
+    for k in WRAT_AI:
+        open(os.path.join(MOD, 'baf', 'wererats', k + '.baf'), 'w').write(baf_wrat_caster(CASTERS[k]))
+    for name in BAAT_SCRIPTS:
+        open(os.path.join(MOD, 'baf', 'baator', name + '.baf'), 'w').write(baf_baat_spawn(name))
+    open(os.path.join(MOD, 'baf', 'baator', 'XQBMELEE.baf'), 'w').write(BAF_BAAT_MELEE)
+    open(os.path.join(MOD, 'baf', 'baator', 'XQOUTL.baf'), 'w').write(baf_outlands())
+    for k in BAAT_AI:
+        open(os.path.join(MOD, 'baf', 'baator', k + '.baf'), 'w').write(baf_baat_caster(CASTERS[k]))
+    for k in WRMG_AI:
+        open(os.path.join(MOD, 'baf', 'wereratmages', k + '.baf'), 'w').write(baf_wrat_caster(CASTERS[k]))
+    for k, c in {**{k: c for k, c in CASTERS.items() if k not in tomb and k not in cat and k not in HIVE_CRE and k not in ten and k not in DUST_CRE and k not in COLL_CRE and k not in TRASH_ALL and k not in ALLEY_CRE and k not in UNDER_AI and k not in CURST_CRE and k not in WRAT_AI and k not in WRMG_AI and k not in BAAT_AI}, **placed_scripts()}.items():
         open(os.path.join(MOD, 'baf', 'ai', k + '.baf'), 'w').write(with_placed(baf_caster(c)))
     src = os.path.join(MOD, 'ports', 'animate_ids.txt')
     if os.path.exists(src):
@@ -2909,6 +3470,10 @@ def main():
     open(os.path.join(MOD, 'lib', 'ravel.tpa'), 'w').write(tpa_ravel())
     open(os.path.join(MOD, 'lib', 'alley.tpa'), 'w').write(tpa_alley())
     open(os.path.join(MOD, 'lib', 'undersigil.tpa'), 'w').write(tpa_undersigil())
+    open(os.path.join(MOD, 'lib', 'curst.tpa'), 'w').write(tpa_curst())
+    open(os.path.join(MOD, 'lib', 'wererats.tpa'), 'w').write(tpa_wererats())
+    open(os.path.join(MOD, 'lib', 'wereratmages.tpa'), 'w').write(tpa_wererat_mages())
+    open(os.path.join(MOD, 'lib', 'baator.tpa'), 'w').write(tpa_baator())
     # area files
     for m in maps:
         a = m['area']

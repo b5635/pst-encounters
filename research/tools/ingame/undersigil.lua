@@ -110,11 +110,10 @@ function pstfTestTick()
   end
   if state == 'leave' then
     if phase == 1 then
-      PSTF_EvalAs(tno, 'SetGlobal("GLOBALAR0901_Visited","GLOBAL",0)', 1)
+      PSTF_EvalAs(tno, 'SetGlobal("AR0901_Visited","GLOBAL",0)', 1)
     else
-      PSTF_EvalAs(tno, 'SetGlobal("GLOBALAR0901_Visited","GLOBAL",1)', 1)
+      PSTF_EvalAs(tno, 'SetGlobal("AR0901_Visited","GLOBAL",1)', 1)
     end
-    PSTF_EvalAs(tno, 'SetGlobal("AR2000Spawn_Set","GLOBAL",0)', 1)
     PSTF_EvalAs(tno, 'TeleportParty("AR0100",[750.1022],0)', 1)
     state, mark = 'home', n
   elseif state == 'home' then

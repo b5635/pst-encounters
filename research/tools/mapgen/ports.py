@@ -25,6 +25,8 @@ become black in the mound, the alternative is no shadow. The other animations th
 The Undersigil (component 19) adds the BG2 Demogorgon MDEM 0x1300 and marilith MTAN 0xE020, and the IWD black,
 copper and rhinoceros beetles (MBBM 0xE220, MBET 0xE200, MBRH 0xE230), fire and frost salamanders (MSAL 0xE900,
 MSA2 0xE910), minotaur (MMIN 0xE070) and lizard men (MLI2 0xE510, MLIZ 0xE500, MLI3 0xE520).
+Baator and the Outlands (component 23) add IWD's Belhifet MBE1 0xE256 (the Horned Devil) and BG2's Raver MRAV 0x7F2E (the
+Pit Fiend, as BG2 uses it); their marilith and fire elemental are the ones above.
 """
 import os, re, struct, sys, zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -53,7 +55,8 @@ PORTS = {0xED00: ('MYU1', 'YUAN_TI', 'bg2ee'), 0xED10: ('MYU2', 'YUAN_TI_ELITE',
          0xE230: ('MBRH', 'BEETLE_RHINOCEROS', 'iwdee'), 0xE900: ('MSAL', 'SALAMANDER_FIRE', 'iwdee'),
          0xE910: ('MSA2', 'SALAMANDER_FROST', 'iwdee'), 0xE070: ('MMIN', 'MINOTAUR', 'iwdee'),
          0xE510: ('MLI2', 'LIZARD_MAN', 'iwdee'), 0xE500: ('MLIZ', 'LIZARD_MAN_ELITE', 'iwdee'),
-         0xE520: ('MLI3', 'LIZARD_KING', 'iwdee')}
+         0xE520: ('MLI3', 'LIZARD_KING', 'iwdee'),
+         0xE256: ('MBE1', 'BELHIFET', 'iwdee'), 0x7F2E: ('MRAV', 'RAVER', 'bg2ee')}
 # Sequences only the other game has: {id: (game, sequences)}. BG2's skeleton warrior has no casting frames (CA cast, SP conjure);
 # Icewind Dale's is the same sprite, pixel for pixel, and has them for the body and all three weapon layers.
 EXTRA_SEQ = {0xEB10: ('iwdee', ('CA', 'SP'))}

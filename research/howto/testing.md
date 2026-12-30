@@ -8,7 +8,7 @@ Test in the GOG install, after `deploy.ps1`. Only one game can run at a time. If
 research\tools\force_ambush.ps1 orog
 ```
 
-Names: cutthroats, collectors, hedge, armour, earth, air, xaositects, rats, shadows, ghouls, yuanti, tieflings, bones, hunters, orog, mixed.
+Names: cutthroats, collectors, hedge, armour, earth, air, xaositects, rats, shadows, ghouls, yuanti, tieflings, bones, hunters, orog, mixed, mercykillers.
 `bones` is the Necromancer. `-Map 9507` picks the map, `-Night` makes it night, `-Save 000700082` picks the save. The game stays open to play.
 
 By hand in the game's console:
@@ -50,6 +50,7 @@ tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\cas
 |---|---|
 | numbers, names, groups | nothing, or force the group once and look |
 | any caster's spells or scripts | `casters.lua`, `casters_own.lua`, `casters_approach.lua`, `rats.lua`, in real time and turn-based |
+| the Mercykillers' `Murder` gate, `baf_area()`'s blocks | `mercykillers.lua` (real time) |
 | Hive casters | the four above, `hive_casters.lua`, `hive_casters_tb.lua`. For the ratio: `hive_spawns.lua` |
 | Tenement of Thugs | `tenement.lua` and `tenement_recruits.lua` (real time, save 000700032; no hit points or stats changed) |
 | Dustman casters | the four caster tests above, `dust_casters.lua`, `dust_casters_tb.lua` |
@@ -58,7 +59,11 @@ tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\cas
 | Trash Warrens and village thugs | the four caster tests above, `trash_casters.lua` (neutral, then the Trash Warrens mage and priest cast; the priest heals), `village_mage.lua` (the Village Mage casts its spells alone) and `trash_warrens.lua` (AR0108 actor counts) |
 | Ravel's Maze | `ravels_maze.lua` (the 13 `trig7`..`trig19` sections field the six new creatures; re-rolls until all six appear) |
 | Alley of Dangerous Angles | `alley.lua` (the two leaders' stats, their Bone/Blood/Corpse Fly and Heart/Blood/Clot/Murk/Adder's Tear use, and both gang mages). Run it with `tools\with_ini.ps1 -Set 'gameplay.enemy_items=0' -Run { ... }` so Forever's enemy-items feature does not use the items before the script does |
-| Undersigil | `undersigil.lua` (the level-gated spawn tables in AR2000, run with a low-level save and with 000000990 for the level-9 pool), `undersigil_creatures.lua` (every new creature code's name), `undersigil_casters_approach.lua` (its three casters stay back and cast, real time) and `undersigil_casters_tb.lua` (the same casters in turn-based combat) |
+| Undersigil | `undersigil_waves.lua` (the three sets of spawn points take turns and the last wave is cleared), `undersigil.lua` (the level-gated spawn tables in AR2000, run with a low-level save and with 000000990 for the level-9 pool), `undersigil_creatures.lua` (every new creature code's name), `undersigil_casters_approach.lua` (its three casters stay back and cast, real time) and `undersigil_casters_tb.lua` (the same casters in turn-based combat) |
+| Curst | `curst.lua` (the AR0700/AR0701/AR0702 actor counts, in a save that has not visited Curst) and `curst_casters.lua` (the Officer, Mage and Captain cast; the Captain heals a hurt guard that calls for help) |
+| Wererat shamans | `wererat_spawns.lua` (the real spawn lists of AR1600 bring shamans) and `wererats.lua` (the level 4 shaman stays neutral, casts its four spells, then heals itself under half hp) |
+| Wererat mages | `wererat_mages.lua` (the level 5 mage stays neutral, then casts its seven spells) |
+| Baator and the Outlands | `baator.lua` (the new creatures' names, the AR1000 waves over eight visits, the once-only AR1100 squads) and `baator_pitfiend.lua` (the Pit Fiend stays back and casts; real time and turn-based) ; `baator_pitfiend_tb.lua` is the turn-based run |
 | Mausoleum | `mausoleum.lua`. The necromancer: `mausoleum_necromancer.lua` |
 | placed enemies | `placed.lua` |
 

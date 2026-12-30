@@ -10,6 +10,15 @@ Build and install steps are in [README.md](README.md). Three things live here: e
 
 You must know which of the three it is before you change it.
 
+## Every component has a row in `PARTS`
+
+`modgen.PARTS` lists each optional component with its number, title and the areas whose enemies it changes. The editor's modded filter reads it,
+so a new component without a row would show its areas as untouched. `check.py` compares it with the areas the written `.tpa` and `.baf` files
+name, and fails on a difference. The website page needs an entry in `partpages.PARTS` with the same number and title: party level, what the place was
+like, what you face now. The maps and the before/after pictures come from the game files (`pstee_clean` against `pstee_sandbox`), so
+reinstall the sandbox with every component first: `sbinstall.py 1 10 11 ... 23`. Look at the pictures afterwards. Walkable ground reaches
+under the black edges and behind walls, and `check.py` can't see that.
+
 ## Look before you change
 
 These only read. Use `pstee_clean` (the game without mods) as the source.
@@ -102,15 +111,14 @@ script gives the one at 1041,2000 its `SPECIFIC 64` back with `ChangeSpecifics`)
 `XQSDREC` in empty rooms; `baf_tenement()` writes `XQTEN.baf`, whose `EXTEND_TOP` block on AR0403.BCS creates them once with
 the global `XQ_TENEMENT_AR0403`. The recruits keep the game's own `0403GANG` script; the mage has `XQSDMAG`, built from the
 caster blocks plus `TENEMENT_COMMON`. It starts at or near its post (no BAF_COMMON bookkeeping), increments
-`GLOBALKill_SDThug`, calls for help and reacts to `AttackedBy`, `Help` and `AR0403Tenement_Alarm`.
+`GLOBALKill_SDThug`, calls for help and reacts to `AttackedBy`, `Help` and the area's `Tenement_Alarm`.
 
 - The replaced spots and the recruit spots were checked against the clean ARE and the editor map; `check.py` refuses a missing
   replaced actor and any recruit spot that is not walkable.
 - The editor's **Tenement component** switch shows the area with the mage and recruits; the **Modded areas** filter lists AR0403.
 - Tests: `tenement.lua` (real fight, the mage casts, 3 mages / 12 recruits / 5 veterans) and `tenement_recruits.lua` (the
   twelve fight in their room). They change no hit points or stats.
-- Website: `tenementpage.py` writes `docs/pst_encounters/tenement.html` (cards for the mage and the recruit); `pages.py` puts
-  it in the site navigation, and the landing page (`docs/index.html`) links it too.
+- `tenement_alarm.lua`: the two mages come out when the tenement's alarm goes off.
 
 ### B5. The Catacombs
 
@@ -195,7 +203,7 @@ they are not in the tables. Worms, Trelons and glabrezus are the game's own CREs
 are `under=True` and stay out of the ambushes and the editor picker. The casters (Lizardman Shaman, the level 9 male
 and female battlemages and the Undersigil Cleric) use `baf_under_caster()` and the ordinary memorised `CASTERS` rows; all
 the others use `XQUMELEE` (`BAF_UNDER_MELEE`). Both keep to the spawn point and go with the game's clean-up
-(`AR2000Destroy_Cattys`);
+(`Destroy_Cattys`, like `Spawn_Set` a variable of the area: write `("Destroy_Cattys","AR2000")`, `check.py` looks for this);
 the battlemages match the level 9 Hedge Wizard Adept (hp 36, AC 7, THAC0 18, 900 XP) and have different level 1-4
 spell sets; see
 [casters.md](casters.md#undersigil-casters-component-19). The six placed ARE actors (five
@@ -204,6 +212,78 @@ character's highest class level) so the Nameless One's other class levels count;
 unchanged. Tests: `undersigil.lua` (AR2000 spawns at a low-level and a level-9 save, with the two unused names not
 accepted), `undersigil_creatures.lua` (every new code's name), `undersigil_casters_approach.lua` (its casters stay back and cast) and
 `undersigil_casters_tb.lua` (its casters in turn-based combat).
+
+### B10. Curst
+
+Component 20, in `CURST_ARE`, `CURST_GONE`, `CURST_ADD`, `CURST_CRE`, `baf_curst_caster()`, `baf_curst_add()` and
+`tpa_curst()`. A fixed quarter of the generic Curst Guards in AR0700, AR0701 and AR0702 (default scripts 0700GUAR,
+0701GUAR and 0702GARD) become `XQCOFF` Curst Officers: three in AR0700, two in AR0701 and eleven in AR0702, taken at
+every fourth actor in the clean ARE order after skipping the gate guards (0700GRD1/2), the whole Vhailor section
+(eight guards at 3893,1035, 4165,1035, 4177,806, 4227,846, 3841,786, 3894,741, 3894,851, 3958,822) and the two
+existing guards above Trias's cage. The Officer is a level 9 wizard (hp 36, AC 7, THAC0 18, 900 xp), with the
+upper-class townie male body (0xF040) and brown/dark grey PAL32 rows 7, 77, 39, 197.
+In front of Vhailor the actor at (4227,846) becomes the single `XQCCAP` Curst Guard Captain and the actors at
+(4177,806), (3894,741) and (3894,851) get the override script `XQCRSGON`, which destroys them on load. The Captain is
+the game's `CRSTCAPT` template (hp 65, AC 1, THAC0 11, sword and RNDTRE03 kept, 1 attack, 1,675 xp) turned into a level
+12 cleric with grey armour colours (PAL32 row 85 in all four ramps); the body has no casting animation. Near Trias's
+cage the existing two guards stay, and a block `XQCRST.baf` on BALDUR.BCS creates one `CRSTGRD` at (2730,2417) and two
+`XQCOFF` at (2860,2340) and (2860,2480), in the same facing 8, once per save (global `XQ_CURST_AR0702`).
+The town Curst Thugs are a fixed quarter too: four of the seventeen in AR0700/AR0701 (three and one) become `XQCRMA`,
+`XQCRMB` or `XQCRMC`, keeping the original thug dialogue (`DCSTTHG1`/`2`/`3`), on the Merchant body (0xF02A) with the
+same brown/dark grey rows, as level 6 mages (hp 24, AC 8, THAC0 19, 400 xp). AR0704's Poth, the tavern pimp and the
+Carceri guards and thugs (AR0900, AR0901, AR3015, AR3016) are left alone. Every new creature keeps its template's
+dialogue; the Officers and Captain also keep `CRSTGRD` as death variable, so `Help("CrstGrd")` still finds them. The
+CRE default is 0702GARD for the actors made by CreateCreature at Trias; on an ARE actor its own general/default
+scripts stay for patrol, the `Die()` globals and fighting by hand. `check.py` checks every spot against the clean
+ARE, the three walkable Trias spots and the absence of Curst creatures from the ambushes. Tests: `curst.lua` (the
+AR0700/AR0701/AR0702 actor counts) and `curst_casters.lua` (the Officer, Mage and Captain cast; the Captain heals a
+hurt guard that calls for help).
+
+### B11. Wererat shamans
+
+Component 21, in `WRAT`, `WRAT_SHM`, `XQWSHM`, `baf_wrat_caster()` and `tpa_wererats()`. `AR1600.INI` has 24
+`wereratN` sections: 22 generic wererats (`wererat1`..`7` and `12`..`26`, each with a numeric SPECIFIC) that the
+`[wererats]` group spawns on entering the Warrens of Thought, and the two named guards `wererat8`/`9` (Shad and
+Raimon, `DShad`/`DRaimon`, the `[guards]` group). `tpa_wererats()` changes only the generic sections' `cre_file`
+from `wratNN` to `wratNN,wratNN,wratNN,xqwrshm`, so one in four is the level 4 priest `XQWSHM`. The section's
+SPECIFIC, team, general/default scripts, spawn point and dialogue stay; the named guards and every other section are
+untouched. `XQWSHM` is the game's `WERERAT` template with `keep=True`, class 3, WIS 16, its `DWERERAT` dialogue kept
+and blue clothing (PAL32 row 69 on the body's one ramp). It has Blessing, Curse, Cure Light Wounds and two Spiritual
+Hammers; `baf_wrat_caster()` gates the usual spell blocks to `Allegiance(Myself,ENEMY)` and leaves the fighting by hand
+to the section's own scripts. The change appears when AR1600 next loads. Its creatures are marked `wshm`, so they stay
+out of the ambushes and the editor's place picker. Tests: `wererats.lua` (the shaman stays neutral, casts its spells
+and heals itself); `check.py` matches the 22 generic sections/specs against the clean INI and rejects a named guard.
+
+### B12. Wererat mages
+
+Component 22, in `WRMG`, `WRMG_ARE`, `XQWRMG`, `baf_wrat_caster()` and `tpa_wererat_mages()`. AR0508 (Lothar's
+dungeon) has ten placed WERERAT actors with general script 0508WRAT. `tpa_wererat_mages()` replaces three of them
+(`AR0508.ARE` at (1584,3055), (1006,3084) and (991,3494); actors 0, 4 and 8 in the clean ARE order, three of ten, a
+quarter rounded up) with `XQWRMG`: place, facing and actor scripts stay, the CRE and name change. `XQWRMG` is the
+game's WERERAT template with `keep=True`, class 1 mage, INT 16, level 5, the same HP 25, AC 6, THAC0 17, 270 xp,
+items and `DWERERAT` dialogue, with red clothing (PAL32 row 64). Its seven memorised spells are Shield, Magic Missile
+x2, Blindness, Adder's Kiss, Black-Barbed Curse and Ball Lightning (level 5 slots 4/2/1). `baf_wrat_caster()` gates
+the spell blocks to `Allegiance(Myself,ENEMY)` and leaves the actor's 0508WRAT script for the alert, patrol, Help and
+melee. The change appears when AR0508 next loads. Marked `wrmg`, so it stays out of the ambushes and the editor's place
+picker. Tests: `wererat_mages.lua`; `check.py` checks all three spots in the clean ARE and finds ten WERERAT actors.
+
+### B13. Baator and the Outlands
+
+Component 23, in `BAAT_SQUADS`, `BAAT_SPOTS`, `BAAT_SCRIPTS`, `OUTL_ONCE` and `tpa_baator()`.
+
+- **AR1000**: the area script hands over to `AR1000CH`, which runs `AR1000DA`/`DB` with Annah or Fall-from-Grace in the
+  party and the lighter `AR1000EA`/`EB` without. The component replaces those four. Each rolls one squad per fixed point;
+  A and B take turns. The weights in each table add up to 100, `check.py` checks that.
+- The spawn variables belong to the area: write `Global("Spawn_Set","AR1000",...)` and `Global("Destroy_Fiends","AR1000",...)`.
+  `Global("AR1000Spawn_Set","GLOBAL",...)` is another variable, which the game never reads.
+- **AR1100**: `XQOUTL.baf` goes on top of `BALDUR.BCS`. Each squad has its own global (`XQ_OUTL_...`) and comes once. The
+  patrol and the marilith wait for `AR1000_Visited`.
+- `XQBHRN` keeps all of CORNUG1. `XQBPIT` and `XQBMAR` keep its resistances, regeneration and immunities, with a weapon of
+  their own (`rearm`). Marked `baat`, so they stay out of the ambushes and the editor's place picker.
+- Left alone: the Damsel ambush and the cornugon captain (`AR1000.INI`), the Pillar of Skulls (AR1001), Fhjull's home
+  (AR1101), Gronk and Grillig.
+
+Tests: `baator.lua`, `baator_pitfiend.lua`.
 
 ### C. The Mausoleum
 
@@ -249,7 +329,7 @@ EXTEND_TOP ~AR0208.BCS~ ~pst_encounters/baf/tomb/XQTTRAP.baf~
 Copy how the Hive casters were done (`git show 2bb0a816`). Ask the owner first which area and what for.
 
 1. Look at the area with the tools above. Write down which of the three kinds of spawns it has.
-2. In `modgen.py`: the creatures, a table for the area, a `tpa_...()` function, a `BEGIN ... DESIGNATED <the next free number; 20 now>` in `tp2()`, its title in `tra()`, and
+2. In `modgen.py`: the creatures, a table for the area, a `tpa_...()` function, a `BEGIN ... DESIGNATED <the next free number; 24 now>` in `tp2()`, its title in `tra()`, and
    writing the files in `main()` (its `baf` folder goes in both folder lists there).
 3. In the `tpa`, use `PATCH_FAIL` when the line you want to change is not there. Another mod may have changed it.
 4. Mark its creatures so they stay out of the ambush component, as `tomb` and `hive` do.

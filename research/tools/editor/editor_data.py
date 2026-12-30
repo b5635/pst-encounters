@@ -17,7 +17,7 @@ from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
 sys.path[:0] = [HERE, TOOLS, os.path.join(TOOLS, 'mapgen')]
-import are, cre, cresprites as CS, diskcache, fights, ie, map as wedmap, modgen, scripts, spawn  # noqa: E402
+import are, cre, cresprites as CS, diskcache, dlg, fights, ie, map as wedmap, modgen, scripts, spawn  # noqa: E402
 
 G = CS.G
 CACHE = os.path.join(os.path.dirname(TOOLS), '.cache', 'editor')
@@ -253,6 +253,52 @@ def warren_creatures(area_name):
     return out
 
 
+def curst_rows(area_name):
+    """all_fights() as the Curst component leaves it: fixed-quarter guard and thug replacements, removed guards, and
+    the guard and officers added by the Trias cage."""
+    if area_name not in modgen.CURST_AREAS:
+        return all_fights()[area_name]
+    rows = [dict(r) for r in all_fights()[area_name]]
+    changed = {(old, x, y): new for old, new, x, y in modgen.CURST_ARE.get(area_name, [])}
+    gone = {(old, x, y) for old, x, y in modgen.CURST_GONE.get(area_name, [])}
+    out = []
+    for r in rows:
+        if r['comes'] == 'stays' and r['points']:
+            key = (r['cre'], *r['points'][0][:2])
+            if key in gone:
+                continue
+            if key in changed:
+                r['cre'] = changed[key]
+        out.append(r)
+    for cre, x, y, _face in modgen.CURST_ADD.get(area_name, {}).get('spots', []):
+        out.append(dict(cre=cre, side='turns', comes='once', n=1, points=[[x, y]], script='XQCRST'))
+    return out
+
+
+def curst_creatures(area_name):
+    """creatures_in() as the Curst component leaves it."""
+    if area_name not in modgen.CURST_AREAS:
+        return creatures_in(area_name)
+    reps = {(old, x, y): new for old, new, x, y in modgen.CURST_ARE.get(area_name, [])}
+    gone = {(old, x, y) for old, x, y in modgen.CURST_GONE.get(area_name, [])}
+    out = []
+    for c in creatures_in(area_name):
+        key = (c['cre'], c['x'], c['y'])
+        if key in gone:
+            continue
+        new = reps.get(key)
+        if new:
+            c = dict(c, cre=new, name=creature_name(new), sprite=sprite_info(new, c['dir']),
+                     notes=c['notes'] + ['Replaced by the optional Curst component'])
+        out.append(c)
+    for cre, x, y, face in modgen.CURST_ADD.get(area_name, {}).get('spots', []):
+        out.append(dict(cre=cre, x=x, y=y, dir=face, name=creature_name(cre), side='turns', back=False, made=False,
+                        maybe=False, notes=['Spawns once, the first time you enter the area',
+                                            'Added by the optional Curst component'],
+                        points=[(x, y)], sprite=sprite_info(cre, face)))
+    return out
+
+
 def fight_list(area_name, rows=None):
     """What the panel and the map show: who can fight here, grouped by how they come. points: one list of possible spots for
     each entry in the game's files (the game picks one of them)."""
@@ -477,6 +523,40 @@ def side(ea):
     return 'enemy' if ea >= 200 else 'ally' if ea <= 30 else 'neutral'  # EA.IDS EVILCUTOFF / GOODCUTOFF
 
 
+attacks_per_round = modgen.attacks_per_round
+attacks_text = modgen.attacks_text
+attacks_raw = modgen.attacks_raw
+
+
+@lru_cache(None)
+def first_dialogue(name):
+    """The first non-empty state of a dialogue, or None."""
+    name = (name or '').upper()
+    if not name or name == 'NONE':
+        return None
+    c = dlg.parse(G, name)
+    if not c or c.get('error'):
+        return None
+    return next((s['text'].strip() for s in c['states'] if s['text'].strip()), None)
+
+
+def game_dialogue(name):
+    """(DLG, first text) for a CRE's dialogue field, or None."""
+    if not name or name == 'NONE':
+        return None
+    text = first_dialogue(name)
+    return (name, text) if text else None
+
+
+def mod_dialogue(res):
+    """(DLG, first text) for a mod creature that keeps its template's dialogue, or None."""
+    c = modgen.BASE_C.get(res)
+    if not c or not (c['hive'] or c['dust'] or c['coll'] or c['keepdlg']):
+        return None
+    d = modgen.game_cre(c['tpl'])
+    return game_dialogue(d['dialog']) if d else None
+
+
 def game_creature(name):
     d = parsed(name)
     if not d:
@@ -490,7 +570,8 @@ def game_creature(name):
         levels = levels[:1]  # the other two only count for a multi-class creature
     return dict(cre=name, name=d['long_name'] or d['short_name'] or name, side=side(d['ea']),
                 sprite=sprite_info(name, 2), race=ids('RACE', d['race']), cls=ids('CLASS', d['class']),
-                stats=[['HP', d['hp_max']], ['AC', d['ac_natural']], ['THAC0', signed(d['thac0'])], ['Attacks', d['attacks']],
+                stats=[['HP', d['hp_max']], ['AC', d['ac_natural']], ['THAC0', signed(d['thac0'])],
+                       ['Attacks/round', attacks_text(d['attacks'])],
                        ['Level', '/'.join(map(str, levels))], ['XP', d['xp']]],
                 abilities=[[k, d[k.lower()]] for k in ('STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA')],
                 saves=[[k, signed(d['save_' + s])] for k, s in (('Death', 'death'), ('Wands', 'wands'), ('Polymorph', 'poly'),
@@ -498,7 +579,8 @@ def game_creature(name):
                 resist=[[k, signed(d['res_' + k.lower()])] for k in
                         ('Fire', 'Cold', 'Elec', 'Acid', 'Magic', 'Slash', 'Crush', 'Pierce', 'Missile')],
                 items=[(item_name(i['itm']), icon(i['itm'], 'ITM')) for i in d['items'] if 'itm' in i],
-                spells=[(f'{spell_name(s)} x{n}', icon(s, 'SPL')) for s, n in count.items()], scripts=[s for s in d['scripts'] if s not in ('', 'NONE')])
+                spells=[(f'{spell_name(s)} x{n}', icon(s, 'SPL')) for s, n in count.items()],
+                scripts=[s for s in d['scripts'] if s not in ('', 'NONE')], dialogue=game_dialogue(d['dialog']))
 
 
 def spawn_notes(s, row):
@@ -519,7 +601,7 @@ def creatures_in(name):
     sections = {r['section']: r for r in rows if r.get('section')}
     stays = {(r['cre'], *r['points'][0]): r for r in rows if r['comes'] == 'stays'}
 
-    def add(cre_name, x, y, facing, notes, maybe=False, ea=None, row=None, made=False):
+    def add(cre_name, x, y, facing, notes, maybe=False, ea=None, row=None, made=False, dialog=None):
         d = parsed(cre_name) if cre_name else None
         if not d or y is None:
             return
@@ -527,12 +609,12 @@ def creatures_in(name):
                         side='turns' if row and row['side'] == 'turns' else side(ea if ea is not None else d['ea']),
                         back=bool(row) and row['side'] != 'talk' and row['comes'] in ('visit', 'waves'), made=made,
                         notes=notes, maybe=maybe, points=[q[:2] for q in row['points']] if row else [],
-                        sprite=sprite_info(cre_name, (facing or 0) % 16)))
+                        dialog=dialog, sprite=sprite_info(cre_name, (facing or 0) % 16)))
     for x in a['actors']:
         hours = x.get('schedule')
         add((x['cre'] or '').upper(), x['x'], x['y'], x['orientation'],
             [f'Placed in the area file as "{x["name"]}"'] + ([f'hours: {hours}'] if hours != 'always' else []),
-            row=stays.get(((x['cre'] or '').upper(), x['x'], x['y'])))
+            row=stays.get(((x['cre'] or '').upper(), x['x'], x['y'])), dialog=x.get('dialog'))
     if sp['has_ini']:
         for s in sp['primary']['spawns'] + sp['primary']['orphans']:
             ea = s['ai'].get('ea')
@@ -542,21 +624,23 @@ def creatures_in(name):
                 if s['cre_list']:
                     add(s['cre_list'][i % len(s['cre_list'])].upper(), px, py, face, spawn_notes(s, sections.get(s['section'])),
                         many or s['trigger'] == 'ORPHAN', int(ea) if ea and ea.isdigit() else None,
-                        sections.get(s['section']))
+                        sections.get(s['section']), dialog=s.get('dialog'))
     for r in rows:
         if r['comes'] == 'script' and r['side'] != 'talk' and r['points']:
             add(r['cre'], *r['points'][0], 0, [COMES['script']] + conditions(r), True, row=r, made=True)
     return out
 
 
-def area(name, tomb=False, tenement=False, cat=False, warren=False, alley=False):
-    """tomb / tenement / cat / warren / alley: an area as the optional component leaves it, not as the game has it."""
+def area(name, tomb=False, tenement=False, cat=False, warren=False, alley=False, curst=False):
+    """tomb / tenement / cat / warren / alley / curst: an area as the optional component leaves it, not as the game has it."""
     with Image.open(map_file(name)) as im:
         size = im.size
-    creatures = (alley_creatures(name) if alley else warren_creatures(name) if warren else cat_creatures(name) if cat
-                 else tomb_creatures(name) if tomb else tenement_creatures(name) if tenement else creatures_in(name))
-    rows = (alley_rows(name) if alley else warren_rows(name) if warren else cat_rows(name) if cat
-            else tomb_rows(name) if tomb else tenement_rows(name) if tenement else None)
+    creatures = (curst_creatures(name) if curst else alley_creatures(name) if alley else warren_creatures(name) if warren
+                 else cat_creatures(name) if cat else tomb_creatures(name) if tomb
+                 else tenement_creatures(name) if tenement else creatures_in(name))
+    rows = (curst_rows(name) if curst else alley_rows(name) if alley else warren_rows(name) if warren
+            else cat_rows(name) if cat else tomb_rows(name) if tomb
+            else tenement_rows(name) if tenement else None)
     return dict(area=name, w=size[0], h=size[1], drawn=drawn_part(map_file(name)), placed=placed(name),
                 creatures=creatures, fights=fight_list(name, rows))
 
@@ -583,6 +667,23 @@ def save(ch):
 def placed(area_name=None):
     return [dict(p, name=creature_name(p['cre']), game=p['cre'] not in modgen.BASE_C, sprite=sprite_info(p['cre'], p['dir']))
             for p in changes()['placements'] if area_name in (None, p['area'])]
+
+
+def mod_state(area_name):
+    """What this mod does to an area: (labels, 'enemies' | 'ambush' | None). 'enemies': a component or an enemy placed in the
+    editor changes who is there. 'ambush': only the street ambushes start there, everybody in it is the game's own."""
+    labels = modgen.parts_of(area_name)
+    if any(p['area'] == area_name for p in changes()['placements']):
+        labels = labels + ['placed enemies']
+    state = 'enemies' if labels else None
+    if area_name in modgen.SIGIL:
+        labels, state = labels + ['ambushes start here'], state or 'ambush'
+    return labels, state
+
+
+def touched_areas():
+    """Every area this mod touches in any way."""
+    return {a['area'] for a in area_list() if mod_state(a['area'])[1]}
 
 
 def base_values(res, level):
@@ -698,6 +799,14 @@ def mod_creatures():
         groups.setdefault(r, []).append('Alley of Dangerous Angles')
     for r in modgen.UNDER_CRE:
         groups.setdefault(r, []).append('Undersigil')
+    for r in modgen.CURST_CRE:
+        groups.setdefault(r, []).append('Curst')
+    for r in modgen.WRAT_CRE:
+        groups.setdefault(r, []).append('Wererat shamans (AR1600)')
+    for r in modgen.WRMG_CRE:
+        groups.setdefault(r, []).append('Wererat mages (AR0508)')
+    for r in modgen.BAAT_CRE:
+        groups.setdefault(r, []).append('Baator and the Outlands')
     for t in modgen.TENEMENT.values():
         for e in t['replace']:
             if e[1] in modgen.BASE_C and 'Tenement of Thugs' not in groups.get(e[1], []):
@@ -760,6 +869,14 @@ def place(p):
         raise ValueError('This one belongs to the optional Alley of Dangerous Angles component and cannot be placed elsewhere.')
     if modgen.BASE_C.get(p['cre'], {}).get('under'):
         raise ValueError('This one belongs to the optional Undersigil component and cannot be placed elsewhere.')
+    if modgen.BASE_C.get(p['cre'], {}).get('curst'):
+        raise ValueError('This one belongs to the optional Curst component and cannot be placed elsewhere.')
+    if modgen.BASE_C.get(p['cre'], {}).get('wshm'):
+        raise ValueError('This one belongs to the optional Wererat shamans component and cannot be placed elsewhere.')
+    if modgen.BASE_C.get(p['cre'], {}).get('wrmg'):
+        raise ValueError('This one belongs to the optional Wererat mages component and cannot be placed elsewhere.')
+    if modgen.BASE_C.get(p['cre'], {}).get('baat'):
+        raise ValueError('This one belongs to the optional Baator and Outlands component and cannot be placed elsewhere.')
     if not walkable(p['area'], p['x'], p['y']):
         raise ValueError('Nobody can stand there. Pick a spot outside the red (turn on "Blocked ground").')
     ch = changes()

@@ -6,7 +6,7 @@
 -- Turn-based (three hedge wizards): PSTF_TBC_AUTOPARTY='1' in place of PSTF_TBC_NOFIGHT, and a copy of this file with
 -- PSTF_CombatMode(1) as its first line (the game starts in the mode it was left in); every turn is in combat.log.
 -- Fails when one casts nothing, or walks or attacks before its first spell.
-local LIST = {'XQHEDG', 'XQHEDG2', 'XQXMAG', 'XQTIFH', 'XQWRCL', 'XQNECR', 'XQSKPR', 'XQBHMG', 'XQBHCL', 'XQRATL', 'XQRATH', 'XQSDMAG'}  -- XQTPRI, XQTMAG: see mausoleum.lua
+local LIST = {'XQHEDG', 'XQHEDG2', 'XQXMAG', 'XQTIFH', 'XQWRCL', 'XQNECR', 'XQSKPR', 'XQBHMG', 'XQBHCL', 'XQMKM', 'XQMKC', 'XQRATL', 'XQRATH', 'XQSDMAG'}  -- XQTPRI, XQTMAG: see mausoleum.lua
 local END, HP, GO = 700, 3000, 68  -- GO: the attackers are let go
 local n, tno, X, Y, before, C, tb = 0, nil, 0, 0, {}, {}, false
 local function note(s) PSTF_Note('casters_approach: ' .. s) end

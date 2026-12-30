@@ -4,9 +4,8 @@
 
 Pages: maps (the ambush maps in the mod, with every file made for them), unused (9B maps
 we made and left out), process (how a map is made), ambushes (groups, creatures, stats, how an ambush starts), mausoleum
-(tombpage.py), hive casters (hivepage.py), tenement of thugs (tenementpage.py), dustman casters (dustpage.py), collector
-mages (collectorpage.py),
-Trash Warrens and village thugs (warrenpage.py), catacombs (catacombpage.py), Alley of Dangerous Angles (alleypage.py).
+(tombpage.py)
+and one page per other optional component (partpages.py).
 Reads E:/pst-mapgen (art, mod_build, hd, pages/shots from pageshots.py) and modgen.py's roster; writes JPG/PNG
 copies small enough to commit into docs/pst_encounters/img/.
 """
@@ -43,11 +42,12 @@ code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-si
 @media(max-width:760px){.row,.small{grid-template-columns:1fr}}'''
 
 PAGES = [('maps.html', 'Maps in the mod'), ('unused.html', 'Maps we left out'),
-         ('process.html', 'How a map is made'), ('ambushes.html', 'Ambushes'), ('mausoleum.html', 'The Mausoleum'),
+         ('process.html', 'How a map is made'), ('ambushes.html', 'Ambushes'), ('mausoleum.html', 'Mausoleum'),
          ('hive.html', 'Hive casters'), ('tenement.html', 'Tenement of Thugs'), ('dustmen.html', 'Dustman casters'),
-         ('collectors.html', 'Collector mages'), ('trashwarrens.html', 'Trash Warrens and village thugs'),
-         ('catacombs.html', 'Catacombs'), ('alley.html', 'Alley of Dangerous Angles'),
-         ('undersigil.html', 'Undersigil')]
+         ('collectors.html', 'Collector mages'), ('catacombs.html', 'Catacombs'),
+         ('trashwarrens.html', 'Trash Warrens and village thugs'), ('ravel.html', "Ravel's Maze"),
+         ('alley.html', 'Alley of Dangerous Angles'), ('undersigil.html', 'Undersigil'), ('curst.html', 'Curst'),
+         ('wererats.html', 'Wererat shamans'), ('wereratmages.html', 'Wererat mages'), ('baator.html', 'Baator and the Outlands')]
 
 
 def page(name, title, body):
@@ -330,6 +330,11 @@ WHY = {
          "dirty work.",
          "PST thokola THKGRD, bariaur BARIA and githzerai CRSDSTL, VERIFIED; orog sprites from the allowed list, "
          "VERIFIED; the bounty is our idea, INFERRED"),
+    17: ("The Mercykillers live to punish the guilty. The three in the Smoldering Corpse Bar attack the Nameless One "
+         "once he has murdered enough people, and at that same count a patrol starts looking for him in the streets. "
+         "Some patrols bring a mage or a cleric, and they get bigger as he gains levels.",
+         "PST Mercykiller Patron SCMKRS and the Murder checks in DMERKIL1, DMERKIL2 and DMERKIL3, VERIFIED; the "
+         "patrol, the mage and the cleric are our idea, INFERRED"),
 }
 
 
@@ -358,7 +363,7 @@ def melee(res):
     """Weapon dice plus Strength damage (PST's STRMOD.2DA), when the weapon's 'add Strength bonus' flag is set."""
     c, d = modgen.C[res], pst()
     tpl = d['cre'].parse(d['g'], c['tpl'])
-    strength = tpl['str'] if c['keep'] else c['st']
+    strength = tpl['str'] if c['keep'] and 'st' not in c['own'] else c['st']
     wpn = c['wpn']
     if not c['keep'] and wpn is None:
         return None
@@ -366,7 +371,7 @@ def melee(res):
         eq = [x for x in modgen_row(c['tpl'], 'equipped').split(';') if x.startswith('Weapon1=')]
         if not eq:
             return None
-        wpn = eq[0].split('=', 1)[1]
+        wpn = c['rearm'] or eq[0].split('=', 1)[1]
     e = d['itm'].parse_itm(d['g'], wpn)['ext_headers'][0]
     hit, dmg = d['strmod'].get(strength, (0, 0)) if e['flags'] & 1 else (0, 0)
     bonus = e['damage_bonus'] + dmg
@@ -384,17 +389,6 @@ def modgen_row(tpl, col):
                                      encoding='utf-8')):
             _rows[r['cre']] = r
     return _rows[tpl][col]
-
-
-def armour(res):
-    c = modgen.C[res]
-    anim = c['anim'] or pst()['cre'].parse(pst()['g'], c['tpl'])['animation_id']
-    if anim < 0xF000:
-        a = modgen.PORT_ARMOR.get(anim)  # BG2/IWD sprite: the mod adds its RESDATA section
-        return ARMOUR.get(a) if a is not None else None
-    import cresprites
-    a = cresprites.resdata().get(anim & 0xFFF, {}).get('armor')
-    return ARMOUR.get(int(a), a) if a is not None else None
 
 
 def creature_card(res, label, info):
@@ -416,6 +410,10 @@ def creature_card(res, label, info):
         if eq:
             item = eq[0].split('=', 1)[1]
             weapon = pst()['itm'].parse_itm(pst()['g'], item).get('name_id') or WPN.get(item[:4], item)
+    if wpn and wpn.startswith('IMAC') and c.get('race') == 47:  # elementals and the mound swing the club file's dice
+        weapon = 'fists'
+    if c['baat'] and res != 'XQBFIR':
+        weapon = 'blades' if res == 'XQBMAR' else 'claws'
     if (c['tomb'] or c['cat']) and not c['keep']:
         weapon = {'MC': 'mace', 'AX': 'axe', 'S0': 'sword'}.get(c['wanim'], 'dagger' if (c['wpn'] or '').startswith('IDAG') else 'claws' if c['hold'] or res in ('XQTFND', 'XQCSKF') else 'fists')
     m = melee(res)
@@ -424,7 +422,6 @@ def creature_card(res, label, info):
         weapon += f' {dice} {kind}'
         if hit:
             weapon += f' ({hit:+d} to hit)'
-    arm = armour(res)
     cast = modgen.CASTERS.get(res)
     spells = ''
     if cast:
@@ -441,8 +438,8 @@ def creature_card(res, label, info):
         if cast.get('ally'):
             spells += f'. Before the fight casts {listed("ally")} on the fighter beside it'
     return f'''<div class=cre>{img}<div><h4>{E(c["name"])}{f' <span class=tag>{E(label)}</span>' if label else ''}</h4>
-<p class=stats>Level {c["lvl"]} · HP {c["hp"]} · AC {c["ac"]} · THAC0 {c["th"]} · {c["att"]} attack{"s" if c["att"] > 1 else ""}
-per round · {E(weapon)} · {c["xp"]} XP{f' · armour sound: {E(arm)}' if arm else ''}</p>
+<p class=stats>Level {c["lvl"]} · HP {c["hp"]} · AC {c["ac"]} · THAC0 {c["th"]} · {modgen.attacks_text(c["att"])} attack{"s" if modgen.attacks_per_round(c["att"]) != 1 else ""}
+per round · {E(weapon)} · {c["xp"]} XP</p>
 {f'<p class=stats>Spells: {E(spells)}</p>' if spells else ''}</div></div>'''
 
 
@@ -467,7 +464,7 @@ def ambushes_page():
 
     for g in modgen.G:
         gate = g['gate']
-        when = ('only at night' if gate == 'night' else f'party leader level {gate}+' if isinstance(gate, int)
+        when = ('only at night' if gate == 'night' else f'only if you murdered more than {modgen.MURDER} people' if gate == 'murder' else f'party leader level {gate}+' if isinstance(gate, int)
                 else 'any time')
         parts = []
         for f in g['flavours']:
@@ -484,60 +481,39 @@ def ambushes_page():
             parts.append(f'''{head}{lead}<p><b>With {lo}{f"-{hi}" if hi > lo else ""} of these (more at higher
 levels):</b></p><div class=cards>{pool}</div>''')
         reason, src = WHY.get(g['id'], ('', ''))
-        why = (f'<p><b>Why they&rsquo;re here:</b> {E(reason)}</p><p class=note>Sources: {E(src)}</p>' if reason else '')
+        why = f'<p>{E(reason)}</p>' if reason else ''  # where that comes from stays in WHY
         code = g['id'] * 10
-        test = f'<p>Test it (console):</p>{force_cmd(code)}'
+        test = force_cmd(code)
         if len(g['flavours']) > 1:
             test += ''.join(f'<p>{E(f["name"].capitalize())} only:</p>{force_cmd(code + n)}'
                             for n, f in enumerate(g['flavours'], 1))
         rows.append(f'''<div class=map><h3>{E(g["name"])}</h3>
 <p><span class=tag>chance {g["w"]}/{total}</span><span class=tag>{when}</span></p>
-{why}{test}{''.join(parts)}</div>''')
+{why}{''.join(parts)}<details><summary>Console line for this group</summary>{test}</details></div>''')
     maps = len(mapset.maps())
     body = f'''<h1>Ambushes</h1>
-<h2>How an ambush starts</h2>
-<ol>
-<li>Every time the party arrives in one of Sigil's street areas (the Hive, the Clerk's and Lower Wards, eight areas in
-all), the game rolls the dice. Not on the first visit to an area, not when you come back to the area you just left,
-and not while an ambush is already going.</li>
-<li>The chance is set when you install: about 1 in 20 trips, 1 in 10 or 1 in 5.</li>
-<li>If the roll hits and nobody is in combat, you hear the "waylaid" sound from Baldur's Gate II, the line "You have
-been waylaid by enemies and must defend yourself!" pops up over your main character, and the game remembers where
-everyone was standing.</li>
-<li>The party is moved to one of the {maps} ambush maps, picked at random.</li>
-<li>The map picks one encounter group by its weight (the "chance" below), then one of that group's prepared rolls
-for the party leader's level. Some groups only show up at night or once the party leader is high enough level; if
-you roll one of those too early, you get the Cutthroats instead. Enemies appear on the map's spawn points around the
-street.</li>
-<li>Walking into an exit while enemies are alive just shows "You can't slip away while they're still after you."
-Once they're dead, the exit puts the party back exactly where it was.</li>
-</ol>
-<h2>Testing an encounter</h2>
-<p>This needs v0.2 or later. Load a game, stand on any map outside a fight, open the console with Ctrl+Space and paste the line shown under the
-group you want. You get one ambush by that group, at any hour and any level. If the console doesn't open, add
-<code>SetPrivateProfileString('Program Options','Debug Mode','1')</code> to <code>Baldur.lua</code> in your game's
-documents folder and restart.</p>
-<p>To pick the map too, enter this first. The maps are 9501, 9502, 9503, 9505, 9506, 9507, 9509 and 9510.</p>
-<pre>C:Eval('SetGlobal("XQ_FORCEMAP","GLOBAL",9501)')</pre>
+<p>Travel between two street areas of Sigil and you may get jumped on the way. You land on one of {maps} back-alley maps, and the way out opens
+when everyone who attacked you is dead.</p>
+<h2>What it was like</h2>
+<p>The game has nothing like this. The streets have thugs, but they stand in place, and most leave you alone.</p>
+<h2>How it works</h2>
+<ul>
+<li>It can happen in eight areas: five in the Hive, Ragpicker's Square, the Lower Ward and the Clerk's Ward.</li>
+<li>You pick the odds in the installer: about 1 in 20 trips, 1 in 10, 1 in 5 or 1 in 2.</li>
+<li>It never happens on your first visit to an area, or when you turn straight back.</li>
+<li>Level 3 is fine to start with. Groups get bigger and new enemies join in at levels 7, 8 and 9. Some only come out at night.</li>
+<li>Afterwards the exit puts you back where you were.</li>
+</ul>
 <h2>The groups</h2>
-<p>A group isn't a fixed list. Each one has a boss (sometimes two once the party is stronger) and a pool of
-followers, and every ambush map has a few different rolls of each group baked in, so the same group won't look the
-same every time. It still always looks like itself: a hedge wizard comes with armour or elementals, not both.
-Each group lists who can show up, with the sprite the game draws for them. People use Planescape's own bodies, and
-Planescape gives many of those bodies their colours per creature (hair, clothes, skin), so the pictures use each
-creature's own colours. Bosses and casters get their own colours so you can pick them out. The yuan-ti, orogs,
-skeletons and elementals use Baldur's Gate II sprites, the animated armour Icewind Dale's. AC and THAC0 are the usual
-AD&amp;D numbers: lower is better. Melee damage includes the Strength bonus Planescape adds.
-Casters only use spells Planescape already has.</p>
-<p>{len(modgen.G)} groups. Most are Planescape's own kind of trouble: Hive knife gangs, Collectors, tieflings,
-Xaositects, wererats, a necromancer and his skeletons. A few are bigger threats that only turn up later.</p>
-<p>We picked groups that could plausibly be on a Hive street on any given night. Each one leans on
-something that's already in the game (Hive Thugs, Collectors, tieflings, skeletons, shadows) or on the
-<i>In the Cage</i> sourcebook's picture of Sigil. Every group below has a short note on why it belongs, plus where
-that comes from. "Our idea" means the sources set it up but don't spell it out.</p>
+<p>There are {len(modgen.G)}. Each has a leader and a pool of followers, so the same group looks a little different every time. The casters only
+use spells the game already has. Lower AC and THAC0 are better.</p>
 {''.join(rows)}
-<p class=note>Source: <code>research/tools/mapgen/modgen.py</code>, which writes the installer. Stats of the ported
-monsters were scaled down from their BG2 versions to fit Planescape, where a Hive thug has 12 to 16 HP.</p>'''
+<h2>Try one yourself</h2>
+<p>Stand on any map outside a fight, open the console with Ctrl+Space and paste the line under a group. If the console doesn't open, add
+<code>SetPrivateProfileString('Program Options','Debug Mode','1')</code> to <code>Baldur.lua</code> in the game's documents folder
+and restart.</p>
+<p>To pick the map as well, enter this first, with 9501, 9502, 9503, 9505, 9506, 9507, 9509 or 9510:</p>
+<pre>C:Eval('SetGlobal("XQ_FORCEMAP","GLOBAL",9501)')</pre>'''
     page('ambushes.html', 'Ambushes', body)
 
 
@@ -550,22 +526,8 @@ def main():
     ambushes_page()
     import tombpage
     tombpage.build()
-    import hivepage
-    hivepage.build()
-    import tenementpage
-    tenementpage.build()
-    import dustpage
-    dustpage.build()
-    import collectorpage
-    collectorpage.build()
-    import warrenpage
-    warrenpage.build()
-    import catacombpage
-    catacombpage.build()
-    import alleypage
-    alleypage.build()
-    import underpage
-    underpage.build()
+    import partpages
+    partpages.build()
     size = sum(os.path.getsize(os.path.join(IMG, f)) for f in os.listdir(IMG))
     print(OUT, len(os.listdir(IMG)), 'images', round(size / 2 ** 20, 1), 'MB')
 

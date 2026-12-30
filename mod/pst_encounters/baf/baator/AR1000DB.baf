@@ -1,0 +1,403 @@
+IF
+  True()
+THEN
+  RESPONSE #10
+    CreateCreature("XQBHRN",[1201.535],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBHRN",[1201.505],0)
+    CreateCreature("AbishaR1",[1131.565],0)
+    CreateCreature("AbishaR1",[1271.565],0)
+    Continue()
+  RESPONSE #8
+    CreateCreature("XQBFIR",[1141.535],0)
+    CreateCreature("XQBFIR",[1261.535],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQBPIT",[1201.535],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQBMAR",[1201.535],0)
+    Continue()
+  RESPONSE #8
+    CreateCreature("Cornug1",[1201.535],0)
+    Continue()
+  RESPONSE #18
+    CreateCreature("AbishaR1",[1201.535],0)
+    CreateCreature("AbishaR1",[1201.535],0)
+    CreateCreature("AbishaR1",[1201.535],0)
+    Continue()
+  RESPONSE #17
+    CreateCreature("AbishaG1",[1201.535],0)
+    CreateCreature("AbishaG1",[1201.535],0)
+    CreateCreature("AbishaG1",[1201.535],0)
+    CreateCreature("AbishaG1",[1201.535],0)
+    CreateCreature("AbishaG1",[1201.535],0)
+    Continue()
+  RESPONSE #12
+    CreateCreature("AbishaB1",[1201.535],0)
+    CreateCreature("AbishaB1",[1201.535],0)
+    CreateCreature("AbishaB1",[1201.535],0)
+    CreateCreature("AbishaB1",[1201.535],0)
+    CreateCreature("AbishaB1",[1201.535],0)
+    CreateCreature("AbishaB1",[1201.535],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("Nupper1",[1201.535],0)
+    CreateCreature("Nupper1",[1201.535],0)
+    CreateCreature("Nupper1",[1201.535],0)
+    CreateCreature("Nupper1",[1201.535],0)
+    CreateCreature("Nupper1",[1201.535],0)
+    CreateCreature("Nupper1",[1201.535],0)
+    CreateCreature("Nupper1",[1201.535],0)
+    CreateCreature("Nupper1",[1201.535],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("Lemure1",[1201.535],0)
+    CreateCreature("Lemure1",[1201.535],0)
+    CreateCreature("Lemure1",[1201.535],0)
+    CreateCreature("Lemure1",[1201.535],0)
+    CreateCreature("Lemure1",[1201.535],0)
+    CreateCreature("Lemure1",[1201.535],0)
+    CreateCreature("Lemure1",[1201.535],0)
+    CreateCreature("Lemure1",[1201.535],0)
+    Continue()
+END
+
+IF
+  True()
+THEN
+  RESPONSE #10
+    CreateCreature("XQBHRN",[2908.1066],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBHRN",[2908.1036],0)
+    CreateCreature("AbishaR1",[2838.1096],0)
+    CreateCreature("AbishaR1",[2978.1096],0)
+    Continue()
+  RESPONSE #8
+    CreateCreature("XQBFIR",[2848.1066],0)
+    CreateCreature("XQBFIR",[2968.1066],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQBPIT",[2908.1066],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQBMAR",[2908.1066],0)
+    Continue()
+  RESPONSE #8
+    CreateCreature("Cornug1",[2908.1066],0)
+    Continue()
+  RESPONSE #18
+    CreateCreature("AbishaR1",[2908.1066],0)
+    CreateCreature("AbishaR1",[2908.1066],0)
+    CreateCreature("AbishaR1",[2908.1066],0)
+    Continue()
+  RESPONSE #17
+    CreateCreature("AbishaG1",[2908.1066],0)
+    CreateCreature("AbishaG1",[2908.1066],0)
+    CreateCreature("AbishaG1",[2908.1066],0)
+    CreateCreature("AbishaG1",[2908.1066],0)
+    CreateCreature("AbishaG1",[2908.1066],0)
+    Continue()
+  RESPONSE #12
+    CreateCreature("AbishaB1",[2908.1066],0)
+    CreateCreature("AbishaB1",[2908.1066],0)
+    CreateCreature("AbishaB1",[2908.1066],0)
+    CreateCreature("AbishaB1",[2908.1066],0)
+    CreateCreature("AbishaB1",[2908.1066],0)
+    CreateCreature("AbishaB1",[2908.1066],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("Nupper1",[2908.1066],0)
+    CreateCreature("Nupper1",[2908.1066],0)
+    CreateCreature("Nupper1",[2908.1066],0)
+    CreateCreature("Nupper1",[2908.1066],0)
+    CreateCreature("Nupper1",[2908.1066],0)
+    CreateCreature("Nupper1",[2908.1066],0)
+    CreateCreature("Nupper1",[2908.1066],0)
+    CreateCreature("Nupper1",[2908.1066],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("Lemure1",[2908.1066],0)
+    CreateCreature("Lemure1",[2908.1066],0)
+    CreateCreature("Lemure1",[2908.1066],0)
+    CreateCreature("Lemure1",[2908.1066],0)
+    CreateCreature("Lemure1",[2908.1066],0)
+    CreateCreature("Lemure1",[2908.1066],0)
+    CreateCreature("Lemure1",[2908.1066],0)
+    CreateCreature("Lemure1",[2908.1066],0)
+    Continue()
+END
+
+IF
+  True()
+THEN
+  RESPONSE #10
+    CreateCreature("XQBHRN",[3882.484],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBHRN",[3882.454],0)
+    CreateCreature("AbishaR1",[3812.514],0)
+    CreateCreature("AbishaR1",[3952.514],0)
+    Continue()
+  RESPONSE #8
+    CreateCreature("XQBFIR",[3822.484],0)
+    CreateCreature("XQBFIR",[3942.484],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQBPIT",[3882.484],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQBMAR",[3882.484],0)
+    Continue()
+  RESPONSE #8
+    CreateCreature("Cornug1",[3882.484],0)
+    Continue()
+  RESPONSE #18
+    CreateCreature("AbishaR1",[3882.484],0)
+    CreateCreature("AbishaR1",[3882.484],0)
+    CreateCreature("AbishaR1",[3882.484],0)
+    Continue()
+  RESPONSE #17
+    CreateCreature("AbishaG1",[3882.484],0)
+    CreateCreature("AbishaG1",[3882.484],0)
+    CreateCreature("AbishaG1",[3882.484],0)
+    CreateCreature("AbishaG1",[3882.484],0)
+    CreateCreature("AbishaG1",[3882.484],0)
+    Continue()
+  RESPONSE #12
+    CreateCreature("AbishaB1",[3882.484],0)
+    CreateCreature("AbishaB1",[3882.484],0)
+    CreateCreature("AbishaB1",[3882.484],0)
+    CreateCreature("AbishaB1",[3882.484],0)
+    CreateCreature("AbishaB1",[3882.484],0)
+    CreateCreature("AbishaB1",[3882.484],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("Nupper1",[3882.484],0)
+    CreateCreature("Nupper1",[3882.484],0)
+    CreateCreature("Nupper1",[3882.484],0)
+    CreateCreature("Nupper1",[3882.484],0)
+    CreateCreature("Nupper1",[3882.484],0)
+    CreateCreature("Nupper1",[3882.484],0)
+    CreateCreature("Nupper1",[3882.484],0)
+    CreateCreature("Nupper1",[3882.484],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("Lemure1",[3882.484],0)
+    CreateCreature("Lemure1",[3882.484],0)
+    CreateCreature("Lemure1",[3882.484],0)
+    CreateCreature("Lemure1",[3882.484],0)
+    CreateCreature("Lemure1",[3882.484],0)
+    CreateCreature("Lemure1",[3882.484],0)
+    CreateCreature("Lemure1",[3882.484],0)
+    CreateCreature("Lemure1",[3882.484],0)
+    Continue()
+END
+
+IF
+  True()
+THEN
+  RESPONSE #10
+    CreateCreature("XQBHRN",[952.2384],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBHRN",[952.2354],0)
+    CreateCreature("AbishaR1",[882.2414],0)
+    CreateCreature("AbishaR1",[1022.2414],0)
+    Continue()
+  RESPONSE #8
+    CreateCreature("XQBFIR",[892.2384],0)
+    CreateCreature("XQBFIR",[1012.2384],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQBPIT",[952.2384],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQBMAR",[952.2384],0)
+    Continue()
+  RESPONSE #8
+    CreateCreature("Cornug1",[952.2384],0)
+    Continue()
+  RESPONSE #18
+    CreateCreature("AbishaR1",[952.2384],0)
+    CreateCreature("AbishaR1",[952.2384],0)
+    CreateCreature("AbishaR1",[952.2384],0)
+    Continue()
+  RESPONSE #17
+    CreateCreature("AbishaG1",[952.2384],0)
+    CreateCreature("AbishaG1",[952.2384],0)
+    CreateCreature("AbishaG1",[952.2384],0)
+    CreateCreature("AbishaG1",[952.2384],0)
+    CreateCreature("AbishaG1",[952.2384],0)
+    Continue()
+  RESPONSE #12
+    CreateCreature("AbishaB1",[952.2384],0)
+    CreateCreature("AbishaB1",[952.2384],0)
+    CreateCreature("AbishaB1",[952.2384],0)
+    CreateCreature("AbishaB1",[952.2384],0)
+    CreateCreature("AbishaB1",[952.2384],0)
+    CreateCreature("AbishaB1",[952.2384],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("Nupper1",[952.2384],0)
+    CreateCreature("Nupper1",[952.2384],0)
+    CreateCreature("Nupper1",[952.2384],0)
+    CreateCreature("Nupper1",[952.2384],0)
+    CreateCreature("Nupper1",[952.2384],0)
+    CreateCreature("Nupper1",[952.2384],0)
+    CreateCreature("Nupper1",[952.2384],0)
+    CreateCreature("Nupper1",[952.2384],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("Lemure1",[952.2384],0)
+    CreateCreature("Lemure1",[952.2384],0)
+    CreateCreature("Lemure1",[952.2384],0)
+    CreateCreature("Lemure1",[952.2384],0)
+    CreateCreature("Lemure1",[952.2384],0)
+    CreateCreature("Lemure1",[952.2384],0)
+    CreateCreature("Lemure1",[952.2384],0)
+    CreateCreature("Lemure1",[952.2384],0)
+    Continue()
+END
+
+IF
+  True()
+THEN
+  RESPONSE #10
+    CreateCreature("XQBHRN",[2731.2463],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBHRN",[2731.2433],0)
+    CreateCreature("AbishaR1",[2661.2493],0)
+    CreateCreature("AbishaR1",[2801.2493],0)
+    Continue()
+  RESPONSE #8
+    CreateCreature("XQBFIR",[2671.2463],0)
+    CreateCreature("XQBFIR",[2791.2463],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQBPIT",[2731.2463],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQBMAR",[2731.2463],0)
+    Continue()
+  RESPONSE #8
+    CreateCreature("Cornug1",[2731.2463],0)
+    Continue()
+  RESPONSE #18
+    CreateCreature("AbishaR1",[2731.2463],0)
+    CreateCreature("AbishaR1",[2731.2463],0)
+    CreateCreature("AbishaR1",[2731.2463],0)
+    Continue()
+  RESPONSE #17
+    CreateCreature("AbishaG1",[2731.2463],0)
+    CreateCreature("AbishaG1",[2731.2463],0)
+    CreateCreature("AbishaG1",[2731.2463],0)
+    CreateCreature("AbishaG1",[2731.2463],0)
+    CreateCreature("AbishaG1",[2731.2463],0)
+    Continue()
+  RESPONSE #12
+    CreateCreature("AbishaB1",[2731.2463],0)
+    CreateCreature("AbishaB1",[2731.2463],0)
+    CreateCreature("AbishaB1",[2731.2463],0)
+    CreateCreature("AbishaB1",[2731.2463],0)
+    CreateCreature("AbishaB1",[2731.2463],0)
+    CreateCreature("AbishaB1",[2731.2463],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("Nupper1",[2731.2463],0)
+    CreateCreature("Nupper1",[2731.2463],0)
+    CreateCreature("Nupper1",[2731.2463],0)
+    CreateCreature("Nupper1",[2731.2463],0)
+    CreateCreature("Nupper1",[2731.2463],0)
+    CreateCreature("Nupper1",[2731.2463],0)
+    CreateCreature("Nupper1",[2731.2463],0)
+    CreateCreature("Nupper1",[2731.2463],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("Lemure1",[2731.2463],0)
+    CreateCreature("Lemure1",[2731.2463],0)
+    CreateCreature("Lemure1",[2731.2463],0)
+    CreateCreature("Lemure1",[2731.2463],0)
+    CreateCreature("Lemure1",[2731.2463],0)
+    CreateCreature("Lemure1",[2731.2463],0)
+    CreateCreature("Lemure1",[2731.2463],0)
+    CreateCreature("Lemure1",[2731.2463],0)
+    Continue()
+END
+
+IF
+  True()
+THEN
+  RESPONSE #10
+    CreateCreature("XQBHRN",[2014.1336],0)
+    Continue()
+  RESPONSE #7
+    CreateCreature("XQBHRN",[2014.1306],0)
+    CreateCreature("AbishaR1",[1944.1366],0)
+    CreateCreature("AbishaR1",[2084.1366],0)
+    Continue()
+  RESPONSE #8
+    CreateCreature("XQBFIR",[1954.1336],0)
+    CreateCreature("XQBFIR",[2074.1336],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQBPIT",[2014.1336],0)
+    Continue()
+  RESPONSE #5
+    CreateCreature("XQBMAR",[2014.1336],0)
+    Continue()
+  RESPONSE #8
+    CreateCreature("Cornug1",[2014.1336],0)
+    Continue()
+  RESPONSE #18
+    CreateCreature("AbishaR1",[2014.1336],0)
+    CreateCreature("AbishaR1",[2014.1336],0)
+    CreateCreature("AbishaR1",[2014.1336],0)
+    Continue()
+  RESPONSE #17
+    CreateCreature("AbishaG1",[2014.1336],0)
+    CreateCreature("AbishaG1",[2014.1336],0)
+    CreateCreature("AbishaG1",[2014.1336],0)
+    CreateCreature("AbishaG1",[2014.1336],0)
+    CreateCreature("AbishaG1",[2014.1336],0)
+    Continue()
+  RESPONSE #12
+    CreateCreature("AbishaB1",[2014.1336],0)
+    CreateCreature("AbishaB1",[2014.1336],0)
+    CreateCreature("AbishaB1",[2014.1336],0)
+    CreateCreature("AbishaB1",[2014.1336],0)
+    CreateCreature("AbishaB1",[2014.1336],0)
+    CreateCreature("AbishaB1",[2014.1336],0)
+    Continue()
+  RESPONSE #6
+    CreateCreature("Nupper1",[2014.1336],0)
+    CreateCreature("Nupper1",[2014.1336],0)
+    CreateCreature("Nupper1",[2014.1336],0)
+    CreateCreature("Nupper1",[2014.1336],0)
+    CreateCreature("Nupper1",[2014.1336],0)
+    CreateCreature("Nupper1",[2014.1336],0)
+    CreateCreature("Nupper1",[2014.1336],0)
+    CreateCreature("Nupper1",[2014.1336],0)
+    Continue()
+  RESPONSE #4
+    CreateCreature("Lemure1",[2014.1336],0)
+    CreateCreature("Lemure1",[2014.1336],0)
+    CreateCreature("Lemure1",[2014.1336],0)
+    CreateCreature("Lemure1",[2014.1336],0)
+    CreateCreature("Lemure1",[2014.1336],0)
+    CreateCreature("Lemure1",[2014.1336],0)
+    CreateCreature("Lemure1",[2014.1336],0)
+    CreateCreature("Lemure1",[2014.1336],0)
+    Continue()
+END
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    SetGlobal("Spawn_Set","AR1000",0)
+    ChangeAIScript("ar1000",7)
+END

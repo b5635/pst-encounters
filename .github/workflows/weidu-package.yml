@@ -59,7 +59,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for f in "$TP2" "$MOD_DIR/readme.md" "$MOD_DIR/lib/main.tpa" "$MOD_DIR/lib/ports.tpa" "$MOD_DIR/lib/mausoleum.tpa" "$MOD_DIR/lib/hive.tpa" "$MOD_DIR/lib/tenement.tpa" "$MOD_DIR/lib/dustman.tpa" "$MOD_DIR/lib/collector.tpa" "$MOD_DIR/lib/catacomb.tpa" "$MOD_DIR/lib/warrens.tpa" "$MOD_DIR/lib/ravel.tpa" "$MOD_DIR/lib/alley.tpa" "$MOD_DIR/lib/undersigil.tpa" "$MOD_DIR/tra/english/setup.tra"; do
+          for f in "$TP2" "$MOD_DIR/readme.md" "$MOD_DIR/lib/main.tpa" "$MOD_DIR/lib/ports.tpa" "$MOD_DIR/lib/mausoleum.tpa" "$MOD_DIR/lib/hive.tpa" "$MOD_DIR/lib/tenement.tpa" "$MOD_DIR/lib/dustman.tpa" "$MOD_DIR/lib/collector.tpa" "$MOD_DIR/lib/catacomb.tpa" "$MOD_DIR/lib/warrens.tpa" "$MOD_DIR/lib/ravel.tpa" "$MOD_DIR/lib/alley.tpa" "$MOD_DIR/lib/undersigil.tpa" "$MOD_DIR/lib/curst.tpa" "$MOD_DIR/lib/wererats.tpa" "$MOD_DIR/lib/wereratmages.tpa" "$MOD_DIR/lib/baator.tpa" "$MOD_DIR/tra/english/setup.tra"; do
             [ -f "$f" ] || { echo "missing: $f" >&2; exit 1; }
           done
           # The ported sprites and the waylay sound are required by the tp2: lib/main.tpa COPYs

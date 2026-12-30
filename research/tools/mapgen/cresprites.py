@@ -40,7 +40,9 @@ PORTED = {0xED00: ('bam', 'MYU1SD', 1), 0xED10: ('bam', 'MYU2SD', 1),
           0xE020: ('bam', 'MTANSD', 1), 0xE220: ('bam', 'MBBMSD', 1), 0xE200: ('bam', 'MBETSD', 1),
           0xE230: ('bam', 'MBRHSD', 1), 0xE900: ('bam', 'MSALSD', 1), 0xE910: ('bam', 'MSA2SD', 1),
           0xE070: ('bam', 'MMINSD', 1), 0xE510: ('bam', 'MLI2SD', 1), 0xE500: ('bam', 'MLIZSD', 1),
-          0xE520: ('bam', 'MLI3SD', 1)}
+          0xE520: ('bam', 'MLI3SD', 1),
+          # Baator (component 23)
+          0xE256: ('bam', 'MBE1SD', 1), 0x7F2E: ('bam', 'MRAVG1', 10)}
 # Demogorgon is split into four quadrant BAMs; all four are drawn together, as sprites.py does for multi_new.
 MULTI = {0x1300: (['MDEMG11', 'MDEMG12', 'MDEMG13', 'MDEMG14'], 20)}
 # Ravel's Maze: MEAE_SH is the shambling mound's palette BMP; the BAMs are the Earth Elemental's MEAE set.
@@ -172,7 +174,7 @@ def render_cre(c):
             layers.append(port_bam(os.path.basename(lay)))
         im = stack(layers, p[2])
         im = im.crop(im.getbbox())
-        src = 'IWD' if p[1][:4] in ('MANI', 'MAN2', 'MAN3', 'MELE', 'MELF', 'MELW') else 'BG2'
+        src = 'IWD' if p[1][:4] in ('MANI', 'MAN2', 'MAN3', 'MELE', 'MELF', 'MELW', 'MBE1') else 'BG2'
         return im.resize((im.width * 3, im.height * 3), Image.NEAREST), f'{src} sprite {p[1]}', None
     got = pst_bam(anim)
     if not got:

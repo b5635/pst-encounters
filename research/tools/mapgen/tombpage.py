@@ -95,14 +95,6 @@ def old_card(label, note, *cres):
             f'<p class=stats>{E(note)}</p></div></div>')
 
 
-CSS = '''<style>.over{position:relative;margin:14px 0}.over img{width:100%}
-.over a{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#d9a24a;color:#17171a;
-font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 0 0 3px #17171aaa}
-.over a:hover,.over a:focus{background:#fff}.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ba figure{margin:0}
-.ba img{width:100%;height:auto}.ba figcaption{color:#e8e6e1}.ba b{color:#d9a24a}.scroll{overflow-x:auto}
-@media(max-width:760px){.ba,.cards{grid-template-columns:1fr}.over a{width:24px;height:24px;font-size:13px}}</style>'''
-
-
 def build():
     got = {k: (a, b, c) for a, k, b, c in groups()}
     assert set(got) == {r[0] for r in ROOMS}, set(got) ^ {r[0] for r in ROOMS}
@@ -135,27 +127,33 @@ def build():
     new = ''.join(pages.creature_card(r, label.get(r, ''), None) for r in order)
     old = (old_card('Skeleton Worker', 'Still in some of the crypts.', 'SKELW1', 'SKELW3', 'SKELW4', 'SKELW5')
            + old_card('Giant Skeleton', 'Both are still here.', 'SKELG1'))
-    pages.page('mausoleum.html', 'The Mausoleum, before and after', f'''{CSS}<h1>The Mausoleum, before and after</h1>
-<p>In the original game nearly every enemy in the Mausoleum is the same skeleton worker. This optional part of the mod swaps
-most of them for a proper mix of undead: {total[0]} enemies before, {total[1]} now, plus Strahan himself. The installer asks
-if you want it, and it works with or without the ambushes.</p>
-<p>Strahan, the Guardian Spirit and the quest haven't changed. The undead still come back while Strahan lives, and fall when he
-dies. The necromancer doesn't do either.</p>
+    from partpages import CSS
+    pages.page('mausoleum.html', 'Mausoleum', f'''{CSS}<h1>Mausoleum</h1>
+<p>Strahan's crypt has a proper mix of undead now: {total[1]} of them, where there were {total[0]} of nearly the same skeleton.</p>
+<dl class=facts><dt>Party level</dt><dd>3 to 4 in our saves. The necromancer at Strahan's door is level 7, so leave her for last.</dd>
+<dt>Where</dt><dd>Mausoleum (AR0208) and the inner sanctum (AR0209)</dd>
+<dt>Your save</dt><dd>Works in any save, as the crypts refill.</dd></dl>
+<h2>What it was like</h2>
+<p>It's an early dungeon next to the Mortuary. The Guardian Spirit asks you to find out who disturbs the dead, and the
+answer is Strahan Runeshadow, a necromancer in the back. On the way you hack through skeleton workers with 10 to 15 hit points that keep
+coming back until he dies. Two giant skeletons are the only other enemies.</p>
+<h2>What you face now</h2>
+<p>Skeletons with swords and axes, armoured guardians, two priests, a mage, a ghast, and two Bone Fiends next to Strahan. They still come
+back while he lives and fall when he dies. The necromancer at his door is the exception: she's alive, and she stays dead once you
+kill her. The spirit, Strahan and the quest are the same.</p>
 <h2>Watch it</h2>
-<p>A short clip of the revamp in the game.</p>
 {pages.short('-VniRwP0V60', 'Revamping the Necromancer Dungeon in Planescape Torment')}
 <h2>Where everyone is</h2>
-<p>Pick a number to see that room. Number {len(ROOMS)}, the sanctum, is a separate map behind Strahan's door.</p>
+<p>Pick a number to see that room. Number {len(ROOMS)}, the sanctum, is behind Strahan's door and has a map of its own.</p>
 <div class=over><img src="img/tomb_map.jpg" width={big.width} height={big.height} alt="Map of the Mausoleum's crypts">{dots}</div>
-<div class=scroll><table><tr><th>Room</th><th>Before</th><th>After</th></tr>{table}</table></div>
+<div class=scroll><table><tr><th>Room</th><th>Before</th><th>Now</th></tr>{table}</table></div>
 <h2>Room by room</h2>
 {rooms}
 <h2>The new enemies</h2>
-<p>The skeletons, guardians, priest, mage and Bone Fiends use Baldur's Gate II and Icewind Dale sprites. The ghast and the
-necromancer are Planescape's own bodies in new colours. They only cast spells Planescape already has.</p>
 <div class=cards>{new}</div>
-<h2>What was there before</h2>
-<div class=cards>{old}</div>''')
+<h2>The originals</h2>
+<div class=cards>{old}</div>
+<p class=note>Optional, number 10 in the installer. Works with or without the ambushes.</p>''')
     print('mausoleum.html:', total[0], '->', total[1])
 
 

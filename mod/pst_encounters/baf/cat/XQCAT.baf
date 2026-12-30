@@ -4,9 +4,9 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("XQ_CAT_AR1402","GLOBAL",1)
-    CreateCreature("XQCSHD",[600.1030],8)
-    CreateCreature("XQCSHD",[760.1030],8)
-    CreateCreature("XQCSAP",[680.1075],8)
+    CreateCreature("XQCSHD",[560.790],8)
+    CreateCreature("XQCSHD",[820.920],8)
+    CreateCreature("XQCSAP",[870.760],6)
     Continue()
 END
 
@@ -16,12 +16,12 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("XQ_CAT_AR1403","GLOBAL",1)
-    CreateCreature("XQCSAM",[470.930],0)
-    CreateCreature("XQCSKP",[540.960],0)
-    CreateCreature("XQCSKG",[500.1000],0)
-    CreateCreature("XQCSKW",[460.1034],0)
-    CreateCreature("XQCSKW",[560.1030],0)
-    CreateCreature("XQCSKW",[620.1090],0)
+    CreateCreature("XQCSAM",[520.920],0)
+    CreateCreature("XQCSKP",[745.920],0)
+    CreateCreature("XQCSKG",[660.1060],0)
+    CreateCreature("XQCSKW",[560.1000],0)
+    CreateCreature("XQCSKW",[720.1120],0)
+    CreateCreature("XQCSKW",[800.1060],0)
     Continue()
 END
 

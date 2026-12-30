@@ -1,0 +1,36 @@
+IF
+  OnCreation()
+THEN
+  RESPONSE #100
+    SavePlace()
+END
+
+IF
+  Global("Destroy_Fiends","AR1000",1)
+  !Range([PC],30)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    Attack(NearestEnemyOf(Myself))
+END
+
+IF
+  !NearSavedLocationPST(10)
+THEN
+  RESPONSE #100
+    ReturnToSavedPlace()
+END
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    RandomWalk()
+END

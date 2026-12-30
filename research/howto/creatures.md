@@ -19,19 +19,23 @@ cre('XQCUT', 'Hive Cutthroat', 'THUGV1', anim=0xF006, hp=20, ac=7, th=18, lvl=3,
 | `anim` | another body. Left out = the template's body |
 | `hp`, `lvl`, `xp` | hit points, level, XP for killing it. Saving throws follow from the level (`SAVES`) |
 | `ac`, `th` | armour class and thac0. **Lower is better** |
-| `att` | attacks per round, 1 if left out |
+| `att` | PST's attack byte: 1-5 are that many attacks per round, 6-10 are 0.5-4.5 (`7` is 1.5). 1 if left out. The editor shows and sets attacks per round and writes this byte |
 | `st`, `dx`, `co` | strength, dexterity, constitution |
 | `wpn` | weapon, see below |
 | `ai` | script. Left out = `XQMELEE`, walks up and hits (ambushes only, an optional part needs its own). A caster has its own code here |
 | `loot` | 1 trinkets and coppers, 2 silver, 3 gold and scrolls, 4 a lot of coppers. Left out = nothing |
 | `colors` | four palette numbers, see below |
 | `keep=True` | keeps the template's weapon, items and abilities. **`wpn`, `loot`, `st`, `dx` and `co` do nothing then** |
+| `rearm='ISWD2D8'` | with `keep=True`: swap the template's weapon for this one and keep the rest (the Pit Fiend) |
+| `own=('st', 'dx', 'co')` | with `keep=True`: use the row's own values for these after all (the Marilith) |
+| `extra=dict(res_fire=100)` | resistances the template does not have (the Fire Elemental) |
 | `port=True` | the body is a BG2 or IWD sprite |
 | `wanim` | the weapon drawn on some ported skeletons and yuan-ti: `S0` sword, `AX` axe, `MC` mace |
 | `race`, `gen` | race and general type bytes. Copy them from a similar creature |
 | `tomb=True`, `hive=...`, `ten=True`, `cat=True`, `tw=...`, `rav=True`, `alley=...` | only for the Mausoleum, the Hive casters, the Tenement of Thugs, the Catacombs, the Trash Warrens and village thugs, Ravel's Maze or the Alley of Dangerous Angles; never in ambushes |
 | `keepdlg=True` | keep the template's dialogue; the creature still gets its own name and death variable (the Village Mage) |
 | `keepname=True`, `keepdv=True` | keep the template's names or death variable (Krystall and Rotten William) |
+| `mind=dict(cls=1, int=16)` | class (1 mage, 3 cleric) and intelligence or wisdom, when the template is a fighter (the Mercykiller casters) |
 | `items=(...)` | add these items, one charge each, in inventory slots 1, 2, ... (the Alley leaders' items) |
 | `alley=dict(cls=2, int=16)` | mark it as an Alley creature and set those class/skill bytes (Krystall is a fighter; the mages are wizards with intelligence 16) |
 | `hold` | its hit can paralyse for this many seconds (the ghast) |

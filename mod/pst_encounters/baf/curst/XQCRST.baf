@@ -1,0 +1,12 @@
+IF
+  AreaCheck("AR0702")
+  Global("XQ_CURST_AR0702","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_CURST_AR0702","GLOBAL",1)
+    CreateCreature("XQCOFF",[2860.2340],8)
+    CreateCreature("XQCOFF",[2860.2480],8)
+    CreateCreature("CRSTGRD",[2730.2417],8)
+    Continue()
+END
+

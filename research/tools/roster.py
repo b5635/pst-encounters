@@ -44,6 +44,20 @@ def where(res):
         out.append('Alley of Dangerous Angles (AR0301)')
     if res in m.UNDER_CRE:
         out.append('Undersigil (AR2000)')
+    for ar, reps in m.CURST_ARE.items():
+        if any(new == res for _, new, _, _ in reps):
+            out.append(f'Curst {ar}')
+    for ar, t in m.CURST_ADD.items():
+        if any(cre == res for cre, _, _, _ in t['spots']):
+            out.append(f'Curst {ar} (near Trias)')
+    if res in m.WRAT_CRE:
+        out.append(f'Warrens of Thought (AR1600)')
+    if res in m.WRMG_CRE:
+        out.append(f"Lothar's dungeon (AR0508)")
+    if any(res in codes for sq in m.BAAT_SQUADS.values() for *_, codes in sq):
+        out.append('Baator (AR1000)')
+    if any(res == s[0] for *_, spots in m.OUTL_ONCE for s in spots):
+        out.append('Outlands (AR1100)')
     out += [f'placed in {p["area"]}' for p in m.PLACED if p['cre'] == res]
     return ', '.join(out) or 'nowhere'
 
@@ -51,7 +65,7 @@ def where(res):
 def creatures(word):
     names = m.spell_table()
     for r, c in m.C.items():
-        line = (f'{r:8} {c["name"]:24} hp {c["hp"]:<3} ac {c["ac"]:<2} thac0 {c["th"]:<2} attacks {c["att"]} level {c["lvl"]:<2} '
+        line = (f'{r:8} {c["name"]:24} hp {c["hp"]:<3} ac {c["ac"]:<2} thac0 {c["th"]:<2} attacks/round {m.attacks_text(c["att"])} level {c["lvl"]:<2} '
                 f'xp {c["xp"]:<5} {"own weapon" if c["keep"] else (c["wpn"] or "unarmed"):10} | {where(r)}')
         if word and word not in line.lower():
             continue
@@ -65,7 +79,7 @@ def creatures(word):
 def groups():
     total = sum(g['w'] for g in m.G)
     for g in m.G:
-        gate = {None: 'always', 'night': 'only at night'}.get(g['gate'], f'leader level {g["gate"]} and up')
+        gate = {None: 'always', 'night': 'only at night', 'murder': f'only while Murder is above {m.MURDER}'}.get(g['gate'], f'leader level {g["gate"]} and up')
         print(f'{g["id"]:3} {g["name"]}: weight {g["w"]} of {total} = {100 * g["w"] / total:.0f} %, {gate}')
         for f in g['flavours']:
             pool = lambda p: ', '.join(f'{r} w{w} from {b}' + (f' to {t[0]}' if t else '') for r, w, b, *t in p)  # noqa: E731
