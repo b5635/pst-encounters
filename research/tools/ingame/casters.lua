@@ -1,5 +1,5 @@
 -- Encounter casters in the real game. Needs PST:EE Forever ([dev] lua=1) and this mod installed. From D:\pst-ee-forever:
---   tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\casters.lua -Timeout 300
+--   tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\casters.lua -Timeout 500
 --     -Env @{PSTF_TEST_TICK='1'; PSTF_TBC_NOFIGHT='1'; PSTF_FEEDBACK_LOG='1'} -Until 'casters: ok|TEST FAIL'
 -- 1. Every caster casts each of its spells once with Spell: the engine must accept all of them (it refuses silently, and
 --    refuses one that is not memorised).
@@ -31,7 +31,7 @@ local LISTS = {  -- modgen.py CASTERS, buffs and heals last (cast on itself). XQ
   {'XQLIZS', {1103, 1204}, {1303, 1102}},
 }
 local STEP, CLOSE, FAR = 100, 900, 700
-local AGAIN = 250  -- a second try: Spell walks into range first (Vampiric Touch is a touch)
+local AGAIN = 400  -- a second try: Spell walks into range first (Vampiric Touch is a touch), and Fire and Ice stops everybody for 10 s
 local NEAR_AT = {{45, 25}, {-45, 25}, {0, -35}}
 local FAR_AT = {{-300, 60}, {-280, 110}, {-260, 160}}
 local n, phase, t0, tno, X, Y = 0, 0, 0, nil, 0, 0
@@ -142,20 +142,27 @@ function pstfTestTick()
       any = e ~= nil
       -- a cut spell is used up: the second try gets a new caster
       if e and q == 1 then
-        PSTF_EvalAs(who[e.i], 'DestroySelf()', 1)
+        for j, id in pairs(who) do PSTF_EvalAs(id, 'DestroySelf()', 1) who[j] = nil end  -- a crowd in the way stops a touch spell
+      elseif e and q == 20 then  -- not in the same tick: the new one could get the id of one that is going
         spawn(LISTS[e.i][1], math.floor(X - 420 + 25 * e.i), math.floor(Y + 20 * e.i))
-      elseif e and q == 4 then
+      elseif e and q == 24 then
         who[e.i] = fresh()
         PSTF_EvalAs(who[e.i], 'ChangeAIScript("",0)', 1)
         PSTF_SetHp(who[e.i], 3000, 3000)
-      elseif e and q == 6 then
+      elseif e and q == 26 then
         e.c = PSTF_Casts(who[e.i])
         PSTF_EvalAs(who[e.i], string.format('Spell(%s,%d)', e.own and 'Myself' or 'Player1', e.sp), 1)
-      elseif e and q == step - 1 and PSTF_Casts(who[e.i]) ~= e.c + 1 then bad[#bad + 1] = e end
+      elseif e and q == step - 1 and PSTF_Casts(who[e.i]) ~= e.c + 1 then
+        local state = PSTF_State(who[e.i], 1)
+        note(string.format('second try, %s: action %d, state %s', e.name, (PSTF_Action(who[e.i], 1)), tostring(state)))
+        -- one more try: state -1 is the id of somebody else who left the area, action 63 the 10 s for which Fire and Ice stops everybody
+        e.tries = (e.tries or 0) + 1
+        if e.tries < 2 then again[#again + 1] = e else bad[#bad + 1] = e end
+      end
     end
     if not any then
       for _, e in ipairs(bad) do note('Spell refused: ' .. e.name) end
-      for _, id in ipairs(who) do PSTF_EvalAs(id, 'DestroySelf()', 1) end
+      for _, id in pairs(who) do PSTF_EvalAs(id, 'DestroySelf()', 1) end
       phase, t0 = 2, n
     end
   elseif phase == 2 then

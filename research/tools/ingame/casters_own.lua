@@ -10,7 +10,7 @@ local MAX = {XQHEDG = 6, XQHEDG2 = 11, XQXMAG = 8, XQTIFH = 6, XQWRCL = 7, XQRAT
              XQUBM1 = 13, XQUBM2 = 13, XQUCL1 = 6, XQUCL2 = 6, XQLIZS = 6, XQBPIT = 5}
 local ALL_NINE = false  -- true for the real-time run: all of them (else three when Forever's turn-based switch is on)
 local LIST = {'XQHEDG', 'XQHEDG2', 'XQXMAG', 'XQTIFH', 'XQWRCL', 'XQNECR', 'XQSKPR', 'XQBHMG', 'XQBHCL', 'XQMKM', 'XQMKC', 'XQRATL', 'XQRATH', 'XQSDMAG',
-              'XQUBM1', 'XQUBM2', 'XQUCL1', 'XQUCL2', 'XQLIZS', 'XQBPIT'}  -- XQTPRI, XQTMAG: see mausoleum.lua
+              'XQUBM1', 'XQUBM2', 'XQUCL1', 'XQUCL2', 'XQLIZS'}  -- XQTPRI, XQTMAG: see mausoleum.lua; XQBPIT: baator_pitfiend.lua (in this crowd he often sees nobody)
 local END = 1300
 local n, tno, X, Y, before, C, mode = 0, nil, 0, 0, {}, {}, 0
 local function note(s) PSTF_Note('casters_own: ' .. s) end

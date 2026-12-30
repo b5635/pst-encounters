@@ -101,7 +101,11 @@ function pstfTestTick()
     return
   end
 
-  if healAt and n >= healAt + 300 then
+  -- the game's guards call at every hit they take (0702GARD.BCS); a single call is lost when the captain is in the middle of a spell
+  if healAt and (n - healAt) % 30 == 0 then PSTF_EvalAs(guardId, 'Help()', 1) end
+  -- time enough for the officer's Fire and Ice (it stops everybody for 10 s) and for the captain's walk to the guard: the cure is a touch
+  local _, _, now = PSTF_SpritePos(guardId or -1, 1)
+  if healAt and (n >= healAt + 1000 or (n >= healAt + 60 and (now or 0) > healBefore)) then
     local _, _, h = PSTF_SpritePos(guardId, 1)
     local line = ''
     for _, c in ipairs(C) do

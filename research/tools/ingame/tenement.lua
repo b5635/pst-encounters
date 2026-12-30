@@ -5,6 +5,8 @@
 -- From D:\pst-ee-forever (save 000700032 has not visited AR0403):
 --   tools\itest.ps1 -Save 000700032 -Lua D:\pst-encounters\research\tools\ingame\tenement.lua -Timeout 160
 --     -Env @{PSTF_TEST_TICK='1'; PSTF_TBC_NOFIGHT='1'} -Until 'tenement: ok|TEST FAIL'
+-- Inside tools\with_ini.ps1 -Set 'gameplay.enemy_items=0' -Run { ... }: with Forever's enemy items on, the mage gets a charm, and using it
+-- counts here as a spell with no casting time.
 local SPOT = {4350, 2020}  -- walkable, in the bottom-right building's room with the mage at 4289,1980
 local MAGE, RECRUIT = 'Starved Dog Mage', 'Starved Dog Recruit'
 local n, tno, bad = 0, nil, ''

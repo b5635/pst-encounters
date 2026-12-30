@@ -48,11 +48,11 @@ tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\cas
 
 | You changed | Run |
 |---|---|
-| numbers, names, groups | nothing, or force the group once and look |
+| numbers, names, groups | `ambush_groups.lua` (every group once, over all 8 maps: the right people come, turn hostile and act), or force the group once and look |
 | any caster's spells or scripts | `casters.lua`, `casters_own.lua`, `casters_approach.lua`, `rats.lua`, in real time and turn-based |
 | the Mercykillers' `Murder` gate, `baf_area()`'s blocks | `mercykillers.lua` (real time) |
 | Hive casters | the four above, `hive_casters.lua`, `hive_casters_tb.lua`. For the ratio: `hive_spawns.lua` |
-| Tenement of Thugs | `tenement.lua` and `tenement_recruits.lua` (real time, save 000700032; no hit points or stats changed) |
+| Tenement of Thugs | `tenement.lua` and `tenement_recruits.lua` (real time, save 000700032; no hit points or stats changed; `tenement.lua` with `with_ini.ps1 -Set 'gameplay.enemy_items=0'`), `tenement_alarm.lua` (save 000000045) |
 | Dustman casters | the four caster tests above, `dust_casters.lua`, `dust_casters_tb.lua` |
 | Collector mages | the four caster tests above, `collector_mages.lua`, `collector_mages_tb.lua`, `collector_attack.lua`; for the spawn list `collector_spawns.lua` in a copy with only this component (no ambushes) |
 | Catacombs | `catacombs.lua` (AR1402, AR1403, AR1404; the party is held, the Ancient Skeleton Mage is watched through all 13 memorised spells and the Ancient Skeleton Priest casts its own) and `catacombs_varg.lua` (AR1400's Varg spawn lists field one of the new creatures) |
@@ -62,7 +62,7 @@ tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\cas
 | Undersigil | `undersigil_waves.lua` (the three sets of spawn points take turns and the last wave is cleared), `undersigil.lua` (the level-gated spawn tables in AR2000, run with a low-level save and with 000000990 for the level-9 pool), `undersigil_creatures.lua` (every new creature code's name), `undersigil_casters_approach.lua` (its three casters stay back and cast, real time) and `undersigil_casters_tb.lua` (the same casters in turn-based combat) |
 | Curst | `curst.lua` (the AR0700/AR0701/AR0702 actor counts, in a save that has not visited Curst) and `curst_casters.lua` (the Officer, Mage and Captain cast; the Captain heals a hurt guard that calls for help) |
 | Wererat shamans | `wererat_spawns.lua` (the real spawn lists of AR1600 bring shamans) and `wererats.lua` (the level 4 shaman stays neutral, casts its four spells, then heals itself under half hp) |
-| Wererat mages | `wererat_mages.lua` (the level 5 mage stays neutral, then casts its seven spells) |
+| Wererat mages | `wererat_mages.lua` (the level 5 mage stays neutral, then casts its seven spells) and `lothar.lua` (three mages and seven wererats in the real AR0508, in the sandbox) |
 | Baator and the Outlands | `baator.lua` (the new creatures' names, the AR1000 waves over eight visits, the once-only AR1100 squads) and `baator_pitfiend.lua` (the Pit Fiend stays back and casts; real time and turn-based) ; `baator_pitfiend_tb.lua` is the turn-based run |
 | Mausoleum | `mausoleum.lua`. The necromancer: `mausoleum_necromancer.lua` |
 | placed enemies | `placed.lua` |
