@@ -22,7 +22,7 @@ LABELS = {
     'XQUORO': 'level 7+', 'XQUOROE': 'level 7+', 'XQUOROC': 'level 7+',
     'XQBBET': 'level 6+', 'XQCBEET': 'level 6+',
     'XQLIZM': 'level 6+', 'XQLIZE': 'level 6+', 'XQLIZB': 'level 8+', 'XQLIZS': 'level 7+, caster',
-    'XQUBM1': 'human band, level 7+', 'XQUBM2': 'human band, level 7+',
+    'XQUBM1': 'male band, level 7+', 'XQUBM2': 'female band, level 7+',
     'XQUCL1': 'human band, level 7+', 'XQUCL2': 'human band, level 7+',
     'XQURDR': 'human raiders, level 6+',
     'XQUMRD': 'human band, level 7+', 'XQUMRB': 'human band, level 7+',
@@ -164,13 +164,18 @@ The human squads mix a battlemage, a cleric, a marauder and two raiders.</p>
 <div class=cards>{cards(people)}</div>
 
 <h2>What they cast</h2>
-<p>The Lizardman Shaman, Undersigil Battlemage and Undersigil Cleric are the casters. Their spells are memorised in
-the creature, so they run out, and the scripts ask with <code>HaveSpell</code> before <code>Spell</code>. Nothing uses
-<code>ForceSpell</code>.</p>
+<p>The Lizardman Shaman, both Undersigil Battlemages and the Undersigil Cleric are the casters. Their spells are
+memorised in the creature, so they run out, and the scripts ask with <code>HaveSpell</code> before <code>Spell</code>.
+Nothing uses <code>ForceSpell</code>.</p>
+<p>The battlemages are level 9 wizards. Their spells use the 4/3/3/2 level 1-4 wizard slots; the allowed list has no
+general level 5 spell for them.</p>
 <ul>
 <li><b>Lizardman Shaman</b> (level 5 priest): Curse, two Spiritual Hammers, one Call Lightning, Blessing and one Cure
 Light Wounds for itself.</li>
-<li><b>Undersigil Battlemage</b> (level 6 wizard): two Magic Missiles, Blindness, Ice Knife and Blur.</li>
+<li><b>Undersigil Battlemage, male band</b> (level 9 wizard): Level 1: three Magic Missiles, Blindness; Level 2:
+Adder's Kiss, Ice Knife; Level 3: three Ball Lightnings; Level 4: two Force Missiles; opens with Blur.</li>
+<li><b>Undersigil Battlemage, female band</b> (level 9 wizard): Level 1: three Magic Missiles, Blindness; Level 2:
+Adder's Kiss, Ice Knife, Horror; Level 3: three Ball Lightnings; Level 4: Confusion; opens with Shroud of Shadows.</li>
 <li><b>Undersigil Cleric</b> (level 6 priest): Curse, two Spiritual Hammers, one Call Lightning, Blessing and one Cure
 Light Wounds for itself.</li>
 </ul>

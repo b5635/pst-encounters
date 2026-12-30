@@ -886,12 +886,12 @@ cre('XQMARI', 'Marilith', 'THUGV1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl
 # (0xF006), the thug boss (0xF054) or bariaur (0xF056), and male/female tieflings (0xF055/0xF053). Clothes are black
 # (PAL32 row 5) or dark grey (row 197). Stats are ours [INFERRED], kept near PST's Hive thug and Thug Boss range:
 # the mod's level 2 Hive thug is hp 16 ac 8 thac0 19, a level 4 raider hp 26 ac 5 thac0 16, a level 6 marauder
-# hp 44 ac 4 thac0 14 with two attacks, a level 6 battlemage hp 24 ac 7 thac0 18 and a level 6 cleric hp 30 ac 6
+# hp 44 ac 4 thac0 14 with two attacks, a level 9 battlemage hp 24 ac 7 thac0 18 and a level 6 cleric hp 30 ac 6
 # thac0 17. Templates CHOSMAGE and AOLA give the mage and priest classes and casting art; BVTIEF/AOLA are not used as
 # bodies because the look follows the chosen upper-class / tiefling animation (the female ones are in FEMALE_BODIES).
-cre('XQUBM1', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF040, hp=24, ac=7, th=18, lvl=6, st=9, dx=14, co=10,
+cre('XQUBM1', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF040, hp=24, ac=7, th=18, lvl=9, st=9, dx=14, co=10,
     xp=500, wpn='IDAG1D4', ai='XQUBM1', loot=2, colors=[9, 197, 40, 5], under=True)
-cre('XQUBM2', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF03F, hp=24, ac=7, th=18, lvl=6, st=9, dx=14, co=10,
+cre('XQUBM2', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF03F, hp=24, ac=7, th=18, lvl=9, st=9, dx=14, co=10,
     xp=500, wpn='IDAG1D4', ai='XQUBM2', loot=2, colors=[7, 197, 40, 5], under=True)
 cre('XQUCL1', 'Undersigil Cleric', 'AOLA', anim=0xF055, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=450,
     wpn='IMAC1D8', ai='XQUCL1', loot=2, colors=[6, 5, 40, 197], race=64, under=True)
@@ -903,8 +903,9 @@ cre('XQUMRD', 'Undersigil Marauder', 'GANGLDR', hp=44, ac=4, th=14, att=2, lvl=6
     wpn='ISWD2D8', loot=2, colors=[93, 5, 40, 197], under=True)
 cre('XQUMRB', 'Undersigil Marauder', 'BARIA', hp=46, ac=5, th=15, att=2, lvl=6, st=17, dx=12, co=16, xp=450,
     wpn='POLEARM', loot=2, colors=[91, 5, 130, 197], under=True)
-CASTERS['XQUBM1'] = dict(attack={2107: 2, 2115: 1, 2207: 1}, buff={2216: 1}, heal={})   # MM x2, Blindness, Ice Knife, Blur
-CASTERS['XQUBM2'] = dict(CASTERS['XQUBM1'])
+# Level 9 wizard slots are 4/3/3/2/1; the allowed list has no general level 5 spell, so each uses the level 1-4 slots.
+CASTERS['XQUBM1'] = dict(attack={2107: 3, 2115: 1, 2201: 1, 2207: 1, 2301: 3, 2405: 2}, buff={2216: 1}, heal={})   # male: MM x3, Blindness; Adder's Kiss, Ice Knife, Blur; Ball Lightning x3; Force Missiles x2
+CASTERS['XQUBM2'] = dict(attack={2107: 3, 2115: 1, 2201: 1, 2207: 1, 2213: 1, 2301: 3, 2402: 1}, buff={2408: 1}, heal={})   # female: MM x3, Blindness; Adder's Kiss, Ice Knife, Horror; Ball Lightning x3; Confusion, Shroud of Shadows
 CASTERS['XQUCL1'] = dict(attack={1103: 1, 1204: 2, 1301: 1}, buff={1101: 1}, heal={1102: 1})  # Curse, Hammer x2, Lightning, Blessing, Cure Light
 CASTERS['XQUCL2'] = dict(CASTERS['XQUCL1'])
 CASTERS['XQLIZS'] = dict(attack={1103: 1, 1204: 2, 1301: 1}, buff={1101: 1}, heal={1102: 1})  # the IWD shaman's spell set in PST spells

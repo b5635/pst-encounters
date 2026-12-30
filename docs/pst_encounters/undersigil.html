@@ -126,13 +126,13 @@ per round · blade 1d12+7 slashing (+3 to hit) · 6000 XP · armour sound: hide<
 nobleman and noblewoman look), the raider the Hive thug body, the marauder the large thug body or a bariaur, and the
 cleric the male or female tiefling body. Their clothes are recoloured to black (PAL32 row 5) or dark grey (row 197).
 The human squads mix a battlemage, a cleric, a marauder and two raiders.</p>
-<div class=cards><div class=cre><img class=spr src="img/cre_xqubm1.png" alt="Undersigil Battlemage"><div><h4>Undersigil Battlemage <span class=tag>human band, level 7+</span></h4>
-<p class=stats>Level 6 · HP 24 · AC 7 · THAC0 18 · 1 attack
+<div class=cards><div class=cre><img class=spr src="img/cre_xqubm1.png" alt="Undersigil Battlemage"><div><h4>Undersigil Battlemage <span class=tag>male band, level 7+</span></h4>
+<p class=stats>Level 9 · HP 24 · AC 7 · THAC0 18 · 1 attack
 per round · dagger 1d4 piercing · 500 XP · armour sound: cloth</p>
-<p class=stats>Spells: Level 1: Magic Missile x2, Blindness; Level 2: Ice Knife. Opens with Level 2: Blur</p></div></div><div class=cre><img class=spr src="img/cre_xqubm2.png" alt="Undersigil Battlemage"><div><h4>Undersigil Battlemage <span class=tag>human band, level 7+</span></h4>
-<p class=stats>Level 6 · HP 24 · AC 7 · THAC0 18 · 1 attack
+<p class=stats>Spells: Level 1: Magic Missile x3, Blindness; Level 2: Adder&#x27;s Kiss, Ice Knife; Level 3: Ball Lightning x3; Level 4: Force Missiles x2. Opens with Level 2: Blur</p></div></div><div class=cre><img class=spr src="img/cre_xqubm2.png" alt="Undersigil Battlemage"><div><h4>Undersigil Battlemage <span class=tag>female band, level 7+</span></h4>
+<p class=stats>Level 9 · HP 24 · AC 7 · THAC0 18 · 1 attack
 per round · dagger 1d4 piercing · 500 XP · armour sound: cloth</p>
-<p class=stats>Spells: Level 1: Magic Missile x2, Blindness; Level 2: Ice Knife. Opens with Level 2: Blur</p></div></div><div class=cre><img class=spr src="img/cre_xqucl1.png" alt="Undersigil Cleric"><div><h4>Undersigil Cleric <span class=tag>human band, level 7+</span></h4>
+<p class=stats>Spells: Level 1: Magic Missile x3, Blindness; Level 2: Adder&#x27;s Kiss, Ice Knife, Horror; Level 3: Ball Lightning x3; Level 4: Confusion. Opens with Level 4: Shroud of Shadows</p></div></div><div class=cre><img class=spr src="img/cre_xqucl1.png" alt="Undersigil Cleric"><div><h4>Undersigil Cleric <span class=tag>human band, level 7+</span></h4>
 <p class=stats>Level 6 · HP 30 · AC 6 · THAC0 17 · 1 attack
 per round · club 1d8 crushing · 450 XP · armour sound: leather</p>
 <p class=stats>Spells: Level 1: Curse; Level 2: Spiritual Hammer x2; Level 3: Call Lightning. Opens with Level 1: Blessing, heals itself with Level 1: Cure Light Wounds</p></div></div><div class=cre><img class=spr src="img/cre_xqucl2.png" alt="Undersigil Cleric"><div><h4>Undersigil Cleric <span class=tag>human band, level 7+</span></h4>
@@ -150,13 +150,18 @@ per round · polearm 1d10+1 slashing (+1 to hit) · 450 XP · armour sound: leat
 </div></div></div>
 
 <h2>What they cast</h2>
-<p>The Lizardman Shaman, Undersigil Battlemage and Undersigil Cleric are the casters. Their spells are memorised in
-the creature, so they run out, and the scripts ask with <code>HaveSpell</code> before <code>Spell</code>. Nothing uses
-<code>ForceSpell</code>.</p>
+<p>The Lizardman Shaman, both Undersigil Battlemages and the Undersigil Cleric are the casters. Their spells are
+memorised in the creature, so they run out, and the scripts ask with <code>HaveSpell</code> before <code>Spell</code>.
+Nothing uses <code>ForceSpell</code>.</p>
+<p>The battlemages are level 9 wizards. Their spells use the 4/3/3/2 level 1-4 wizard slots; the allowed list has no
+general level 5 spell for them.</p>
 <ul>
 <li><b>Lizardman Shaman</b> (level 5 priest): Curse, two Spiritual Hammers, one Call Lightning, Blessing and one Cure
 Light Wounds for itself.</li>
-<li><b>Undersigil Battlemage</b> (level 6 wizard): two Magic Missiles, Blindness, Ice Knife and Blur.</li>
+<li><b>Undersigil Battlemage, male band</b> (level 9 wizard): Level 1: three Magic Missiles, Blindness; Level 2:
+Adder's Kiss, Ice Knife; Level 3: three Ball Lightnings; Level 4: two Force Missiles; opens with Blur.</li>
+<li><b>Undersigil Battlemage, female band</b> (level 9 wizard): Level 1: three Magic Missiles, Blindness; Level 2:
+Adder's Kiss, Ice Knife, Horror; Level 3: three Ball Lightnings; Level 4: Confusion; opens with Shroud of Shadows.</li>
 <li><b>Undersigil Cleric</b> (level 6 priest): Curse, two Spiritual Hammers, one Call Lightning, Blessing and one Cure
 Light Wounds for itself.</li>
 </ul>

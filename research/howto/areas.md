@@ -192,8 +192,9 @@ Component 19, in `UNDER`, `UNDER_SPOTS`, `UNDER_SCRIPTS`, `UNDER_ENCOUNTERS`, `U
 EA/EB/EC. The component replaces those six scripts with level-gated encounter tables at the same fixed points. The
 A/B/C set adds the glabrezu. `XQDEMO` and `XQMINL` are in `UNDER_UNUSED`: their CREs and scripts stay installed but
 they are not in the tables. Worms, Trelons and glabrezus are the game's own CREs; the other creatures
-are `under=True` and stay out of the ambushes and the editor picker. The casters (Lizardman Shaman and the two human
-caster kinds) use `baf_under_caster()` and the ordinary memorised `CASTERS` rows. The six placed ARE actors (five
+are `under=True` and stay out of the ambushes and the editor picker. The casters (Lizardman Shaman, the level 9 male
+and female battlemages and the Undersigil Cleric) use `baf_under_caster()` and the ordinary memorised `CASTERS` rows;
+the battlemages have different level 1-4 spell sets. The six placed ARE actors (five
 Larval Worms and Sohmien) are untouched. `UNDER_BANDS` uses `LevelPartyGT` (the average party level, counting each
 character's highest class level) so the Nameless One's other class levels count; the ambushes' `BANDS` are
 unchanged. Tests: `undersigil.lua` (AR2000 spawns at a low-level and a level-9 save, with the two unused names not

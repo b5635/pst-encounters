@@ -191,8 +191,8 @@ bring a Greater Glabrezu; the others cannot.
 The Demogorgon and Minotaur Lord CREs are still built into the component, but they are left out of the spawn tables
 for now.
 
-The Lizardman Shaman, Undersigil Battlemage and Undersigil Cleric have memorised spells and use them up; they never use
-`ForceSpell`. The casters keep to their spawn point like the area's own creatures, then fight by hand. The six placed
+The two Undersigil Battlemages are level 9 wizards with different spell selections. The Lizardman Shaman, both
+battlemages and the Undersigil Cleric have memorised spells and use them up; they never use `ForceSpell`. The casters keep to their spawn point like the area's own creatures, then fight by hand. The six placed
 creatures in the area file - five Larval Worms and Sohmien the horse - and everything else in AR2000 are left alone.
 The new tables take effect the next time the Undersigil loads; creatures already standing in a save keep their old
 scripts until the game's usual clean-up.
