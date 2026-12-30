@@ -2,7 +2,7 @@
 -- XQRWILL (same bodies, dialogue, death variables and gang scripts), and their override scripts use their PST charms,
 -- with Murk and Adder's Tear for William.
 -- The gang spawn sections keep their general/default scripts and can be a level 2 mage one time in four; this checks
--- both mage creatures cast their two Magic Missiles with the zone's own scripts. Party held so the checks do not
+-- both mage creatures cast their two different first-level spells with the zone's own scripts. Party held so the checks do not
 -- turn into a fight test (no hit points or stats changed for difficulty; copies are kept alive only for the check).
 -- From D:\pst-ee-forever (a save that has not visited AR0301 since component 18 was installed). Forever's own
 -- enemy-items feature is turned off so these checks see the script's uses, not the engine's automatic charm use:

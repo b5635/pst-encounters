@@ -173,7 +173,8 @@ Blood and Clot Charms under a third, half and two thirds hp, Murk and Adder's Te
 unused item is `Global("...,LOCALS",0)`, not `!Global` (the latter is false until the flag is set).
 Every one of AR0301's 17 GAThug and 16 BAThug spawn sections changes only `cre_file`, to three copies of the original
 and one mage (`xqramag` or `xqdamag`), so a spawn is the mage one time in four. The mages keep the section's place,
-facing, general and default scripts and their template dialogue, and have their own override for two Magic Missiles.
+facing, general and default scripts and their template dialogue, and have their own override for their two spells
+(Razor Angel Mage: Magic Missile and Blindness; Darkalley Shiv Mage: Armor and Magic Missile).
 The Razor Angel Mage is the Hive dweller male body in Razor Angel colours; the Darkalley Shiv Mage is the townie
 wizard body in Shiv colours. They are `alley=...`, so they stay out of the ambushes and cannot be placed in the editor;
 the editor lists AR0301 under modded areas and the creatures under "Alley of Dangerous Angles".

@@ -150,7 +150,8 @@ the engine picks a thug two times in three. The three placed village thugs (BVTH
 
 `ALLEY_GANGS` and `tpa_alley()` put two new level 2 wizards into the Alley's gang spawn lists. `XQRAMAG` is the Razor
 Angel Mage (Hive dweller male body, Razor Angel colours); `XQDAMAG` is the Darkalley Shiv Mage (townie wizard body,
-Shiv colours). Both are class 1, intelligence 16, 10 hp, AC 8, THAC0 20 and 65 XP, with two Magic Missiles memorised.
+Shiv colours). Both are class 1, intelligence 16, 10 hp, AC 8, THAC0 20 and 65 XP. `XQRAMAG` has Magic Missile and
+Blindness memorised; `XQDAMAG` has Armor and Magic Missile.
 `ALLEY_COMMON` in `alley_common()` is neutral until attacked or called (`AttackedBy`/`Help` or the area's
 `0301_Good_Angry`/`0301_Bad_Angry` globals) and calls `Enemy`; `baf_alley_mage` adds the usual spell blocks while
 hostile. The gang's own general and default scripts stay below. `baf_alley_mage` is the same spell-block builder as

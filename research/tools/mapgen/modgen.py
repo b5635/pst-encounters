@@ -746,9 +746,10 @@ RAVEL_CRE = [r for r, c in C.items() if c['rav']]
 # Krystall is a fighter like William: without a class the engine adds no constitution bonus to her hp, and the two
 # leaders would otherwise be 30 and 42 hp in the game for the same table value.
 # One in four of each gang's INI spawn sections can be a mage instead: Razor Angel Mage (Hive dweller male body,
-# Razor Angel colours) and Darkalley Shiv Mage (Townie Wizard body, Darkalley Shiv colours). They are level 2 wizards
-# with two Magic Missiles, neutral until attacked like the rest of the gang, and keep the sections' general and
-# default scripts. Their own override script only casts, then the gang scripts fight by hand. base game gang members:
+# Razor Angel colours) and Darkalley Shiv Mage (Townie Wizard body, Darkalley Shiv colours). They are level 2 wizards,
+# neutral until attacked like the rest of the gang, and keep the sections' general and default scripts. Their own
+# override script only casts, then the gang scripts fight by hand. The Razor Angel Mage has Magic Missile and
+# Blindness; the Darkalley Shiv Mage has Armor and Magic Missile. base game gang members:
 # GAThug/BATHUG level 1, 10 hp, ac 8, thac0 19, 35 xp [VERIFIED: cre_full.csv].
 ALLEY = 'AR0301'
 ALLEY_LEADERS = [('KRYSTALL', 'XQKRYST', 675, 650), ('RWILL', 'XQRWILL', 2465, 1876)]
@@ -764,8 +765,8 @@ cre('XQRAMAG', 'Razor Angel Mage', 'GATHUG', anim=0xF03E, hp=10, ac=8, th=20, lv
     keep=True, keepdlg=True, keepdv=True, colors=[16, 19, 39, 200], alley=dict(cls=1, int=16))
 cre('XQDAMAG', 'Darkalley Shiv Mage', 'BATHUG', anim=0xF05C, hp=10, ac=8, th=20, lvl=2, xp=65, ai='XQDAMAG',
     keep=True, keepdlg=True, keepdv=True, colors=[10, 15, 40, 197], alley=dict(cls=1, int=16))
-CASTERS['XQRAMAG'] = dict(attack={2107: 2}, buff={}, heal={})  # two Magic Missiles, level 2 wizard slots
-CASTERS['XQDAMAG'] = dict(attack={2107: 2}, buff={}, heal={})
+CASTERS['XQRAMAG'] = dict(attack={2107: 1, 2115: 1}, buff={}, heal={})  # Magic Missile and Blindness
+CASTERS['XQDAMAG'] = dict(attack={2107: 1}, buff={2102: 1}, heal={})    # Armor, then Magic Missile
 ALLEY_AREAS = [ALLEY]
 ALLEY_CRE = [r for r, c in C.items() if c['alley']]
 # (item, local flag, target, extra triggers); one use per fight, the rest of the gang scripts still run below.

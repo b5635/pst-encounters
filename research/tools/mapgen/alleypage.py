@@ -56,13 +56,14 @@ enemy, which casts Blacksphere, and an <b>Adder's Tear</b> at the nearest enemy,
 </ul>
 <h2>The mages</h2>
 <p>Each of the 17 Razor Angel and 16 Darkalley Shiv spawn sections now lists three normal gang members and one mage,
-so the game picks a mage one time in four. They are level 2 wizards with two Magic Missiles, AC 8, THAC0 20 and
+so the game picks a mage one time in four. They are level 2 wizards with different spells: the Razor Angel Mage has
+Magic Missile and Blindness, while the Darkalley Shiv Mage has Armor and Magic Missile. Both have AC 8, THAC0 20 and
 65 XP.</p>
 <div class=cards>{mages}</div>
 <p>The Razor Angel Mage uses the Hive dweller male body in the Razor Angels' own colours. The Darkalley Shiv Mage
 uses the townie wizard body in the Darkalley Shivs' colours. Both keep the place and facing the section gives them,
 and its general and default scripts (so they patrol, talk and pick fights the same way as the rest of the gang).
-Their own combat script casts the two Magic Missiles; after that the gang's own script fights by hand.</p>
+Their own combat script casts their two spells; after that the gang's own script fights by hand.</p>
 <h2>How it works</h2>
 <p>Krystall and Rotten William become two new creature files built from the game's KRYSTALL and RWILL. Only their CRE
 changes in the area's actors: where they stand, which way they face, their names, dialogue, death variables and the

@@ -163,7 +163,8 @@ items in combat:
 
 One in four of both gangs can now be a mage. The Razor Angel Mage uses the Hive dweller male body with the Razor
 Angels' colours; the Darkalley Shiv Mage uses the townie wizard body with the Shivs' colours. Both are level 2 with
-two Magic Missiles. They keep the place, facing, dialogue and the gang scripts of the section that spawns them; only
+two first-level spells: the Razor Angel Mage has Magic Missile and Blindness, while the Darkalley Shiv Mage has Armor
+and Magic Missile. They keep the place, facing, dialogue and the gang scripts of the section that spawns them; only
 their own combat script casts spells. The gang members already standing in your save stay as they are, and the gang
 spawn lists change as the game refills them.
 
