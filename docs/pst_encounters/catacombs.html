@@ -14,7 +14,13 @@ code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-si
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}.cre{display:flex;gap:16px;align-items:flex-end;margin:0;padding:8px;background:#232328;border-radius:4px}
 .cre img.spr{image-rendering:pixelated;width:auto;max-height:230px;flex:none}.cre h4{margin:0 0 4px}.stats{margin:2px 0}
 .short{margin:18px 0}.short iframe{display:block;width:min(320px,100%);aspect-ratio:9/16;height:auto;border:0;border-radius:6px;background:#000}
-@media(max-width:760px){.row,.small{grid-template-columns:1fr}}</style></head><body><nav><a href="../index.html">PST encounters</a><a href="maps.html">Maps in the mod</a><a href="unused.html">Maps we left out</a><a href="process.html">How a map is made</a><a href="ambushes.html">Ambushes</a><a href="mausoleum.html">The Mausoleum</a><a href="hive.html">Hive casters</a><a href="tenement.html">Tenement of Thugs</a><a href="dustmen.html">Dustman casters</a><a href="collectors.html">Collector mages</a><a href="trashwarrens.html">Trash Warrens and village thugs</a><a href="catacombs.html" class=on>Catacombs</a><a href="alley.html">Alley of Dangerous Angles</a><a href="undersigil.html">Undersigil</a></nav><main><h1>Catacombs</h1>
+@media(max-width:760px){.row,.small{grid-template-columns:1fr}}</style></head><body><nav><a href="../index.html">PST encounters</a><a href="maps.html">Maps in the mod</a><a href="unused.html">Maps we left out</a><a href="process.html">How a map is made</a><a href="ambushes.html">Ambushes</a><a href="mausoleum.html">The Mausoleum</a><a href="hive.html">Hive casters</a><a href="tenement.html">Tenement of Thugs</a><a href="dustmen.html">Dustman casters</a><a href="collectors.html">Collector mages</a><a href="trashwarrens.html">Trash Warrens and village thugs</a><a href="catacombs.html" class=on>Catacombs</a><a href="alley.html">Alley of Dangerous Angles</a><a href="undersigil.html">Undersigil</a></nav><main><style>.over{position:relative;margin:14px 0}.over img{width:100%}
+.over a{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#d9a24a;color:#17171a;
+ font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 0 0 3px #17171aaa}
+.over a:hover,.over a:focus{background:#fff}.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ba figure{margin:0}
+.ba img{width:100%;height:auto}.ba figcaption{color:#e8e6e1}.ba b{color:#d9a24a}.scroll{overflow-x:auto}
+.small .map{margin:0}
+@media(max-width:760px){.ba{grid-template-columns:1fr}.over a{width:24px;height:24px;font-size:13px}}</style><h1>Catacombs</h1>
 <p>The Weeping Stone Catacombs below the Hive are mostly quiet in the base game: two crypts are empty and the
 Underchamber holds three cranium rats. This optional part fills them with new undead and shadows, and lets the Varg
 packs in the main hall sometimes field one of them instead.</p>
@@ -24,18 +30,39 @@ and the skeletons use the mod's ported skeleton sprites.</p>
 <p class=note>Sources: PST AR1400, AR1402, AR1403 and AR1404 (research/planescape/areas/catacombs_and_nations.md),
 VERIFIED; the Large Shadow's sprite is allowed_creatures.md's Shadow Large (IWD MSH2, 0xEA20) and its stats are
 Icewind Dale: Enhanced Edition's SUMSHAD (Shadow), VERIFIED; the Ancient Skeleton Mage and Priest are the owner's
-new level 9 bosses, INFERRED where the source is silent.</p>
-<h2>What is in each crypt</h2>
-<ul>
-<li><b>AR1402, Mosaic Crypt:</b> two Large Shadows and a level 9 Ancient Skeleton Priest.</li>
-<li><b>AR1403, Dismembered Crypt:</b> a Skeleton Priest, a Skeleton Guardian, three Skeleton Warriors and a level 9
-Ancient Skeleton Mage.</li>
-<li><b>AR1404, Underchamber:</b> the three cranium rats are replaced by Skeleton Fiends at the same spots and
-facings.</li>
-<li><b>AR1400, Weeping Stone Catacombs:</b> each of the six Varg spawn points can instead be a Catacombs Skeleton,
-Skeleton Warrior, Skeleton Priest, Skeleton Mage or Large Shadow. The engine picks at random: twelve entries are
-Varg and one is each of those five, so a Varg pack sometimes has one of them.</li>
-</ul>
+new level 9 bosses, INFERRED where the source is silent. The maps are the game's own area art, VERIFIED; the markers
+are the spawn coordinates in modgen.py and AR1400.INI.</p>
+<h2>Where everyone is</h2>
+<p>Pick a number to see that place. 1-3 are the three crypts; 4 is the six Varg spawn points in the main hall, in two
+groups of three. The Room by room maps below show every creature.</p>
+<div class=small><div class=map><h3>1. AR1402, Mosaic Crypt</h3><div class=over><img src="img/cat_map_AR1402.jpg" alt="Map of AR1402, the Mosaic Crypt"><a href="#room1" style="left:54.8%;top:88.3%" title="AR1402, Mosaic Crypt">1</a></div></div><div class=map><h3>2. AR1403, Dismembered Crypt</h3><div class=over><img src="img/cat_map_AR1403.jpg" alt="Map of AR1403, the Dismembered Crypt"><a href="#room2" style="left:27.2%;top:29.1%" title="AR1403, Dismembered Crypt">2</a></div></div><div class=map><h3>3. AR1404, Underchamber</h3><div class=over><img src="img/cat_map_AR1404.jpg" alt="Map of AR1404, the Underchamber"><a href="#room3" style="left:43.2%;top:70.4%" title="AR1404, Underchamber">3</a></div></div></div>
+<div class=map><h3>4. AR1400, Weeping Stone Catacombs</h3><div class=over><img src="img/cat_map_AR1400.jpg" alt="Map of AR1400, the Weeping Stone Catacombs"><a href="#room4" style="left:19.5%;top:62.5%" title="Varg spawns: group 1 of 2">4</a><a href="#room4" style="left:25.9%;top:39.2%" title="Varg spawns: group 2 of 2">4</a></div></div>
+<div class=scroll><table><tr><th>Place</th><th>Before</th><th>After</th></tr><tr><td><a href="#room1">1. AR1402, Mosaic Crypt</a></td><td>empty</td><td>2 Large Shadows, 1 Ancient Skeleton Priest</td></tr><tr><td><a href="#room2">2. AR1403, Dismembered Crypt</a></td><td>empty</td><td>1 Skeleton Priest, 1 Skeleton Guardian, 3 Skeleton Warriors, 1 Ancient Skeleton Mage</td></tr><tr><td><a href="#room3">3. AR1404, Underchamber</a></td><td>3 Cranium Rats</td><td>3 Skeleton Fiends</td></tr><tr><td><a href="#room4">4. AR1400, Weeping Stone Catacombs (Varg spawns)</a></td><td>Varg</td><td>Varg, or one of the five new creatures</td></tr></table></div>
+<h2>Room by room</h2><div class=map id=room1><h3>1. AR1402, Mosaic Crypt</h3>
+<p>The base game leaves this crypt empty. With the component, two Large Shadows and the level 9 Ancient Skeleton Priest stand in it.</p>
+<div class=ba>
+<figure><img src="img/cat_AR1402_before.jpg" width=560 height=420 loading=lazy alt="Mosaic Crypt, before: empty">
+<figcaption><b>Before:</b> empty</figcaption></figure>
+<figure><img src="img/cat_AR1402_after.jpg" width=560 height=420 loading=lazy alt="Mosaic Crypt, after: 2 Large Shadows, 1 Ancient Skeleton Priest">
+<figcaption><b>After:</b> 2 Large Shadows, 1 Ancient Skeleton Priest</figcaption></figure>
+</div></div><div class=map id=room2><h3>2. AR1403, Dismembered Crypt</h3>
+<p>The base game leaves this crypt empty. It now holds a Skeleton Priest, a Skeleton Guardian, three Skeleton Warriors and the level 9 Ancient Skeleton Mage.</p>
+<div class=ba>
+<figure><img src="img/cat_AR1403_before.jpg" width=560 height=420 loading=lazy alt="Dismembered Crypt, before: empty">
+<figcaption><b>Before:</b> empty</figcaption></figure>
+<figure><img src="img/cat_AR1403_after.jpg" width=560 height=420 loading=lazy alt="Dismembered Crypt, after: 1 Skeleton Priest, 1 Skeleton Guardian, 3 Skeleton Warriors, 1 Ancient Skeleton Mage">
+<figcaption><b>After:</b> 1 Skeleton Priest, 1 Skeleton Guardian, 3 Skeleton Warriors, 1 Ancient Skeleton Mage</figcaption></figure>
+</div></div><div class=map id=room3><h3>3. AR1404, Underchamber</h3>
+<p>The base game&#x27;s three Cranium Rats become three Skeleton Fiends at the same places and facings.</p>
+<div class=ba>
+<figure><img src="img/cat_AR1404_before.jpg" width=640 height=480 loading=lazy alt="Underchamber, before: 3 Cranium Rats">
+<figcaption><b>Before:</b> 3 Cranium Rats</figcaption></figure>
+<figure><img src="img/cat_AR1404_after.jpg" width=640 height=480 loading=lazy alt="Underchamber, after: 3 Skeleton Fiends">
+<figcaption><b>After:</b> 3 Skeleton Fiends</figcaption></figure>
+</div></div><div class=map id=room4><h3>4. AR1400, Weeping Stone Catacombs</h3>
+<p>The six Varg spawn points, in two groups of three in the main hall. Each point now picks at random from a 17-entry
+list: twelve Varg entries, plus one each of the Skeleton, Skeleton Warrior, Skeleton Priest, Skeleton Mage and Large
+Shadow. The rest of the main hall is unchanged.</p></div>
 <h2>The new enemies</h2>
 <div class=cards><div class=cre><img class=spr src="img/cre_xqcshd.png" alt="Large Shadow"><div><h4>Large Shadow <span class=tag>large shadow</span></h4>
 <p class=stats>Level 4 · HP 24 · AC 7 · THAC0 17 · 1 attack
@@ -88,7 +115,10 @@ level 9 bosses use the same memorised-spell scripts as the other casters.</p>
 <p>The dead of AR1402 and AR1403 appear the next time you go there, also in a save where you've been there before.
 AR1404's rats only change if you haven't been there yet. AR1400's Varg packs change when the game refills them.</p>
 <p>The installer asks about this on its own, next to the Mausoleum, Hive casters, Tenement of Thugs, Dustman casters,
-Collector mages, Trash Warrens and village thugs, and it works with or without the ambushes. <a href="mausoleum.html">The
-Mausoleum</a>, <a href="hive.html">Hive casters</a>, <a href="dustmen.html">Dustman casters</a> and
-<a href="collectors.html">Collector mages</a> have pages of their own too.</p>
+Collector mages, Trash Warrens and village thugs, Ravel's Maze, the Alley of Dangerous Angles and the Undersigil, and
+it works with or without the ambushes. <a href="mausoleum.html">The Mausoleum</a>, <a href="hive.html">Hive
+casters</a>, <a href="tenement.html">Tenement of Thugs</a>, <a href="dustmen.html">Dustman casters</a>,
+<a href="collectors.html">Collector mages</a>, <a href="trashwarrens.html">Trash Warrens and village thugs</a>,
+<a href="alley.html">Alley of Dangerous Angles</a> and <a href="undersigil.html">Undersigil</a> have pages of their
+own too.</p>
 <p class=note>Source: <code>research/tools/mapgen/modgen.py</code>, which writes the installer.</p></main></body></html>
