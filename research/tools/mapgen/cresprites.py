@@ -144,8 +144,7 @@ def pst_bam(anim):
     return None
 
 
-def render(res):
-    c = modgen.C[res]
+def render_cre(c):
     d = cre.parse(G, c['tpl'])
     anim = c['anim'] or d['animation_id']
     note = ''
@@ -192,6 +191,15 @@ def render(res):
     if used:
         note = 'recoloured with PAL32 rows ' + ', '.join(map(str, used))
     return im.resize((im.width * 3, im.height * 3), Image.NEAREST), f'{name} (0x{anim:04X})', note
+
+
+def render(res):
+    return render_cre(modgen.C[res])
+
+
+def game_render(tpl):
+    """An unmodified creature from the clean game's own CRE files."""
+    return render_cre({'tpl': tpl, 'anim': None})
 
 
 def main(out):

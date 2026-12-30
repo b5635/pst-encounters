@@ -26,6 +26,31 @@ area's other scripts are untouched.</p>
 (research/creatures/allowed_creatures.md); the ported creatures' stats are the source creatures' in BG2:EE and IWD:EE
 (research/creatures/baldurs_gate_2/cre_full.csv, research/creatures/icewind_dale/cre_full.csv), VERIFIED.</p>
 
+<h2>The original enemies</h2>
+<p>The clean game's six AR2000 spawn scripts create only these three enemy types; the five placed Larval Worms use
+the same creature, and Sohmien the horse is placed in the area file rather than spawned. The cards use the clean
+install's own CRE and weapon stats; the pictures are the game's own sprites.</p>
+<div class=cards><div class=cre><img class=spr src="img/cre_worm.png" alt="Larval Worm"><div><h4>Larval Worm <span class=tag>original, all six scripts</span></h4>
+<p class=stats>Level 1 · HP 90 · AC -3 · THAC0 10 · 2 attacks
+per round · dagger 2d10 piercing · 8000 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_geherlx.png" alt="Trelon"><div><h4>Trelon <span class=tag>original, all six scripts</span></h4>
+<p class=stats>Level 1 · HP 55 · AC 3 · THAC0 11 · 2 attacks
+per round · dagger 3d6 piercing · 1400 XP · armour sound: hide</p>
+</div></div><div class=cre><img class=spr src="img/cre_glabrezx.png" alt="Greater Glabrezu"><div><h4>Greater Glabrezu <span class=tag>original, A/B/C only</span></h4>
+<p class=stats>Level 10 · HP 200 · AC -4 · THAC0 10 · 3 attacks
+per round · blade 4d10+7 slashing (+3 to hit) · 70000 XP · armour sound: hide</p>
+</div></div></div>
+<p class=note>Sources: WORM.CRE, GEHERLX.CRE and GLABREZX.CRE and their equipped weapon ITMs (VERIFIED in the clean
+install). The Level shown is the value in the CRE, not a challenge rating. The weapon names are the game's invisible
+creature-weapon item types.</p>
+<p>At each fixed point the original script chooses one of the groups below. The weights are the numeric RESPONSE
+weights, not percentages.</p>
+<table><tr><th>Group</th><th>Creatures</th><th>Scripts</th><th>Weight</th></tr><tr><td>Trelon</td><td>3</td><td>all six</td><td>20</td></tr><tr><td>Larval Worm</td><td>5</td><td>all six</td><td>10</td></tr><tr><td>Larval Worm</td><td>4</td><td>all six</td><td>20</td></tr><tr><td>Greater Glabrezu</td><td>1</td><td>A/B/C only</td><td>6 or 12</td></tr><tr><td>Trelon</td><td>6</td><td>all six</td><td>20</td></tr><tr><td>Larval Worm</td><td>6</td><td>all six</td><td>20</td></tr></table>
+<p class=note>Before Carceri the list totals 90 at every point and has no glabrezu; the sets have 7 points each in
+A/B/EA/EB and 6 in C/EC. After Carceri, 11 of the 20 points add the glabrezu at weight 6 (total 96), 6 points add it
+at weight 12 (total 102), and the other 3 points keep the 90-weight list. That makes the glabrezu a 6.3% pick at the 11 weight-6 points and an 11.8% pick at the 6
+weight-12 points. The clean scripts do not look at the party's level; only Carceri adds the glabrezu.</p>
+
 <h2>How the spawn scripts work</h2>
 <p>On each visit the game's AR2000 script sets a current-area variable and hands over to AR2000CH. That script picks
 AR2000EA, EB or EC before you have been to Carceri, and AR2000A, B or C after you have (<code>AR0901_Visited</code>).
@@ -87,7 +112,7 @@ per round · dagger 3d8+7 piercing (+3 to hit) · 1300 XP · armour sound: hide<
 </div></div><div class=cre><img class=spr src="img/cre_xqlizs.png" alt="Lizardman Shaman"><div><h4>Lizardman Shaman <span class=tag>level 7+, caster</span></h4>
 <p class=stats>Level 5 · HP 30 · AC 4 · THAC0 17 · 2 attacks
 per round · club 2d8+1 crushing (+1 to hit) · 850 XP · armour sound: hide</p>
-<p class=stats>Spells: Curse, Spiritual Hammer x2, Call Lightning. Opens with Blessing, heals itself with Cure Light Wounds</p></div></div><div class=cre><img class=spr src="img/cre_xqmari.png" alt="Marilith"><div><h4>Marilith <span class=tag>level 9+</span></h4>
+<p class=stats>Spells: Level 1: Curse; Level 2: Spiritual Hammer x2; Level 3: Call Lightning. Opens with Level 1: Blessing, heals itself with Level 1: Cure Light Wounds</p></div></div><div class=cre><img class=spr src="img/cre_xqmari.png" alt="Marilith"><div><h4>Marilith <span class=tag>level 9+</span></h4>
 <p class=stats>Level 14 · HP 120 · AC -9 · THAC0 7 · 5 attacks
 per round · blade 1d8+7 slashing (+3 to hit) · 23000 XP · armour sound: hide</p>
 </div></div></div>
@@ -99,16 +124,16 @@ The human squads mix a battlemage, a cleric, a marauder and two raiders.</p>
 <div class=cards><div class=cre><img class=spr src="img/cre_xqubm1.png" alt="Undersigil Battlemage"><div><h4>Undersigil Battlemage <span class=tag>human band, level 7+</span></h4>
 <p class=stats>Level 6 · HP 24 · AC 7 · THAC0 18 · 1 attack
 per round · dagger 1d4 piercing · 500 XP · armour sound: cloth</p>
-<p class=stats>Spells: Magic Missile x2, Blindness, Ice Knife. Opens with Blur</p></div></div><div class=cre><img class=spr src="img/cre_xqubm2.png" alt="Undersigil Battlemage"><div><h4>Undersigil Battlemage <span class=tag>human band, level 7+</span></h4>
+<p class=stats>Spells: Level 1: Magic Missile x2, Blindness; Level 2: Ice Knife. Opens with Level 2: Blur</p></div></div><div class=cre><img class=spr src="img/cre_xqubm2.png" alt="Undersigil Battlemage"><div><h4>Undersigil Battlemage <span class=tag>human band, level 7+</span></h4>
 <p class=stats>Level 6 · HP 24 · AC 7 · THAC0 18 · 1 attack
 per round · dagger 1d4 piercing · 500 XP · armour sound: cloth</p>
-<p class=stats>Spells: Magic Missile x2, Blindness, Ice Knife. Opens with Blur</p></div></div><div class=cre><img class=spr src="img/cre_xqucl1.png" alt="Undersigil Cleric"><div><h4>Undersigil Cleric <span class=tag>human band, level 7+</span></h4>
+<p class=stats>Spells: Level 1: Magic Missile x2, Blindness; Level 2: Ice Knife. Opens with Level 2: Blur</p></div></div><div class=cre><img class=spr src="img/cre_xqucl1.png" alt="Undersigil Cleric"><div><h4>Undersigil Cleric <span class=tag>human band, level 7+</span></h4>
 <p class=stats>Level 6 · HP 30 · AC 6 · THAC0 17 · 1 attack
 per round · club 1d8 crushing · 450 XP · armour sound: leather</p>
-<p class=stats>Spells: Curse, Spiritual Hammer x2, Call Lightning. Opens with Blessing, heals itself with Cure Light Wounds</p></div></div><div class=cre><img class=spr src="img/cre_xqucl2.png" alt="Undersigil Cleric"><div><h4>Undersigil Cleric <span class=tag>human band, level 7+</span></h4>
+<p class=stats>Spells: Level 1: Curse; Level 2: Spiritual Hammer x2; Level 3: Call Lightning. Opens with Level 1: Blessing, heals itself with Level 1: Cure Light Wounds</p></div></div><div class=cre><img class=spr src="img/cre_xqucl2.png" alt="Undersigil Cleric"><div><h4>Undersigil Cleric <span class=tag>human band, level 7+</span></h4>
 <p class=stats>Level 6 · HP 30 · AC 6 · THAC0 17 · 1 attack
 per round · club 1d8 crushing · 450 XP · armour sound: cloth</p>
-<p class=stats>Spells: Curse, Spiritual Hammer x2, Call Lightning. Opens with Blessing, heals itself with Cure Light Wounds</p></div></div><div class=cre><img class=spr src="img/cre_xqurdr.png" alt="Undersigil Raider"><div><h4>Undersigil Raider <span class=tag>human raiders, level 6+</span></h4>
+<p class=stats>Spells: Level 1: Curse; Level 2: Spiritual Hammer x2; Level 3: Call Lightning. Opens with Level 1: Blessing, heals itself with Level 1: Cure Light Wounds</p></div></div><div class=cre><img class=spr src="img/cre_xqurdr.png" alt="Undersigil Raider"><div><h4>Undersigil Raider <span class=tag>human raiders, level 6+</span></h4>
 <p class=stats>Level 4 · HP 26 · AC 5 · THAC0 16 · 1 attack
 per round · blade 1d8+1 slashing · 175 XP · armour sound: leather</p>
 </div></div><div class=cre><img class=spr src="img/cre_xqumrd.png" alt="Undersigil Marauder"><div><h4>Undersigil Marauder <span class=tag>human band, level 7+</span></h4>
@@ -116,7 +141,7 @@ per round · blade 1d8+1 slashing · 175 XP · armour sound: leather</p>
 per round · blade 2d8+1 slashing (+1 to hit) · 450 XP · armour sound: leather</p>
 </div></div><div class=cre><img class=spr src="img/cre_xqumrb.png" alt="Undersigil Marauder"><div><h4>Undersigil Marauder <span class=tag>human band, level 7+</span></h4>
 <p class=stats>Level 6 · HP 46 · AC 5 · THAC0 15 · 2 attacks
-per round · POLE 1d10+1 slashing (+1 to hit) · 450 XP · armour sound: leather</p>
+per round · polearm 1d10+1 slashing (+1 to hit) · 450 XP · armour sound: leather</p>
 </div></div></div>
 
 <h2>What they cast</h2>

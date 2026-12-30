@@ -6,6 +6,7 @@ Component 19: the Undersigil spawn tables (modgen.UNDER_SCRIPTS and UNDER_ENCOUN
 pages.creature_card; cresprites.py renders the sprites into E:/pst-mapgen/pages/cre.
 """
 import os, sys
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
@@ -30,15 +31,74 @@ LABELS = {
 }
 
 
+ORIGINAL = ('WORM', 'GEHERLX', 'GLABREZX')
+ORIGINAL_LABELS = {
+    'WORM': 'original, all six scripts',
+    'GEHERLX': 'original, all six scripts',
+    'GLABREZX': 'original, A/B/C only',
+}
+ORIGINAL_GROUPS = [
+    ('Trelon', 3, 20, 'all six'),
+    ('Larval Worm', 5, 10, 'all six'),
+    ('Larval Worm', 4, 20, 'all six'),
+    ('Greater Glabrezu', 1, '6 or 12', 'A/B/C only'),
+    ('Trelon', 6, 20, 'all six'),
+    ('Larval Worm', 6, 20, 'all six'),
+]
+
+
 def band(lo, hi):
     if lo == hi:
         return f'level {lo}'
     return f'level {lo}-{hi}' if hi < 9 else f'level {lo}+'
 
 
+def original_card(code, label):
+    import cresprites
+    P = pages.pst()
+    c = P['cre'].parse(P['g'], code)
+    eq = pages.modgen_row(code, 'equipped')
+    wpn = next((x.split('=', 1)[1] for x in eq.split(';') if x.startswith('Weapon1=')), None)
+    weapon = pages.WPN.get(wpn[:4], wpn[:4]) if wpn else 'unarmed'
+    if wpn:
+        e = P['itm'].parse_itm(P['g'], wpn)['ext_headers'][0]
+        hit, dmg = P['strmod'].get(c['str'], (0, 0)) if e['flags'] & 1 else (0, 0)
+        bonus = e['damage_bonus'] + dmg
+        dice = f'{e["dice_thrown"]}d{e["dice_sides"]}' + (f'+{bonus}' if bonus > 0 else f'{bonus}' if bonus else '')
+        weapon += f' {dice} {e["damage_name"]}'
+        if hit:
+            weapon += f' ({hit:+d} to hit)'
+    a = cresprites.resdata().get(c['animation_id'] & 0xFFF, {}).get('armor')
+    arm = pages.ARMOUR.get(int(a), a) if a is not None else None
+    return f'''<div class=cre><img class=spr src="img/cre_{code.lower()}.png" alt="{E(c["long_name"])}"><div><h4>{E(c["long_name"])}{f' <span class=tag>{E(label)}</span>' if label else ''}</h4>
+<p class=stats>Level {c["level1"]} · HP {c["hp_max"]} · AC {c["ac_natural"]} · THAC0 {c["thac0"]} · {c["attacks"]} attack{"s" if c["attacks"] > 1 else ""}
+per round · {E(weapon)} · {c["xp"]} XP{f' · armour sound: {E(arm)}' if arm else ''}</p>
+</div></div>'''
+
+
+def save_original_sprite(code, cresprites):
+    im, src, note = cresprites.game_render(code)
+    if im is None:
+        raise SystemExit(f'no sprite for {code}: {src}')
+    im.thumbnail((200, 230), Image.NEAREST)
+    p = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = p[x, y]
+            if a == 0:
+                p[x, y] = (0, 0, 0, 0)
+    im.save(os.path.join(pages.IMG, f'cre_{code.lower()}.png'), optimize=True)
+
+
 def build():
     import cresprites
     cresprites.main(os.path.join(pages.W, 'pages', 'cre'))
+    for code in ORIGINAL:
+        save_original_sprite(code, cresprites)
+    originals = ''.join(original_card(code, ORIGINAL_LABELS[code]) for code in ORIGINAL)
+    orig_rows = ''.join(
+        f'<tr><td>{E(name)}</td><td>{count}</td><td>{E(where)}</td><td>{weight}</td></tr>'
+        for name, count, weight, where in ORIGINAL_GROUPS)
     ported = [r for r in modgen.UNDER_CRE if modgen.C[r]['port']]
     people = [r for r in modgen.UNDER_CRE if not modgen.C[r]['port']]
     cards = lambda rs: ''.join(pages.creature_card(r, LABELS.get(r, ''), None) for r in rs)
@@ -57,6 +117,22 @@ area's other scripts are untouched.</p>
 (research/planescape/areas/under_the_hive.md), VERIFIED, 2026-12-29. The sprites are from the allowed list
 (research/creatures/allowed_creatures.md); the ported creatures' stats are the source creatures' in BG2:EE and IWD:EE
 (research/creatures/baldurs_gate_2/cre_full.csv, research/creatures/icewind_dale/cre_full.csv), VERIFIED.</p>
+
+<h2>The original enemies</h2>
+<p>The clean game's six AR2000 spawn scripts create only these three enemy types; the five placed Larval Worms use
+the same creature, and Sohmien the horse is placed in the area file rather than spawned. The cards use the clean
+install's own CRE and weapon stats; the pictures are the game's own sprites.</p>
+<div class=cards>{originals}</div>
+<p class=note>Sources: WORM.CRE, GEHERLX.CRE and GLABREZX.CRE and their equipped weapon ITMs (VERIFIED in the clean
+install). The Level shown is the value in the CRE, not a challenge rating. The weapon names are the game's invisible
+creature-weapon item types.</p>
+<p>At each fixed point the original script chooses one of the groups below. The weights are the numeric RESPONSE
+weights, not percentages.</p>
+<table><tr><th>Group</th><th>Creatures</th><th>Scripts</th><th>Weight</th></tr>{orig_rows}</table>
+<p class=note>Before Carceri the list totals 90 at every point and has no glabrezu; the sets have 7 points each in
+A/B/EA/EB and 6 in C/EC. After Carceri, 11 of the 20 points add the glabrezu at weight 6 (total 96), 6 points add it
+at weight 12 (total 102), and the other 3 points keep the 90-weight list. That makes the glabrezu a 6.3% pick at the 11 weight-6 points and an 11.8% pick at the 6
+weight-12 points. The clean scripts do not look at the party's level; only Carceri adds the glabrezu.</p>
 
 <h2>How the spawn scripts work</h2>
 <p>On each visit the game's AR2000 script sets a current-area variable and hands over to AR2000CH. That script picks
