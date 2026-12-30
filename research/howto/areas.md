@@ -186,17 +186,18 @@ leaders' hp only to reach the healing thresholds, so do not use it to judge diff
 
 ### B9. Undersigil
 
-Component 19, in `UNDER`, `UNDER_SPOTS`, `UNDER_SCRIPTS`, `UNDER_ENCOUNTERS`, `UNDER_FORM`,
+Component 19, in `UNDER`, `UNDER_SPOTS`, `UNDER_SCRIPTS`, `UNDER_ENCOUNTERS`, `UNDER_UNUSED`, `UNDER_FORM`,
 `baf_under_spawn()`, `baf_under_caster()` and `tpa_undersigil()`. The clean game's six AR2000 spawn scripts
 (`AR2000A/B/C`, `AR2000EA/EB/EC`) cycle on each visit; `AR2000CH` uses the A/B/C three after `AR0901_Visited`, else
 EA/EB/EC. The component replaces those six scripts with level-gated encounter tables at the same fixed points. The
-A/B/C set adds the glabrezu and Demogorgon. Worms, Trelons and glabrezus are the game's own CREs; the other creatures
+A/B/C set adds the glabrezu. `XQDEMO` and `XQMINL` are in `UNDER_UNUSED`: their CREs and scripts stay installed but
+they are not in the tables. Worms, Trelons and glabrezus are the game's own CREs; the other creatures
 are `under=True` and stay out of the ambushes and the editor picker. The casters (Lizardman Shaman and the two human
 caster kinds) use `baf_under_caster()` and the ordinary memorised `CASTERS` rows. The six placed ARE actors (five
 Larval Worms and Sohmien) are untouched. `UNDER_BANDS` uses `LevelPartyGT` (the average party level, counting each
 character's highest class level) so the Nameless One's other class levels count; the ambushes' `BANDS` are
-unchanged. Tests: `undersigil.lua` (AR2000 spawns at a low-level and a level-9 save), `undersigil_creatures.lua`
-(every new code's name), `undersigil_casters_approach.lua` (its casters stay back and cast) and
+unchanged. Tests: `undersigil.lua` (AR2000 spawns at a low-level and a level-9 save, with the two unused names not
+accepted), `undersigil_creatures.lua` (every new code's name), `undersigil_casters_approach.lua` (its casters stay back and cast) and
 `undersigil_casters_tb.lua` (its casters in turn-based combat).
 
 ### C. The Mausoleum
