@@ -7,13 +7,16 @@ Build and install steps are in [README.md](README.md). `python -I research/tools
 Edit its row in `CASTERS` in `modgen.py`:
 
 ```python
-'XQHEDG': dict(attack={2107: 2, 2115: 1, 2207: 1, 2213: 1}, buff={2102: 1}, heal={}),
+'XQHEDG': dict(attack={2107: 2, 2115: 1, 2207: 1}, buff={2111: 1}, heal={}, ally={2211: 1}),
 ```
 
 `2107: 2` means Magic Missile, twice. 1xxx are priest spells (`SPPRxxx`), 2xxx wizard spells (`SPWIxxx`). The hundreds digit is the spell level.
 
 - `attack`: cast at the nearest enemy in random order until used up. After that it fights by hand.
-- `buff`: once, at the start of the fight.
+- `buff`: on itself, once each, at the start of the fight. Every buff takes a round in which it does not attack, so one is
+  usual and two is for a boss.
+- `ally`: Strength, Improved Strength or Aid (`ALLY_SPELLS`) on the fighter who stands beside it, before the fight. Leave it out
+  if there is none. See [Buff an ally](#buff-an-ally).
 - `heal`: on itself, under half its hp.
 - `undead=True`: undead get no cures, Blessing or Aid. `pack=True` is for the cranium rat casters only.
 
@@ -21,14 +24,28 @@ Easier fight: lower the counts or take out the strongest attack spell. The CRE a
 
 Pick only from [caster_spells.md](../encounters/caster_spells.md). The build stops with a clear message at a spell that is not on the
 list, is too high for the caster's level, is there twice when once is enough, or is not meant for that creature.
-Protection from Evil and Desert Hell are banned. Change the row, never the check.
+Protection from Evil, Desert Hell and Hold Undead are banned. Change the row, never the check.
+
+## Buff an ally
+
+These are touch spells. Cast in a fight, the caster would run after a fighter who runs at the party. So they are cast before it:
+in an ambush during the 3 seconds everybody stands still (`XQ_HOLD`), in the Undersigil while nobody is in sight. The other
+components' casters cannot do it; the build stops.
+
+1. Give the caster's row `ally={2211: 1}`.
+2. Name the fighters in `ALLIES`, best first. Take creatures of the FIGHTER class with less than 18 strength: Strength gives them 1d8 but
+   never 19. Improved Strength goes up to 21 and lasts 5 seconds a level.
+3. Nothing else. In an ambush `beside()` puts one of them next to the caster, and the script names him by his code.
+
+If the group rolls no such fighter, the spell is not cast. With two of the same code in the group the game may look at the
+other one, who stands too far away; then it is not cast either.
 
 ## Change a caster's level
 
 The `lvl` field does not change hp, AC, THAC0, xp or STR/DEX/CON. If you raise or lower a caster, update those numbers to
 match a same-level caster already in the mod. For a level 9 wizard the 2e slots are 4/3/3/2/1; the mod's level 9 human
 wizard benchmark is `XQHEDG2` (hp 36, AC 7, THAC0 18, xp 900, STR 9, DEX 15, CON 13). The 5th-level wizard choices now
-are Fire and Ice (2506; it also hits the caster's own side) and Enoll Eva's Duplication (2504; bosses only, currently `XQCSAM`), plus
+are Fire and Ice (2506; it also hits the caster's own side, so `ALONE` keeps it until nobody of that side is in sight) and Enoll Eva's Duplication (2504; bosses only, currently `XQCSAM`), plus
 Cone of Cold (2502; `XQCSAM` only). The engine gates wizard spells at caster level 12 for spell level 6, 14 for 7, 16
 for 8 and 18 for 9; use those in `SPELL_LIST` so a caster cannot memorise a spell the engine will not cast.
 
@@ -124,10 +141,10 @@ the game's per-section default script still sits below for patrol. The same over
 `CAT_SPAWN`, `CAT_ARE_REPLACE`, `tpa_catacomb()` and `baf_cat_caster` make the Catacombs component's casters. The component
 has its own skeleton copies and a Large Shadow from IWD `SUMSHAD` (hp 24, ac 7, thac0 17, level 4, 420 xp, ported body
 0xEA20). The two bosses are level 9: the Ancient Skeleton Mage is a class 1 wizard on the Skeleton Monster body, unarmed,
-with the 2nd edition level 9 wizard slots 4/3/3/2/1 filled with allowed spells (Magic Missile x3, Blindness;
-Adder's Kiss, Ice Knife, Horror; Ball Lightning x3; Blacksphere x2; Cone of Cold); the Ancient Skeleton Priest
+with the 2nd edition level 9 wizard slots 4/3/3/2/1 filled with allowed spells (Shield, Magic Missile x2, Blindness;
+Adder's Kiss, Ice Knife, Horror; Ball Lightning x3; Blacksphere; Enoll Eva's Duplication); the Ancient Skeleton Priest
 is a class 3 priest on the Skeleton Warrior body with the allowed undead priest spells at levels 1-3 (Curse, three
-Spiritual Hammer, three Call Lightning; PST has no usable level 4 or 5 priest spell for the undead). Their `ai` is their
+Spiritual Hammer, two Call Lightning, Prayer; PST has no usable level 4 or 5 priest spell for the undead). Their `ai` is their
 own code, their scripts are in `baf/cat`, and they are hostile from the start without the ambush or Mausoleum bookkeeping.
 `catacombs.lua` is their test.
 `SPELL_LIST` now allows 2401 Blacksphere and 2502 Cone of Cold only for `XQCSAM` (owner, 2026-12-28); neither has a
@@ -147,7 +164,8 @@ attack spells stop under half hp and the priest heals itself there. On the Hive 
 hair, main clothing, skin, accent (`XQTMPR` is 64, 77, 41, 199: red hair, the thugs' brown clothing and Hive skin; the
 earlier note that row 2 was the top and row 3 the bottom had them swapped, which turned the skin blue or orange).
 
-`XQVMAG` (Village Mage) is the same mage on the game's `BVTHUG1` template, so it has the village thugs' dialogue
+`XQVMAG` (Village Mage) is a mage like it on the game's `BVTHUG1` template, with Shield, 2 Magic Missiles, Adder's Kiss and Ice
+Knife, so it has the village thugs' dialogue
 (`DTHUGS1`) and the 0109 spawn scripts. `keepdlg=True` keeps that CRE dialogue, because `tpa_warrens()` puts it in the
 three Buried Village INI spawns (`VILLAGE_THUGS`, AR0109's `thug1`..`thug3`): `cre_file = bvthugN,bvthugN,xqvmag`, so
 the engine picks a thug two times in three. The three placed village thugs (BVTHUG5..7) are not changed. Tests:
@@ -160,7 +178,7 @@ the engine picks a thug two times in three. The three placed village thugs (BVTH
 `ALLEY_GANGS` and `tpa_alley()` put two new level 2 wizards into the Alley's gang spawn lists. `XQRAMAG` is the Razor
 Angel Mage (Hive dweller male body, Razor Angel colours); `XQDAMAG` is the Darkalley Shiv Mage (townie wizard body,
 Shiv colours). Both are class 1, intelligence 16, 10 hp, AC 8, THAC0 20 and 65 XP. `XQRAMAG` has Magic Missile and
-Blindness memorised; `XQDAMAG` has Armor and Magic Missile.
+Blindness memorised; `XQDAMAG` has Shield and Magic Missile.
 `ALLEY_COMMON` in `alley_common()` is neutral until attacked or called (`AttackedBy`/`Help` or the area's
 `0301_Good_Angry`/`0301_Bad_Angry` globals) and calls `Enemy`; `baf_alley_mage` adds the usual spell blocks while
 hostile. The gang's own general and default scripts stay below. `baf_alley_mage` is the same spell-block builder as
@@ -173,7 +191,7 @@ The component's casters are the Lizardman Shaman (`XQLIZS`, level 5 priest), the
 priests) and the male and female Undersigil Battlemages (`XQUBM1/2`, level 9 wizards). They are spawned by the
 component's area tables; see [areas.md](areas.md#b9-undersigil). The battlemages use the level 9 Hedge Wizard Adept
 benchmark (hp 36, AC 7, THAC0 18, xp 900, DEX 15, CON 13) and have different level 1-4 spell sets; the male opens with
-Blur and the female with Shroud of Shadows. Both currently leave the 5th-level slot empty; the new allowed 5th-level
-spells are not assigned to them. They have 12 spells each. Tests: `undersigil_casters_approach.lua` and `undersigil_casters_tb.lua`; the shared
+Blur and the female with Shroud of Shadows. The male gives the marauder or raider beside him Strength while nobody is in sight.
+Both have Fire and Ice in the 5th-level slot (`ALONE`). They have 13 spells each. Tests: `undersigil_casters_approach.lua` and `undersigil_casters_tb.lua`; the shared
 `casters.lua` and `casters_own.lua` include them. `undersigil_casters_tb.lua` keys the shared "Undersigil Battlemage"
-display name to 12.
+display name to 13.

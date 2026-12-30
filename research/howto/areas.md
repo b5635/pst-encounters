@@ -176,7 +176,7 @@ unused item is `Global("...,LOCALS",0)`, not `!Global` (the latter is false unti
 Every one of AR0301's 17 GAThug and 16 BAThug spawn sections changes only `cre_file`, to three copies of the original
 and one mage (`xqramag` or `xqdamag`), so a spawn is the mage one time in four. The mages keep the section's place,
 facing, general and default scripts and their template dialogue, and have their own override for their two spells
-(Razor Angel Mage: Magic Missile and Blindness; Darkalley Shiv Mage: Armor and Magic Missile).
+(Razor Angel Mage: Magic Missile and Blindness; Darkalley Shiv Mage: Shield and Magic Missile).
 The Razor Angel Mage is the Hive dweller male body in Razor Angel colours; the Darkalley Shiv Mage is the townie
 wizard body in Shiv colours. They are `alley=...`, so they stay out of the ambushes and cannot be placed in the editor;
 the editor lists AR0301 under modded areas and the creatures under "Alley of Dangerous Angles".
@@ -195,7 +195,7 @@ they are not in the tables. Worms, Trelons and glabrezus are the game's own CREs
 are `under=True` and stay out of the ambushes and the editor picker. The casters (Lizardman Shaman, the level 9 male
 and female battlemages and the Undersigil Cleric) use `baf_under_caster()` and the ordinary memorised `CASTERS` rows;
 the battlemages match the level 9 Hedge Wizard Adept (hp 36, AC 7, THAC0 18, 900 XP) and have different level 1-4
-spell sets. Their 5th-level slot is currently empty; see
+spell sets; see
 [casters.md](casters.md#undersigil-casters-component-19). The six placed ARE actors (five
 Larval Worms and Sohmien) are untouched. `UNDER_BANDS` uses `LevelPartyGT` (the average party level, counting each
 character's highest class level) so the Nameless One's other class levels count; the ambushes' `BANDS` are

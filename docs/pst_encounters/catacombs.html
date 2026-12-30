@@ -82,27 +82,28 @@ per round · mace 1d6 crushing · 250 XP · armour sound: plate</p>
 <p class=stats>Spells: Level 1: Curse; Level 2: Spiritual Hammer x3</p></div></div><div class=cre><img class=spr src="img/cre_xqcsmg.png" alt="Skeleton Mage"><div><h4>Skeleton Mage <span class=tag>mage</span></h4>
 <p class=stats>Level 4 · HP 18 · AC 7 · THAC0 19 · 1 attack
 per round · fists 1d4 crushing · 250 XP · armour sound: bone</p>
-<p class=stats>Spells: Level 1: Magic Missile x2, Chromatic Orb, Blindness</p></div></div><div class=cre><img class=spr src="img/cre_xqcskf.png" alt="Skeleton Fiend"><div><h4>Skeleton Fiend <span class=tag>fiend</span></h4>
+<p class=stats>Spells: Level 1: Magic Missile x2; Level 2: Black-Barbed Curse. Opens with Level 1: Shield</p></div></div><div class=cre><img class=spr src="img/cre_xqcskf.png" alt="Skeleton Fiend"><div><h4>Skeleton Fiend <span class=tag>fiend</span></h4>
 <p class=stats>Level 8 · HP 60 · AC 2 · THAC0 12 · 2 attacks
 per round · claws 1d8+2 crushing (+1 to hit) · 1500 XP · armour sound: bone</p>
 </div></div><div class=cre><img class=spr src="img/cre_xqcsam.png" alt="Ancient Skeleton Mage"><div><h4>Ancient Skeleton Mage <span class=tag>level 9 boss</span></h4>
 <p class=stats>Level 9 · HP 40 · AC 5 · THAC0 15 · 1 attack
 per round · fists · 1500 XP · armour sound: bone</p>
-<p class=stats>Spells: Level 1: Magic Missile x3, Blindness; Level 2: Adder&#x27;s Kiss, Ice Knife, Horror; Level 3: Ball Lightning x3; Level 4: Blacksphere x2; Level 5: Cone of Cold</p></div></div><div class=cre><img class=spr src="img/cre_xqcsap.png" alt="Ancient Skeleton Priest"><div><h4>Ancient Skeleton Priest <span class=tag>level 9 boss</span></h4>
+<p class=stats>Spells: Level 1: Magic Missile x2, Blindness; Level 2: Adder&#x27;s Kiss, Ice Knife, Horror; Level 3: Ball Lightning x3; Level 4: Blacksphere. Opens with Level 1: Shield; Level 5: Enoll Eva&#x27;s Duplication</p></div></div><div class=cre><img class=spr src="img/cre_xqcsap.png" alt="Ancient Skeleton Priest"><div><h4>Ancient Skeleton Priest <span class=tag>level 9 boss</span></h4>
 <p class=stats>Level 9 · HP 40 · AC 4 · THAC0 15 · 1 attack
 per round · mace 1d8 crushing · 1000 XP · armour sound: plate</p>
-<p class=stats>Spells: Level 1: Curse; Level 2: Spiritual Hammer x3; Level 3: Call Lightning x3</p></div></div></div>
+<p class=stats>Spells: Level 1: Curse; Level 2: Spiritual Hammer x3; Level 3: Call Lightning x2. Opens with Level 3: Prayer</p></div></div></div>
 <h2>What they cast</h2>
 <p>The Ancient Skeleton Mage is a level 9 wizard and is unarmed. Its spells fill a level 9 wizard's slots (4/3/3/2/1):
-level 1 is Magic Missile x3 and Blindness; level 2 is Adder's Kiss, Ice Knife and Horror; level 3 is
-Ball Lightning x3; level 4 is Blacksphere x2; and level 5 is Cone of Cold. The Ancient Skeleton Priest is a level 9
-priest with the allowed undead priest spells at levels 1 to 3: Curse, three Spiritual Hammer and three Call Lightning.
+level 1 is Shield, Magic Missile x2 and Blindness; level 2 is Adder's Kiss, Ice Knife and Horror; level 3 is
+Ball Lightning x3; level 4 is Blacksphere; and level 5 is Enoll Eva's Duplication. It opens with Shield and then the
+Duplication, which doubles its attacks and spells for a while. The Ancient Skeleton Priest is a level 9
+priest with the allowed undead priest spells at levels 1 to 3: Curse, three Spiritual Hammer, two Call Lightning and Prayer.
 It has no level 4 or 5 spells because the only ones in PST are cures (which the undead do not get) and Raise Dead,
-which is not a combat spell. The Skeleton Mage has Magic Missile, Chromatic Orb and Blindness; the Skeleton Priest has
+which is not a combat spell. The Skeleton Mage has Shield, two Magic Missiles and Black-Barbed Curse; the Skeleton Priest has
 Curse and three Spiritual Hammer. Every spell is one the game already has, memorised in the creature, so it runs out.
 The scripts use <code>HaveSpell</code> and <code>Spell</code>, never <code>ForceSpell</code>.</p>
-<p>Blacksphere is aimed and takes everything except the caster's friends. Cone of Cold is a cone from the caster
-that takes foes only. Neither hurts the caster, so neither needs the "too close" guard Call Lightning uses.</p>
+<p>Blacksphere is aimed and takes everything except the caster's friends, so it does not need the "too close" guard
+Call Lightning uses.</p>
 <h2>How it works</h2>
 <p>AR1402 and AR1403 themselves stay unchanged. A small block in the game's world script creates their dead once, the
 first time you're there with the component installed. AR1404's three rat actors are changed in place:

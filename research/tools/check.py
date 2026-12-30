@@ -36,6 +36,10 @@ def caster_problems():
       for sp in {int(s) for s in re.findall(r"\bSpell\(NearestEnemyOf\(Myself\),(\d+)\)", block)}:
         if sp in self_hit and (not far or int(far[1]) < self_hit[sp]):
           out.append(f"{name}: spell {sp} hits its caster too, it needs !Range(..,{self_hit[sp]})")
+      for who, sp in re.findall(r'\bSpell\("(\w+)",(\d+)\)', block):  # a buff for an ally: before the fight, on one who stands beside it
+        if f'  Range("{who}",4)' not in block or not re.search(r'XQ_HOLD","GLOBAL",1|^  !LOS\(NearestEnemyOf', block, re.M):
+          out.append(f"{name}: spell {sp} on {who} must wait for him beside the caster and before the fight, or it runs after him")
+        if f"cre('{who}'" not in src: out.append(f"{name}: spell {sp} on {who}, who is no creature of the mod")
   tpa = "".join(open(os.path.join(mod, "lib", f + ".tpa"), encoding="utf-8").read() for f in ("main", "mausoleum", "hive", "tenement", "dustman", "collector", "catacomb", "warrens", "ravel", "alley", "undersigil"))
   for part in tpa.split("COPY_EXISTING ")[1:]:  # every spell a script casts is memorised by its CRE, and asked for first
     ai = re.search(r"WRITE_ASCII 0x248 ~(\w+)~", part)

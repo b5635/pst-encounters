@@ -1,7 +1,7 @@
 -- Village Mage (component 16): the Trash Warrens Mage's twin on the game's BVTHUG1 template. It stays neutral, then
 -- casts its memorised spells once hostile (Spell + HaveSpell, never ForceSpell), in real time.
 -- Script check, like the older caster tests: hp is raised so the mage gets to use all its spells; do not use it to
--- judge difficulty. It runs alone: both mages have Blindness, and the second one cannot blind an already blind party.
+-- judge difficulty. It runs alone, so that the other mage's Blindness does not get in the way.
 -- From D:\pst-ee-forever:
 --   tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\village_mage.lua -Timeout 160
 --     -Env @{PSTF_TEST_TICK='1'; PSTF_TBC_NOFIGHT='1'; PSTF_FEEDBACK_LOG='1'} -Until 'village_mage: ok|TEST FAIL'

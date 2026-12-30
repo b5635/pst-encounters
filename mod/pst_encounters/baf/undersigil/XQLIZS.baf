@@ -18,12 +18,12 @@ IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   Global("XQ_BUFF","LOCALS",0)
-  HaveSpell(1101)
+  HaveSpell(1303)
 THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     SetGlobal("XQ_BUFF","LOCALS",1)
-    Spell(Myself,1101)
+    Spell(Myself,1303)
     SetInterrupt(TRUE)
 END
 
@@ -42,7 +42,7 @@ END
 IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
-  RandomNum(3,1)
+  RandomNum(2,1)
   HaveSpell(1103)
 THEN
   RESPONSE #100
@@ -55,27 +55,13 @@ END
 IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
-  RandomNum(3,2)
+  RandomNum(2,2)
   HaveSpell(1204)
 THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     FaceObject(NearestEnemyOf(Myself))
     Spell(NearestEnemyOf(Myself),1204)
-    SetInterrupt(TRUE)
-END
-
-IF
-  LOS(NearestEnemyOf(Myself),40)
-  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
-  !Range(NearestEnemyOf(Myself),12)
-  RandomNum(3,3)
-  HaveSpell(1301)
-THEN
-  RESPONSE #100
-    SetInterrupt(FALSE)
-    FaceObject(NearestEnemyOf(Myself))
-    Spell(NearestEnemyOf(Myself),1301)
     SetInterrupt(TRUE)
 END
 
@@ -100,19 +86,6 @@ THEN
     SetInterrupt(FALSE)
     FaceObject(NearestEnemyOf(Myself))
     Spell(NearestEnemyOf(Myself),1204)
-    SetInterrupt(TRUE)
-END
-
-IF
-  LOS(NearestEnemyOf(Myself),40)
-  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
-  !Range(NearestEnemyOf(Myself),12)
-  HaveSpell(1301)
-THEN
-  RESPONSE #100
-    SetInterrupt(FALSE)
-    FaceObject(NearestEnemyOf(Myself))
-    Spell(NearestEnemyOf(Myself),1301)
     SetInterrupt(TRUE)
 END
 

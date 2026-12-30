@@ -271,11 +271,12 @@ cre('XQCSKF', 'Skeleton Fiend', 'DN_SKEL', anim=0xEB20, hp=60, ac=2, th=12, att=
     xp=1500, wpn='IMAC1D8', port=True, ai='XQCMELEE', cat=True)
 # The two level 9 bosses the owner asked for. Ancient Skeleton Mage: IWD SKELBLAH Burning Skeleton for hp 40, ac 5,
 # thac0 15, STR 15, DEX 9, CON 9 and 1500 xp, with level 9 (owner) and one attack because it is unarmed; class mage.
-# Its spells use 2nd edition's level 9 wizard slots 4/3/3/2/1: Magic Missile x3 and Blindness; Adder's Kiss, Ice
-# Knife and Horror; Ball Lightning x3; Blacksphere x2; Cone of Cold.
+# Its spells use 2nd edition's level 9 wizard slots 4/3/3/2/1: Shield, Magic Missile x2 and Blindness; Adder's Kiss, Ice
+# Knife and Horror; Ball Lightning x3; Blacksphere; Enoll Eva's Duplication (owner, 2026-12-29: before, a third Magic
+# Missile, a second Blacksphere and Cone of Cold).
 # Ancient Skeleton Priest: the mod's Skeleton Priest XQSKPR stats (hp 40, ac 4, thac0 15, level 7, 800 xp) raised to
 # level 9 and 1000 xp (owner: level 9); class cleric. It has the allowed undead priest spells at levels 1-3 (Curse,
-# Spiritual Hammer, Call Lightning); PST's only level 4 and 5 priest spells are cures, which the undead do not get, and
+# Spiritual Hammer, Call Lightning, Prayer); PST's only level 4 and 5 priest spells are cures, which the undead do not get, and
 # Raise Dead, which is not a combat spell. Both are [INFERRED] where the source is silent.
 cre('XQCSAM', 'Ancient Skeleton Mage', 'DN_SKEL', anim=0xEB00, hp=40, ac=5, th=15, att=1, lvl=9, st=15, dx=9, co=9,
     xp=1500, wpn=None, ai='XQCSAM', port=True, loot=2, cat=True, cls=1)
@@ -284,38 +285,55 @@ cre('XQCSAP', 'Ancient Skeleton Priest', 'DN_SKEL', anim=0xEB10, hp=40, ac=4, th
 
 # caster AI: what each caster has memorised, {spell: times} (1xxx priest, 2xxx wizard; the hundreds digit is the spell level).
 # attack = cast at the nearest enemy in random order until used up, then it fights by hand; buff = once at the start of
-# the fight; heal = on itself under half hp. Counts follow the 2nd edition slots for the CRE's level (mage 6: 4/2/2, 7:
+# the fight; heal = on itself under half hp; ally = before the fight, on the fighter who stands beside it (ALLIES). Counts follow the 2nd edition slots for the CRE's level (mage 6: 4/2/2, 7:
 # 4/3/2/1, 8: 4/3/3/2, 9: 4/3/3/2/1; priest 6: 3/3/2, 7: 3/3/2/1 plus up to 2/2 for Wisdom), mostly not all of them. The
 # Hexer only knows level 2 spells and gets 6 of those in place of her 10 slots of levels 1 to 4.
 CASTERS = {
-    'XQHEDG': dict(attack={2107: 2, 2115: 1, 2207: 1, 2213: 1}, buff={2102: 1}, heal={}),   # MM, Blindness, Ice Knife, Horror
-    'XQHEDG2': dict(attack={2107: 4, 2207: 1, 2213: 1, 2301: 2, 2405: 2}, buff={2216: 1}, heal={}),  # + Ball L., Force M., Blur
-    'XQXMAG': dict(attack={2107: 3, 2115: 1, 2213: 2, 2402: 1}, buff={2216: 1}, heal={}),   # Magic Missile, Horror, Confusion
-    'XQTIFH': dict(attack={2218: 2, 2201: 2, 2213: 1}, buff={2216: 1}, heal={}),            # Infernal Orb, Adder's Kiss, Horror
-    'XQWRCL': dict(attack={1103: 1, 1204: 3}, buff={1101: 1}, heal={1102: 2}),              # Curse, Sp. Hammer, Cure Light
+    'XQHEDG': dict(attack={2107: 2, 2115: 1, 2207: 1}, buff={2111: 1}, heal={}, ally={2211: 1}),  # MM, Blindness, Ice Knife, Shield; Strength
+    'XQHEDG2': dict(attack={2107: 3, 2207: 1, 2213: 1, 2301: 2, 2405: 1, 2506: 1}, buff={2111: 1}, heal={},
+                    ally={2406: 1}),  # + Horror, Ball L., Force M., Fire and Ice; Improved Strength
+    'XQXMAG': dict(attack={2107: 2, 2115: 1, 2213: 1, 2308: 1, 2402: 1}, buff={2209: 1}, heal={},
+                   ally={2211: 1}),  # MM, Blindness, Horror, Tasha's Laughter, Confusion, Pain Mirror; Strength
+    'XQTIFH': dict(attack={2218: 2, 2201: 1, 2202: 1, 2213: 1}, buff={2203: 1}, heal={}),   # Infernal Orb, Adder's Kiss, both Black-Barbed
+    'XQWRCL': dict(attack={1103: 1, 1204: 3}, buff={1303: 1}, heal={1102: 2}),              # Curse, Sp. Hammer, Prayer, Cure Light
     'XQRATL': dict(attack={2101: 1, 2107: 2, 2115: 1, 2207: 1}, buff={}, heal={}, pack=True),  # Chromatic Orb, MM, Blindness
     'XQRATH': dict(attack={2101: 1, 2107: 2, 2115: 1, 2207: 2, 2212: 1, 2301: 2}, buff={}, heal={}, pack=True),  # SPELRAT's own
-    'XQNECR': dict(attack={2309: 2, 2213: 1, 2201: 2, 2115: 1, 2107: 2}, buff={2408: 1}, heal={}),  # Vampiric Touch, Shroud
-    'XQSKPR': dict(attack={1103: 1, 1204: 3, 1301: 2}, buff={}, heal={}, undead=True),      # Curse, Sp. Hammer, Call Lightning
-    'XQBHMG': dict(attack={2107: 2, 2207: 2, 2115: 1, 2301: 2}, buff={2216: 1}, heal={}),   # MM, Ice Knife, Ball Lightning
-    'XQBHCL': dict(attack={1301: 2, 1204: 3, 1103: 1}, buff={1201: 1}, heal={1202: 1}),     # Call Lightning, Aid
-    'XQTNEC': dict(attack={2309: 2, 2213: 1, 2201: 2, 2115: 1, 2107: 2}, buff={2408: 1}, heal={}),  # the same
+    'XQNECR': dict(attack={2309: 2, 2213: 1, 2201: 2, 2115: 1, 2107: 2}, buff={2304: 1}, heal={}),  # Vampiric Touch, Cloak of Warding
+    'XQSKPR': dict(attack={1103: 1, 1204: 3, 1301: 1}, buff={1303: 1}, heal={}, undead=True),  # Curse, Sp. Hammer, Call L., Prayer
+    'XQBHMG': dict(attack={2107: 2, 2207: 1, 2115: 1, 2301: 1, 2305: 1}, buff={2216: 1}, heal={},
+                   ally={2211: 1}),  # MM, Ice Knife, Blindness, Ball Lightning, Elysium's Tears, Blur; Strength
+    'XQBHCL': dict(attack={1301: 1, 1204: 3, 1105: 1}, buff={1303: 1}, heal={1401: 1},
+                   ally={1201: 1}),  # Call Lightning, Sp. Hammer, Halo, Prayer, Cure Serious; Aid
+    'XQTNEC': dict(attack={2309: 2, 2213: 1, 2201: 2, 2115: 1, 2107: 2}, buff={2408: 1}, heal={}),  # the same with Shroud
     'XQHPRI': dict(attack={1103: 1, 1204: 1}, buff={1101: 1}, heal={1202: 2}),              # Curse, Hammer, Blessing, Cure Moderate
     'XQHWIZ': dict(attack={2201: 1, 2107: 2, 2115: 1}, buff={2102: 1}, heal={}),            # Adder's Kiss, MM, Blindness, Armor
-    'XQSDMAG': dict(attack={2107: 2, 2115: 1, 2101: 1, 2207: 1, 2301: 1}, buff={2216: 1}, heal={}),
+    'XQSDMAG': dict(attack={2107: 2, 2115: 1, 2101: 1, 2202: 1, 2301: 1}, buff={2216: 1}, heal={}),  # with Black-Barbed Curse
     'XQTPRI': dict(attack={1103: 1, 1204: 3}, buff={}, heal={}, undead=True),               # Curse, Sp. Hammer
     'XQTMAG': dict(attack={2107: 2, 2101: 1, 2115: 1}, buff={}, heal={}, undead=True),      # MM, Chromatic Orb, Blindness
     'XQCSKP': dict(attack={1103: 1, 1204: 3}, buff={}, heal={}, undead=True),               # Catacombs Skeleton Priest
-    'XQCSMG': dict(attack={2107: 2, 2101: 1, 2115: 1}, buff={}, heal={}, undead=True),      # Catacombs Skeleton Mage
-    'XQCSAM': dict(attack={2107: 3, 2115: 1, 2201: 1, 2207: 1, 2213: 1,
-                           2301: 3, 2401: 2, 2502: 1}, buff={}, heal={}, undead=True),   # levels 1-5, slots 4/3/3/2/1
-    'XQCSAP': dict(attack={1103: 1, 1204: 3, 1301: 3}, buff={}, heal={}, undead=True),      # Ancient Skeleton Priest
+    'XQCSMG': dict(attack={2107: 2, 2202: 1}, buff={2111: 1}, heal={}, undead=True),        # Catacombs Skeleton Mage: Shield, Black-Barbed Curse
+    'XQCSAM': dict(attack={2107: 2, 2115: 1, 2201: 1, 2207: 1, 2213: 1, 2301: 3, 2401: 1},
+                   buff={2111: 1, 2504: 1}, heal={}, undead=True),  # Shield, then Enoll Eva's Duplication in the level 5 slot
+    'XQCSAP': dict(attack={1103: 1, 1204: 3, 1301: 2}, buff={1303: 1}, heal={}, undead=True),  # Ancient Skeleton Priest: Prayer
 }
+
+# Buffs for somebody else ('ally' above, owner, 2026-12-29). They are touch spells, and a caster who starts one in a fight would run
+# after a fighter who is running at the party. So they are cast before it: in an ambush during the 3 s in which everybody
+# stands still (XQ_HOLD), in the Undersigil while nobody is in sight. The fighter must already stand beside the caster:
+# baf_area() puts one there, UNDER_FORM's squads stand that close anyway. The script names the fighter by its death variable
+# (CRE 0x280, the creature's code). The fighters are of the FIGHTER class, for which Strength gives the most (1d8).
+ALLY_SPELLS = {1201, 2211, 2406}  # Aid, Strength, Improved Strength
+ALLIES = {
+    'XQHEDG': ('XQBRAV', 'XQPLAB', 'XQPLAD'), 'XQHEDG2': ('XQPLAG', 'XQPLAB', 'XQPLAD', 'XQBRAV'),
+    'XQXMAG': ('XQXBRW', 'XQXBRM', 'XQXTHG'), 'XQBHMG': ('XQOROG', 'XQBHTK', 'XQBHGZ'),
+    'XQBHCL': ('XQBHTK', 'XQBHGZ', 'XQOROG', 'XQOROE', 'XQBHBA'), 'XQUBM1': ('XQUMRD', 'XQURDR')}
+ALLY_REACH = 4   # Range() at which the fighter stands beside the caster
+ALLY_STEP = 32   # px between the two in an ambush: inside the 2 cells areagen.spawn_points keeps free round every point
 
 # The spells this mod's casters may have (owner, 2026-12-26: a list to pick from; reasons in research/encounters/caster_spells.md).
 # {spell: (use, lowest caster level, highest or None, who)}. who: '' = anybody, 'living' = not the undead, or the creatures it
 # belongs to. The 2026-12-26 rows have been cast in game (casters.lua; catacombs.lua for Blacksphere and Cone of Cold); the
-# 2026-12-29 additions are owner-approved but not yet assigned to a creature or cast in game. check_spells() stops the build at anything else.
+# 2026-12-29 additions have not been cast by a creature in game yet. check_spells() stops the build at anything else.
 SPELL_LIST = {
     1103: ('attack', 1, None, ''), 1204: ('attack', 3, None, ''), 1301: ('attack', 5, None, ''),      # Curse, Hammer, Lightning
     2107: ('attack', 1, None, ''), 2115: ('attack', 1, None, ''),                                     # Magic Missile, Blindness
@@ -328,34 +346,42 @@ SPELL_LIST = {
     1101: ('buff', 1, None, 'living'), 1201: ('buff', 3, None, 'living'),                             # Blessing, Aid
     2102: ('buff', 1, None, 'living'), 2216: ('buff', 3, None, ''), 2408: ('buff', 7, None, ''),      # Armor, Blur, Shroud
     1102: ('heal', 1, None, 'living'), 1202: ('heal', 3, None, 'living'),                             # Cure Light, Moderate
-    # Owner-approved 2026-12-29 (Desert Hell, 2505, was on this list and is banned since the same day). The level 6-9 minimums are the engine's level gates (12/14/16/18).
+    # Owner-approved 2026-12-29 (without Desert Hell, 2505, and Hold Undead, 2307: banned the same day). The level 6-9
+    # minimums are the engine's level gates (12/14/16/18).
     1105: ('attack', 1, None, ''), 1303: ('buff', 5, None, ''),
     1401: ('heal', 7, None, 'living'), 1501: ('heal', 9, None, 'living'), 1601: ('heal', 11, None, 'living'),
     2111: ('buff', 1, None, ''), 2202: ('attack', 3, None, ''), 2203: ('buff', 3, None, ''),
     2209: ('buff', 3, None, ''), 2211: ('buff', 3, None, ''), 2304: ('buff', 5, None, ''),
-    2305: ('attack', 5, None, ''), 2307: ('attack', 5, None, ''), 2308: ('attack', 5, None, ''),
+    2305: ('attack', 5, None, ''), 2308: ('attack', 5, None, ''),
     2406: ('buff', 7, None, ''), 2504: ('buff', 9, None, ('XQCSAM',)),
     2506: ('attack', 9, None, ''), 2602: ('buff', 12, None, ''), 2604: ('attack', 12, None, ''),
     2701: ('attack', 14, None, ''), 2702: ('attack', 14, None, ''), 2704: ('buff', 14, None, ''),
     2705: ('attack', 14, None, ''), 2802: ('attack', 16, None, ''), 2803: ('attack', 16, None, ''),
     2805: ('attack', 16, None, ''), 2902: ('attack', 18, None, ''), 2905: ('attack', 18, None, ''),
     2909: ('attack', 18, None, ''), 2912: ('attack', 18, None, '')}
-ONCE = {1103, 2115}  # one is enough: Curse does not add up, and Blindness lasts longer (60 s) than most fights
+ONCE = {1103, 1105, 2115, 2308}  # one is enough: Curse, Halo and Tasha's Laughter last, and so does Blindness (60 s)
 
 # No second Blindness, Horror or Confusion at somebody who already has it (STATE.IDS).
 STATE_OF = {2115: 'STATE_BLIND', 2213: 'STATE_PANIC', 2402: 'STATE_CONFUSED', 2805: 'STATE_BLIND'}
 
 
+SPELL_USE = ('attack', 'buff', 'heal', 'ally')
+
+
 def check_spells(res, c, lvl):
     """What is wrong with this caster's spells, by SPELL_LIST."""
     bad = []
-    for use in ('attack', 'buff', 'heal'):
-        for sp, n in c[use].items():
+    if c.get('ally') and not c.get('to'):
+        bad.append(f'{res}: a buff for an ally, but no fighter for it in ALLIES')
+    for use in SPELL_USE:
+        for sp, n in c.get(use, {}).items():
             if sp not in SPELL_LIST:
                 bad.append(f'{res}: spell {sp} is not on SPELL_LIST')
                 continue
             u, lo, hi, who = SPELL_LIST[sp]
-            if u != use:
+            if use == 'ally' and sp not in ALLY_SPELLS:
+                bad.append(f'{res}: {sp} cannot be cast on somebody else (ALLY_SPELLS)')
+            if u != ('buff' if use == 'ally' else use):
                 bad.append(f'{res}: {sp} is a spell for {u}, not {use}')
             if lvl < lo or hi and lvl > hi:
                 bad.append(f'{res}: {sp} does not fit level {lvl}')
@@ -376,6 +402,9 @@ SELF_HIT = {1301: 12, 2207: 8, 2405: 8, 2410: 8, 2902: 12}  # Call Lightning 7.5
 
 # Touch spells (range 1 in pst_spells.csv): Spell walks up to the target first, so they wait until a foe is this close.
 REACH = 3  # Range() of a foe in melee reach
+# Fire and Ice hits everybody near its target but the caster (SPELL_AREAS.md), so it waits until the caster has nobody left
+# in sight to hurt. NumCreatureGT counts the creatures in the line of sight.
+ALONE = {2506}
 TOUCH = {2309}  # Vampiric Touch
 
 # colors: PAL32 rows for the body's key ramps 4-7 (CRE 0x2C-0x2F). Bosses get their own look so they stand out from
@@ -701,7 +730,7 @@ cre('XQVMAG', 'Village Mage', 'BVTHUG1', anim=0xF005, hp=18, ac=8, th=20, lvl=4,
     wpn='IDAG1D4', ai='XQVMAG', loot=2, colors=[20, 31, 31, 7], tw=dict(cls=1, int=16), keepdlg=True)
 CASTERS['XQTWMG'] = dict(attack={2107: 2, 2115: 1, 2207: 1}, buff={2216: 1}, heal={})   # Blur, MM x2, Blindness, Ice Knife
 CASTERS['XQTMPR'] = dict(attack={1103: 1, 1204: 2}, buff={1101: 1}, heal={1102: 1})     # Blessing, Curse, Hammer x2, Cure Light
-CASTERS['XQVMAG'] = CASTERS['XQTWMG']
+CASTERS['XQVMAG'] = dict(attack={2107: 2, 2201: 1, 2207: 1}, buff={2111: 1}, heal={})   # Shield, MM x2, Adder's Kiss, Ice Knife
 
 # ------------------------------------------------------------------ Ravel's Maze
 # Component 17, AR0610. The maze's wandering trigits (the 5min_tree_spawn sections trig7..trig19) are the game's
@@ -762,7 +791,7 @@ RAVEL_CRE = [r for r, c in C.items() if c['rav']]
 # Razor Angel colours) and Darkalley Shiv Mage (Townie Wizard body, Darkalley Shiv colours). They are level 2 wizards,
 # neutral until attacked like the rest of the gang, and keep the sections' general and default scripts. Their own
 # override script only casts, then the gang scripts fight by hand. The Razor Angel Mage has Magic Missile and
-# Blindness; the Darkalley Shiv Mage has Armor and Magic Missile. base game gang members:
+# Blindness; the Darkalley Shiv Mage has Shield and Magic Missile. base game gang members:
 # GAThug/BATHUG level 1, 10 hp, ac 8, thac0 19, 35 xp [VERIFIED: cre_full.csv].
 ALLEY = 'AR0301'
 ALLEY_LEADERS = [('KRYSTALL', 'XQKRYST', 675, 650), ('RWILL', 'XQRWILL', 2465, 1876)]
@@ -779,7 +808,7 @@ cre('XQRAMAG', 'Razor Angel Mage', 'GATHUG', anim=0xF03E, hp=10, ac=8, th=20, lv
 cre('XQDAMAG', 'Darkalley Shiv Mage', 'BATHUG', anim=0xF05C, hp=10, ac=8, th=20, lvl=2, xp=65, ai='XQDAMAG',
     keep=True, keepdlg=True, keepdv=True, colors=[10, 15, 40, 197], alley=dict(cls=1, int=16))
 CASTERS['XQRAMAG'] = dict(attack={2107: 1, 2115: 1}, buff={}, heal={})  # Magic Missile and Blindness
-CASTERS['XQDAMAG'] = dict(attack={2107: 1}, buff={2102: 1}, heal={})    # Armor, then Magic Missile
+CASTERS['XQDAMAG'] = dict(attack={2107: 1}, buff={2111: 1}, heal={})    # Shield, then Magic Missile
 ALLEY_AREAS = [ALLEY]
 ALLEY_CRE = [r for r, c in C.items() if c['alley']]
 # (item, local flag, target, extra triggers); one use per fight, the rest of the gang scripts still run below.
@@ -916,12 +945,15 @@ cre('XQUMRD', 'Undersigil Marauder', 'GANGLDR', hp=44, ac=4, th=14, att=2, lvl=6
     wpn='ISWD2D8', loot=2, colors=[93, 5, 40, 197], under=True)
 cre('XQUMRB', 'Undersigil Marauder', 'BARIA', hp=46, ac=5, th=15, att=2, lvl=6, st=17, dx=12, co=16, xp=450,
     wpn='POLEARM', loot=2, colors=[91, 5, 130, 197], under=True)
-# Level 9 wizard slots are 4/3/3/2/1; the allowed list has no general level 5 spell, so each uses the level 1-4 slots.
-CASTERS['XQUBM1'] = dict(attack={2107: 3, 2115: 1, 2201: 1, 2207: 1, 2301: 3, 2405: 2}, buff={2216: 1}, heal={})   # male: MM x3, Blindness; Adder's Kiss, Ice Knife, Blur; Ball Lightning x3; Force Missiles x2
-CASTERS['XQUBM2'] = dict(attack={2107: 3, 2115: 1, 2201: 1, 2207: 1, 2213: 1, 2301: 3, 2402: 1}, buff={2408: 1}, heal={})   # female: MM x3, Blindness; Adder's Kiss, Ice Knife, Horror; Ball Lightning x3; Confusion, Shroud of Shadows
-CASTERS['XQUCL1'] = dict(attack={1103: 1, 1204: 2, 1301: 1}, buff={1101: 1}, heal={1102: 1})  # Curse, Hammer x2, Lightning, Blessing, Cure Light
-CASTERS['XQUCL2'] = dict(CASTERS['XQUCL1'])
-CASTERS['XQLIZS'] = dict(attack={1103: 1, 1204: 2, 1301: 1}, buff={1101: 1}, heal={1102: 1})  # the IWD shaman's spell set in PST spells
+# Level 9 wizard slots are 4/3/3/2/1, all in use. The two battlemages differ: he throws force, frost and meteors behind Blur and
+# makes the marauder beside him stronger, she curses, scares and confuses behind Shroud of Shadows. The clerics differ too.
+CASTERS['XQUBM1'] = dict(attack={2107: 3, 2115: 1, 2207: 1, 2301: 2, 2305: 1, 2405: 2, 2506: 1}, buff={2216: 1}, heal={},
+                         ally={2211: 1})  # MM, Blindness; Ice Knife, Blur, Strength; Ball L., Elysium's Tears; Force M.; Fire and Ice
+CASTERS['XQUBM2'] = dict(attack={2107: 3, 2115: 1, 2201: 1, 2202: 1, 2213: 1, 2301: 2, 2308: 1, 2402: 1, 2506: 1},
+                         buff={2408: 1}, heal={})  # MM, Blindness; Adder's K., B.-B. Curse, Horror; Ball L., Tasha's; Confusion, Shroud; Fire and Ice
+CASTERS['XQUCL1'] = dict(attack={1103: 1, 1204: 2, 1301: 1}, buff={1303: 1}, heal={1102: 1})  # Curse, Hammer x2, Lightning, Prayer, Cure Light
+CASTERS['XQUCL2'] = dict(attack={1105: 1, 1204: 2, 1301: 1}, buff={1101: 1}, heal={1102: 1})  # Halo in place of Curse, and Blessing
+CASTERS['XQLIZS'] = dict(attack={1103: 1, 1204: 3}, buff={1303: 1}, heal={1102: 1})  # Prayer for the band around him, no Call Lightning on them
 UNDER_CRE = [r for r, c in C.items() if c['under']]
 UNDER_AI = sorted({c['ai'] for c in C.values() if c['under'] and c['ai'] in CASTERS})
 
@@ -942,7 +974,9 @@ EXTRA = {'save_death': (0x54, 0, 20), 'save_wands': (0x55, 0, 20), 'save_poly': 
          'res_elec': (0x5B, -100, 100), 'res_acid': (0x5C, -100, 100), 'res_magic': (0x5D, -100, 100),
          'res_slash': (0x60, -100, 100), 'res_crush': (0x61, -100, 100), 'res_pierce': (0x62, -100, 100),
          'res_missile': (0x63, -100, 100)}
-SPELL_USE = ('attack', 'buff', 'heal')
+for _k, _c in CASTERS.items():
+    _c.setdefault('ally', {})
+    _c['to'] = ALLIES.get(_k, ())
 BASE_C, BASE_CASTERS = copy.deepcopy(C), copy.deepcopy(CASTERS)
 PLACED = []
 
@@ -1016,6 +1050,8 @@ def check_changes(ch):
                             bad.append(f'{res}: {table[int(n)]["name"]} is not on the spell list (SPELL_LIST in modgen.py)')
                         elif n in seen:
                             bad.append(f'{res}: {table[int(n)]["name"]} is listed twice')
+                        elif use == 'ally' and (int(n) not in ALLY_SPELLS or not BASE_CASTERS.get(res, {}).get('to')):
+                            bad.append(f'{res}: {table[int(n)]["name"]} cannot be cast on an ally by this creature (ALLIES in modgen.py)')
                         seen.add(n)
                         number(f'{res} spell {n}: times', times, 1, 20)
             else:
@@ -1128,7 +1164,7 @@ GAME_SPELLS = {
     'attack': {1103, 1204, 1301, 2101, 2107, 2113, 2115, 2116, 2121, 2201, 2207, 2212, 2213, 2218, 2301, 2305, 2308, 2309, 2402,
                2405, 2410, 2501, 2502, 2604, 2804, 2805},
     'buff': {1101, 1201, 1303, 2102, 2111, 2209, 2214, 2219, 2304, 2312, 2406, 2408},
-    'heal': {1102, 1202, 1401}}
+    'heal': {1102, 1202, 1401}, 'ally': set()}
 
 
 def placed_cre(p):
@@ -1144,7 +1180,7 @@ def game_caster(res):
         for u in SPELL_USE:
             if n in GAME_SPELLS[u]:
                 out[u][n] = out[u].get(n, 0) + 1
-    return out if any(out.values()) else None
+    return {**out, 'to': ()} if any(out.values()) else None
 
 
 def placed_scripts():
@@ -1334,6 +1370,24 @@ def face(p, to):
     return round(math.atan2(-(to[0] - p[0]), to[1] - p[1]) / (math.pi / 8)) % 16
 
 
+def beside(crs, spots):
+    """Where each of crs appears: its own spot, but the fighter a caster makes stronger (ALLIES) stands beside that caster. One
+    whose code nobody else in the group has comes first: the script finds him by name."""
+    at, taken = list(spots[:len(crs)]), set()
+    for i, c in enumerate(crs):
+        k = CASTERS.get(C[c]['ai'], {})
+        if not k.get('ally'):
+            continue
+        j = min((j for j, r in enumerate(crs) if r in k['to'] and j not in taken),
+                key=lambda j: (crs.count(crs[j]) > 1, k['to'].index(crs[j]), j), default=None)
+        if j is not None:
+            taken.add(j)
+            others = [p for n, p in enumerate(at) if n not in (i, j)]
+            at[j] = max(((at[i][0] + d, at[i][1]) for d in (ALLY_STEP, -ALLY_STEP)),
+                        key=lambda p: min((math.dist(p, q) for q in others), default=0))
+    return at
+
+
 def baf_area(m):
     """Area script. The first script pass after the party lands (XQ_SPAWN 1) stops the party and moves each member to
     their own spot, because TeleportParty drops everyone in a tight clump (areagen.party_spots). The next pass (6) moves
@@ -1371,7 +1425,7 @@ THEN
 ''')
     def response(weight, gid, crs):
         cmds = f'    SetGlobal("XQ_RATS","GLOBAL",{int(any(CASTERS.get(c, {}).get("pack") for c in crs))})\n'
-        cmds += ''.join(f'    CreateCreature("{c}",[{p[0]}.{p[1]}],{face(p, m["start"])})\n' for c, p in zip(crs, sp))
+        cmds += ''.join(f'    CreateCreature("{c}",[{p[0]}.{p[1]}],{face(p, m["start"])})\n' for c, p in zip(crs, beside(crs, sp)))
         return f'''  RESPONSE #{weight}
     SetGlobal("XQ_SPAWN","GLOBAL",5)
     SetGlobal("XQ_CLEAN","GLOBAL",0)
@@ -1747,8 +1801,9 @@ THEN
 END
 ''')
     foe = 'NearestEnemyOf(Myself)'
-    for sp in c['buff']:
-        s += block(SEES + ['Global("XQ_BUFF","LOCALS",0)'], 'SetGlobal("XQ_BUFF","LOCALS",1)', 'Myself', sp)
+    for i, sp in enumerate(c['buff'], 1):  # a variable each: with one for all, only the first buff was ever cast
+        var = 'XQ_BUFF' + (str(i) if i > 1 else '')
+        s += block(SEES + [f'Global("{var}","LOCALS",0)'], f'SetGlobal("{var}","LOCALS",1)', 'Myself', sp)
     for sp in c['heal']:
         s += block(['HPPercentLT(Myself,50)', '!TimerActive(2)'], 'StartTimer(2,30)', 'Myself', sp)
     # First a random pick (one block a spell), then whatever is left in order: the picked spell may be used up or, for one
@@ -1759,7 +1814,7 @@ END
 
     def gap(sp):
         """How far the target must be for this spell."""
-        return ([f'!Range({foe},{SELF_HIT[sp]})'] if sp in SELF_HIT else []) + ([f'Range({foe},{REACH})'] if sp in TOUCH else [])
+        return ([f'!Range({foe},{SELF_HIT[sp]})'] if sp in SELF_HIT else []) + ([f'Range({foe},{REACH})'] if sp in TOUCH else []) + (['!NumCreatureGT([ENEMY],1)'] if sp in ALONE else [])
     for pick in (True, False):
         for i, sp in enumerate(c['attack'], 1):
             t = SEES + gap(sp) + ([f'!StateCheck({foe},{STATE_OF[sp]})'] if sp in STATE_OF else [])
@@ -1781,8 +1836,27 @@ END
     return s
 
 
+def ally_blocks(c, when):
+    """The buffs for the fighter beside the caster (ALLIES), one block a spell and fighter. when: triggers that say nobody fights yet."""
+    return ''.join(f'''IF
+{''.join(f'  {t}' + chr(10) for t in when)}  Range("{who}",{ALLY_REACH})
+  HaveSpell({sp})
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject("{who}")
+    Spell("{who}",{sp})
+    SetInterrupt(TRUE)
+END
+
+''' for sp in c.get('ally', {}) for who in c['to'])
+
+
 def baf_caster(c):
-    return (RATS_DIE if c.get('pack') else '') + BAF_COMMON + caster_blocks(c) + '''
+    # the fighter gets his strength during the hold, in front of the block that makes everybody stand still
+    hold = BAF_COMMON.index('IF\n  Global("XQ_IN","LOCALS",0)\n  Global("XQ_HOLD","GLOBAL",1)\n')
+    common = BAF_COMMON[:hold] + ally_blocks(c, ['Global("XQ_IN","LOCALS",0)', 'Global("XQ_HOLD","GLOBAL",1)']) + BAF_COMMON[hold:]
+    return (RATS_DIE if c.get('pack') else '') + common + caster_blocks(c) + '''
 IF
   True()
 THEN
@@ -1825,13 +1899,15 @@ END
 
 def baf_under_caster(c):
     """An Undersigil caster: the hostiles are made by the area script, so no ambush bookkeeping. The creature keeps to
-    its spawn point like the game's 2000CATI creatures; the spell blocks are the usual HaveSpell + Spell ones."""
+    its spawn point like the game's 2000CATI creatures; the spell blocks are the usual HaveSpell + Spell ones. A buff for
+    the fighter beside it goes off before anybody is in sight."""
+    ally = ally_blocks(c, ['!LOS(NearestEnemyOf(Myself),40)'])
     return '''IF
   OnCreation()
 THEN
   RESPONSE #100
     SavePlace()
-END
+''' + ('    Continue()\n' if ally else '') + '''END
 
 IF
   Global("AR2000Destroy_Cattys","GLOBAL",1)
@@ -1841,7 +1917,7 @@ THEN
     DestroySelf()
 END
 
-''' + caster_blocks(c) + '''
+''' + ally + caster_blocks(c) + '''
 IF
   !NearSavedLocationPST(5)
 THEN
@@ -2122,7 +2198,7 @@ END
 def tp2_spells(c):
     '''The caster's memorised spells, in place of the template's.'''
     out = ['  REMOVE_KNOWN_SPELLS', '  REMOVE_MEMORIZED_SPELLS']
-    for sp, n in sorted({**c['attack'], **c['buff'], **c['heal']}.items()):
+    for sp, n in sorted({**c['attack'], **c['buff'], **c['heal'], **c['ally']}.items()):
         kind, res = ('priest', 'SPPR') if sp < 2000 else ('wizard', 'SPWI')
         lvl = sp // 100 % 10 - 1
         out += [f'  ADD_KNOWN_SPELL ~{res}{sp % 1000}~ #{lvl} ~{kind}~',

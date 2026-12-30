@@ -168,23 +168,26 @@ The human squads mix a battlemage, a cleric, a marauder and two raiders.</p>
 memorised in the creature, so they run out, and the scripts ask with <code>HaveSpell</code> before <code>Spell</code>.
 Nothing uses <code>ForceSpell</code>.</p>
 <p>The battlemages are level 9 wizards. They have four 1st-level, three 2nd-level, three 3rd-level and two 4th-level
-spells; their 5th-level slot is empty because no 5th-level spell has been assigned to them yet.</p>
+spells and one 5th-level spell.</p>
 <ul>
-<li><b>Lizardman Shaman</b> (level 5 priest): Curse, two Spiritual Hammers, one Call Lightning, Blessing and one Cure
-Light Wounds for itself.</li>
+<li><b>Lizardman Shaman</b> (level 5 priest): Curse, three Spiritual Hammers and one Cure Light Wounds for
+itself. It opens with Prayer for its band.</li>
 <li><b>Undersigil Battlemage, male band</b> (level 9 wizard): his 1st-level spells are three Magic Missiles and
-Blindness; 2nd level are Adder's Kiss and Ice Knife; 3rd level are three Ball Lightnings; and 4th level are two Force
-Missiles. He opens with Blur.</li>
+Blindness; 2nd level is Ice Knife; 3rd level are two Ball Lightnings and Elysium's Tears; 4th level are two Force
+Missiles; and 5th level is Fire and Ice. Before you are in sight he casts Strength on the marauder or raider beside him.
+He opens with Blur.</li>
 <li><b>Undersigil Battlemage, female band</b> (level 9 wizard): her 1st-level spells are three Magic Missiles and
-Blindness; 2nd level are Adder's Kiss, Ice Knife and Horror; 3rd level are three Ball Lightnings; and 4th level is
-Confusion. She opens with Shroud of Shadows.</li>
-<li><b>Undersigil Cleric</b> (level 6 priest): Curse, two Spiritual Hammers, one Call Lightning, Blessing and one Cure
-Light Wounds for itself.</li>
+Blindness; 2nd level are Adder's Kiss, Black-Barbed Curse and Horror; 3rd level are two Ball Lightnings and Tasha's
+Unbearable Derisive Laughter; 4th level is Confusion; and 5th level is Fire and Ice. She opens with Shroud of Shadows.</li>
+<li><b>Undersigil Cleric</b> (level 6 priest): two Spiritual Hammers, one Call Lightning and one Cure Light Wounds for
+itself. The man has Curse and opens with Prayer; the woman has Halo of Lesser Revelation and opens with Blessing.</li>
 </ul>
 <p>The battlemages' spells work like this: Magic Missile never misses and allows no save. Blindness, Horror and
 Confusion allow a saving throw: Blindness blinds, Horror makes the target flee, and Confusion leaves the target
 confused. Adder's Kiss does acid damage with no save. Ice Knife needs an attack roll and hits everyone near the target.
-Ball Lightning does damage, with a save for half. Force Missiles damages everyone near the target. Blur makes the
+Black-Barbed Curse does piercing damage with no save. Ball Lightning does damage, with a save for half. Elysium's Tears
+drops a stream of meteors on one target. Tasha's laughter makes men easier to hit and worse at fighting unless they save.
+Fire and Ice burns and freezes everyone near the target, so it is kept until the mage's own side is gone. Force Missiles damages everyone near the target. Blur makes the
 caster harder to hit. Shroud of Shadows is the game's own dark-mage spell; in the game it briefly darkens the screen.</p>
 <p>Every spell is one Planescape: Torment already has. Call Lightning, Ice Knife and Force Missiles hit everyone near
 the target, so the scripts wait until the target is far enough away from the caster. The casters keep to the spot

@@ -43,12 +43,12 @@ IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   RandomNum(3,1)
-  HaveSpell(1103)
+  HaveSpell(1105)
 THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     FaceObject(NearestEnemyOf(Myself))
-    Spell(NearestEnemyOf(Myself),1103)
+    Spell(NearestEnemyOf(Myself),1105)
     SetInterrupt(TRUE)
 END
 
@@ -82,12 +82,12 @@ END
 IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
-  HaveSpell(1103)
+  HaveSpell(1105)
 THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     FaceObject(NearestEnemyOf(Myself))
-    Spell(NearestEnemyOf(Myself),1103)
+    Spell(NearestEnemyOf(Myself),1105)
     SetInterrupt(TRUE)
 END
 

@@ -199,15 +199,16 @@ are the spawn coordinates in modgen.py and AR1400.INI.</p>
 <div class=cards>{cards}</div>
 <h2>What they cast</h2>
 <p>The Ancient Skeleton Mage is a level 9 wizard and is unarmed. Its spells fill a level 9 wizard's slots (4/3/3/2/1):
-level 1 is Magic Missile x3 and Blindness; level 2 is Adder's Kiss, Ice Knife and Horror; level 3 is
-Ball Lightning x3; level 4 is Blacksphere x2; and level 5 is Cone of Cold. The Ancient Skeleton Priest is a level 9
-priest with the allowed undead priest spells at levels 1 to 3: Curse, three Spiritual Hammer and three Call Lightning.
+level 1 is Shield, Magic Missile x2 and Blindness; level 2 is Adder's Kiss, Ice Knife and Horror; level 3 is
+Ball Lightning x3; level 4 is Blacksphere; and level 5 is Enoll Eva's Duplication. It opens with Shield and then the
+Duplication, which doubles its attacks and spells for a while. The Ancient Skeleton Priest is a level 9
+priest with the allowed undead priest spells at levels 1 to 3: Curse, three Spiritual Hammer, two Call Lightning and Prayer.
 It has no level 4 or 5 spells because the only ones in PST are cures (which the undead do not get) and Raise Dead,
-which is not a combat spell. The Skeleton Mage has Magic Missile, Chromatic Orb and Blindness; the Skeleton Priest has
+which is not a combat spell. The Skeleton Mage has Shield, two Magic Missiles and Black-Barbed Curse; the Skeleton Priest has
 Curse and three Spiritual Hammer. Every spell is one the game already has, memorised in the creature, so it runs out.
 The scripts use <code>HaveSpell</code> and <code>Spell</code>, never <code>ForceSpell</code>.</p>
-<p>Blacksphere is aimed and takes everything except the caster's friends. Cone of Cold is a cone from the caster
-that takes foes only. Neither hurts the caster, so neither needs the "too close" guard Call Lightning uses.</p>
+<p>Blacksphere is aimed and takes everything except the caster's friends, so it does not need the "too close" guard
+Call Lightning uses.</p>
 <h2>How it works</h2>
 <p>AR1402 and AR1403 themselves stay unchanged. A small block in the game's world script creates their dead once, the
 first time you're there with the component installed. AR1404's three rat actors are changed in place:

@@ -4,7 +4,7 @@ PSTF_CombatMode(1)
 --   tools\itest.ps1 -Save 000000126 -Lua D:\pst-encounters\research\tools\ingame\undersigil_casters_tb.lua -Timeout 360
 --     -Env @{PSTF_TEST_TICK='1'; PSTF_TBC_AUTOPARTY='1'; PSTF_FEEDBACK_LOG='1'} -Until 'undersigil_casters_tb: ok|TEST FAIL'
 -- Fails when a caster casts nothing or more than it has memorised, or when a spell goes off with no casting time.
-local MAX = {['Undersigil Battlemage'] = 12, ['Undersigil Cleric'] = 6, ['Lizardman Shaman'] = 6}
+local MAX = {['Undersigil Battlemage'] = 13, ['Undersigil Cleric'] = 6, ['Lizardman Shaman'] = 6}
 local LIST = {'XQUBM1', 'XQUBM2', 'XQUCL1', 'XQUCL2', 'XQLIZS'}
 local OFFSET = {{330, 0}, {286, 165}, {165, 286}, {-286, -165}, {-85, -319}}  -- walkable, about 330 px from the party
 local END = 3200

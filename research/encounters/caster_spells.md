@@ -29,7 +29,7 @@ the editor only offers these. To add one, cast it with `casters.lua` or the comp
 | 2402 Confusion | 4 | 7 | all | save negates |
 | 2405 Force Missiles | 4 | 7 | all | hits everyone near: `SELF_HIT` |
 | 2401 Blacksphere | 4 | 7 | the Ancient Skeleton Mage only | owner, 2026-12-28. Aimed, radius 480 px (360 up to level 9), all but friends; no `SELF_HIT` row because the caster and its friends are safe. Cast in game by `XQCSAM` twice, `catacombs.lua` [VERIFIED] |
-| 2502 Cone of Cold | 5 | 9 | the Ancient Skeleton Mage only | owner, 2026-12-28. Cone from the caster, foes only; no `SELF_HIT` row. Cast in game by `XQCSAM` once, `catacombs.lua` [VERIFIED] |
+| 2502 Cone of Cold | 5 | 9 | the Ancient Skeleton Mage only | owner, 2026-12-28. Nobody has it since 2026-12-29. Cone from the caster, foes only; no `SELF_HIT` row. Cast in game by `XQCSAM` once, `catacombs.lua` [VERIFIED] |
 | 1101 Blessing | 1 | 1 | the living | needs friends nearby |
 | 1201 Aid | 2 | 3 | the living | +1 to hit and saves, up to 8 hp |
 | 2102 Armor | 1 | 1 | the living | sets AC 6, so only for AC 7 or worse |
@@ -50,8 +50,9 @@ Same spell, same code: the player has the better thac0 and saves. So give it as 
 
 ### Allowed 2026-12-29
 
-Owner-approved 2026-12-29. They are not assigned to a creature yet, so none has been cast by our scripts in game. Level
-6-9 rows use the engine's minimum caster levels (12/14/16/18).
+Owner-approved 2026-12-29. Every one up to level 5 has a caster except Cure Critical Wounds, which needs a living priest of level 9.
+None has been cast by our scripts in game yet. Level 6-9 rows use the engine's minimum caster levels (12/14/16/18), and no
+caster is that high.
 
 | Spell | Level | From caster level | Use | Who | Notes |
 |---|---|---|---|---|---|
@@ -64,14 +65,13 @@ Owner-approved 2026-12-29. They are not assigned to a creature yet, so none has 
 | 2202 Black-Barbed Curse | 2 | 3 | attack | all | 4-16 piercing, no save |
 | 2203 Black-Barbed Shield | 2 | 3 | buff | all | +2 AC and 1-6 melee damage to attackers; self |
 | 2209 Pain Mirror | 2 | 3 | buff | all | next hit also damages hostiles within 10 ft; self |
-| 2211 Strength | 2 | 3 | buff | all | touch; a mage gains 1d4 STR; 1 hour/level |
+| 2211 Strength | 2 | 3 | buff | all | touch; a fighter gains 1d8 STR, a mage 1d4, never up to 19; 1 hour/level. On an ally, before the fight |
 | 2304 Cloak of Warding | 3 | 5 | buff | all | absorbs 3-12 + 1/level damage; 5 s/level |
 | 2305 Elysium's Tears | 3 | 5 | attack | all | up to 10 meteors; 1-2 blunt + 1-4 fire each; 3-ft splash |
-| 2307 Hold Undead | 3 | 5 | attack | all | holds 1-3 undead up to caster level; 3+ HD get a save |
 | 2308 Tasha's Unbearable Derisive Laughter | 3 | 5 | attack | all | 30-ft radius; male living creatures with INT>4 save or -2 attack/AC/damage |
-| 2406 Improved Strength | 4 | 7 | buff | all | touch; a mage gains 1d4+4 STR, max 21; 5 s/level |
+| 2406 Improved Strength | 4 | 7 | buff | all | touch; a mage gains 1d4+4 STR, more for a fighter, max 21; 5 s/level. On an ally, before the fight |
 | 2504 Enoll Eva's Duplication | 5 | 9 | buff | bosses; currently XQCSAM only | target's next attacks and spells duplicate once; 60 s |
-| 2506 Fire and Ice | 5 | 9 | attack | all | two 3-18 fire/cold blasts in a 30-ft radius; save half; does not hit the caster |
+| 2506 Fire and Ice | 5 | 9 | attack | all | two 3-18 fire/cold blasts in a 30-ft radius; save half; does not hit the caster but does hit its side: `ALONE` |
 | 2602 Globe of Invulnerability | 6 | 12 | buff | all | blocks 1st-4th level spells from entering; 5 s/level |
 | 2604 Chain Lightning Storm | 6 | 12 | attack | all | 7-70 damage to hostiles; save half |
 | 2701 Acid Storm | 7 | 14 | attack | all | 1-6 per 5 s/level in a 20-ft radius; save half |
@@ -94,6 +94,7 @@ The allowed Black-Barbed Shield is `2203`; `BDBBSHLD` is a separate level 4 reso
 |---|---|
 | 1106 Protection from Evil | banned by the owner. It only works against evil attackers, which the party rarely is, and an evil skeleton has no business with it |
 | 2505 Desert Hell | banned by the owner, 2026-12-29 |
+| 2307 Hold Undead | banned by the owner, 2026-12-29. It also takes the caster's own undead (`SPELL_AREAS.md`: everyone) |
 | Cures, Blessing, Aid on undead | healing magic harms undead in AD&D, it does not mend them [INFERRED] |
 | 2118, 2119, 2121, 2219, 2311 Scripture of Steel, Submerge the Will, Reign of Anger, Power of One, Zerthimon's Focus | Zerthimon's teachings, for githzerai |
 | 2117, 2217, 2313 Seeking Flames, Ignus' Terror, Fiery Rain | Ignus' teachings [INFERRED: Ignus has all three] |

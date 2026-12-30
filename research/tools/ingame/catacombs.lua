@@ -4,7 +4,7 @@
 -- Fiends at the same spots.
 -- Real time, script check: the world-script spawns are polled for. The party is held with the hold status (as
 -- casters.lua holds it) and its hit points are topped up so it survives the spells; the party does not fight back.
--- No levels, stats or dice are changed. The Ancient Skeleton Mage is watched until all 13 memorised spells are cast.
+-- No levels, stats or dice are changed. The Ancient Skeleton Mage is watched until all 12 memorised spells are cast.
 -- From D:\pst-ee-forever (use a save that has not loaded AR1402/AR1403 since component 15 was installed):
 --   tools\itest.ps1 -Save 000700032 -Lua D:\pst-encounters\research\tools\ingame\catacombs.lua -Timeout 420
 --     -Env @{PSTF_TEST_TICK='1'; PSTF_TBC_NOFIGHT='1'} -Until 'catacombs: ok|TEST FAIL'
@@ -13,7 +13,7 @@ local PLAN = {
    watch = {{name = 'Ancient Skeleton Priest', need = 5, endat = 1400}}},
   {area = 'AR1403', spot = {650, 1150},
    want = {['Ancient Skeleton Mage'] = 1, ['Skeleton Priest'] = 1, ['Skeleton Guardian'] = 1, ['Skeleton Warrior'] = 3},
-   watch = {{name = 'Ancient Skeleton Mage', need = 13, endat = 2600}, {name = 'Skeleton Priest', need = 1, endat = 2600}}},
+   watch = {{name = 'Ancient Skeleton Mage', need = 12, endat = 2600}, {name = 'Skeleton Priest', need = 1, endat = 2600}}},
   {area = 'AR1404', spot = {700, 650}, want = {['Skeleton Fiend'] = 3}, none = {'Cranium Rat'}},
 }
 local n, tno, bad = 0, nil, ''

@@ -1615,6 +1615,7 @@ class Editor(QMainWindow):
             across(*top), edits, text('Changed values are gold. Changes count everywhere this creature appears.', dim=True),
             block('Combat', S.STATS), card('Weapon', weapon),
             card('Spells', text('Attack: at the nearest enemy. Buff: on itself when the fight starts. Heal: on itself under half HP. '
+                                'Ally: before the fight, on the fighter beside it. '
                                 'The number is how many times.', dim=True), *[spell(r) for r in v['spells']], across(button('Add spell', add))),
             block('Saving throws (lower is better)', {k: r for k, r in extra.items() if k.startswith('save')}),
             block('Resistances (%)', {k: r for k, r in extra.items() if k.startswith('res')}), keep=keep)

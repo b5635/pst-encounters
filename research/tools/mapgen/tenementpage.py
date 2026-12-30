@@ -34,7 +34,7 @@ INFERRED.</p>
 <div class=cards>{cards}</div>
 <h2>What the mage casts</h2>
 <p>A level 5 wizard has four first-level slots, two second-level and one third-level. The mage fills them with two
-Magic Missiles, Blindness and Chromatic Orb at level 1, Ice Knife and Blur at level 2, and Ball Lightning at level 3.
+Magic Missiles, Blindness and Chromatic Orb at level 1, Black-Barbed Curse and Blur at level 2, and Ball Lightning at level 3.
 It opens with Blur, uses the rest while it has them, then fights with a dagger. Every spell is one the game already
 has, memorised in the creature, so it runs out. Its script uses <code>HaveSpell</code> and <code>Spell</code>, never
 <code>ForceSpell</code>.</p>

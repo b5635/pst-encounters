@@ -18,12 +18,12 @@ IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   Global("XQ_BUFF","LOCALS",0)
-  HaveSpell(1101)
+  HaveSpell(1303)
 THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     SetGlobal("XQ_BUFF","LOCALS",1)
-    Spell(Myself,1101)
+    Spell(Myself,1303)
     SetInterrupt(TRUE)
 END
 

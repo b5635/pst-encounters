@@ -438,6 +438,8 @@ def creature_card(res, label, info):
             spells += f'. Opens with {listed("buff")}'
         if cast['heal']:
             spells += f', heals itself with {listed("heal")}'
+        if cast.get('ally'):
+            spells += f'. Before the fight casts {listed("ally")} on the fighter beside it'
     return f'''<div class=cre>{img}<div><h4>{E(c["name"])}{f' <span class=tag>{E(label)}</span>' if label else ''}</h4>
 <p class=stats>Level {c["lvl"]} · HP {c["hp"]} · AC {c["ac"]} · THAC0 {c["th"]} · {c["att"]} attack{"s" if c["att"] > 1 else ""}
 per round · {E(weapon)} · {c["xp"]} XP{f' · armour sound: {E(arm)}' if arm else ''}</p>

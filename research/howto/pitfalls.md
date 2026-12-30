@@ -43,6 +43,8 @@ Every one of these really happened. Look for what you see, then read the cause b
 | Never runs out of spells | `ForceSpell` |
 | Starts casting, nothing comes | `SetInterrupt` is missing |
 | Kills itself with Call Lightning | the spell has no row in `SELF_HIT` |
+| Casts its first buff, never the second | fixed 2026-12-29: every buff has its own `XQ_BUFF` variable |
+| Never gives its fighter Strength | no fighter from `ALLIES` in the group, or two of the same code ([casters.md](casters.md#buff-an-ally)) |
 | Walks across the map to cast | a touch spell that is not in `TOUCH` |
 | A woman with a man's voice | body missing in `FEMALE_BODIES` |
 | Chromatic Orb "never works" | attack roll, then a save: 11 of 60 landed. Not a bug |

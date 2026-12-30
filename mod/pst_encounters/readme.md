@@ -17,6 +17,7 @@ where you were.
   BG2:EE, the animated armour from IWD:EE.
 - One cranium rat in each swarm casts spells while the rest keep back. When it dies or runs out, they all rush you.
 - Casters only use spells PST already has. They have a set number memorised, and once those are gone they fight by hand.
+- Casters shield themselves, and some make the fighter next to them stronger just before the fight starts.
 - The tougher groups only show up once the Nameless One is high enough level, and some only come out at night.
 
 ## The Mausoleum (optional)
@@ -62,8 +63,8 @@ a new game. Dustmen already standing around stay as they are.
 ## Tenement of Thugs (optional)
 
 In the Tenement of Thugs, two of the Starved Dog Veterans are now a Starved Dog Mage, a level 5 mage in the Hive's female
-dweller look with orange and black clothes. She has Blur, two Magic Missiles, Blindness, Chromatic Orb, Ice Knife and
-Ball Lightning.
+dweller look with orange and black clothes. She has Blur, two Magic Missiles, Blindness, Chromatic Orb,
+Black-Barbed Curse and Ball Lightning.
 
 Two of the tenement's empty rooms hold groups of six Starved Dog Recruits. They are level 2 and weaker than the Barking
 Thugs (18 hp, armour class 7, 65 XP), in black and brown, and they fight with the tenement's own gang scripts.
@@ -99,8 +100,8 @@ by hand; the brute just fights. The six spots are fixed, not rolled each time yo
 have already been to the Trash Warrens the thugs already in it stay as they were.
 
 In the Buried Village, each of the three Village Thug spawns has a one-in-three chance to be a Village Mage instead.
-It is the same level 4 mage as the Trash Warrens Mage, but it keeps the village thugs' scripts and dialogue. The three
-Village Thugs placed in the area are not changed.
+It is a level 4 mage like the Trash Warrens Mage, with Shield, two Magic Missiles, Adder's Kiss and Ice Knife, and it
+keeps the village thugs' scripts and dialogue. The three Village Thugs placed in the area are not changed.
 
 There is a [page with pictures and stats](https://b5635.github.io/pst-encounters/pst_encounters/trashwarrens.html) on
 the website.
@@ -117,9 +118,9 @@ The Weeping Stone Catacombs below the Hive get new undead and shadows:
   Skeleton Mage or Large Shadow instead of a Varg; everything else in the spawn stays the same.
 
 The Ancient Skeleton Mage is a level 9 wizard on the Skeleton Monster body and is unarmed. Its memorised spells fill a
-level 9 wizard's slots: Magic Missile x3 and Blindness; Adder's Kiss, Ice Knife and Horror; Ball
-Lightning x3; Blacksphere x2; Cone of Cold. The Ancient Skeleton Priest is a level 9 priest with the allowed undead
-priest spells at levels 1 to 3: Curse, three Spiritual Hammer and three Call Lightning. It has no level 4 or 5 spells
+level 9 wizard's slots: Shield, Magic Missile x2 and Blindness; Adder's Kiss, Ice Knife and Horror; Ball
+Lightning x3; Blacksphere; Enoll Eva's Duplication. The Ancient Skeleton Priest is a level 9 priest with the allowed undead
+priest spells at levels 1 to 3: Curse, three Spiritual Hammer, two Call Lightning and Prayer. It has no level 4 or 5 spells
 because PST's only priest spells at those levels are cures, which the undead do not get, and Raise Dead, which is not a
 combat spell. All of them use the game's own spells, have a set number memorised and run out; they never use
 ForceSpell. The crypts' own contents, traps and containers are unchanged.
@@ -163,7 +164,7 @@ items in combat:
 
 One in four of both gangs can now be a mage. The Razor Angel Mage uses the Hive dweller male body with the Razor
 Angels' colours; the Darkalley Shiv Mage uses the townie wizard body with the Shivs' colours. Both are level 2 with
-two first-level spells: the Razor Angel Mage has Magic Missile and Blindness, while the Darkalley Shiv Mage has Armor
+two first-level spells: the Razor Angel Mage has Magic Missile and Blindness, while the Darkalley Shiv Mage has Shield
 and Magic Missile. They keep the place, facing, dialogue and the gang scripts of the section that spawns them; only
 their own combat script casts spells. The gang members already standing in your save stay as they are, and the gang
 spawn lists change as the game refills them.
@@ -192,8 +193,9 @@ The Demogorgon and Minotaur Lord CREs are still built into the component, but th
 for now.
 
 The two Undersigil Battlemages are level 9 wizards with different spell selections. Their HP 36, AC 7, THAC0 18,
-DEX 15, CON 13 and 900 kill XP match the level 9 Hedge Wizard Adept. Their 5th-level wizard slot is currently empty;
-no 5th-level spell has been assigned to them yet. The Lizardman Shaman, both
+DEX 15, CON 13 and 900 kill XP match the level 9 Hedge Wizard Adept. He throws force, frost and meteors behind Blur
+and gives the fighter beside him Strength; she curses, scares and confuses behind Shroud of Shadows. Both keep Fire and Ice
+for when nobody of their own side is left to be hit by it. The Lizardman Shaman, both
 battlemages and the Undersigil Cleric have memorised spells and use them up; they never use `ForceSpell`. The casters
 keep to their spawn point like the area's own creatures, then fight by hand. The six placed creatures in the area file
 - five Larval Worms and Sohmien the horse - and everything else in AR2000 are left alone. The new tables take effect

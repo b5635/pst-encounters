@@ -42,7 +42,7 @@ per round · polearm 1d10+1 slashing · 350 XP · armour sound: leather</p>
 </div></div><div class=cre><img class=spr src="img/cre_xqvmag.png" alt="Village Mage"><div><h4>Village Mage <span class=tag>level 4 mage</span></h4>
 <p class=stats>Level 4 · HP 18 · AC 8 · THAC0 20 · 1 attack
 per round · dagger 1d4 piercing · 250 XP · armour sound: cloth</p>
-<p class=stats>Spells: Level 1: Magic Missile x2, Blindness; Level 2: Ice Knife. Opens with Level 2: Blur</p></div></div></div>
+<p class=stats>Spells: Level 1: Magic Missile x2; Level 2: Adder&#x27;s Kiss, Ice Knife. Opens with Level 1: Shield</p></div></div></div>
 <h2>How it works</h2>
 <p>The six Trash Warrens replacements are fixed actors in AR0108, not a respawning spawn list: where the game placed a
 thug there is now one of the new creatures. The two casters get their casting script in the override slot; the game's
@@ -50,8 +50,8 @@ own thug scripts stay below for talk, help, running and walking back. The brute'
 Six of 23 is about one in four; the game does not roll for it at runtime.</p>
 <p>The Buried Village is different. Its three thug spawn sections are in the area's INI, so the component turns each
 <code>cre_file = bvthugN</code> into <code>cre_file = bvthugN,bvthugN,xqvmag</code>. The game picks one at random: two
-times in three a thug, one time in three a Village Mage. The mage is the Trash Warrens Mage on the game's village thug
-template, so it keeps the village thugs' dialogue (DTHUGS1) and the spawn's own 0109 scripts. The game's own placed
+times in three a thug, one time in three a Village Mage. The mage is like the Trash Warrens Mage, with Shield and Adder's
+Kiss in place of Blur and Blindness, on the game's village thug template, so it keeps the village thugs' dialogue (DTHUGS1) and the spawn's own 0109 scripts. The game's own placed
 village thugs (BVTHUG5-7) are left alone.</p>
 <h2>Your save</h2>
 <p>In a save where you have not been to the Trash Warrens yet, the six are there when you arrive. In a save where the

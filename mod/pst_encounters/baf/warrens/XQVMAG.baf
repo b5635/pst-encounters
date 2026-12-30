@@ -46,12 +46,12 @@ IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   Global("XQ_BUFF","LOCALS",0)
-  HaveSpell(2216)
+  HaveSpell(2111)
 THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     SetGlobal("XQ_BUFF","LOCALS",1)
-    Spell(Myself,2216)
+    Spell(Myself,2111)
     SetInterrupt(TRUE)
 END
 
@@ -75,14 +75,13 @@ IF
   !HPPercentLT(Myself,50)
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
-  !StateCheck(NearestEnemyOf(Myself),STATE_BLIND)
   RandomNum(3,2)
-  HaveSpell(2115)
+  HaveSpell(2201)
 THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     FaceObject(NearestEnemyOf(Myself))
-    Spell(NearestEnemyOf(Myself),2115)
+    Spell(NearestEnemyOf(Myself),2201)
     SetInterrupt(TRUE)
 END
 
@@ -121,13 +120,12 @@ IF
   !HPPercentLT(Myself,50)
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
-  !StateCheck(NearestEnemyOf(Myself),STATE_BLIND)
-  HaveSpell(2115)
+  HaveSpell(2201)
 THEN
   RESPONSE #100
     SetInterrupt(FALSE)
     FaceObject(NearestEnemyOf(Myself))
-    Spell(NearestEnemyOf(Myself),2115)
+    Spell(NearestEnemyOf(Myself),2201)
     SetInterrupt(TRUE)
 END
 

@@ -47,8 +47,8 @@ own thug scripts stay below for talk, help, running and walking back. The brute'
 Six of 23 is about one in four; the game does not roll for it at runtime.</p>
 <p>The Buried Village is different. Its three thug spawn sections are in the area's INI, so the component turns each
 <code>cre_file = bvthugN</code> into <code>cre_file = bvthugN,bvthugN,xqvmag</code>. The game picks one at random: two
-times in three a thug, one time in three a Village Mage. The mage is the Trash Warrens Mage on the game's village thug
-template, so it keeps the village thugs' dialogue (DTHUGS1) and the spawn's own 0109 scripts. The game's own placed
+times in three a thug, one time in three a Village Mage. The mage is like the Trash Warrens Mage, with Shield and Adder's
+Kiss in place of Blur and Blindness, on the game's village thug template, so it keeps the village thugs' dialogue (DTHUGS1) and the spawn's own 0109 scripts. The game's own placed
 village thugs (BVTHUG5-7) are left alone.</p>
 <h2>Your save</h2>
 <p>In a save where you have not been to the Trash Warrens yet, the six are there when you arrive. In a save where the
