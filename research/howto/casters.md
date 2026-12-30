@@ -21,14 +21,14 @@ Easier fight: lower the counts or take out the strongest attack spell. The CRE a
 
 Pick only from [caster_spells.md](../encounters/caster_spells.md). The build stops with a clear message at a spell that is not on the
 list, is too high for the caster's level, is there twice when once is enough, or is not meant for that creature.
-Protection from Evil is banned. Change the row, never the check.
+Protection from Evil and Desert Hell are banned. Change the row, never the check.
 
 ## Change a caster's level
 
 The `lvl` field does not change hp, AC, THAC0, xp or STR/DEX/CON. If you raise or lower a caster, update those numbers to
 match a same-level caster already in the mod. For a level 9 wizard the 2e slots are 4/3/3/2/1; the mod's level 9 human
 wizard benchmark is `XQHEDG2` (hp 36, AC 7, THAC0 18, xp 900, STR 9, DEX 15, CON 13). The 5th-level wizard choices now
-are Desert Hell (2505), Fire and Ice (2506) and Enoll Eva's Duplication (2504; bosses only, currently `XQCSAM`), plus
+are Fire and Ice (2506; it also hits the caster's own side) and Enoll Eva's Duplication (2504; bosses only, currently `XQCSAM`), plus
 Cone of Cold (2502; `XQCSAM` only). The engine gates wizard spells at caster level 12 for spell level 6, 14 for 7, 16
 for 8 and 18 for 9; use those in `SPELL_LIST` so a caster cannot memorise a spell the engine will not cast.
 

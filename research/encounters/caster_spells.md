@@ -71,7 +71,6 @@ Owner-approved 2026-12-29. They are not assigned to a creature yet, so none has 
 | 2308 Tasha's Unbearable Derisive Laughter | 3 | 5 | attack | all | 30-ft radius; male living creatures with INT>4 save or -2 attack/AC/damage |
 | 2406 Improved Strength | 4 | 7 | buff | all | touch; a mage gains 1d4+4 STR, max 21; 5 s/level |
 | 2504 Enoll Eva's Duplication | 5 | 9 | buff | bosses; currently XQCSAM only | target's next attacks and spells duplicate once; 60 s |
-| 2505 Desert Hell | 5 | 9 | attack | all | 4-40 fire in a 50x50 ft area; save half |
 | 2506 Fire and Ice | 5 | 9 | attack | all | two 3-18 fire/cold blasts in a 30-ft radius; save half; does not hit the caster |
 | 2602 Globe of Invulnerability | 6 | 12 | buff | all | blocks 1st-4th level spells from entering; 5 s/level |
 | 2604 Chain Lightning Storm | 6 | 12 | attack | all | 7-70 damage to hostiles; save half |
@@ -94,6 +93,7 @@ The allowed Black-Barbed Shield is `2203`; `BDBBSHLD` is a separate level 4 reso
 | Spell | Why |
 |---|---|
 | 1106 Protection from Evil | banned by the owner. It only works against evil attackers, which the party rarely is, and an evil skeleton has no business with it |
+| 2505 Desert Hell | banned by the owner, 2026-12-29 |
 | Cures, Blessing, Aid on undead | healing magic harms undead in AD&D, it does not mend them [INFERRED] |
 | 2118, 2119, 2121, 2219, 2311 Scripture of Steel, Submerge the Will, Reign of Anger, Power of One, Zerthimon's Focus | Zerthimon's teachings, for githzerai |
 | 2117, 2217, 2313 Seeking Flames, Ignus' Terror, Fiery Rain | Ignus' teachings [INFERRED: Ignus has all three] |

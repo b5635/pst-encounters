@@ -328,13 +328,13 @@ SPELL_LIST = {
     1101: ('buff', 1, None, 'living'), 1201: ('buff', 3, None, 'living'),                             # Blessing, Aid
     2102: ('buff', 1, None, 'living'), 2216: ('buff', 3, None, ''), 2408: ('buff', 7, None, ''),      # Armor, Blur, Shroud
     1102: ('heal', 1, None, 'living'), 1202: ('heal', 3, None, 'living'),                             # Cure Light, Moderate
-    # Owner-approved 2026-12-29. The level 6-9 minimums are the engine's level gates (12/14/16/18).
+    # Owner-approved 2026-12-29 (Desert Hell, 2505, was on this list and is banned since the same day). The level 6-9 minimums are the engine's level gates (12/14/16/18).
     1105: ('attack', 1, None, ''), 1303: ('buff', 5, None, ''),
     1401: ('heal', 7, None, 'living'), 1501: ('heal', 9, None, 'living'), 1601: ('heal', 11, None, 'living'),
     2111: ('buff', 1, None, ''), 2202: ('attack', 3, None, ''), 2203: ('buff', 3, None, ''),
     2209: ('buff', 3, None, ''), 2211: ('buff', 3, None, ''), 2304: ('buff', 5, None, ''),
     2305: ('attack', 5, None, ''), 2307: ('attack', 5, None, ''), 2308: ('attack', 5, None, ''),
-    2406: ('buff', 7, None, ''), 2504: ('buff', 9, None, ('XQCSAM',)), 2505: ('attack', 9, None, ''),
+    2406: ('buff', 7, None, ''), 2504: ('buff', 9, None, ('XQCSAM',)),
     2506: ('attack', 9, None, ''), 2602: ('buff', 12, None, ''), 2604: ('attack', 12, None, ''),
     2701: ('attack', 14, None, ''), 2702: ('attack', 14, None, ''), 2704: ('buff', 14, None, ''),
     2705: ('attack', 14, None, ''), 2802: ('attack', 16, None, ''), 2803: ('attack', 16, None, ''),
@@ -1122,10 +1122,11 @@ PLACED_ID = 250
 
 # The game's own creatures can be placed too. PST mostly gives them their scripts per area (INI sections, ARE actors), and those
 # belong to that area's story, so a placed one gets this mod's AI: XQMELEE, or a caster script made from what the CRE has
-# memorised. Use of each spell the game's enemies carry (pst_spells.csv, SPELL_AREAS.md); one that is not here is never cast.
+# memorised. Use of each spell the game's enemies carry (pst_spells.csv, SPELL_AREAS.md); one that is not here is never cast
+# (Desert Hell, 2505: banned by the owner, 2026-12-29).
 GAME_SPELLS = {
     'attack': {1103, 1204, 1301, 2101, 2107, 2113, 2115, 2116, 2121, 2201, 2207, 2212, 2213, 2218, 2301, 2305, 2308, 2309, 2402,
-               2405, 2410, 2501, 2502, 2505, 2604, 2804, 2805},
+               2405, 2410, 2501, 2502, 2604, 2804, 2805},
     'buff': {1101, 1201, 1303, 2102, 2111, 2209, 2214, 2219, 2304, 2312, 2406, 2408},
     'heal': {1102, 1202, 1401}}
 

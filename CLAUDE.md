@@ -43,7 +43,7 @@ Hard rules:
     PST's own Hargrimm does (`1500HARG.BCS`), so they run out. Never `ForceSpell` (needs no memorised spell, never runs out) or
     `ReallyForceSpell` (also skips the casting time). Keep `SetInterrupt(FALSE)` / `(TRUE)` round every cast.
   - Pick spells only from [research/encounters/caster_spells.md](research/encounters/caster_spells.md) (`SPELL_LIST` in `modgen.py`, which
-    stops the build otherwise). Protection from Evil is banned (owner, 2026-12-26). The undead get no cures, Blessing or Aid.
+    stops the build otherwise). Protection from Evil (owner, 2026-12-26) and Desert Hell (owner, 2026-12-29) are banned. The undead get no cures, Blessing or Aid.
   - A spell whose blast hits everyone (Call Lightning, Ice Knife, Force Missiles) gets a row in `SELF_HIT` in `modgen.py`, so it
     is cast only when the target is too far away for the blast to reach the caster. Before giving a caster a new
     spell, look it up in `D:\pst-ee-forever\docs\SPELL_AREAS.md`: "everyone" in the Takes column = needs a row.
