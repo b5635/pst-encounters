@@ -2,7 +2,7 @@
 
   python -I pages.py
 
-Pages: index (what the mod is), maps (the ambush maps in the mod, with every file made for them), unused (9B maps
+Pages: maps (the ambush maps in the mod, with every file made for them), unused (9B maps
 we made and left out), process (how a map is made), ambushes (groups, creatures, stats, how an ambush starts), mausoleum
 (tombpage.py), hive casters (hivepage.py), tenement of thugs (tenementpage.py), dustman casters (dustpage.py), collector
 mages (collectorpage.py),
@@ -42,7 +42,7 @@ code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-si
 .short{margin:18px 0}.short iframe{display:block;width:min(320px,100%);aspect-ratio:9/16;height:auto;border:0;border-radius:6px;background:#000}
 @media(max-width:760px){.row,.small{grid-template-columns:1fr}}'''
 
-PAGES = [('index.html', 'Planescape Torment Encounters'), ('maps.html', 'Maps in the mod'), ('unused.html', 'Maps we left out'),
+PAGES = [('maps.html', 'Maps in the mod'), ('unused.html', 'Maps we left out'),
          ('process.html', 'How a map is made'), ('ambushes.html', 'Ambushes'), ('mausoleum.html', 'The Mausoleum'),
          ('hive.html', 'Hive casters'), ('tenement.html', 'Tenement of Thugs'), ('dustmen.html', 'Dustman casters'),
          ('collectors.html', 'Collector mages'), ('trashwarrens.html', 'Trash Warrens and village thugs'),
@@ -95,53 +95,6 @@ KIND = {'south_open': 'open to the south', 'east_west': 'street running east to 
 
 def art_of(st, kind, s):
     return (f'{W}/final/{st}/{st}_{kind}_{s}_d.png' if st[0] == 'G' else f'{W}/final/{st}_{kind}_{s}_day.png')
-
-
-# ---------------------------------------------------------------- index
-def index_page(maps):
-    body = f'''<h1>Planescape Torment Encounters</h1>
-<p>A small mod for Planescape: Torment: Enhanced Edition. Walk between the street areas of Sigil and now and then
-you get jumped, the way Baldur's Gate II does it: you hear "You have been waylaid by enemies and must defend yourself!",
-the screen cuts to a short side street, and a gang, a cult or something worse comes at you. Win the fight and walk
-off the map's edge to go back where you were.</p>
-<p>There are {len(maps)} ambush maps and {len(modgen.G)} kinds of encounter. The maps were made with an image model
-trained on Planescape's own Hive and Ward art. Every enemy uses spells and bodies the game already has; a few
-monsters (yuan-ti, orogs, skeletons, elementals, animated armour) borrow their sprites from Baldur's Gate II and
-Icewind Dale.</p>
-<h2>Pages</h2>
-<ul>
-<li><a href="maps.html">Maps in the mod</a>: every ambush map, with its walkable area, height map, light map, a
-night shot and the HD version.</li>
-<li><a href="unused.html">Maps we left out</a>: the other maps the model made, and why they didn't make it.</li>
-<li><a href="process.html">How a map is made</a>: from a block sketch to a playable area, step by step.</li>
-<li><a href="ambushes.html">Ambushes</a>: who attacks you, their stats and spells, and how an ambush is
-triggered.</li>
-<li><a href="mausoleum.html">The Mausoleum</a>: the optional part with new undead in the Mausoleum, room by room,
-before and after.</li>
-<li><a href="hive.html">Hive casters</a>: the optional part where about one in three of the returning Hive Thugs
-is a priest or a wizard.</li>
-<li><a href="tenement.html">Tenement of Thugs</a>: the optional part where two Starved Dog Veterans become a level 5
-mage and two empty rooms get groups of six weaker recruits.</li>
-<li><a href="dustmen.html">Dustman casters</a>: the optional part where about one in three of the generic Dustmen in
-the Mortuary and Hive is a priest or a wizard, and two Dustmen in the Mortuary yard are fixed casters.</li>
-<li><a href="collectors.html">Collector mages</a>: the optional part where the generic Collectors in the Hive are
-level 2 mages in the Collector's robe.</li>
-<li><a href="trashwarrens.html">Trash Warrens and village thugs</a>: the optional part where six of the Trash Warrens'
-thugs are a mage, a priest or a bariaur brute, and one in three Buried Village thug spawns is a Village Mage.</li>
-<li><a href="catacombs.html">Catacombs</a>: the optional part with new skeletons and shadows in the Weeping Stone
-Catacombs, and the Varg packs there sometimes fielding one instead.</li>
-<li><a href="alley.html">Alley of Dangerous Angles</a>: the optional part where Krystall and Rotten William carry
-one-use items, and one in four Razor Angels and Darkalley Shivs is a mage.</li>
-<li><a href="undersigil.html">Undersigil</a>: the optional part that replaces the Undersigil's spawn tables with
-level-gated encounters: the game's own worms and fiends, beetles, lizardmen with a shaman, orogs, salamanders,
-minotaurs, a marilith and a black-clad human band.</li>
-</ul>
-<h2>Installing</h2>
-<p>It's a WeiDU mod (<code>setup-pst_encounters.exe</code>). You pick how often ambushes happen: rare (about 1 trip in
-20), normal (1 in 10) or frequent (1 in 5). If you play with PST:EE Forever there are two optional HD downloads, one
-for the maps and one for the ported monsters.</p>
-<p class=note>Status: being tested in a sandbox copy of the game. Not released yet.</p>'''
-    page('index.html', 'Planescape Torment Encounters', body)
 
 
 # ---------------------------------------------------------------- maps
@@ -581,7 +534,6 @@ monsters were scaled down from their BG2 versions to fit Planescape, where a Hiv
 def main():
     os.makedirs(IMG, exist_ok=True)
     maps = mapset.maps()
-    index_page(maps)
     maps_page(maps)
     unused_page(maps)
     process_page()

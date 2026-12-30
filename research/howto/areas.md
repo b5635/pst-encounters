@@ -110,7 +110,7 @@ caster blocks plus `TENEMENT_COMMON`. It starts at or near its post (no BAF_COMM
 - Tests: `tenement.lua` (real fight, the mage casts, 3 mages / 12 recruits / 5 veterans) and `tenement_recruits.lua` (the
   twelve fight in their room). They change no hit points or stats.
 - Website: `tenementpage.py` writes `docs/pst_encounters/tenement.html` (cards for the mage and the recruit); `pages.py` puts
-  it in the site navigation and the index.
+  it in the site navigation, and the landing page (`docs/index.html`) links it too.
 
 ### B5. The Catacombs
 
