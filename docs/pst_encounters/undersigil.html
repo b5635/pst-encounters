@@ -153,21 +153,28 @@ per round · polearm 1d10+1 slashing (+1 to hit) · 450 XP · armour sound: leat
 <p>The Lizardman Shaman, both Undersigil Battlemages and the Undersigil Cleric are the casters. Their spells are
 memorised in the creature, so they run out, and the scripts ask with <code>HaveSpell</code> before <code>Spell</code>.
 Nothing uses <code>ForceSpell</code>.</p>
-<p>The battlemages are level 9 wizards. Their spells use the 4/3/3/2 level 1-4 wizard slots; the allowed list has no
-general level 5 spell for them.</p>
+<p>The battlemages are level 9 wizards. They have four 1st-level, three 2nd-level, three 3rd-level and two 4th-level
+spells; no 5th-level spell is used for them.</p>
 <ul>
 <li><b>Lizardman Shaman</b> (level 5 priest): Curse, two Spiritual Hammers, one Call Lightning, Blessing and one Cure
 Light Wounds for itself.</li>
-<li><b>Undersigil Battlemage, male band</b> (level 9 wizard): Level 1: three Magic Missiles, Blindness; Level 2:
-Adder's Kiss, Ice Knife; Level 3: three Ball Lightnings; Level 4: two Force Missiles; opens with Blur.</li>
-<li><b>Undersigil Battlemage, female band</b> (level 9 wizard): Level 1: three Magic Missiles, Blindness; Level 2:
-Adder's Kiss, Ice Knife, Horror; Level 3: three Ball Lightnings; Level 4: Confusion; opens with Shroud of Shadows.</li>
+<li><b>Undersigil Battlemage, male band</b> (level 9 wizard): his 1st-level spells are three Magic Missiles and
+Blindness; 2nd level are Adder's Kiss and Ice Knife; 3rd level are three Ball Lightnings; and 4th level are two Force
+Missiles. He opens with Blur.</li>
+<li><b>Undersigil Battlemage, female band</b> (level 9 wizard): her 1st-level spells are three Magic Missiles and
+Blindness; 2nd level are Adder's Kiss, Ice Knife and Horror; 3rd level are three Ball Lightnings; and 4th level is
+Confusion. She opens with Shroud of Shadows.</li>
 <li><b>Undersigil Cleric</b> (level 6 priest): Curse, two Spiritual Hammers, one Call Lightning, Blessing and one Cure
 Light Wounds for itself.</li>
 </ul>
-<p>Every spell is one Planescape: Torment already has. Call Lightning and Ice Knife hit everyone near the target, so
-the scripts wait until the target is far enough away from the caster. The casters keep to the spot where they
-appeared like the game's 2000CATI creatures, and run out and fight by hand.</p>
+<p>The battlemages' spells work like this: Magic Missile never misses and allows no save. Blindness, Horror and
+Confusion allow a saving throw: Blindness blinds, Horror makes the target flee, and Confusion leaves the target
+confused. Adder's Kiss does acid damage with no save. Ice Knife needs an attack roll and hits everyone near the target.
+Ball Lightning does damage, with a save for half. Force Missiles damages everyone near the target. Blur makes the
+caster harder to hit. Shroud of Shadows is the game's own dark-mage spell; in the game it briefly darkens the screen.</p>
+<p>Every spell is one Planescape: Torment already has. Call Lightning, Ice Knife and Force Missiles hit everyone near
+the target, so the scripts wait until the target is far enough away from the caster. The casters keep to the spot
+where they appeared like the game's 2000CATI creatures, and run out and fight by hand.</p>
 
 <h2>The scripts and your save</h2>
 <p>The component replaces the six area scripts AR2000A, B, C, EA, EB and EC. The game scripts' own spawning mechanics,

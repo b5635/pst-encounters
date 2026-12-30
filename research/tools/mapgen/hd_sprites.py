@@ -264,29 +264,15 @@ def st_build(base, force=False):
     if not force and all(os.path.exists(o) for o in outs) and \
             min(map(os.path.getmtime, outs)) >= max(map(os.path.getmtime, files)):
         return ''
-    where = {}  # composite frame -> (clip file, row); clips are read one at a time when a frame needs them
-    for fn in files:
-        with np.load(fn) as z:
-            for j, i in enumerate(z['frame']):
-                where[int(i)] = fn, j
-    clip = {}
-
-    def hd_of(i):
-        fn, j = where[i]
-        if fn not in clip:
-            clip.clear()
-            with np.load(fn) as z:
-                clip[fn] = z['rgb'], tuple(int(v) for v in z['cell'])
-        rgb, cell = clip[fn]
-        return rgb[j], cell
+    hd = SP.calm(cb, SP.Clips(files))  # read a clip at a time, the made-up detail held still from frame to frame
     M, K = SP.MARGIN, SP.SCALE
     pal, reg = SP.guide_palette(cb), SP.used_regions(cb)
     out = {n: [None] * len(b.frames) for n, b in bams.items()}
     for j, pk in enumerate(parts):
-        if j not in where or all(out[n][i] is not None for n, i in pk):
+        if j not in hd or all(out[n][i] is not None for n, i in pk):
             continue
         F = cb.frames[j]
-        rgba = SP.hd_frame(F, *hd_of(j), pal, reg)[0]  # (F.h + 2M) * K x (F.w + 2M) * K
+        rgba = SP.hd_frame(F, *hd[j], pal, reg)[0]  # (F.h + 2M) * K x (F.w + 2M) * K
         # which pieces own each x1 pixel of the composite (with margin): the owners of the nearest body pixel
         h, w = F.h + 2 * M, F.w + 2 * M
         own = np.zeros((len(pk), h, w), bool)
