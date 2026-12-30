@@ -22,7 +22,7 @@ cre('XQCUT', 'Hive Cutthroat', 'THUGV1', anim=0xF006, hp=20, ac=7, th=18, lvl=3,
 | `att` | attacks per round, 1 if left out |
 | `st`, `dx`, `co` | strength, dexterity, constitution |
 | `wpn` | weapon, see below |
-| `ai` | script. Left out = `XQMELEE`, walks up and hits. A caster has its own code here |
+| `ai` | script. Left out = `XQMELEE`, walks up and hits (ambushes only, an optional part needs its own). A caster has its own code here |
 | `loot` | 1 trinkets and coppers, 2 silver, 3 gold and scrolls, 4 a lot of coppers. Left out = nothing |
 | `colors` | four palette numbers, see below |
 | `keep=True` | keeps the template's weapon, items and abilities. **`wpn`, `loot`, `st`, `dx` and `co` do nothing then** |

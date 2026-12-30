@@ -196,8 +196,9 @@ The two Undersigil Battlemages are level 9 wizards with different spell selectio
 DEX 15, CON 13 and 900 kill XP match the level 9 Hedge Wizard Adept. He throws force, frost and meteors behind Blur
 and gives the fighter beside him Strength; she curses, scares and confuses behind Shroud of Shadows. Both keep Fire and Ice
 for when nobody of their own side is left to be hit by it. The Lizardman Shaman, both
-battlemages and the Undersigil Cleric have memorised spells and use them up; they never use `ForceSpell`. The casters
-keep to their spawn point like the area's own creatures, then fight by hand. The six placed creatures in the area file
+battlemages and the Undersigil Cleric have memorised spells and use them up; they never use `ForceSpell`. When
+the spells are gone they fight by hand. All the new creatures stay near their spawn point until they see you, like the
+area's own creatures. The six placed creatures in the area file
 - five Larval Worms and Sohmien the horse - and everything else in AR2000 are left alone. The new tables take effect
 the next time the Undersigil loads; creatures already standing in a save keep their old scripts until the game's usual
 clean-up.

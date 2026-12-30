@@ -892,38 +892,39 @@ UNDER_UNUSED = ('XQDEMO', 'XQMINL')
 # SALAMAND/FROSTSAL salamanders, MIN8013/MINLRD minotaurs, LM1HWAX/LM2HWNA/LIZKING/LMSHAM1 lizard men); the weapons
 # are the mod's PST generic items with the source dice where a die from the PST list matches. Lizardmen draw the axe,
 # halberd or club layers of their IWD bodies with wanim (AX/HB/CL). Resource names and stats checked by check.py.
+# All of them need an ai of this component: the default XQMELEE is compiled by the ambushes only, and walks up to Player1.
 cre('XQDEMO', 'Demogorgon', 'THUGV1', anim=0x1300, hp=290, ac=-12, th=-8, att=5, lvl=25, st=25, dx=20, co=22, xp=36000,
-    wpn='IMAC1D6', race=62, gen=255, port=True, loot=5, under=True)
+    wpn='IMAC1D6', race=62, gen=255, port=True, loot=5, ai='XQUMELEE', under=True)
 cre('XQUORO', 'Orog', 'THUGV1', anim=0xE700, hp=26, ac=5, th=16, lvl=3, st=17, dx=12, co=16, xp=150, wpn='ISWD1D8',
-    race=47, gen=255, port=True, loot=1, under=True)
+    race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
 cre('XQUOROE', 'Orog Elite', 'THUGV1', anim=0xE710, hp=34, ac=4, th=15, lvl=4, st=18, dx=12, co=17, xp=250,
-    wpn='ISWD1D10', race=47, gen=255, port=True, loot=1, under=True)
+    wpn='ISWD1D10', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
 cre('XQUOROC', 'Orog Chieftain', 'THUGV1', anim=0xE720, hp=50, ac=3, th=13, att=2, lvl=7, st=19, dx=12, co=18,
-    xp=1200, wpn='ISWD2D8', race=47, gen=255, port=True, loot=3, under=True)
+    xp=1200, wpn='ISWD2D8', race=47, gen=255, port=True, loot=3, ai='XQUMELEE', under=True)
 cre('XQBBET', 'Black Beetle', 'THUGV1', anim=0xE220, hp=16, ac=4, th=19, lvl=2, st=9, dx=9, co=9, xp=120,
-    wpn='ISWD1D12', race=47, gen=255, port=True, loot=1, under=True)
+    wpn='ISWD1D12', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
 cre('XQCBEET', 'Copper Beetle', 'THUGV1', anim=0xE200, hp=24, ac=3, th=17, lvl=1, st=9, dx=9, co=9, xp=120,
-    wpn='IMAC3D6', race=47, gen=255, port=True, loot=1, under=True)
+    wpn='IMAC3D6', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
 cre('XQRHINO', 'Rhinoceros Beetle', 'THUGV1', anim=0xE230, hp=84, ac=2, th=12, att=2, lvl=12, st=20, dx=9, co=9,
-    xp=4000, wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, under=True)
+    xp=4000, wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQSALF', 'Fire Salamander', 'THUGV1', anim=0xE900, hp=56, ac=5, th=13, att=2, lvl=8, st=9, dx=9, co=9, xp=2000,
-    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, under=True)
+    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQSALC', 'Frost Salamander', 'THUGV1', anim=0xE910, hp=56, ac=2, th=13, att=2, lvl=8, st=9, dx=9, co=9, xp=2000,
-    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, under=True)
+    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQMINO', 'Minotaur', 'THUGV1', anim=0xE070, hp=45, ac=6, th=9, att=2, lvl=6, st=18, dx=9, co=9, xp=3000,
-    wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, under=True)
+    wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQMINL', 'Minotaur Lord', 'THUGV1', anim=0xE070, hp=142, ac=-5, th=5, att=3, lvl=20, st=19, dx=16, co=18,
-    xp=6000, wpn='ISWD1D12', race=47, gen=255, port=True, loot=3, under=True)
+    xp=6000, wpn='ISWD1D12', race=47, gen=255, port=True, loot=3, ai='XQUMELEE', under=True)
 cre('XQLIZM', 'Lizardman', 'THUGV1', anim=0xE510, hp=15, ac=5, th=19, att=2, lvl=2, st=18, dx=9, co=9, xp=65,
-    wpn='ISWD1D10', wanim='AX', race=47, gen=255, port=True, loot=1, under=True)
+    wpn='ISWD1D10', wanim='AX', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
 cre('XQLIZE', 'Lizardman Elite', 'THUGV1', anim=0xE500, hp=33, ac=4, th=16, att=2, lvl=5, st=18, dx=13, co=13,
-    xp=310, wpn='ISWD2D8', wanim='HB', race=47, gen=255, port=True, loot=1, under=True)
+    xp=310, wpn='ISWD2D8', wanim='HB', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
 cre('XQLIZB', 'Lizardman Brute', 'THUGV1', anim=0xE520, hp=63, ac=3, th=13, att=2, lvl=8, st=19, dx=13, co=13,
-    xp=1300, wpn='IDAG2D10', race=47, gen=255, port=True, loot=2, under=True)
+    xp=1300, wpn='IDAG2D10', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQLIZS', 'Lizardman Shaman', 'THUGV1', anim=0xE500, hp=30, ac=4, th=17, att=2, lvl=5, st=17, dx=13, co=13,
     xp=850, wpn='IMAC2D8', wanim='CL', ai='XQLIZS', race=47, gen=255, port=True, loot=2, cls=3, under=True)
 cre('XQMARI', 'Marilith', 'THUGV1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=16, xp=23000,
-    wpn='ISWD1D8', race=62, gen=255, port=True, loot=4, under=True)
+    wpn='ISWD1D8', race=62, gen=255, port=True, loot=4, ai='XQUMELEE', under=True)
 # The Undersigil's own people. Bodies: PST upper-class townie male/female (the nobleman/noblewoman look), the thug
 # (0xF006), the thug boss (0xF054) or bariaur (0xF056), and male/female tieflings (0xF055/0xF053). Clothes are black
 # (PAL32 row 5) or dark grey (row 197). Stats are ours [INFERRED], kept near PST's Hive thug and Thug Boss range:
@@ -940,11 +941,11 @@ cre('XQUCL1', 'Undersigil Cleric', 'AOLA', anim=0xF055, hp=30, ac=6, th=17, lvl=
 cre('XQUCL2', 'Undersigil Cleric', 'AOLA', anim=0xF053, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=450,
     wpn='IMAC1D8', ai='XQUCL2', loot=2, colors=[7, 5, 41, 197], race=64, under=True)
 cre('XQURDR', 'Undersigil Raider', 'THUGV1', hp=26, ac=5, th=16, lvl=4, st=16, dx=14, co=14, xp=175,
-    wpn='ISWD1D8', loot=1, colors=[41, 5, 40, 197], under=True)
+    wpn='ISWD1D8', loot=1, colors=[41, 5, 40, 197], ai='XQUMELEE', under=True)
 cre('XQUMRD', 'Undersigil Marauder', 'GANGLDR', hp=44, ac=4, th=14, att=2, lvl=6, st=17, dx=14, co=15, xp=450,
-    wpn='ISWD2D8', loot=2, colors=[93, 5, 40, 197], under=True)
+    wpn='ISWD2D8', loot=2, colors=[93, 5, 40, 197], ai='XQUMELEE', under=True)
 cre('XQUMRB', 'Undersigil Marauder', 'BARIA', hp=46, ac=5, th=15, att=2, lvl=6, st=17, dx=12, co=16, xp=450,
-    wpn='POLEARM', loot=2, colors=[91, 5, 130, 197], under=True)
+    wpn='POLEARM', loot=2, colors=[91, 5, 130, 197], ai='XQUMELEE', under=True)
 # Level 9 wizard slots are 4/3/3/2/1, all in use. The two battlemages differ: he throws force, frost and meteors behind Blur and
 # makes the marauder beside him stronger, she curses, scares and confuses behind Shroud of Shadows. The clerics differ too.
 CASTERS['XQUBM1'] = dict(attack={2107: 3, 2115: 1, 2207: 1, 2301: 2, 2305: 1, 2405: 2, 2506: 1}, buff={2216: 1}, heal={},
@@ -1897,17 +1898,14 @@ END
     return ''.join(out)
 
 
-def baf_under_caster(c):
-    """An Undersigil caster: the hostiles are made by the area script, so no ambush bookkeeping. The creature keeps to
-    its spawn point like the game's 2000CATI creatures; the spell blocks are the usual HaveSpell + Spell ones. A buff for
-    the fighter beside it goes off before anybody is in sight."""
-    ally = ally_blocks(c, ['!LOS(NearestEnemyOf(Myself),40)'])
-    return '''IF
+# The hostiles of the Undersigil are made by the area script, so they need no ambush bookkeeping. Like the game's 2000CATI
+# creatures they keep to their spawn point, and go when the area script clears the last wave (AR2000Destroy_Cattys).
+UNDER_START = '''IF
   OnCreation()
 THEN
   RESPONSE #100
     SavePlace()
-''' + ('    Continue()\n' if ally else '') + '''END
+END
 
 IF
   Global("AR2000Destroy_Cattys","GLOBAL",1)
@@ -1917,7 +1915,8 @@ THEN
     DestroySelf()
 END
 
-''' + ally + caster_blocks(c) + '''
+'''
+UNDER_POST = '''
 IF
   !NearSavedLocationPST(5)
 THEN
@@ -1932,6 +1931,15 @@ THEN
     RandomWalk()
 END
 '''
+BAF_UNDER_MELEE = UNDER_START + BAF_CAT_MELEE + UNDER_POST
+
+
+def baf_under_caster(c):
+    """An Undersigil caster: the usual HaveSpell + Spell blocks between the two parts above. A buff for the fighter beside it
+    goes off before anybody is in sight, in the same pass as SavePlace()."""
+    ally = ally_blocks(c, ['!LOS(NearestEnemyOf(Myself),40)'])
+    start = UNDER_START.replace('    SavePlace()\n', '    SavePlace()\n    Continue()\n') if ally else UNDER_START
+    return start + ally + caster_blocks(c) + UNDER_POST
 
 
 # What the 18 scripts of the Hive Thugs (0100THG1 ... 0400THG5) share, without their Attack: that runs until the target is dead, so
@@ -2870,6 +2878,7 @@ def main():
             baf_trash_caster(CASTERS[k]) if k in CASTERS else TRASH_MELEE)
     for name in UNDER_SCRIPTS:
         open(os.path.join(MOD, 'baf', 'undersigil', name + '.baf'), 'w').write(baf_under_spawn(name))
+    open(os.path.join(MOD, 'baf', 'undersigil', 'XQUMELEE.baf'), 'w').write(BAF_UNDER_MELEE)
     for k in UNDER_AI:
         open(os.path.join(MOD, 'baf', 'undersigil', k + '.baf'), 'w').write(baf_under_caster(CASTERS[k]))
     for k, c in {**{k: c for k, c in CASTERS.items() if k not in tomb and k not in cat and k not in HIVE_CRE and k not in ten and k not in DUST_CRE and k not in COLL_CRE and k not in TRASH_ALL and k not in ALLEY_CRE and k not in UNDER_AI}, **placed_scripts()}.items():

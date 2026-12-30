@@ -193,7 +193,9 @@ EA/EB/EC. The component replaces those six scripts with level-gated encounter ta
 A/B/C set adds the glabrezu. `XQDEMO` and `XQMINL` are in `UNDER_UNUSED`: their CREs and scripts stay installed but
 they are not in the tables. Worms, Trelons and glabrezus are the game's own CREs; the other creatures
 are `under=True` and stay out of the ambushes and the editor picker. The casters (Lizardman Shaman, the level 9 male
-and female battlemages and the Undersigil Cleric) use `baf_under_caster()` and the ordinary memorised `CASTERS` rows;
+and female battlemages and the Undersigil Cleric) use `baf_under_caster()` and the ordinary memorised `CASTERS` rows; all
+the others use `XQUMELEE` (`BAF_UNDER_MELEE`). Both keep to the spawn point and go with the game's clean-up
+(`AR2000Destroy_Cattys`);
 the battlemages match the level 9 Hedge Wizard Adept (hp 36, AC 7, THAC0 18, 900 XP) and have different level 1-4
 spell sets; see
 [casters.md](casters.md#undersigil-casters-component-19). The six placed ARE actors (five

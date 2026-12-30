@@ -26,7 +26,7 @@ Every one of these really happened. Look for what you see, then read the cause b
 | You see | Cause | Fix |
 |---|---|---|
 | One enemy fewer than planned | a typo in a group's list | `check.py` finds it |
-| It stands there and does nothing | `ai` names a script that does not exist | casters need a `CASTERS` row with the same code. `check.py` finds it |
+| It stands there and does nothing | `ai` names a script that does not exist, or one that only another component compiles | casters need a `CASTERS` row with the same code. An optional part must not use the default `XQMELEE`: that is the ambushes'. `check.py` finds both |
 | New creature never comes | it is in no group and no area | `roster.py <code>` says `nowhere` |
 | Old thugs in a Hive area | they were already in the saved game | wait for the respawn or use another save |
 | Mausoleum creatures drop dead | Strahan is dead in that save | save 000700026 |

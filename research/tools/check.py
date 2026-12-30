@@ -58,6 +58,18 @@ def caster_problems():
   return out
 
 
+def script_problems():
+  """Each optional part installs on its own, so it must compile the mod's scripts its creatures use (howto/pitfalls.md)."""
+  mod, out = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters"), []
+  for f in sorted(glob.glob(os.path.join(mod, "lib", "*.tpa"))):
+    tpa, own = open(f, encoding="utf-8").read(), set()
+    for d in re.findall(r"^COMPILE ~pst_encounters/(baf/\w+)~", tpa, re.M):
+      own |= {os.path.basename(b)[:-4] for b in glob.glob(os.path.join(mod, d, "*.baf"))}
+    for ai in sorted(set(re.findall(r"WRITE_ASCII 0x248 ~(XQ\w+)~", tpa)) - own):
+      out.append(f"lib/{os.path.basename(f)}: creatures use {ai}, which this component does not compile")
+  return out
+
+
 def facing_problems(g):
   """A Mausoleum creature on the spot of one of the game's own faces the same way (CLAUDE.md, creature rules)."""
   sys.path.insert(0, os.path.join(HERE, "mapgen"))
@@ -351,6 +363,7 @@ def main(a):
       bad.append("mod/pst_encounters/lib/bamshadow.tsv differs from Forever's data/bamshadow_mods.tsv: copy it there,"
                  " then run Forever's sprite_depth.py shadows")
   bad += caster_problems()
+  bad += script_problems()
   bad += facing_problems(game("pstee_clean"))
   bad += roster_problems(game("pstee_clean"))
   bad += tenement_problems(game("pstee_clean"))

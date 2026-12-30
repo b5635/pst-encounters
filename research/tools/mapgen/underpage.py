@@ -190,8 +190,10 @@ drops a stream of meteors on one target. Tasha's laughter makes men easier to hi
 Fire and Ice burns and freezes everyone near the target, so it is kept until the mage's own side is gone. Force Missiles damages everyone near the target. Blur makes the
 caster harder to hit. Shroud of Shadows is the game's own dark-mage spell; in the game it briefly darkens the screen.</p>
 <p>Every spell is one Planescape: Torment already has. Call Lightning, Ice Knife and Force Missiles hit everyone near
-the target, so the scripts wait until the target is far enough away from the caster. The casters keep to the spot
-where they appeared like the game's 2000CATI creatures, and run out and fight by hand.</p>
+the target, so the scripts wait until the target is far enough away from the caster. When the spells run out they fight
+by hand.</p>
+<p>All the new creatures stay near the spot where they appeared until they see you, like the game's 2000CATI
+creatures.</p>
 
 <h2>The scripts and your save</h2>
 <p>The component replaces the six area scripts AR2000A, B, C, EA, EB and EC. The game scripts' own spawning mechanics,
