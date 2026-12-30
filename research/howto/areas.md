@@ -109,6 +109,8 @@ caster blocks plus `TENEMENT_COMMON`. It starts at or near its post (no BAF_COMM
 - The editor's **Tenement component** switch shows the area with the mage and recruits; the **Modded areas** filter lists AR0403.
 - Tests: `tenement.lua` (real fight, the mage casts, 3 mages / 12 recruits / 5 veterans) and `tenement_recruits.lua` (the
   twelve fight in their room). They change no hit points or stats.
+- Website: `tenementpage.py` writes `docs/pst_encounters/tenement.html` (cards for the mage and the recruit); `pages.py` puts
+  it in the site navigation and the index.
 
 ### B5. The Catacombs
 

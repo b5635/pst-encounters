@@ -27,6 +27,7 @@ you're back where you were.
   dialogue, scripts and items ([more](https://b5635.github.io/pst-encounters/pst_encounters/dustmen.html))
 - Optional: the Tenement of Thugs gains a level 5 Starved Dog mage in place of two veterans, and two bigger groups of
   weaker Starved Dog recruits in its empty rooms
+  ([more](https://b5635.github.io/pst-encounters/pst_encounters/tenement.html))
 - Optional: the generic Collectors that respawn in the Hive are level 2 mages, still in the Collector's robe
   ([more](https://b5635.github.io/pst-encounters/pst_encounters/collectors.html))
 - Optional: six of the Trash Warrens' thugs are a level 4 mage, a level 4 priest or a level 5 bariaur brute, and one
@@ -45,8 +46,7 @@ you're back where you were.
   Darkalley Shivs is a level 2 mage
   ([more](https://b5635.github.io/pst-encounters/pst_encounters/alley.html))
 - Optional: the Undersigil's spawn tables become level-gated encounters with the game's worms and fiends, beetles,
-  lizardmen with a shaman, orogs, salamanders, minotaurs, a marilith, Demogorgon after Carceri, and a black-clad human
-  band
+  lizardmen with a shaman, orogs, salamanders, minotaurs, a marilith and a black-clad human band
   ([more](https://b5635.github.io/pst-encounters/pst_encounters/undersigil.html))
 
 ## Install

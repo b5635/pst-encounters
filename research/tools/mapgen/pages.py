@@ -4,7 +4,8 @@
 
 Pages: index (what the mod is), maps (the ambush maps in the mod, with every file made for them), unused (9B maps
 we made and left out), process (how a map is made), ambushes (groups, creatures, stats, how an ambush starts), mausoleum
-(tombpage.py), hive casters (hivepage.py), dustman casters (dustpage.py), collector mages (collectorpage.py),
+(tombpage.py), hive casters (hivepage.py), tenement of thugs (tenementpage.py), dustman casters (dustpage.py), collector
+mages (collectorpage.py),
 Trash Warrens and village thugs (warrenpage.py), catacombs (catacombpage.py), Alley of Dangerous Angles (alleypage.py).
 Reads E:/pst-mapgen (art, mod_build, hd, pages/shots from pageshots.py) and modgen.py's roster; writes JPG/PNG
 copies small enough to commit into docs/pst_encounters/img/.
@@ -43,7 +44,7 @@ code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-si
 
 PAGES = [('index.html', 'Planescape Torment Encounters'), ('maps.html', 'Maps in the mod'), ('unused.html', 'Maps we left out'),
          ('process.html', 'How a map is made'), ('ambushes.html', 'Ambushes'), ('mausoleum.html', 'The Mausoleum'),
-         ('hive.html', 'Hive casters'), ('dustmen.html', 'Dustman casters'),
+         ('hive.html', 'Hive casters'), ('tenement.html', 'Tenement of Thugs'), ('dustmen.html', 'Dustman casters'),
          ('collectors.html', 'Collector mages'), ('trashwarrens.html', 'Trash Warrens and village thugs'),
          ('catacombs.html', 'Catacombs'), ('alley.html', 'Alley of Dangerous Angles'),
          ('undersigil.html', 'Undersigil')]
@@ -119,6 +120,8 @@ triggered.</li>
 before and after.</li>
 <li><a href="hive.html">Hive casters</a>: the optional part where about one in three of the returning Hive Thugs
 is a priest or a wizard.</li>
+<li><a href="tenement.html">Tenement of Thugs</a>: the optional part where two Starved Dog Veterans become a level 5
+mage and two empty rooms get groups of six weaker recruits.</li>
 <li><a href="dustmen.html">Dustman casters</a>: the optional part where about one in three of the generic Dustmen in
 the Mortuary and Hive is a priest or a wizard, and two Dustmen in the Mortuary yard are fixed casters.</li>
 <li><a href="collectors.html">Collector mages</a>: the optional part where the generic Collectors in the Hive are
@@ -587,6 +590,8 @@ def main():
     tombpage.build()
     import hivepage
     hivepage.build()
+    import tenementpage
+    tenementpage.build()
     import dustpage
     dustpage.build()
     import collectorpage

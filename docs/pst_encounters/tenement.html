@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tenement of Thugs</title><style>body{background:#17171a;color:#e8e6e1;font:16px/1.55 "Segoe UI",system-ui,sans-serif;margin:0}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}a{color:#d9a24a}
+nav{background:#101012;border-bottom:1px solid #333;padding:10px 20px}nav a{margin-right:18px;text-decoration:none}
+nav a.on{color:#fff;font-weight:600}h1{margin:.2em 0 .3em}h2{margin-top:2em;border-bottom:1px solid #333;padding-bottom:4px}
+p,li{max-width:820px}img{max-width:100%;display:block;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.grid figure{margin:0}figcaption{font-size:14px;color:#aaa;margin-top:4px}
+.map{border:1px solid #333;border-radius:6px;padding:16px;margin:26px 0;background:#1d1d21}
+.map h3{margin:0 0 8px}.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.small{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+table{border-collapse:collapse;margin:10px 0;font-size:15px}td,th{border:1px solid #3a3a40;padding:4px 9px;text-align:left}
+th{background:#26262b}.tag{display:inline-block;background:#2c2c33;border-radius:3px;padding:0 6px;font-size:13px;margin-right:4px}
+code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}.cre{display:flex;gap:16px;align-items:flex-end;margin:0;padding:8px;background:#232328;border-radius:4px}
+.cre img.spr{image-rendering:pixelated;width:auto;max-height:230px;flex:none}.cre h4{margin:0 0 4px}.stats{margin:2px 0}
+.short{margin:18px 0}.short iframe{display:block;width:min(320px,100%);aspect-ratio:9/16;height:auto;border:0;border-radius:6px;background:#000}
+@media(max-width:760px){.row,.small{grid-template-columns:1fr}}</style></head><body><nav><a href="../index.html">PST encounters</a><a href="index.html">Planescape Torment Encounters</a><a href="maps.html">Maps in the mod</a><a href="unused.html">Maps we left out</a><a href="process.html">How a map is made</a><a href="ambushes.html">Ambushes</a><a href="mausoleum.html">The Mausoleum</a><a href="hive.html">Hive casters</a><a href="tenement.html" class=on>Tenement of Thugs</a><a href="dustmen.html">Dustman casters</a><a href="collectors.html">Collector mages</a><a href="trashwarrens.html">Trash Warrens and village thugs</a><a href="catacombs.html">Catacombs</a><a href="alley.html">Alley of Dangerous Angles</a><a href="undersigil.html">Undersigil</a></nav><main><h1>Tenement of Thugs</h1>
+<p>The Tenement of Thugs in the Hive is the Starved Dogs' squat. This optional part changes what waits inside: two of
+the game's Starved Dog Veterans are now Starved Dog Mages, and two empty rooms hold groups of six Starved Dog
+Recruits.</p>
+<p>The mage is a level 5 wizard on the Hive's female dweller body, in black and orange. The recruits are level 2
+Starved Dogs in black and brown, a step below the game's Barking Thugs. Every spell and body is one the game already
+has.</p>
+<p class=note>Sources: PST's AR0403 actors, its SDVET, SDMAGE and SDTHUG1 creatures, the 0403GANG and 0403GGNG
+scripts and the tenement's room layout (research/planescape/areas/hive.md, research/creatures/planescape/cre_full.csv),
+VERIFIED; making two veterans into a level 5 mage and filling the empty rooms with weaker recruits is our idea,
+INFERRED.</p>
+<h2>The new enemies</h2>
+<div class=cards><div class=cre><img class=spr src="img/cre_xqsdmag.png" alt="Starved Dog Mage"><div><h4>Starved Dog Mage <span class=tag>replaces a Veteran</span></h4>
+<p class=stats>Level 5 · HP 24 · AC 8 · THAC0 19 · 1 attack
+per round · dagger 1d4 piercing · 400 XP · armour sound: cloth</p>
+<p class=stats>Spells: Level 1: Magic Missile x2, Blindness, Chromatic Orb; Level 2: Ice Knife; Level 3: Ball Lightning. Opens with Level 2: Blur</p></div></div><div class=cre><img class=spr src="img/cre_xqsdrec.png" alt="Starved Dog Recruit"><div><h4>Starved Dog Recruit <span class=tag>six per room</span></h4>
+<p class=stats>Level 2 · HP 18 · AC 7 · THAC0 18 · 1 attack
+per round · dagger 1d6 piercing · 65 XP · armour sound: cloth</p>
+</div></div></div>
+<h2>What the mage casts</h2>
+<p>A level 5 wizard has four first-level slots, two second-level and one third-level. The mage fills them with two
+Magic Missiles, Blindness and Chromatic Orb at level 1, Ice Knife and Blur at level 2, and Ball Lightning at level 3.
+It opens with Blur, uses the rest while it has them, then fights with a dagger. Every spell is one the game already
+has, memorised in the creature, so it runs out. Its script uses <code>HaveSpell</code> and <code>Spell</code>, never
+<code>ForceSpell</code>.</p>
+<h2>How it works</h2>
+<p>In AR0403, two of the game's Starved Dog Veterans are replaced by the mage in the area's actor records. They keep
+their places and facing and use the mage's own script; the game's own Starved Dog Mage stays where it is, so the
+tenement has three mages in all. The other Starved Dogs are left alone.</p>
+<p>The recruits were not in the base game. A short block at the top of the tenement's area script creates the two
+groups of six once, using a global of its own: the warehouse's upper-left room and the bottom-right building's left
+room. They use the game's <code>0403GANG</code> script, so they fight with the rest of the gang.</p>
+<h2>Your save</h2>
+<p>The test used a save that had not visited the Tenement of Thugs: the two new mages and the twelve recruits were
+there. A save that has already loaded AR0403 can keep the Starved Dogs already in it; we did not test that case.</p>
+<p>The installer asks about this on its own, next to the Mausoleum, Hive casters, Dustman casters, Collector mages,
+Trash Warrens and village thugs, the Catacombs, Ravel's Maze, the Alley of Dangerous Angles and the Undersigil, and
+it works with or without the ambushes. <a href="mausoleum.html">The Mausoleum</a>, <a href="hive.html">Hive
+casters</a>, <a href="dustmen.html">Dustman casters</a>, <a href="collectors.html">Collector mages</a>,
+<a href="trashwarrens.html">Trash Warrens and village thugs</a>, <a href="catacombs.html">Catacombs</a>,
+<a href="alley.html">Alley of Dangerous Angles</a> and <a href="undersigil.html">Undersigil</a> have pages of their
+own too.</p>
+<p class=note>Source: <code>research/tools/mapgen/modgen.py</code>, which writes the installer.</p></main></body></html>
