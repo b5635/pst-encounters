@@ -300,8 +300,8 @@ CASTERS = {
     'XQRATH': dict(attack={2101: 1, 2107: 2, 2115: 1, 2207: 2, 2212: 1, 2301: 2}, buff={}, heal={}, pack=True),  # SPELRAT's own
     'XQNECR': dict(attack={2309: 2, 2213: 1, 2201: 2, 2115: 1, 2107: 2}, buff={2304: 1}, heal={}),  # Vampiric Touch, Cloak of Warding
     'XQSKPR': dict(attack={1103: 1, 1204: 3, 1301: 1}, buff={1303: 1}, heal={}, undead=True),  # Curse, Sp. Hammer, Call L., Prayer
-    'XQBHMG': dict(attack={2107: 2, 2207: 1, 2115: 1, 2301: 1, 2305: 1}, buff={2216: 1}, heal={},
-                   ally={2211: 1}),  # MM, Ice Knife, Blindness, Ball Lightning, Elysium's Tears, Blur; Strength
+    'XQBHMG': dict(attack={2307: 1, 2107: 2, 2207: 1, 2115: 1, 2301: 1, 2305: 1}, buff={2216: 1}, heal={},
+                   ally={2211: 1}),  # Hold Undead for Morte, MM, Ice Knife, Blindness, Ball L., Elysium's Tears, Blur; Strength
     'XQBHCL': dict(attack={1301: 1, 1204: 3, 1105: 1}, buff={1303: 1}, heal={1401: 1},
                    ally={1201: 1}),  # Call Lightning, Sp. Hammer, Halo, Prayer, Cure Serious; Aid
     'XQTNEC': dict(attack={2309: 2, 2213: 1, 2201: 2, 2115: 1, 2107: 2}, buff={2408: 1}, heal={}),  # the same with Shroud
@@ -346,20 +346,20 @@ SPELL_LIST = {
     1101: ('buff', 1, None, 'living'), 1201: ('buff', 3, None, 'living'),                             # Blessing, Aid
     2102: ('buff', 1, None, 'living'), 2216: ('buff', 3, None, ''), 2408: ('buff', 7, None, ''),      # Armor, Blur, Shroud
     1102: ('heal', 1, None, 'living'), 1202: ('heal', 3, None, 'living'),                             # Cure Light, Moderate
-    # Owner-approved 2026-12-29 (without Desert Hell, 2505, and Hold Undead, 2307: banned the same day). The level 6-9
+    # Owner-approved 2026-12-29 (without Desert Hell, 2505: banned the same day). The level 6-9
     # minimums are the engine's level gates (12/14/16/18).
     1105: ('attack', 1, None, ''), 1303: ('buff', 5, None, ''),
     1401: ('heal', 7, None, 'living'), 1501: ('heal', 9, None, 'living'), 1601: ('heal', 11, None, 'living'),
     2111: ('buff', 1, None, ''), 2202: ('attack', 3, None, ''), 2203: ('buff', 3, None, ''),
     2209: ('buff', 3, None, ''), 2211: ('buff', 3, None, ''), 2304: ('buff', 5, None, ''),
-    2305: ('attack', 5, None, ''), 2308: ('attack', 5, None, ''),
+    2305: ('attack', 5, None, ''), 2307: ('attack', 5, None, 'living'), 2308: ('attack', 5, None, ''),
     2406: ('buff', 7, None, ''), 2504: ('buff', 9, None, ('XQCSAM',)),
     2506: ('attack', 9, None, ''), 2602: ('buff', 12, None, ''), 2604: ('attack', 12, None, ''),
     2701: ('attack', 14, None, ''), 2702: ('attack', 14, None, ''), 2704: ('buff', 14, None, ''),
     2705: ('attack', 14, None, ''), 2802: ('attack', 16, None, ''), 2803: ('attack', 16, None, ''),
     2805: ('attack', 16, None, ''), 2902: ('attack', 18, None, ''), 2905: ('attack', 18, None, ''),
     2909: ('attack', 18, None, ''), 2912: ('attack', 18, None, '')}
-ONCE = {1103, 1105, 2115, 2308}  # one is enough: Curse, Halo and Tasha's Laughter last, and so does Blindness (60 s)
+ONCE = {1103, 1105, 2115, 2307, 2308}  # one is enough: Curse, Halo, Hold Undead and Tasha's last, and so does Blindness (60 s)
 
 # No second Blindness, Horror or Confusion at somebody who already has it (STATE.IDS).
 STATE_OF = {2115: 'STATE_BLIND', 2213: 'STATE_PANIC', 2402: 'STATE_CONFUSED', 2805: 'STATE_BLIND'}
@@ -405,6 +405,10 @@ REACH = 3  # Range() of a foe in melee reach
 # Fire and Ice hits everybody near its target but the caster (SPELL_AREAS.md), so it waits until the caster has nobody left
 # in sight to hurt. NumCreatureGT counts the creatures in the line of sight.
 ALONE = {2506}
+# Hold Undead (owner, 2026-12-29) is aimed only at the party's undead, by name: Morte and Vhailor are GENERAL.IDS UNDEAD in
+# their CREs, the Nameless One is HUMANOID [VERIFIED: cre_full.csv]. It holds 1 to 3 undead round its target, whichever side
+# they are on (SPELL_AREAS.md), so no undead caster may have it, nor one who comes with undead (the necromancers).
+PARTY_UNDEAD = {2307: ('Morte', 'Vhail')}
 TOUCH = {2309}  # Vampiric Touch
 
 # colors: PAL32 rows for the body's key ramps 4-7 (CRE 0x2C-0x2F). Bosses get their own look so they stand out from
@@ -1792,7 +1796,7 @@ def caster_blocks(c):
 
     def block(triggers, before, target, sp):
         first = f'    {before}\n' if before else ''
-        face = '    FaceObject(NearestEnemyOf(Myself))\n' if target != 'Myself' else ''
+        face = f'    FaceObject({target})\n' if target != 'Myself' else ''
         return ('\nIF\n' + ''.join(f'  {t}\n' for t in triggers) + f'''  HaveSpell({sp})
 THEN
   RESPONSE #100
@@ -1811,13 +1815,18 @@ END
     # that would hit the caster too (SELF_HIT), the target too close.
     # No timer between two spells: Spell itself waits until the caster's round is up (its casting aura), standing still. With
     # a timer the blocks below won in the meantime and it ran up to fight by hand (hedge wizard, 2026-12-22).
-    n = len(c['attack'])
+    for sp in c['attack']:  # these come first, while whom they work on is in sight
+        for who in PARTY_UNDEAD.get(sp, ()):
+            s += block([f'InParty("{who}")', f'LOS("{who}",40)', f'!StateCheck("{who}",STATE_INVISIBLE)', f'!HPPercentLT("{who}",1)'],
+                       None, f'"{who}"', sp)
+    attack = [sp for sp in c['attack'] if sp not in PARTY_UNDEAD]
+    n = len(attack)
 
     def gap(sp):
         """How far the target must be for this spell."""
         return ([f'!Range({foe},{SELF_HIT[sp]})'] if sp in SELF_HIT else []) + ([f'Range({foe},{REACH})'] if sp in TOUCH else []) + (['!NumCreatureGT([ENEMY],1)'] if sp in ALONE else [])
     for pick in (True, False):
-        for i, sp in enumerate(c['attack'], 1):
+        for i, sp in enumerate(attack, 1):
             t = SEES + gap(sp) + ([f'!StateCheck({foe},{STATE_OF[sp]})'] if sp in STATE_OF else [])
             if pick:
                 t.append(f'RandomNum({n},{i})')

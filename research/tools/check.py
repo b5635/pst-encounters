@@ -36,7 +36,11 @@ def caster_problems():
       for sp in {int(s) for s in re.findall(r"\bSpell\(NearestEnemyOf\(Myself\),(\d+)\)", block)}:
         if sp in self_hit and (not far or int(far[1]) < self_hit[sp]):
           out.append(f"{name}: spell {sp} hits its caster too, it needs !Range(..,{self_hit[sp]})")
-      for who, sp in re.findall(r'\bSpell\("(\w+)",(\d+)\)', block):  # a buff for an ally: before the fight, on one who stands beside it
+      for who, sp in re.findall(r'\bSpell\("(\w+)",(\d+)\)', block):
+        if sp == "2307":
+          if f'InParty("{who}")' not in block or who not in ("Morte", "Vhail"): out.append(f"{name}: Hold Undead on {who}, who is not one of the party's undead")
+          continue
+        # a buff for an ally: before the fight, on one who stands beside it
         if f'  Range("{who}",4)' not in block or not re.search(r'XQ_HOLD","GLOBAL",1|^  !LOS\(NearestEnemyOf', block, re.M):
           out.append(f"{name}: spell {sp} on {who} must wait for him beside the caster and before the fight, or it runs after him")
         if f"cre('{who}'" not in src: out.append(f"{name}: spell {sp} on {who}, who is no creature of the mod")

@@ -16,7 +16,7 @@ Do not undo these without asking. New decisions go here with a date.
 ## Fights
 
 - A caster has its spells memorised, takes casting time, runs out, then fights by hand.
-- Protection from Evil, Desert Hell and Hold Undead (both 2026-12-29) are banned. The undead get no cures, Blessing or Aid. One Curse and one Blindness per caster.
+- Protection from Evil and Desert Hell (2026-12-29) are banned. The undead get no cures, Blessing or Aid. One Curse and one Blindness per caster.
 - One rat in a swarm casts, and the others hold back until it is dead or done.
 - Ambushes come only on the way from one street area straight to another, never on leaving a building or the Mortuary (2026-12-27).
 - Enemies wait 3 seconds before they attack. The exits open once all are dead.
@@ -31,8 +31,8 @@ Do not undo these without asking. New decisions go here with a date.
 - Ravel's Maze (2026-12-28): the 13 `5min_tree_spawn` trigit sections each become 18 trigits and one of each of the six new creatures (fire, air, earth, water or magma elemental, or a shambling mound), so a spawn is new one time in four and which one is random. The intro and Ravel/Nameless trigits stay. Fire elementals are back for this component only, not in the ambushes.
 - Alley of Dangerous Angles (2026-12-29): Krystall and Rotten William become level 6 fighters with AC 6, THAC0 15, 300 XP and 30 hp in the CRE (42 in play from the fighter constitution bonus); Krystall is given the fighter class to match William. Krystall carries the Bone, Blood and Corpse Fly Charms, Rotten William the Heart, Blood and Clot Charms, Murk and an Adder's Tear; each script uses each once and the gang scripts stay. Each of the 17 Razor Angel and 16 Darkalley Shiv spawn sections becomes three copies of the original and one mage, so one in four is a level 2 mage. The Razor Angel Mage has Magic Missile and Blindness; the Darkalley Shiv Mage has Armor and Magic Missile. The Razor Angel Mage uses the Hive male dweller body with Razor Angel colours; the Darkalley Shiv Mage uses the townie wizard body with Shiv colours. Both keep the section's scripts and the template dialogue. Tested with `alley.lua` (Forever's own enemy-items feature off).
 - UnderSigil battlemages (2026-12-29): the male and female battlemages are level 9 wizards with the Hedge Wizard Adept's stats (hp 36, AC 7, THAC0 18, 900 xp, DEX 15, CON 13) and different level 1-4 spell sets. Their spells changed the same day, next line.
-- Spell list (2026-12-29): the owner allowed 31 more spells, including the five "maybe later" entries and Black-Barbed Curse/Shield, and banned two of them, Desert Hell and Hold Undead, the same day; the full list is in [caster_spells.md](../encounters/caster_spells.md). Enoll Eva's Duplication is bosses only (currently `XQCSAM`). 
-- Spells varied (2026-12-29, owner: "a bit more varied, like strength even", buffs on others where it makes sense, every new spell a caster is high enough for used by somebody, classics may stay). Shield, Strength and Improved Strength on a fighter, Pain Mirror, Black-Barbed Shield and Curse, Cloak of Warding, Elysium's Tears, Tasha's laughter, Prayer, Halo, Cure Serious, Fire and Ice, and Enoll Eva's Duplication on the Ancient Skeleton Mage in place of Cone of Cold and one Blacksphere. Cure Critical Wounds has nobody: no living priest is level 9. The early casters (Mausoleum, Hive, Dustmen, Collectors, Trash Warrens, cranium rats) keep theirs. Not played yet.
+- Spell list (2026-12-29): the owner allowed 31 more spells, including the five "maybe later" entries and Black-Barbed Curse/Shield, and banned one of them, Desert Hell, the same day; Hold Undead was banned and allowed again that day, for the party's undead only (Morte, Vhailor); the full list is in [caster_spells.md](../encounters/caster_spells.md). Enoll Eva's Duplication is bosses only (currently `XQCSAM`). 
+- Spells varied (2026-12-29, owner: "a bit more varied, like strength even", buffs on others where it makes sense, every new spell a caster is high enough for used by somebody, classics may stay). Shield, Strength and Improved Strength on a fighter, Pain Mirror, Black-Barbed Shield and Curse, Cloak of Warding, Elysium's Tears, Tasha's laughter, Prayer, Halo, Cure Serious, Fire and Ice, Hold Undead for the Bounty Hunter Mage, and Enoll Eva's Duplication on the Ancient Skeleton Mage in place of Cone of Cold and one Blacksphere. Cure Critical Wounds has nobody: no living priest is level 9. The early casters (Mausoleum, Hive, Dustmen, Collectors, Trash Warrens, cranium rats) keep theirs. Not played yet.
 
 ## Dropped. Do not bring back
 
@@ -59,7 +59,7 @@ Do not undo these without asking. New decisions go here with a date.
 | 2026-12-28, no release yet | optional Ravel's Maze elementals and shambling mound |
 | 2026-12-29, no release yet | optional Alley of Dangerous Angles leaders and gang mages |
 | 2026-12-29, no release yet | optional Undersigil level-gated spawn tables and casters |
-| 2026-12-29, no release yet | 29 more allowed spells and new spell sets for 20 casters; Desert Hell and Hold Undead banned |
+| 2026-12-29, no release yet | 30 more allowed spells and new spell sets for 20 casters; Desert Hell banned |
 
 The ambushes were too strong on 2026-12-26. Every group lost one follower, and what comes before level 8 lost hp, ac and thac0. Hive Cutthroat 30/6/17 became 20/7/18, Hive Boss
 48/5/15 became 36/6/16. Spells stayed. **If it is still too hard, cut the casters' spells next.**

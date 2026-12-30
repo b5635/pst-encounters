@@ -274,6 +274,34 @@ THEN
 END
 
 IF
+  InParty("Morte")
+  LOS("Morte",40)
+  !StateCheck("Morte",STATE_INVISIBLE)
+  !HPPercentLT("Morte",1)
+  HaveSpell(2307)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject("Morte")
+    Spell("Morte",2307)
+    SetInterrupt(TRUE)
+END
+
+IF
+  InParty("Vhail")
+  LOS("Vhail",40)
+  !StateCheck("Vhail",STATE_INVISIBLE)
+  !HPPercentLT("Vhail",1)
+  HaveSpell(2307)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject("Vhail")
+    Spell("Vhail",2307)
+    SetInterrupt(TRUE)
+END
+
+IF
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   RandomNum(5,1)

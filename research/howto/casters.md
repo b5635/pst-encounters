@@ -24,7 +24,8 @@ Easier fight: lower the counts or take out the strongest attack spell. The CRE a
 
 Pick only from [caster_spells.md](../encounters/caster_spells.md). The build stops with a clear message at a spell that is not on the
 list, is too high for the caster's level, is there twice when once is enough, or is not meant for that creature.
-Protection from Evil, Desert Hell and Hold Undead are banned. Change the row, never the check.
+Protection from Evil and Desert Hell are banned. Hold Undead is cast only at Morte or Vhailor (`PARTY_UNDEAD`), and never by an
+undead caster or one with undead beside it, because it holds them too. Change the row, never the check.
 
 ## Buff an ally
 
