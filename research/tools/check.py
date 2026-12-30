@@ -269,9 +269,16 @@ def under_problems(g):
             if not editor_data.walkable(modgen.UNDER, x + dx, y + dy):
               bad.append(f"{name}: Undersigil spawn {code} at {x + dx},{y + dy} is not walkable")
   used = {code for *_, codes in modgen.UNDER_ENCOUNTERS for code in codes}
+  unused = set(modgen.UNDER_UNUSED)
   for r in modgen.UNDER_CRE:
-    if r not in used:
+    if r in unused:
+      if r in used:
+        bad.append(f"Undersigil creature {r} is in an encounter but marked unused")
+    elif r not in used:
       bad.append(f"Undersigil creature {r} is in no encounter")
+  for r in unused:
+    if r not in modgen.UNDER_CRE:
+      bad.append(f"Undersigil unused creature {r} is not in UNDER_CRE")
   for x in modgen.G:
     for r in modgen.members(x):
       if modgen.C.get(r, {}).get("under"):

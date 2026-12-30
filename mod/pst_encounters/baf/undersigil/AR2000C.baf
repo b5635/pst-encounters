@@ -334,10 +334,6 @@ THEN
     CreateCreature("XQMINO",[2008.1131],0)
     CreateCreature("XQMINO",[2056.1151],0)
     Continue()
-  RESPONSE #2
-    CreateCreature("XQMINL",[2008.1131],0)
-    CreateCreature("XQMINO",[2056.1151],0)
-    Continue()
   RESPONSE #6
     CreateCreature("XQURDR",[2002.1127],0)
     CreateCreature("XQURDR",[2022.1155],0)
@@ -360,9 +356,6 @@ THEN
     Continue()
   RESPONSE #2
     CreateCreature("XQMARI",[2032.1141],0)
-    Continue()
-  RESPONSE #1
-    CreateCreature("XQDEMO",[2032.1141],0)
     Continue()
 END
 
@@ -702,10 +695,6 @@ THEN
     CreateCreature("XQMINO",[2979.940],0)
     CreateCreature("XQMINO",[3027.960],0)
     Continue()
-  RESPONSE #2
-    CreateCreature("XQMINL",[2979.940],0)
-    CreateCreature("XQMINO",[3027.960],0)
-    Continue()
   RESPONSE #6
     CreateCreature("XQURDR",[2973.936],0)
     CreateCreature("XQURDR",[2993.964],0)
@@ -728,9 +717,6 @@ THEN
     Continue()
   RESPONSE #2
     CreateCreature("XQMARI",[3003.950],0)
-    Continue()
-  RESPONSE #1
-    CreateCreature("XQDEMO",[3003.950],0)
     Continue()
 END
 
@@ -1070,10 +1056,6 @@ THEN
     CreateCreature("XQMINO",[2709.1885],0)
     CreateCreature("XQMINO",[2757.1905],0)
     Continue()
-  RESPONSE #2
-    CreateCreature("XQMINL",[2709.1885],0)
-    CreateCreature("XQMINO",[2757.1905],0)
-    Continue()
   RESPONSE #6
     CreateCreature("XQURDR",[2703.1881],0)
     CreateCreature("XQURDR",[2723.1909],0)
@@ -1096,9 +1078,6 @@ THEN
     Continue()
   RESPONSE #2
     CreateCreature("XQMARI",[2733.1895],0)
-    Continue()
-  RESPONSE #1
-    CreateCreature("XQDEMO",[2733.1895],0)
     Continue()
 END
 
@@ -1438,10 +1417,6 @@ THEN
     CreateCreature("XQMINO",[2342.2658],0)
     CreateCreature("XQMINO",[2390.2678],0)
     Continue()
-  RESPONSE #2
-    CreateCreature("XQMINL",[2342.2658],0)
-    CreateCreature("XQMINO",[2390.2678],0)
-    Continue()
   RESPONSE #6
     CreateCreature("XQURDR",[2336.2654],0)
     CreateCreature("XQURDR",[2356.2682],0)
@@ -1464,9 +1439,6 @@ THEN
     Continue()
   RESPONSE #2
     CreateCreature("XQMARI",[2366.2668],0)
-    Continue()
-  RESPONSE #1
-    CreateCreature("XQDEMO",[2366.2668],0)
     Continue()
 END
 
@@ -1806,10 +1778,6 @@ THEN
     CreateCreature("XQMINO",[1658.2952],0)
     CreateCreature("XQMINO",[1706.2972],0)
     Continue()
-  RESPONSE #2
-    CreateCreature("XQMINL",[1658.2952],0)
-    CreateCreature("XQMINO",[1706.2972],0)
-    Continue()
   RESPONSE #6
     CreateCreature("XQURDR",[1652.2948],0)
     CreateCreature("XQURDR",[1672.2976],0)
@@ -1832,9 +1800,6 @@ THEN
     Continue()
   RESPONSE #2
     CreateCreature("XQMARI",[1682.2962],0)
-    Continue()
-  RESPONSE #1
-    CreateCreature("XQDEMO",[1682.2962],0)
     Continue()
 END
 
@@ -2174,10 +2139,6 @@ THEN
     CreateCreature("XQMINO",[498.1720],0)
     CreateCreature("XQMINO",[546.1740],0)
     Continue()
-  RESPONSE #2
-    CreateCreature("XQMINL",[498.1720],0)
-    CreateCreature("XQMINO",[546.1740],0)
-    Continue()
   RESPONSE #6
     CreateCreature("XQURDR",[492.1716],0)
     CreateCreature("XQURDR",[512.1744],0)
@@ -2200,9 +2161,6 @@ THEN
     Continue()
   RESPONSE #2
     CreateCreature("XQMARI",[522.1730],0)
-    Continue()
-  RESPONSE #1
-    CreateCreature("XQDEMO",[522.1730],0)
     Continue()
 END
 

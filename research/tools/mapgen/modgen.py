@@ -838,13 +838,13 @@ UNDER_ENCOUNTERS = [
     ('Fire salamanders', 5, 7, 9, False, ['XQSALF'] * 3),
     ('Frost salamanders', 5, 7, 9, False, ['XQSALC'] * 3),
     ('Minotaur herd', 4, 7, 9, False, ['XQMINO'] * 2),
-    ('Minotaur lord', 2, 9, 9, False, ['XQMINL', 'XQMINO']),
     ('Human raiders', 6, 6, 9, False, ['XQURDR'] * 4),
     ('Human band, male leaders', 4, 7, 9, False, ['XQUBM1', 'XQUCL1', 'XQUMRD', 'XQURDR', 'XQURDR']),
     ('Human band, female leaders', 4, 7, 9, False, ['XQUBM2', 'XQUCL2', 'XQUMRB', 'XQURDR', 'XQURDR']),
     ('Marilith', 2, 9, 9, False, ['XQMARI']),
-    ('Demogorgon', 1, 9, 9, True, ['XQDEMO']),
 ]
+# Kept built and installed (CRE, sprite, scripts), but left out of the spawn tables for now.
+UNDER_UNUSED = ('XQDEMO', 'XQMINL')
 # Ported monsters from BG2:EE / IWD:EE. Stats are the source creatures' (VERIFIED against cre_full.csv and cre.py:
 # DEMOGOR2 Demogorgon, DEMOSUM1 Marilith, ORC05/ORC06/RORCL01 orogs, BEETBOMB/BEETLEG/BEETRHIN beetles,
 # SALAMAND/FROSTSAL salamanders, MIN8013/MINLRD minotaurs, LM1HWAX/LM2HWNA/LIZKING/LMSHAM1 lizard men); the weapons

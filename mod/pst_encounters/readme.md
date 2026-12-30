@@ -176,17 +176,20 @@ The Undersigil's spawn tables are replaced with level-gated encounters. The area
 cycle on each visit: three before you have been to Carceri (EA, EB, EC) and three after (A, B, C). Each script has
 fixed spawn points, and each point now rolls a squad for the party's level band: the average of the party's levels,
 counting each character's highest class level (bands are 6 or lower, 7, 8, 9 or higher). The A/B/C scripts can also
-bring a Greater Glabrezu or Demogorgon; the others cannot.
+bring a Greater Glabrezu; the others cannot.
 
 - The game's own Larval Worms, Trelons and Greater Glabrezus stay in the pools at low weight.
 - Black, copper and rhinoceros beetles, including swarms, and lone rhinoceros beetles.
 - Lizardmen, Lizardman Elites, a Lizardman Brute and a Lizardman Shaman caster.
 - Orogs, Orog Elites and an Orog Chieftain in patrols and war bands.
-- Fire Salamanders, Frost Salamanders, Minotaurs and a Minotaur Lord.
-- A Marilith and, in the A/B/C scripts at level 9 or higher, Demogorgon.
+- Fire Salamanders, Frost Salamanders and Minotaurs.
+- A Marilith at level 9 or higher.
 - A black-clad human band: Undersigil Battlemages (upper-class townie man or woman), Raiders (Hive thug), Marauders
   (large thug or bariaur) and Clerics (male or female tiefling). The squads mix a battlemage, a cleric, a marauder and
   two raiders.
+
+The Demogorgon and Minotaur Lord CREs are still built into the component, but they are left out of the spawn tables
+for now.
 
 The Lizardman Shaman, Undersigil Battlemage and Undersigil Cleric have memorised spells and use them up; they never use
 `ForceSpell`. The casters keep to their spawn point like the area's own creatures, then fight by hand. The six placed

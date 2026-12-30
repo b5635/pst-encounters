@@ -15,9 +15,7 @@ import modgen, pages  # noqa: E402
 E = pages.E
 
 LABELS = {
-    'XQDEMO': 'level 9+, A/B/C only',
     'XQMARI': 'level 9+',
-    'XQMINL': 'level 9+',
     'XQMINO': 'level 7+',
     'XQRHINO': 'level 8+',
     'XQSALF': 'level 7+', 'XQSALC': 'level 7+',
@@ -99,9 +97,11 @@ def build():
     orig_rows = ''.join(
         f'<tr><td>{E(name)}</td><td>{count}</td><td>{E(where)}</td><td>{weight}</td></tr>'
         for name, count, weight, where in ORIGINAL_GROUPS)
-    ported = [r for r in modgen.UNDER_CRE if modgen.C[r]['port']]
-    people = [r for r in modgen.UNDER_CRE if not modgen.C[r]['port']]
+    unused = [r for r in modgen.UNDER_CRE if r in modgen.UNDER_UNUSED]
+    ported = [r for r in modgen.UNDER_CRE if modgen.C[r]['port'] and r not in modgen.UNDER_UNUSED]
+    people = [r for r in modgen.UNDER_CRE if not modgen.C[r]['port'] and r not in modgen.UNDER_UNUSED]
     cards = lambda rs: ''.join(pages.creature_card(r, LABELS.get(r, ''), None) for r in rs)
+    unused_cards = ''.join(pages.creature_card(r, 'unused for now', None) for r in unused)
     rows = ''.join(
         f'<tr><td>{E(name)}</td><td>{len(codes)}</td><td>{band(lo, hi)}</td>'
         f'<td>{"A/B/C only (after Carceri)" if deep else "all six"}</td><td>{w}</td></tr>'
@@ -143,14 +143,19 @@ B and C rotate.</p>
 <p>Each fixed point now rolls one of the squads below for the party's level band: the average of the party's levels,
 counting a character's highest class level. Bands are level 6 or lower, 7, 8 and 9 or higher, the same four bands the
 ambushes use. Higher-level squads only start at their level; low-level squads
-stay in the pool. The A/B/C set (after Carceri) adds the Greater Glabrezu and Demogorgon. The game's own worms and
-Trelons stay in every pool, at low weight.</p>
+stay in the pool. The A/B/C set (after Carceri) adds the Greater Glabrezu. The game's own worms and Trelons stay in
+every pool, at low weight.</p>
 <table><tr><th>Squad</th><th>Creatures</th><th>Party level</th><th>Scripts</th><th>Weight</th></tr>{rows}</table>
 <p class=note>The weight is relative to the other squads allowed at that level and script. A weight of 1 against a
-total of about 90 is rare; it is not a percentage.</p>
+total of about 90 is rare; it is not a percentage. The Demogorgon and Minotaur Lord CREs are left out of the tables
+for now; see <a href="#unused">Unused for now</a>.</p>
 
 <h2>The ported creatures</h2>
 <div class=cards>{cards(ported)}</div>
+<h2 id=unused>Unused for now</h2>
+<p>The Demogorgon and Minotaur Lord CREs, sprites and scripts are still built into the component, but they are not in
+the current spawn tables. Their cards are here for reference.</p>
+<div class=cards>{unused_cards}</div>
 <h2>The Undersigil humans</h2>
 <p>A black-clad band that lives below the Hive. The battlemage uses the game's upper-class townie bodies (the
 nobleman and noblewoman look), the raider the Hive thug body, the marauder the large thug body or a bariaur, and the
