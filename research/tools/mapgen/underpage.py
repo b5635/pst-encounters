@@ -168,7 +168,7 @@ The human squads mix a battlemage, a cleric, a marauder and two raiders.</p>
 memorised in the creature, so they run out, and the scripts ask with <code>HaveSpell</code> before <code>Spell</code>.
 Nothing uses <code>ForceSpell</code>.</p>
 <p>The battlemages are level 9 wizards. They have four 1st-level, three 2nd-level, three 3rd-level and two 4th-level
-spells; no 5th-level spell is used for them.</p>
+spells; their 5th-level slot is empty because no 5th-level spell has been assigned to them yet.</p>
 <ul>
 <li><b>Lizardman Shaman</b> (level 5 priest): Curse, two Spiritual Hammers, one Call Lightning, Blessing and one Cure
 Light Wounds for itself.</li>

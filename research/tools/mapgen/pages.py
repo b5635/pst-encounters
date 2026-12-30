@@ -260,7 +260,15 @@ SPELLS = {1101: 'Blessing', 1102: 'Cure Light Wounds', 1103: 'Curse', 1106: 'Pro
           2103: 'Minor Embalming', 2107: 'Magic Missile', 2115: 'Blindness', 2121: 'Reign of Anger',
           2201: "Adder's Kiss", 2202: 'Black-Barbed Curse', 2203: 'Black-Barbed Shield', 2207: 'Ice Knife',
           2212: 'Swarm Curse', 2213: 'Horror', 2216: 'Blur', 2218: 'Infernal Orb', 2301: 'Ball Lightning', 2309: 'Vampiric Touch',
-          2401: 'Blacksphere', 2402: 'Confusion', 2405: 'Force Missiles', 2408: 'Shroud of Shadows', 2502: 'Cone of Cold'}
+          2401: 'Blacksphere', 2402: 'Confusion', 2405: 'Force Missiles', 2408: 'Shroud of Shadows', 2502: 'Cone of Cold',
+          1105: 'Halo of Lesser Revelation', 1303: 'Prayer', 1401: 'Cure Serious Wounds', 1501: 'Cure Critical Wounds',
+          1601: 'Heal', 2111: 'Shield', 2209: 'Pain Mirror', 2211: 'Strength', 2304: 'Cloak of Warding',
+          2305: "Elysium's Tears", 2307: 'Hold Undead', 2308: "Tasha's Unbearable Derisive Laughter",
+          2406: 'Improved Strength', 2504: "Enoll Eva's Duplication", 2505: 'Desert Hell', 2506: 'Fire and Ice',
+          2602: 'Globe of Invulnerability', 2604: 'Chain Lightning Storm', 2701: 'Acid Storm', 2702: 'Blade Storm',
+          2704: 'Guardian Mantle', 2705: 'Stygian Ice Storm', 2802: 'Meteor Storm Bombardment', 2803: 'Deathbolt',
+          2805: 'Power Word, Blind', 2902: 'Conflagration', 2905: "Elysium's Fires", 2909: 'Power Word, Kill',
+          2912: 'Abyssal Fury'}
 # names from PST:EE's SPL files (spell_text.py, 2026-12-18; research/creatures/planescape/pst_spells.csv)
 WPN = {'IDAG': 'dagger', 'IMAC': 'club', 'ISWD': 'blade', 'POLE': 'polearm'}
 

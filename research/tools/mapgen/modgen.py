@@ -314,7 +314,8 @@ CASTERS = {
 
 # The spells this mod's casters may have (owner, 2026-12-26: a list to pick from; reasons in research/encounters/caster_spells.md).
 # {spell: (use, lowest caster level, highest or None, who)}. who: '' = anybody, 'living' = not the undead, or the creatures it
-# belongs to. All of them have been cast in game (casters.lua; catacombs.lua for Blacksphere and Cone of Cold). check_spells() stops the build at anything else.
+# belongs to. The 2026-12-26 rows have been cast in game (casters.lua; catacombs.lua for Blacksphere and Cone of Cold); the
+# 2026-12-29 additions are owner-approved but not yet assigned to a creature or cast in game. check_spells() stops the build at anything else.
 SPELL_LIST = {
     1103: ('attack', 1, None, ''), 1204: ('attack', 3, None, ''), 1301: ('attack', 5, None, ''),      # Curse, Hammer, Lightning
     2107: ('attack', 1, None, ''), 2115: ('attack', 1, None, ''),                                     # Magic Missile, Blindness
@@ -326,11 +327,23 @@ SPELL_LIST = {
     2401: ('attack', 7, None, ('XQCSAM',)), 2502: ('attack', 9, None, ('XQCSAM',)),                  # Blacksphere, Cone of Cold
     1101: ('buff', 1, None, 'living'), 1201: ('buff', 3, None, 'living'),                             # Blessing, Aid
     2102: ('buff', 1, None, 'living'), 2216: ('buff', 3, None, ''), 2408: ('buff', 7, None, ''),      # Armor, Blur, Shroud
-    1102: ('heal', 1, None, 'living'), 1202: ('heal', 3, None, 'living')}                             # Cure Light, Moderate
+    1102: ('heal', 1, None, 'living'), 1202: ('heal', 3, None, 'living'),                             # Cure Light, Moderate
+    # Owner-approved 2026-12-29. The level 6-9 minimums are the engine's level gates (12/14/16/18).
+    1105: ('attack', 1, None, ''), 1303: ('buff', 5, None, ''),
+    1401: ('heal', 7, None, 'living'), 1501: ('heal', 9, None, 'living'), 1601: ('heal', 11, None, 'living'),
+    2111: ('buff', 1, None, ''), 2202: ('attack', 3, None, ''), 2203: ('buff', 3, None, ''),
+    2209: ('buff', 3, None, ''), 2211: ('buff', 3, None, ''), 2304: ('buff', 5, None, ''),
+    2305: ('attack', 5, None, ''), 2307: ('attack', 5, None, ''), 2308: ('attack', 5, None, ''),
+    2406: ('buff', 7, None, ''), 2504: ('buff', 9, None, ('XQCSAM',)), 2505: ('attack', 9, None, ''),
+    2506: ('attack', 9, None, ''), 2602: ('buff', 12, None, ''), 2604: ('attack', 12, None, ''),
+    2701: ('attack', 14, None, ''), 2702: ('attack', 14, None, ''), 2704: ('buff', 14, None, ''),
+    2705: ('attack', 14, None, ''), 2802: ('attack', 16, None, ''), 2803: ('attack', 16, None, ''),
+    2805: ('attack', 16, None, ''), 2902: ('attack', 18, None, ''), 2905: ('attack', 18, None, ''),
+    2909: ('attack', 18, None, ''), 2912: ('attack', 18, None, '')}
 ONCE = {1103, 2115}  # one is enough: Curse does not add up, and Blindness lasts longer (60 s) than most fights
 
 # No second Blindness, Horror or Confusion at somebody who already has it (STATE.IDS).
-STATE_OF = {2115: 'STATE_BLIND', 2213: 'STATE_PANIC', 2402: 'STATE_CONFUSED'}
+STATE_OF = {2115: 'STATE_BLIND', 2213: 'STATE_PANIC', 2402: 'STATE_CONFUSED', 2805: 'STATE_BLIND'}
 
 
 def check_spells(res, c, lvl):
@@ -886,13 +899,13 @@ cre('XQMARI', 'Marilith', 'THUGV1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl
 # (0xF006), the thug boss (0xF054) or bariaur (0xF056), and male/female tieflings (0xF055/0xF053). Clothes are black
 # (PAL32 row 5) or dark grey (row 197). Stats are ours [INFERRED], kept near PST's Hive thug and Thug Boss range:
 # the mod's level 2 Hive thug is hp 16 ac 8 thac0 19, a level 4 raider hp 26 ac 5 thac0 16, a level 6 marauder
-# hp 44 ac 4 thac0 14 with two attacks, a level 9 battlemage hp 24 ac 7 thac0 18 and a level 6 cleric hp 30 ac 6
+# hp 44 ac 4 thac0 14 with two attacks, a level 9 battlemage hp 36 ac 7 thac0 18 and a level 6 cleric hp 30 ac 6
 # thac0 17. Templates CHOSMAGE and AOLA give the mage and priest classes and casting art; BVTIEF/AOLA are not used as
 # bodies because the look follows the chosen upper-class / tiefling animation (the female ones are in FEMALE_BODIES).
-cre('XQUBM1', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF040, hp=24, ac=7, th=18, lvl=9, st=9, dx=14, co=10,
-    xp=500, wpn='IDAG1D4', ai='XQUBM1', loot=2, colors=[9, 197, 40, 5], under=True)
-cre('XQUBM2', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF03F, hp=24, ac=7, th=18, lvl=9, st=9, dx=14, co=10,
-    xp=500, wpn='IDAG1D4', ai='XQUBM2', loot=2, colors=[7, 197, 40, 5], under=True)
+cre('XQUBM1', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF040, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13,
+    xp=900, wpn='IDAG1D4', ai='XQUBM1', loot=2, colors=[9, 197, 40, 5], under=True)
+cre('XQUBM2', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF03F, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13,
+    xp=900, wpn='IDAG1D4', ai='XQUBM2', loot=2, colors=[7, 197, 40, 5], under=True)
 cre('XQUCL1', 'Undersigil Cleric', 'AOLA', anim=0xF055, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=450,
     wpn='IMAC1D8', ai='XQUCL1', loot=2, colors=[6, 5, 40, 197], race=64, under=True)
 cre('XQUCL2', 'Undersigil Cleric', 'AOLA', anim=0xF053, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=450,

@@ -23,6 +23,15 @@ Pick only from [caster_spells.md](../encounters/caster_spells.md). The build sto
 list, is too high for the caster's level, is there twice when once is enough, or is not meant for that creature.
 Protection from Evil is banned. Change the row, never the check.
 
+## Change a caster's level
+
+The `lvl` field does not change hp, AC, THAC0, xp or STR/DEX/CON. If you raise or lower a caster, update those numbers to
+match a same-level caster already in the mod. For a level 9 wizard the 2e slots are 4/3/3/2/1; the mod's level 9 human
+wizard benchmark is `XQHEDG2` (hp 36, AC 7, THAC0 18, xp 900, STR 9, DEX 15, CON 13). The 5th-level wizard choices now
+are Desert Hell (2505), Fire and Ice (2506) and Enoll Eva's Duplication (2504; bosses only, currently `XQCSAM`), plus
+Cone of Cold (2502; `XQCSAM` only). The engine gates wizard spells at caster level 12 for spell level 6, 14 for 7, 16
+for 8 and 18 for 9; use those in `SPELL_LIST` so a caster cannot memorise a spell the engine will not cast.
+
 ## Add a caster
 
 1. Make its `cre(...)` line ([creatures.md](creatures.md)). Set `ai` to **its own code**: `cre('XQNEW', ..., ai='XQNEW')`.
@@ -157,3 +166,14 @@ Blindness memorised; `XQDAMAG` has Armor and Magic Missile.
 hostile. The gang's own general and default scripts stay below. `baf_alley_mage` is the same spell-block builder as
 the other neutral casters, so the shared caster tests are the regression tests for it; `alley.lua` checks both mage
 kinds cast twice in the Alley itself.
+
+## Undersigil casters (component 19)
+
+The component's casters are the Lizardman Shaman (`XQLIZS`, level 5 priest), the Undersigil Clerics (`XQUCL1/2`, level 6
+priests) and the male and female Undersigil Battlemages (`XQUBM1/2`, level 9 wizards). They are spawned by the
+component's area tables; see [areas.md](areas.md#b9-undersigil). The battlemages use the level 9 Hedge Wizard Adept
+benchmark (hp 36, AC 7, THAC0 18, xp 900, DEX 15, CON 13) and have different level 1-4 spell sets; the male opens with
+Blur and the female with Shroud of Shadows. Both currently leave the 5th-level slot empty; the new allowed 5th-level
+spells are not assigned to them. They have 12 spells each. Tests: `undersigil_casters_approach.lua` and `undersigil_casters_tb.lua`; the shared
+`casters.lua` and `casters_own.lua` include them. `undersigil_casters_tb.lua` keys the shared "Undersigil Battlemage"
+display name to 12.

@@ -194,7 +194,9 @@ A/B/C set adds the glabrezu. `XQDEMO` and `XQMINL` are in `UNDER_UNUSED`: their 
 they are not in the tables. Worms, Trelons and glabrezus are the game's own CREs; the other creatures
 are `under=True` and stay out of the ambushes and the editor picker. The casters (Lizardman Shaman, the level 9 male
 and female battlemages and the Undersigil Cleric) use `baf_under_caster()` and the ordinary memorised `CASTERS` rows;
-the battlemages have different level 1-4 spell sets. The six placed ARE actors (five
+the battlemages match the level 9 Hedge Wizard Adept (hp 36, AC 7, THAC0 18, 900 XP) and have different level 1-4
+spell sets. Their 5th-level slot is currently empty; see
+[casters.md](casters.md#undersigil-casters-component-19). The six placed ARE actors (five
 Larval Worms and Sohmien) are untouched. `UNDER_BANDS` uses `LevelPartyGT` (the average party level, counting each
 character's highest class level) so the Nameless One's other class levels count; the ambushes' `BANDS` are
 unchanged. Tests: `undersigil.lua` (AR2000 spawns at a low-level and a level-9 save, with the two unused names not

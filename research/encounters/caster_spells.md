@@ -2,7 +2,7 @@
 
 | Status | in progress |
 |---|---|
-| Date | 2026-12-28 |
+| Date | 2026-12-29 |
 | Built from | PST:EE's SPL files and their own descriptions (`spl_effects.py`), `cre_full.csv` (who has a spell), Forever's `SPELL_AREAS.md`, tests in game |
 | Done when | the owner agrees with the list |
 
@@ -48,19 +48,56 @@ It needs an attack roll, and then a save against spells cancels all of it, damag
 
 Same spell, same code: the player has the better thac0 and saves. So give it as one spell among others, next to Magic Missile.
 
+### Allowed 2026-12-29
+
+Owner-approved 2026-12-29. They are not assigned to a creature yet, so none has been cast by our scripts in game. Level
+6-9 rows use the engine's minimum caster levels (12/14/16/18).
+
+| Spell | Level | From caster level | Use | Who | Notes |
+|---|---|---|---|---|---|
+| 1105 Halo of Lesser Revelation | 1 | 1 | attack | all | enemies in a 40-ft radius: +2 AC (easier to hit) for 20 s/level; no save; reveals invisible creatures |
+| 1303 Prayer | 3 | 5 | buff | all | 60-ft aura: allies +1 attack, damage and saves, enemies -1; 5 s/level |
+| 1401 Cure Serious Wounds | 4 | 7 | heal | the living | heals 17 hp |
+| 1501 Cure Critical Wounds | 5 | 9 | heal | the living | heals 27 hp |
+| 1601 Heal | 6 | 11 | heal | the living | restores all hp; cures blindness and disease |
+| 2111 Shield | 1 | 1 | buff | all | AC 3 vs all attacks and +1 saves for 25 s/level; self |
+| 2202 Black-Barbed Curse | 2 | 3 | attack | all | 4-16 piercing, no save |
+| 2203 Black-Barbed Shield | 2 | 3 | buff | all | +2 AC and 1-6 melee damage to attackers; self |
+| 2209 Pain Mirror | 2 | 3 | buff | all | next hit also damages hostiles within 10 ft; self |
+| 2211 Strength | 2 | 3 | buff | all | touch; a mage gains 1d4 STR; 1 hour/level |
+| 2304 Cloak of Warding | 3 | 5 | buff | all | absorbs 3-12 + 1/level damage; 5 s/level |
+| 2305 Elysium's Tears | 3 | 5 | attack | all | up to 10 meteors; 1-2 blunt + 1-4 fire each; 3-ft splash |
+| 2307 Hold Undead | 3 | 5 | attack | all | holds 1-3 undead up to caster level; 3+ HD get a save |
+| 2308 Tasha's Unbearable Derisive Laughter | 3 | 5 | attack | all | 30-ft radius; male living creatures with INT>4 save or -2 attack/AC/damage |
+| 2406 Improved Strength | 4 | 7 | buff | all | touch; a mage gains 1d4+4 STR, max 21; 5 s/level |
+| 2504 Enoll Eva's Duplication | 5 | 9 | buff | bosses; currently XQCSAM only | target's next attacks and spells duplicate once; 60 s |
+| 2505 Desert Hell | 5 | 9 | attack | all | 4-40 fire in a 50x50 ft area; save half |
+| 2506 Fire and Ice | 5 | 9 | attack | all | two 3-18 fire/cold blasts in a 30-ft radius; save half; does not hit the caster |
+| 2602 Globe of Invulnerability | 6 | 12 | buff | all | blocks 1st-4th level spells from entering; 5 s/level |
+| 2604 Chain Lightning Storm | 6 | 12 | attack | all | 7-70 damage to hostiles; save half |
+| 2701 Acid Storm | 7 | 14 | attack | all | 1-6 per 5 s/level in a 20-ft radius; save half |
+| 2702 Blade Storm | 7 | 14 | attack | all | 1-8/level, THAC0 11, 10 yd/level radius; save half |
+| 2704 Guardian Mantle | 7 | 14 | buff | all | physical attacks fail unless the attacker saves at -4; 50 s + 5 s/level |
+| 2705 Stygian Ice Storm | 7 | 14 | attack | all | 8-64 cold, no save; confusion unless the target saves |
+| 2802 Meteor Storm Bombardment | 8 | 16 | attack | all | 10-120 damage in a 50x50 ft area; save half |
+| 2803 Deathbolt | 8 | 16 | attack | all | death, or 10-60 damage on a save |
+| 2805 Power Word, Blind | 8 | 16 | attack | all | blinds up to 100 hp in a 15-ft radius |
+| 2902 Conflagration | 9 | 18 | attack | all | 2-12 per 5 s; no save on the target, splash save half; `SELF_HIT` |
+| 2905 Elysium's Fires | 9 | 18 | attack | all | 8 meteors, 5-20 damage each; save half |
+| 2909 Power Word, Kill | 9 | 18 | attack | all | kills one creature of 120 hp or less, no save |
+| 2912 Abyssal Fury | 9 | 18 | attack | all | opens a portal under one target and drags it into the Abyss |
+
+The allowed Black-Barbed Shield is `2203`; `BDBBSHLD` is a separate level 4 resource with the same name.
+
 ## Not allowed
 
 | Spell | Why |
 |---|---|
 | 1106 Protection from Evil | banned by the owner. It only works against evil attackers, which the party rarely is, and an evil skeleton has no business with it |
 | Cures, Blessing, Aid on undead | healing magic harms undead in AD&D, it does not mend them [INFERRED] |
-| 2202, 2203 Black-Barbed Curse and Shield | the seeds and branches of Ravel's maze, says the spell |
 | 2118, 2119, 2121, 2219, 2311 Scripture of Steel, Submerge the Will, Reign of Anger, Power of One, Zerthimon's Focus | Zerthimon's teachings, for githzerai |
 | 2117, 2217, 2313 Seeking Flames, Ignus' Terror, Fiery Rain | Ignus' teachings [INFERRED: Ignus has all three] |
 | 2310 Ax of Torment | only Trias has it |
 | 2113 Missile of Patience | the game's joke spell |
 
-## Maybe later
 
-Not cast by our creatures yet, so not on the list: 2111 Shield, 2304 Cloak of Warding, 2305 Elysium's Tears, 1303 Prayer,
-1401 Cure Serious Wounds.
