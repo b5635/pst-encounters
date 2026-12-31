@@ -162,9 +162,10 @@ cre('XQWRAT', 'Wererat', 'WERERAT', hp=25, ac=6, th=17, lvl=4, xp=175, keep=True
 # the wererat priest is the plain wererat body (0xF048, no casting art) in its own colours; not Mantuok (owner, 2026-12-18)
 cre('XQWRCL', 'Wererat Priest', 'WERERAT', hp=30, ac=6, th=17, lvl=6, xp=450, keep=True, ai='XQWRCL', loot=1,
     colors=[77, 31, 31, 70])
-cre('XQSHAD', 'Hive Shadow', 'SHADOW', hp=27, ac=6, th=16, lvl=4, xp=420, keep=True)
-cre('XQGHOU', 'Ghoul', 'GHOUL2', hp=20, ac=6, th=18, lvl=2, xp=175, keep=True)
-cre('XQGHOF', 'Ghoul', 'GHOULF', hp=20, ac=6, th=18, lvl=2, xp=175, keep=True)
+# att is written for creatures with keep=True too: 7 is the 1.5 of the game's SHADOW; its ghouls have 3, 1.5 here
+cre('XQSHAD', 'Hive Shadow', 'SHADOW', hp=27, ac=6, th=16, att=7, lvl=4, xp=420, keep=True)
+cre('XQGHOU', 'Ghoul', 'GHOUL2', hp=20, ac=6, th=18, att=7, lvl=2, xp=175, keep=True)
+cre('XQGHOF', 'Ghoul', 'GHOULF', hp=20, ac=6, th=18, att=7, lvl=2, xp=175, keep=True)
 # necromancer: CHOSMAGE on the Dustman female body (0xF013, own casting art, knife DAT1DTMB family); the skeleton
 # priest is a cleric on PST's regular skeleton body (DN_SKEL, 0xF03C, no casting art), not Hargrimm's (owner, 2026-12-18)
 cre('XQNECR', 'Necromancer', 'CHOSMAGE', anim=0xF013, hp=30, ac=7, th=18, lvl=8, st=10, dx=13, co=13, xp=750,
@@ -806,11 +807,12 @@ CASTERS['XQVMAG'] = dict(attack={2107: 2, 2201: 1, 2207: 1}, buff={2111: 1}, hea
 #   Magma  Planescape Monstrous Compendium Appendix III p.69 (PDF) / printed 68, Magma Paraelemental: 8 HD, AC 3,
 #          THAC0 13, 1 attack 3d6, 8 HD 3000 xp, level 8, L, neutral. 8 HD at IWD's 7 hp/HD = 56 hp [INFERRED].
 #          Its heat aura and fire immunity are left out, like the mound's entangle: PST has no such spell.
-#   Mound  IWD SSHAMB    hp 70 ac 0 thac0 9, 2 attacks, level 11, 9000 xp, STR 17 DEX 9 CON 20, SHMBLR 2d8. Its
+#   Mound  IWD SSHAMB    hp 70 ac 0 thac0 9, 2 attacks, level 11, 9000 xp, STR 17 DEX 9 CON 20, SHMBLR 2d8, fire 100 cold 50
+#          electricity 100. CON 14 here: it is a FIGHTER by its template, and at 20 the engine would add about 55 hp. Its
 #          entangle/suffocation is left out (research/creatures/iwd_64_mappings_draft.md: no PST equivalent).
 # Magma uses the IWD fire sprite (MELF 0xE24C) and Earth the IWD earth sprite (MELE 0xE24B), as the owner asked.
 cre('XQRMFE', 'Fire Elemental', 'THUGV1', anim=0x7310, hp=96, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
-    wpn='IMAC3D8', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
+    wpn='IMAC3D8', race=47, gen=255, port=True, ai='XQRMLEE', extra=dict(res_fire=100), rav=True)
 cre('XQRMAE', 'Air Elemental', 'THUGV1', anim=0x7320, hp=96, ac=2, th=9, lvl=12, st=19, dx=9, co=9, xp=7000,
     wpn='IMAC2D10', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
 cre('XQRMEE', 'Earth Elemental', 'THUGV1', anim=0xE24B, hp=84, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
@@ -819,8 +821,8 @@ cre('XQRMWE', 'Water Elemental', 'THUGV1', anim=0xE24D, hp=84, ac=2, th=9, lvl=1
     wpn='IMAC2D10', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
 cre('XQRMMA', 'Magma Elemental', 'THUGV1', anim=0xE24C, hp=56, ac=3, th=13, lvl=8, st=9, dx=9, co=9, xp=3000,
     wpn='IMAC3D6', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
-cre('XQRSHM', 'Shambling Mound', 'THUGV1', anim=0x7302, hp=70, ac=0, th=9, att=2, lvl=11, st=17, dx=9, co=20,
-    xp=9000, wpn='IMAC2D8', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
+cre('XQRSHM', 'Shambling Mound', 'THUGV1', anim=0x7302, hp=70, ac=0, th=9, att=2, lvl=11, st=17, dx=9, co=14,
+    xp=9000, wpn='IMAC2D8', race=47, gen=255, port=True, ai='XQRMLEE', extra=dict(res_fire=100, res_cold=50, res_elec=100), rav=True)
 RAVEL = {'AR0610': ['trig7', 'trig8', 'trig9', 'trig10', 'trig11', 'trig12', 'trig13', 'trig14', 'trig15',
                     'trig16', 'trig17', 'trig18', 'trig19']}
 RAVEL_KEEP = 18  # trigit entries in each cre_file list
@@ -974,9 +976,9 @@ cre('XQCBEET', 'Copper Beetle', 'THUGV1', anim=0xE200, hp=24, ac=3, th=17, lvl=1
 cre('XQRHINO', 'Rhinoceros Beetle', 'THUGV1', anim=0xE230, hp=84, ac=2, th=12, att=2, lvl=12, st=20, dx=9, co=9,
     xp=4000, wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQSALF', 'Fire Salamander', 'THUGV1', anim=0xE900, hp=56, ac=5, th=13, att=2, lvl=8, st=9, dx=9, co=9, xp=2000,
-    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
+    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', extra=dict(res_fire=100, res_cold=-12), under=True)
 cre('XQSALC', 'Frost Salamander', 'THUGV1', anim=0xE910, hp=56, ac=2, th=13, att=2, lvl=8, st=9, dx=9, co=9, xp=2000,
-    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
+    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', extra=dict(res_cold=100, res_fire=-50), under=True)
 cre('XQMINO', 'Minotaur', 'THUGV1', anim=0xE070, hp=45, ac=6, th=9, att=2, lvl=6, st=18, dx=9, co=9, xp=3000,
     wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQMINL', 'Minotaur Lord', 'THUGV1', anim=0xE070, hp=142, ac=-5, th=5, att=3, lvl=20, st=19, dx=16, co=18,
@@ -989,8 +991,10 @@ cre('XQLIZB', 'Lizardman Brute', 'THUGV1', anim=0xE520, hp=63, ac=3, th=13, att=
     xp=1300, wpn='IDAG2D10', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQLIZS', 'Lizardman Shaman', 'THUGV1', anim=0xE500, hp=30, ac=4, th=17, att=2, lvl=5, st=17, dx=13, co=13,
     xp=850, wpn='IMAC2D8', wanim='CL', ai='XQLIZS', race=47, gen=255, port=True, loot=2, cls=3, under=True)
-cre('XQMARI', 'Marilith', 'THUGV1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=16, xp=23000,
-    wpn='ISWD1D8', race=62, gen=255, port=True, loot=4, ai='XQUMELEE', under=True)
+# Resistances as the marilith at the Pillar (XQBMAR), but plain weapons hurt this one. CON 14, so the engine adds no hp.
+cre('XQMARI', 'Marilith', 'THUGV1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=14, xp=23000,
+    wpn='ISWD1D8', race=62, gen=255, port=True, loot=4, ai='XQUMELEE',
+    extra=dict(res_fire=100, res_cold=50, res_elec=100, res_magic=50), under=True)
 # The Undersigil's own people. Bodies: the battlemages are the Merchant (0xF02A) and the Harlot (0xF037, UCHO1; no casting art, so
 # she casts stiffly), both bare-handed, so a crushing weapon (owner, 2026-12-30; before that the upper-class townies), the raider the thug
 # (0xF006), the thug boss (0xF054) or bariaur (0xF056), and male/female tieflings (0xF055/0xF053). Clothes are black
@@ -2887,7 +2891,9 @@ def baf_dead_caster(c):
 
 
 # ------------------------------------------------------------------ tp2
-SAVES = {1: 16, 2: 15, 3: 15, 4: 14, 5: 13, 6: 13, 7: 12, 8: 11, 9: 11, 10: 10}
+# From 11 up the average of the 2nd edition warrior's five saves: BG2's level 12 elementals 7/9/8/8/10, its pit fiend 5/7/6/5/8 (cre_full.csv)
+SAVES = {1: 16, 2: 15, 3: 15, 4: 14, 5: 13, 6: 13, 7: 12, 8: 11, 9: 11, 10: 10, 11: 8, 12: 8, 13: 6, 14: 6, 15: 5, 16: 5,
+         **{n: 4 for n in range(17, 31)}}
 
 
 def tp2_creature(res, c):
