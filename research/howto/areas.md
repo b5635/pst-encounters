@@ -204,7 +204,7 @@ are `under=True` and stay out of the ambushes and the editor picker. The casters
 and female battlemages and the Undersigil Cleric) use `baf_under_caster()` and the ordinary memorised `CASTERS` rows; all
 the others use `XQUMELEE` (`BAF_UNDER_MELEE`). Both keep to the spawn point and go with the game's clean-up
 (`Destroy_Cattys`, like `Spawn_Set` a variable of the area: write `("Destroy_Cattys","AR2000")`, `check.py` looks for this);
-the battlemages match the level 9 Hedge Wizard Adept (hp 36, AC 7, THAC0 18, 900 XP) and have different level 1-4
+the battlemages match the level 9 Hedge Wizard Adept (hp 36, AC 7, THAC0 18; 2,500 XP) and have different level 1-4
 spell sets; see
 [casters.md](casters.md#undersigil-casters-component-19). The six placed ARE actors (five
 Larval Worms and Sohmien) are untouched. `UNDER_BANDS` uses `LevelPartyGT` (the average party level, counting each

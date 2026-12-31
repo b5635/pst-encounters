@@ -983,14 +983,14 @@ cre('XQMINO', 'Minotaur', 'THUGV1', anim=0xE070, hp=45, ac=6, th=9, att=2, lvl=6
     wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQMINL', 'Minotaur Lord', 'THUGV1', anim=0xE070, hp=142, ac=-5, th=5, att=3, lvl=20, st=19, dx=16, co=18,
     xp=6000, wpn='ISWD1D12', race=47, gen=255, port=True, loot=3, ai='XQUMELEE', under=True)
-cre('XQLIZM', 'Lizardman', 'THUGV1', anim=0xE510, hp=15, ac=5, th=19, att=2, lvl=2, st=18, dx=9, co=9, xp=65,
+cre('XQLIZM', 'Lizardman', 'THUGV1', anim=0xE510, hp=15, ac=5, th=19, att=2, lvl=2, st=18, dx=9, co=9, xp=250,
     wpn='ISWD1D10', wanim='AX', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
 cre('XQLIZE', 'Lizardman Elite', 'THUGV1', anim=0xE500, hp=33, ac=4, th=16, att=2, lvl=5, st=18, dx=13, co=13,
-    xp=310, wpn='ISWD2D8', wanim='HB', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
+    xp=900, wpn='ISWD2D8', wanim='HB', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
 cre('XQLIZB', 'Lizardman Brute', 'THUGV1', anim=0xE520, hp=63, ac=3, th=13, att=2, lvl=8, st=19, dx=13, co=13,
-    xp=1300, wpn='IDAG2D10', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
+    xp=2500, wpn='IDAG2D10', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQLIZS', 'Lizardman Shaman', 'THUGV1', anim=0xE500, hp=30, ac=4, th=17, att=2, lvl=5, st=17, dx=13, co=13,
-    xp=850, wpn='IMAC2D8', wanim='CL', ai='XQLIZS', race=47, gen=255, port=True, loot=2, cls=3, under=True)
+    xp=1200, wpn='IMAC2D8', wanim='CL', ai='XQLIZS', race=47, gen=255, port=True, loot=2, cls=3, under=True)
 # Resistances as the marilith at the Pillar (XQBMAR), but plain weapons hurt this one. CON 14, so the engine adds no hp.
 cre('XQMARI', 'Marilith', 'THUGV1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=14, xp=23000,
     wpn='ISWD1D8', race=62, gen=255, port=True, loot=4, ai='XQUMELEE',
@@ -1001,21 +1001,21 @@ cre('XQMARI', 'Marilith', 'THUGV1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl
 # (PAL32 row 5) or dark grey (row 197). Stats are ours [INFERRED], kept near PST's Hive thug and Thug Boss range:
 # the mod's level 2 Hive thug is hp 16 ac 8 thac0 19, a level 4 raider hp 26 ac 5 thac0 16, a level 6 marauder
 # hp 44 ac 4 thac0 14 with two attacks, a level 9 battlemage hp 36 ac 7 thac0 18 and a level 6 cleric hp 30 ac 6
-# thac0 17. Templates CHOSMAGE and AOLA give the mage and priest classes and casting art; BVTIEF/AOLA are not used as
+# thac0 17. XP of these and the lizardmen (2026-12-31) follows the Trelon next to them (hp 55, 21 damage a round, 1400 xp). Templates CHOSMAGE and AOLA give the mage and priest classes and casting art; BVTIEF/AOLA are not used as
 # bodies because the look follows the chosen merchant / harlot / tiefling animation (the female ones are in FEMALE_BODIES).
 cre('XQUBM1', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF02A, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13,
-    xp=900, wpn='IMAC1D4', ai='XQUBM1', loot=2, colors=[9, 197, 40, 5], under=True)
+    xp=2500, wpn='IMAC1D4', ai='XQUBM1', loot=2, colors=[9, 197, 40, 5], under=True)
 cre('XQUBM2', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF037, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13,
-    xp=900, wpn='IMAC1D4', ai='XQUBM2', loot=2, colors=[7, 197, 40, 5], under=True)
-cre('XQUCL1', 'Undersigil Cleric', 'AOLA', anim=0xF055, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=450,
+    xp=2500, wpn='IMAC1D4', ai='XQUBM2', loot=2, colors=[7, 197, 40, 5], under=True)
+cre('XQUCL1', 'Undersigil Cleric', 'AOLA', anim=0xF055, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=1000,
     wpn='IMAC1D8', ai='XQUCL1', loot=2, colors=[6, 5, 40, 197], race=64, under=True)
-cre('XQUCL2', 'Undersigil Cleric', 'AOLA', anim=0xF053, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=450,
+cre('XQUCL2', 'Undersigil Cleric', 'AOLA', anim=0xF053, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=1000,
     wpn='IMAC1D8', ai='XQUCL2', loot=2, colors=[7, 5, 41, 197], race=64, under=True)
 cre('XQURDR', 'Undersigil Raider', 'THUGV1', hp=26, ac=5, th=16, lvl=4, st=16, dx=14, co=14, xp=175,
     wpn='ISWD1D8', loot=1, colors=[41, 5, 40, 197], ai='XQUMELEE', under=True)
-cre('XQUMRD', 'Undersigil Marauder', 'GANGLDR', hp=44, ac=4, th=14, att=2, lvl=6, st=17, dx=14, co=15, xp=450,
+cre('XQUMRD', 'Undersigil Marauder', 'GANGLDR', hp=44, ac=4, th=14, att=2, lvl=6, st=17, dx=14, co=15, xp=1200,
     wpn='ISWD2D8', loot=2, colors=[93, 5, 40, 197], ai='XQUMELEE', under=True)
-cre('XQUMRB', 'Undersigil Marauder', 'BARIA', hp=46, ac=5, th=15, att=2, lvl=6, st=17, dx=12, co=16, xp=450,
+cre('XQUMRB', 'Undersigil Marauder', 'BARIA', hp=46, ac=5, th=15, att=2, lvl=6, st=17, dx=12, co=16, xp=1200,
     wpn='POLEARM', loot=2, colors=[91, 5, 130, 197], ai='XQUMELEE', under=True)
 # Level 9 wizard slots are 4/3/3/2/1, all in use. The two battlemages differ: he throws force, frost and meteors behind Blur and
 # makes the marauder beside him stronger, she curses, scares and confuses behind Shroud of Shadows. The clerics differ too.
