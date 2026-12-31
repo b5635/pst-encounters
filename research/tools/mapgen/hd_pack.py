@@ -4,8 +4,8 @@
   pst_encounters-hd-creatures.zip  .HDS sprites of the creatures the mod ports    -> <game>/pst_forever/assets/hires/sprites/
 
 Each zip unzips into the game folder, like Forever's own packs. Only what the mod uses goes in: the areas the mod
-installs (mod/pst_encounters/areas/*.ARE) and the port animations of creatures that some ambush group spawns
-(modgen.C and modgen.G). Everything else that was upscaled stays out.
+installs (mod/pst_encounters/areas/*.ARE) and the port animations of the mod's creatures
+(modgen.C). Everything else that was upscaled stays out.
 
   python -I hd_pack.py                 build both zips into E:/pst-mapgen/dist/
   python -I hd_pack.py --import        and import them into the asset repo (E:/pst-ee-forever-assets, packs/)
@@ -42,9 +42,9 @@ def area_files():
 
 
 def port_families():
-    """{animation id: resref} of the ports some ambush group spawns."""
-    used = {r for g in modgen.G for r in modgen.members(g)}
-    ids = {modgen.C[r]['anim'] for r in used if modgen.C[r].get('anim') is not None}
+    """{animation id: resref} of the ports the mod's creatures use. All of modgen.C, not only the ambush groups:
+    Undersigil, Ravel's Maze, Baator and the other parts spawn creatures that are in no group."""
+    ids = {c['anim'] for c in modgen.C.values() if c.get('anim') is not None}
     fam = {}
     for ini in os.listdir(os.path.join(MOD, 'ports')):
         if not ini.upper().endswith('.INI'):
