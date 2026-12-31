@@ -1033,9 +1033,10 @@ UNDER_AI = sorted({c['ai'] for c in C.values() if c['under'] and c['ai'] in CAST
 # section and the two existing Trias guards keep their roles and are not in the random sets. Curst Gone and Carceri
 # (AR0900, AR0901, AR3015, AR3016) are left alone: their guards and thugs belong to the executions and the
 # administration scenes.
-# Stats are the mod's level 9 wizard (XQHEDG2 / XQUBM1: hp 36, ac 7, thac0 18, 900 xp) and level 6 wizard (XQHEDG:
+# Stats are the mod's level 9 wizard (XQHEDG2 / XQUBM1: hp 36, ac 7, thac0 18) and level 6 wizard (XQHEDG:
 # hp 24, ac 8, thac0 19, 400 xp) benchmarks. The captain is the game's CRSTCAPT (hp 65, ac 1, thac0 11, sword and
-# RNDTRE03 kept) turned into a level 12 cleric with 1 attack; its XP stays the game's 1675. The Officer is the
+# RNDTRE03 kept) turned into a level 12 cleric with 1 attack; 5000 xp, since the game's 1675 is half of what one of its own
+# guards pays (3250). The Officer pays what the guard in its place did, 3250 (2026-12-31). The Officer is the
 # upper-class townie male (0xF040) and the Mage the Merchant (0xF02A, the Curst merchant's body). Both use the
 # Curst brown and dark grey palette: hair 7, cloth 77, second cloth 197; the Officer's skin is PAL32 row 41 (row 39
 # looked too brown, owner 2026-12-30), the Mage's is still row 39. The captain is the Curst Guard
@@ -1070,10 +1071,10 @@ CURST_GONE = {'AR0702': [('CRSTGRD', 4177, 806), ('CRSTGRD', 3894, 741), ('CRSTG
 CURST_ADD = {'AR0702': dict(global_name='XQ_CURST_AR0702',
                             spots=[('XQCOFF', 2860, 2340, 8), ('XQCOFF', 2860, 2480, 8), ('CRSTGRD', 2730, 2417, 8)])}
 CURST_AREAS = sorted(set(CURST_ARE) | set(CURST_GONE) | set(CURST_ADD))
-cre('XQCOFF', 'Curst Officer', 'CRSTGRD', anim=0xF040, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13, xp=900,
+cre('XQCOFF', 'Curst Officer', 'CRSTGRD', anim=0xF040, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13, xp=3250,
     wpn='IDAG1D4', ai='XQCOFF', loot=2, colors=[7, 77, 41, 197], keepdlg=True, keepdv=True, dflt='0702GARD',
     curst=dict(cls=1, int=16))
-cre('XQCCAP', 'Curst Guard Captain', 'CRSTCAPT', hp=65, ac=1, th=11, lvl=12, xp=1675, ai='XQCCAP', keep=True,
+cre('XQCCAP', 'Curst Guard Captain', 'CRSTCAPT', hp=65, ac=1, th=11, lvl=12, xp=5000, ai='XQCCAP', keep=True,
     keepdlg=True, keepdv=True, colors=[85, 85, 85, 85], dflt='0702GARD', curst=dict(cls=3, wis=16))
 for _res, _tpl in (('XQCRMA', 'CRSTTHG'), ('XQCRMB', 'CRSTTHG2'), ('XQCRMC', 'CRSTTHG3')):
     cre(_res, 'Curst Mage', _tpl, anim=0xF02A, hp=24, ac=8, th=19, lvl=6, st=9, dx=14, co=10, xp=400,
@@ -1144,7 +1145,8 @@ WRMG_AI = sorted({c['ai'] for c in C.values() if c['wrmg'] and c['ai'] in CASTER
 # Stats:
 #   Horned Devil   PST's own Cornugon (CORNUG1: hp 73 ac -2 thac0 11, 3 attacks 3d10, level 10, 10000 xp) with every item and
 #                  resistance kept; horned devil is the cornugon's common name. IWD's Belhifet sprite (owner, 2026-12-30).
-#   Pit Fiend      BG2 DEMPIT01: hp 80 ac -5 thac0 7, 5 attacks, level 13, 9000 xp, STR 18, fire 100, magic 50 (VERIFIED). Its 3d4+4
+#   Pit Fiend      BG2 DEMPIT01: hp 80 ac -5 thac0 7, 5 attacks, level 13, 9000 xp, STR 18, fire 100, magic 50 (VERIFIED). 15000 xp here,
+#                  since the cornugons he leads pay 10000 (2026-12-31). Its 3d4+4
 #                  becomes 2d8 (PST has no 3d4). BG2's Raver sprite, which BG2 itself uses for DEMPIT01 (VERIFIED). The book's
 #                  powers (Planescape MC Appendix I printed p. 28) on the allowed list: fear -> Horror, fireball -> Ball
 #                  Lightning, pyrotechnics -> Blindness, wall of fire -> Fire and Ice [INFERRED].
@@ -1191,13 +1193,13 @@ BAAT_ONCE = {OUTL: OUTL_ONCE, PILL: PILL_ONCE}
 BAAT_SIGHT = 30  # LOS(), in place of the 40 of the ambushes: open plains, and the next squad must not come along
 cre('XQBHRN', 'Horned Devil', 'CORNUG1', anim=0xE256, hp=73, ac=-2, th=11, att=3, lvl=10, xp=10000, keep=True, port=True,
     ai='XQBMELEE', baat=True)
-cre('XQBPIT', 'Pit Fiend', 'CORNUG1', anim=0x7F2E, hp=80, ac=-5, th=7, att=5, lvl=13, st=18, xp=9000, keep=True, port=True,
+cre('XQBPIT', 'Pit Fiend', 'CORNUG1', anim=0x7F2E, hp=80, ac=-5, th=7, att=5, lvl=13, st=18, xp=15000, keep=True, port=True,
     rearm='ISWD2D8', cls=1, mind=dict(int=17), ai='XQBPIT', baat=True)
 cre('XQBMAR', 'Marilith', 'CORNUG1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=16, xp=23000,
     keep=True, port=True, own=('st', 'dx', 'co'), rearm='ISWD1D8', race=62, gen=255, ai='XQBMELEE', baat=True)
 cre('XQBFIR', 'Fire Elemental', 'THUGV1', anim=0x7310, hp=96, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
     wpn='IMAC3D8', race=47, gen=255, port=True, ai='XQBMELEE', extra=dict(res_fire=100), baat=True)
-cre('XQBPTF', 'Pit Fiend', 'CORNUG', anim=0x7F2E, hp=80, ac=-5, th=7, att=5, lvl=13, st=18, xp=9000, keep=True, port=True,
+cre('XQBPTF', 'Pit Fiend', 'CORNUG', anim=0x7F2E, hp=80, ac=-5, th=7, att=5, lvl=13, st=18, xp=15000, keep=True, port=True,
     rearm='ISWD2D8', cls=1, mind=dict(int=17), ai='XQBPTF', baat=True)  # the same one, leading the attack on Fhjull
 CASTERS['XQBPIT'] = dict(attack={2213: 1, 2115: 1, 2301: 2, 2506: 1}, buff={}, heal={})
 CASTERS['XQBPTF'] = CASTERS['XQBPIT']
@@ -1216,7 +1218,7 @@ BAAT_AI = sorted({c['ai'] for c in C.values() if c['baat'] and c['ai'] in CASTER
 #              for the spells [INFERRED]. CON 14: at 15 the engine gives a level 10 priest 10 hp more (seen in game).
 #   Prisoners  level 3 (owner, 2026-12-31; before that Blackrose's level 6 stats): hp 28, ac 7, thac0 18, 1 attack, 175 xp, near the mod's
 #              other level 3 and 4 fighters [INFERRED]. The second kind is the Godsman's body with his hammer.
-#   Sorceress  the mod's level 9 wizard (XQHEDG2, XQCOFF).
+#   Sorceress  the mod's level 9 wizard (XQHEDG2, XQCOFF), with the 2500 xp of the Trelon in whose place she stands.
 #   Tiefling   the mod's XQTIFB. Bariaur: PST's own BARIA, everything kept (VERIFIED).
 ESC = 'AR0708'
 ESC_AREAS = [ESC]
@@ -1234,7 +1236,7 @@ cre('XQEPRM', 'Escaped Prisoner', 'CARCMAL', anim=0xF00B, hp=28, ac=7, th=18, lv
     wpn='IDAG1D8', loot=1, ai='XQEMELEE', part='esc')
 cre('XQEPRG', 'Escaped Prisoner', 'CARCMAL', anim=0xF01F, hp=28, ac=7, th=18, lvl=3, st=16, dx=14, co=14, xp=175,
     wpn='IMAC1D8', loot=1, colors=[7, 77, 41, 85], ai='XQEMELEE', part='esc')
-cre('XQESOR', 'Escaped Sorceress', 'CARCFEM', anim=0xF00A, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13, xp=900,
+cre('XQESOR', 'Escaped Sorceress', 'CARCFEM', anim=0xF00A, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13, xp=2500,
     wpn='IDAG1D4', loot=3, colors=[7, 70, 40, 73], ai='XQESOR', mind=dict(cls=1, int=16), part='esc')
 cre('XQETIF', 'Escaped Tiefling', 'BVTIEFM', hp=38, ac=5, th=15, att=2, lvl=6, st=17, dx=18, co=15, xp=500, wpn='ISWD1D8',
     loot=2, colors=[7, 77, 41, 85], ai='XQEMELEE', part='esc')

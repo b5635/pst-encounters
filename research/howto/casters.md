@@ -199,7 +199,7 @@ display name to 13.
 
 ## Curst casters (component 20)
 
-`XQCOFF` is the Curst Officer: a level 9 wizard (hp 36, AC 7, THAC0 18, 900 xp, DEX 15, CON 13), the same benchmark as
+`XQCOFF` is the Curst Officer: a level 9 wizard (hp 36, AC 7, THAC0 18, 3,250 xp, DEX 15, CON 13), the same benchmark as
 the Hedge Wizard Adept, on the upper-class townie male body (0xF040) in brown and dark grey, skin PAL32 row 41
 (lighter than the Mages' row 39; owner 2026-12-30). It has Shield, Magic
 Missile x2, Blindness, Adder's Kiss, Ice Knife, Horror, Ball Lightning x2, Tasha's Unbearable Derisive Laughter, Confusion,
@@ -207,7 +207,7 @@ Force Missiles and Fire and Ice (4/3/3/2/1). `XQCRMA`, `XQCRMB` and `XQCRMC` are
 24, AC 8, THAC0 19, 400 xp) on the Merchant body (0xF02A), with Shield, Magic Missile x2, Blindness and Ice Knife. They
 are copied from `CRSTTHG`, `CRSTTHG2` and `CRSTTHG3` so each keeps one of the three Curst Thug dialogues. `XQCCAP` is
 the single Curst Guard Captain: the game's `CRSTCAPT` template on the Curst Guard body (0xF009), grey armour (PAL32
-row 85), level 12 cleric with class 3 and WIS 16, hp 65, AC 1, THAC0 11, one attack, 1,675 xp. It has Curse, Spiritual
+row 85), level 12 cleric with class 3 and WIS 16, hp 65, AC 1, THAC0 11, one attack, 5,000 xp. It has Curse, Spiritual
 Hammer x2, Call Lightning, Halo of Lesser Revelation, Blessing, Aid, Prayer, Cure Serious Wounds x2, Cure Critical
 Wounds and Heal. The body has no casting animation. The spells are in `CASTERS` and memorised in the CREs like every
 other caster. See [areas.md](areas.md#b10-curst).

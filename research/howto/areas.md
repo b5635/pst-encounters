@@ -220,12 +220,12 @@ Component 20, in `CURST_ARE`, `CURST_GONE`, `CURST_ADD`, `CURST_CRE`, `baf_curst
 0701GUAR and 0702GARD) become `XQCOFF` Curst Officers: three in AR0700, two in AR0701 and eleven in AR0702, taken at
 every fourth actor in the clean ARE order after skipping the gate guards (0700GRD1/2), the whole Vhailor section
 (eight guards at 3893,1035, 4165,1035, 4177,806, 4227,846, 3841,786, 3894,741, 3894,851, 3958,822) and the two
-existing guards above Trias's cage. The Officer is a level 9 wizard (hp 36, AC 7, THAC0 18, 900 xp), with the
+existing guards above Trias's cage. The Officer is a level 9 wizard (hp 36, AC 7, THAC0 18, 3,250 xp like a guard), with the
 upper-class townie male body (0xF040) and brown/dark grey PAL32 rows 7, 77, 41, 197 (skin row 41; row 39 looked
 too brown, owner 2026-12-30).
 In front of Vhailor the actor at (4227,846) becomes the single `XQCCAP` Curst Guard Captain and the actors at
 (4177,806), (3894,741) and (3894,851) get the override script `XQCRSGON`, which destroys them on load. The Captain is
-the game's `CRSTCAPT` template (hp 65, AC 1, THAC0 11, sword and RNDTRE03 kept, 1 attack, 1,675 xp) turned into a level
+the game's `CRSTCAPT` template (hp 65, AC 1, THAC0 11, sword and RNDTRE03 kept, 1 attack; 5,000 xp in place of its 1,675) turned into a level
 12 cleric with grey armour colours (PAL32 row 85 in all four ramps); the body has no casting animation. Near Trias's
 cage the existing two guards stay, and a block `XQCRST.baf` on BALDUR.BCS creates one `CRSTGRD` at (2730,2417) and two
 `XQCOFF` at (2860,2340) and (2860,2480), in the same facing 8, once per save (global `XQ_CURST_AR0702`).
