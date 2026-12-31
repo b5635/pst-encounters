@@ -67,7 +67,7 @@ def creature_files():
     fam = port_families()
     bams = sorted(f[:-4].upper() for f in os.listdir(os.path.join(MOD, 'ports')) if f.upper().endswith('.BAM'))
     out, missing = [], []
-    for res in sorted(fam.values()):
+    for res in sorted(set(fam.values())):
         for b in (b for b in bams if b.startswith(res)):
             p = os.path.join(SPRITES, b + '.HDS')
             if not os.path.exists(p) and empty_bam(b):
