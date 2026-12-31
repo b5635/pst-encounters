@@ -206,7 +206,7 @@ cre('XQOROG', 'Orog', 'THUGV1', anim=0xE700, hp=26, ac=5, th=16, lvl=3, st=17, d
     wpn='ISWD1D8', race=47, gen=255, port=True, loot=1)
 cre('XQOROE', 'Orog Elite', 'THUGV1', anim=0xE710, hp=34, ac=4, th=15, lvl=4, st=18, dx=12, co=17, xp=250,
     wpn='ISWD1D10', race=47, gen=255, port=True, loot=1)
-cre('XQOROC', 'Orog Chieftain', 'THUGV1', anim=0xE720, hp=50, ac=3, th=13, att=2, lvl=7, st=19, dx=12, co=18,
+cre('XQOROC', 'Orog Chieftain', 'THUGV1', anim=0xE720, hp=50, ac=3, th=13, att=2, lvl=7, st=18, dx=12, co=14,
     xp=1200, wpn='ISWD2D8', race=47, gen=255, port=True, loot=3)
 cre('XQBHMG', 'Bounty Hunter Mage', 'CHOSMAGE', anim=0xF03F, hp=30, ac=6, th=18, lvl=8, st=9, dx=15, co=12, xp=700,
     wpn='IDAG1D4', ai='XQBHMG', loot=3, colors=[37, 68, 40, 33])
@@ -303,8 +303,8 @@ cre('XQCSKP', 'Skeleton Priest', 'DN_SKEL', anim=0xEB10, hp=26, ac=5, th=17, lvl
     wpn='IMAC1D6', ai='XQCSKP', port=True, wanim='MC', loot=1, cat=True)
 cre('XQCSMG', 'Skeleton Mage', 'DN_SKEL', anim=0xEB00, hp=18, ac=7, th=19, lvl=4, st=10, dx=14, co=12, xp=250,
     wpn='IMAC1D4', ai='XQCSMG', port=True, loot=1, cat=True)
-cre('XQCSKF', 'Skeleton Fiend', 'DN_SKEL', anim=0xEB20, hp=60, ac=2, th=12, att=2, lvl=8, st=18, dx=14, co=18,
-    xp=1500, wpn='IMAC1D8', port=True, ai='XQCMELEE', cat=True)
+cre('XQCSKF', 'Skeleton Fiend', 'DN_SKEL', anim=0xEB20, hp=45, ac=3, th=14, att=2, lvl=7, st=17, dx=14, co=16,
+    xp=1000, wpn='IMAC1D8', port=True, ai='XQCMELEE', cat=True)
 # The two level 9 bosses the owner asked for. Ancient Skeleton Mage: IWD SKELBLAH Burning Skeleton for hp 40, ac 5,
 # thac0 15, STR 15, DEX 9, CON 9 and 1500 xp, with level 9 (owner) and one attack because it is unarmed; class mage.
 # Its spells use 2nd edition's level 9 wizard slots 4/3/3/2/1: Shield, Magic Missile x2 and Blindness; Adder's Kiss, Ice
@@ -967,7 +967,7 @@ cre('XQUORO', 'Orog', 'THUGV1', anim=0xE700, hp=26, ac=5, th=16, lvl=3, st=17, d
     race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
 cre('XQUOROE', 'Orog Elite', 'THUGV1', anim=0xE710, hp=34, ac=4, th=15, lvl=4, st=18, dx=12, co=17, xp=250,
     wpn='ISWD1D10', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
-cre('XQUOROC', 'Orog Chieftain', 'THUGV1', anim=0xE720, hp=50, ac=3, th=13, att=2, lvl=7, st=19, dx=12, co=18,
+cre('XQUOROC', 'Orog Chieftain', 'THUGV1', anim=0xE720, hp=50, ac=3, th=13, att=2, lvl=7, st=18, dx=12, co=14,
     xp=1200, wpn='ISWD2D8', race=47, gen=255, port=True, loot=3, ai='XQUMELEE', under=True)
 cre('XQBBET', 'Black Beetle', 'THUGV1', anim=0xE220, hp=16, ac=4, th=19, lvl=2, st=9, dx=9, co=9, xp=120,
     wpn='ISWD1D12', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
