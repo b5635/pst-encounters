@@ -33,6 +33,8 @@ BUILD = 'E:/pst-mapgen/mod_build'
 
 # Sigil outdoor areas (ARE area-type bits outdoors + hive/clerk's/lower ward, read from pstee_clean 2026-12-17)
 SIGIL = ['AR0100', 'AR0101', 'AR0200', 'AR0300', 'AR0301', 'AR0400', 'AR0500', 'AR0600']
+# Never an ambush on the way between these two, either way (owner, 2026-12-30): the Lower Ward and the Clerk's Ward
+SAFE_TRIPS = [('AR0500', 'AR0600')]
 
 
 def attacks_per_round(raw):
@@ -1509,11 +1511,22 @@ def baf_world(maps):
     """EXTEND_TOP of BALDUR.BCS: roll once per trip straight from one Sigil street area to another (not on the first
     visit), then jump the party into one of the ambush maps, remembering where it stood (StorePartyLocations).
     XQ_LAST is the street area the party was in just before. Any other area sets it to 0, so nobody is ambushed for
-    stepping out of a building, or for waking up in the Mortuary and leaving it (owner, 2026-12-27)."""
+    stepping out of a building, or for waking up in the Mortuary and leaving it (owner, 2026-12-27).
+    A trip in SAFE_TRIPS only moves XQ_LAST on, in a block in front of the roll."""
     out = [baf_placed(), 'IF\n  !Global("XQ_LAST","GLOBAL",0)\n  Global("XQ_ACTIVE","GLOBAL",0)\n'
            + ''.join(f'  !AreaCheck("{a}")\n' for a in SIGIL)
            + 'THEN\n  RESPONSE #100\n    SetGlobal("XQ_LAST","GLOBAL",0)\n    Continue()\nEND\n\n']
     for n, a in enumerate(SIGIL, 1):
+        safe = ''.join(f'''IF
+  AreaCheck("{a}")
+  Global("XQ_LAST","GLOBAL",{SIGIL.index(b) + 1})
+  Global("XQ_ACTIVE","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_LAST","GLOBAL",{n})
+END
+
+''' for pair in SAFE_TRIPS if a in pair for b in pair if b != a)
         out.append(f'''IF
   AreaCheck("{a}")
   Global("XQ_SEEN_{a}","GLOBAL",0)
@@ -1532,7 +1545,7 @@ THEN
     SetGlobal("XQ_LAST","GLOBAL",{n})
 END
 
-IF
+{safe}IF
   AreaCheck("{a}")
   !Global("XQ_LAST","GLOBAL",{n})
   Global("XQ_ACTIVE","GLOBAL",0)

@@ -19,6 +19,7 @@ Do not undo these without asking. New decisions go here with a date.
 - Protection from Evil and Desert Hell (2026-12-29) are banned. The undead get no cures, Blessing or Aid. One Curse and one Blindness per caster.
 - One rat in a swarm casts, and the others hold back until it is dead or done.
 - Ambushes come only on the way from one street area straight to another, never on leaving a building or the Mortuary (2026-12-27).
+- No ambushes between the Lower Ward and the Clerk's Ward, either way (2026-12-30). Trips between those two and the rest of Sigil keep theirs.
 - Enemies wait 3 seconds before they attack. The exits open once all are dead.
 - Mausoleum: no more than one ghast per group, two Bone Fiends and one guardian in the sanctum, and the necromancer stays dead once killed.
 - What replaces one of the game's creatures faces the way the original did.
@@ -70,6 +71,7 @@ Do not undo these without asking. New decisions go here with a date.
 | 2026-12-30, no release yet | optional Curst officers, guard captain and Curst Mages |
 | 2026-12-30, no release yet | optional Wererat mages in Lothar's dungeon |
 | 2026-12-30, no release yet | optional horned devils, pit fiends, mariliths and fire elementals in Baator and the Outlands |
+| 2026-12-30, no release yet | no ambush between the Lower Ward and the Clerk's Ward |
 
 The ambushes were too strong on 2026-12-26. Every group lost one follower, and what comes before level 8 lost hp, ac and thac0. Hive Cutthroat 30/6/17 became 20/7/18, Hive Boss
 48/5/15 became 36/6/16. Spells stayed. **If it is still too hard, cut the casters' spells next.**

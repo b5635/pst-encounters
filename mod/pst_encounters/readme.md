@@ -195,6 +195,7 @@ C:Eval('SetGlobal("XQ_FORCEMAP","GLOBAL",9501)')
 
 - Ambushes only happen when you go straight from one street area to another. Leaving a building, the Mortuary
   included, never sets one off.
+- The trip between the Lower Ward and the Clerk's Ward is safe, both ways.
 - They also never fire the first time you enter a street area, or while you're already fighting.
 - Your attackers wait about three seconds before they turn hostile, long enough to read the line.
 - You can't leave until every attacker is dead. Then walk off any open edge of the map.

@@ -5,7 +5,7 @@ Build and install steps are in [README.md](README.md). List the groups: `python 
 ## How an ambush works
 
 1. The party walks straight from one Sigil street area into another (`SIGIL` lists the eight). Coming out of a building does not count, nor does the first visit
-   to an area, and nothing happens during a fight.
+   to an area or a trip in `SAFE_TRIPS` (Lower Ward to Clerk's Ward and back), and nothing happens during a fight.
 2. The game rolls the chance. If it hits, the party goes to a random ambush map.
 3. The map's script picks a group by weight, then one of 3 fixed line-ups of that group for the leader's level.
 4. The enemies stand still for 3 seconds, then attack. The exits work once all of them are dead, and the party returns to where it was.

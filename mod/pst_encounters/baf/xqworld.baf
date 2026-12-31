@@ -209,6 +209,15 @@ END
 
 IF
   AreaCheck("AR0500")
+  Global("XQ_LAST","GLOBAL",8)
+  Global("XQ_ACTIVE","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_LAST","GLOBAL",7)
+END
+
+IF
+  AreaCheck("AR0500")
   !Global("XQ_LAST","GLOBAL",7)
   Global("XQ_ACTIVE","GLOBAL",0)
 THEN
@@ -230,6 +239,15 @@ END
 IF
   AreaCheck("AR0600")
   Global("XQ_LAST","GLOBAL",0)
+  Global("XQ_ACTIVE","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_LAST","GLOBAL",8)
+END
+
+IF
+  AreaCheck("AR0600")
+  Global("XQ_LAST","GLOBAL",7)
   Global("XQ_ACTIVE","GLOBAL",0)
 THEN
   RESPONSE #100

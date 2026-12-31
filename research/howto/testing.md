@@ -81,3 +81,4 @@ A pass ends with `<name>: ok`, a failure with `TEST FAIL` and the reason. Say in
 
 Check in this order: is the GOG game running and not the sandbox? Is a component from 0 to 4 in `WeiDU.log`? Was the area visited before (a first visit never counts)? Are both the
 area you left and the one you entered among the eight in `SIGIL`? Buildings, AR0109 and AR0401 are not.
+Was it a trip between the Lower Ward and the Clerk's Ward (`SAFE_TRIPS`)? Those are always safe.
