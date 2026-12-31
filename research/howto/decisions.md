@@ -43,6 +43,7 @@ Do not undo these without asking. New decisions go here with a date.
 - Escaped prisoners (2026-12-30): component 24, optional. The owner asked for the minotaur, the yuan-ti (level 10 priest), the prisoners (Curst male, and the Godsman) and the sorceress (Curst female, level 9 mage), in place of a group of Trelons, and left other ideas open. The tiefling, the bariaur and the second group near the prison tunnel are Claude's choice.
 - Dead Nations (2026-12-30): component 25, optional. The owner asked for a quarter or a fifth of the skeletons as priests and mages with the same dialogue and nearly the same scripts (4 of 17), and for Acaste to paralyse on hit like BG's ghouls, nothing else. It lasts one round, 5 s (owner; 6 s costs two turns in turn-based combat), in place of BG2's 30 s.
 - Catacombs rarity (2026-12-30): the owner said AR1400's new undead were too rare and weird. Its 6 Varg sections now list 5 Varg and one each of the Catacombs Skeleton, Warrior, Priest, Mage and Large Shadow (was 12 Varg and 5 new), so half of the Varg spawns field one of them. The rats, ghouls and zombies in AR1400 stay as they are.
+- Enemy audit (2026-12-31, owner said yes to all five): the escaped prisoners are level 3 (hp 28, ac 7, thac0 18, 1 attack, 175 xp). XP: Curst Guard Captain 5000, Curst Officer 3250 (a guard's), Escaped Sorceress 2500 (a Trelon's), Pit Fiend 15000. The Fire Elemental in Ravel's Maze, the salamanders, the Shambling Mound and the Undersigil Marilith have their originals' resistances, saves go on improving above level 10, and the ambush ghouls and shadows have 1.5 attacks. The Undersigil's humans and lizardmen pay more. Orog Chieftain STR 18 and CON 14; the Catacombs' Skeleton Fiends are level 7 with 45 hp, ac 3, thac0 14 and 1000 xp.
 
 ## Dropped. Do not bring back
 
@@ -78,6 +79,7 @@ Do not undo these without asking. New decisions go here with a date.
 | 2026-12-30, no release yet | Curst Officer skin lightened |
 | 2026-12-30, no release yet | optional escaped prisoners in Curst Underground |
 | 2026-12-30, no release yet | optional Dead Nations casters and Acaste's paralysis |
+| 2026-12-31, no release yet | enemy audit: level 3 escaped prisoners, XP, resistances, saves, weaker Orog Chieftain and Skeleton Fiends |
 
 The ambushes were too strong on 2026-12-26. Every group lost one follower, and what comes before level 8 lost hp, ac and thac0. Hive Cutthroat 30/6/17 became 20/7/18, Hive Boss
 48/5/15 became 36/6/16. Spells stayed. **If it is still too hard, cut the casters' spells next.**

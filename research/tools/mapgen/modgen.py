@@ -162,9 +162,10 @@ cre('XQWRAT', 'Wererat', 'WERERAT', hp=25, ac=6, th=17, lvl=4, xp=175, keep=True
 # the wererat priest is the plain wererat body (0xF048, no casting art) in its own colours; not Mantuok (owner, 2026-12-18)
 cre('XQWRCL', 'Wererat Priest', 'WERERAT', hp=30, ac=6, th=17, lvl=6, xp=450, keep=True, ai='XQWRCL', loot=1,
     colors=[77, 31, 31, 70])
-cre('XQSHAD', 'Hive Shadow', 'SHADOW', hp=27, ac=6, th=16, lvl=4, xp=420, keep=True)
-cre('XQGHOU', 'Ghoul', 'GHOUL2', hp=20, ac=6, th=18, lvl=2, xp=175, keep=True)
-cre('XQGHOF', 'Ghoul', 'GHOULF', hp=20, ac=6, th=18, lvl=2, xp=175, keep=True)
+# att is written for creatures with keep=True too: 7 is the 1.5 of the game's SHADOW; its ghouls have 3, 1.5 here
+cre('XQSHAD', 'Hive Shadow', 'SHADOW', hp=27, ac=6, th=16, att=7, lvl=4, xp=420, keep=True)
+cre('XQGHOU', 'Ghoul', 'GHOUL2', hp=20, ac=6, th=18, att=7, lvl=2, xp=175, keep=True)
+cre('XQGHOF', 'Ghoul', 'GHOULF', hp=20, ac=6, th=18, att=7, lvl=2, xp=175, keep=True)
 # necromancer: CHOSMAGE on the Dustman female body (0xF013, own casting art, knife DAT1DTMB family); the skeleton
 # priest is a cleric on PST's regular skeleton body (DN_SKEL, 0xF03C, no casting art), not Hargrimm's (owner, 2026-12-18)
 cre('XQNECR', 'Necromancer', 'CHOSMAGE', anim=0xF013, hp=30, ac=7, th=18, lvl=8, st=10, dx=13, co=13, xp=750,
@@ -205,7 +206,7 @@ cre('XQOROG', 'Orog', 'THUGV1', anim=0xE700, hp=26, ac=5, th=16, lvl=3, st=17, d
     wpn='ISWD1D8', race=47, gen=255, port=True, loot=1)
 cre('XQOROE', 'Orog Elite', 'THUGV1', anim=0xE710, hp=34, ac=4, th=15, lvl=4, st=18, dx=12, co=17, xp=250,
     wpn='ISWD1D10', race=47, gen=255, port=True, loot=1)
-cre('XQOROC', 'Orog Chieftain', 'THUGV1', anim=0xE720, hp=50, ac=3, th=13, att=2, lvl=7, st=19, dx=12, co=18,
+cre('XQOROC', 'Orog Chieftain', 'THUGV1', anim=0xE720, hp=50, ac=3, th=13, att=2, lvl=7, st=18, dx=12, co=14,
     xp=1200, wpn='ISWD2D8', race=47, gen=255, port=True, loot=3)
 cre('XQBHMG', 'Bounty Hunter Mage', 'CHOSMAGE', anim=0xF03F, hp=30, ac=6, th=18, lvl=8, st=9, dx=15, co=12, xp=700,
     wpn='IDAG1D4', ai='XQBHMG', loot=3, colors=[37, 68, 40, 33])
@@ -302,8 +303,8 @@ cre('XQCSKP', 'Skeleton Priest', 'DN_SKEL', anim=0xEB10, hp=26, ac=5, th=17, lvl
     wpn='IMAC1D6', ai='XQCSKP', port=True, wanim='MC', loot=1, cat=True)
 cre('XQCSMG', 'Skeleton Mage', 'DN_SKEL', anim=0xEB00, hp=18, ac=7, th=19, lvl=4, st=10, dx=14, co=12, xp=250,
     wpn='IMAC1D4', ai='XQCSMG', port=True, loot=1, cat=True)
-cre('XQCSKF', 'Skeleton Fiend', 'DN_SKEL', anim=0xEB20, hp=60, ac=2, th=12, att=2, lvl=8, st=18, dx=14, co=18,
-    xp=1500, wpn='IMAC1D8', port=True, ai='XQCMELEE', cat=True)
+cre('XQCSKF', 'Skeleton Fiend', 'DN_SKEL', anim=0xEB20, hp=45, ac=3, th=14, att=2, lvl=7, st=17, dx=14, co=16,
+    xp=1000, wpn='IMAC1D8', port=True, ai='XQCMELEE', cat=True)
 # The two level 9 bosses the owner asked for. Ancient Skeleton Mage: IWD SKELBLAH Burning Skeleton for hp 40, ac 5,
 # thac0 15, STR 15, DEX 9, CON 9 and 1500 xp, with level 9 (owner) and one attack because it is unarmed; class mage.
 # Its spells use 2nd edition's level 9 wizard slots 4/3/3/2/1: Shield, Magic Missile x2 and Blindness; Adder's Kiss, Ice
@@ -806,11 +807,12 @@ CASTERS['XQVMAG'] = dict(attack={2107: 2, 2201: 1, 2207: 1}, buff={2111: 1}, hea
 #   Magma  Planescape Monstrous Compendium Appendix III p.69 (PDF) / printed 68, Magma Paraelemental: 8 HD, AC 3,
 #          THAC0 13, 1 attack 3d6, 8 HD 3000 xp, level 8, L, neutral. 8 HD at IWD's 7 hp/HD = 56 hp [INFERRED].
 #          Its heat aura and fire immunity are left out, like the mound's entangle: PST has no such spell.
-#   Mound  IWD SSHAMB    hp 70 ac 0 thac0 9, 2 attacks, level 11, 9000 xp, STR 17 DEX 9 CON 20, SHMBLR 2d8. Its
+#   Mound  IWD SSHAMB    hp 70 ac 0 thac0 9, 2 attacks, level 11, 9000 xp, STR 17 DEX 9 CON 20, SHMBLR 2d8, fire 100 cold 50
+#          electricity 100. CON 14 here: it is a FIGHTER by its template, and at 20 the engine would add about 55 hp. Its
 #          entangle/suffocation is left out (research/creatures/iwd_64_mappings_draft.md: no PST equivalent).
 # Magma uses the IWD fire sprite (MELF 0xE24C) and Earth the IWD earth sprite (MELE 0xE24B), as the owner asked.
 cre('XQRMFE', 'Fire Elemental', 'THUGV1', anim=0x7310, hp=96, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
-    wpn='IMAC3D8', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
+    wpn='IMAC3D8', race=47, gen=255, port=True, ai='XQRMLEE', extra=dict(res_fire=100), rav=True)
 cre('XQRMAE', 'Air Elemental', 'THUGV1', anim=0x7320, hp=96, ac=2, th=9, lvl=12, st=19, dx=9, co=9, xp=7000,
     wpn='IMAC2D10', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
 cre('XQRMEE', 'Earth Elemental', 'THUGV1', anim=0xE24B, hp=84, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
@@ -819,8 +821,8 @@ cre('XQRMWE', 'Water Elemental', 'THUGV1', anim=0xE24D, hp=84, ac=2, th=9, lvl=1
     wpn='IMAC2D10', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
 cre('XQRMMA', 'Magma Elemental', 'THUGV1', anim=0xE24C, hp=56, ac=3, th=13, lvl=8, st=9, dx=9, co=9, xp=3000,
     wpn='IMAC3D6', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
-cre('XQRSHM', 'Shambling Mound', 'THUGV1', anim=0x7302, hp=70, ac=0, th=9, att=2, lvl=11, st=17, dx=9, co=20,
-    xp=9000, wpn='IMAC2D8', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
+cre('XQRSHM', 'Shambling Mound', 'THUGV1', anim=0x7302, hp=70, ac=0, th=9, att=2, lvl=11, st=17, dx=9, co=14,
+    xp=9000, wpn='IMAC2D8', race=47, gen=255, port=True, ai='XQRMLEE', extra=dict(res_fire=100, res_cold=50, res_elec=100), rav=True)
 RAVEL = {'AR0610': ['trig7', 'trig8', 'trig9', 'trig10', 'trig11', 'trig12', 'trig13', 'trig14', 'trig15',
                     'trig16', 'trig17', 'trig18', 'trig19']}
 RAVEL_KEEP = 18  # trigit entries in each cre_file list
@@ -965,7 +967,7 @@ cre('XQUORO', 'Orog', 'THUGV1', anim=0xE700, hp=26, ac=5, th=16, lvl=3, st=17, d
     race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
 cre('XQUOROE', 'Orog Elite', 'THUGV1', anim=0xE710, hp=34, ac=4, th=15, lvl=4, st=18, dx=12, co=17, xp=250,
     wpn='ISWD1D10', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
-cre('XQUOROC', 'Orog Chieftain', 'THUGV1', anim=0xE720, hp=50, ac=3, th=13, att=2, lvl=7, st=19, dx=12, co=18,
+cre('XQUOROC', 'Orog Chieftain', 'THUGV1', anim=0xE720, hp=50, ac=3, th=13, att=2, lvl=7, st=18, dx=12, co=14,
     xp=1200, wpn='ISWD2D8', race=47, gen=255, port=True, loot=3, ai='XQUMELEE', under=True)
 cre('XQBBET', 'Black Beetle', 'THUGV1', anim=0xE220, hp=16, ac=4, th=19, lvl=2, st=9, dx=9, co=9, xp=120,
     wpn='ISWD1D12', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
@@ -974,44 +976,46 @@ cre('XQCBEET', 'Copper Beetle', 'THUGV1', anim=0xE200, hp=24, ac=3, th=17, lvl=1
 cre('XQRHINO', 'Rhinoceros Beetle', 'THUGV1', anim=0xE230, hp=84, ac=2, th=12, att=2, lvl=12, st=20, dx=9, co=9,
     xp=4000, wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQSALF', 'Fire Salamander', 'THUGV1', anim=0xE900, hp=56, ac=5, th=13, att=2, lvl=8, st=9, dx=9, co=9, xp=2000,
-    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
+    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', extra=dict(res_fire=100, res_cold=-12), under=True)
 cre('XQSALC', 'Frost Salamander', 'THUGV1', anim=0xE910, hp=56, ac=2, th=13, att=2, lvl=8, st=9, dx=9, co=9, xp=2000,
-    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
+    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', extra=dict(res_cold=100, res_fire=-50), under=True)
 cre('XQMINO', 'Minotaur', 'THUGV1', anim=0xE070, hp=45, ac=6, th=9, att=2, lvl=6, st=18, dx=9, co=9, xp=3000,
     wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQMINL', 'Minotaur Lord', 'THUGV1', anim=0xE070, hp=142, ac=-5, th=5, att=3, lvl=20, st=19, dx=16, co=18,
     xp=6000, wpn='ISWD1D12', race=47, gen=255, port=True, loot=3, ai='XQUMELEE', under=True)
-cre('XQLIZM', 'Lizardman', 'THUGV1', anim=0xE510, hp=15, ac=5, th=19, att=2, lvl=2, st=18, dx=9, co=9, xp=65,
+cre('XQLIZM', 'Lizardman', 'THUGV1', anim=0xE510, hp=15, ac=5, th=19, att=2, lvl=2, st=18, dx=9, co=9, xp=250,
     wpn='ISWD1D10', wanim='AX', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
 cre('XQLIZE', 'Lizardman Elite', 'THUGV1', anim=0xE500, hp=33, ac=4, th=16, att=2, lvl=5, st=18, dx=13, co=13,
-    xp=310, wpn='ISWD2D8', wanim='HB', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
+    xp=900, wpn='ISWD2D8', wanim='HB', race=47, gen=255, port=True, loot=1, ai='XQUMELEE', under=True)
 cre('XQLIZB', 'Lizardman Brute', 'THUGV1', anim=0xE520, hp=63, ac=3, th=13, att=2, lvl=8, st=19, dx=13, co=13,
-    xp=1300, wpn='IDAG2D10', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
+    xp=2500, wpn='IDAG2D10', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQLIZS', 'Lizardman Shaman', 'THUGV1', anim=0xE500, hp=30, ac=4, th=17, att=2, lvl=5, st=17, dx=13, co=13,
-    xp=850, wpn='IMAC2D8', wanim='CL', ai='XQLIZS', race=47, gen=255, port=True, loot=2, cls=3, under=True)
-cre('XQMARI', 'Marilith', 'THUGV1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=16, xp=23000,
-    wpn='ISWD1D8', race=62, gen=255, port=True, loot=4, ai='XQUMELEE', under=True)
+    xp=1200, wpn='IMAC2D8', wanim='CL', ai='XQLIZS', race=47, gen=255, port=True, loot=2, cls=3, under=True)
+# Resistances as the marilith at the Pillar (XQBMAR), but plain weapons hurt this one. CON 14, so the engine adds no hp.
+cre('XQMARI', 'Marilith', 'THUGV1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=14, xp=23000,
+    wpn='ISWD1D8', race=62, gen=255, port=True, loot=4, ai='XQUMELEE',
+    extra=dict(res_fire=100, res_cold=50, res_elec=100, res_magic=50), under=True)
 # The Undersigil's own people. Bodies: the battlemages are the Merchant (0xF02A) and the Harlot (0xF037, UCHO1; no casting art, so
 # she casts stiffly), both bare-handed, so a crushing weapon (owner, 2026-12-30; before that the upper-class townies), the raider the thug
 # (0xF006), the thug boss (0xF054) or bariaur (0xF056), and male/female tieflings (0xF055/0xF053). Clothes are black
 # (PAL32 row 5) or dark grey (row 197). Stats are ours [INFERRED], kept near PST's Hive thug and Thug Boss range:
 # the mod's level 2 Hive thug is hp 16 ac 8 thac0 19, a level 4 raider hp 26 ac 5 thac0 16, a level 6 marauder
 # hp 44 ac 4 thac0 14 with two attacks, a level 9 battlemage hp 36 ac 7 thac0 18 and a level 6 cleric hp 30 ac 6
-# thac0 17. Templates CHOSMAGE and AOLA give the mage and priest classes and casting art; BVTIEF/AOLA are not used as
+# thac0 17. XP of these and the lizardmen (2026-12-31) follows the Trelon next to them (hp 55, 21 damage a round, 1400 xp). Templates CHOSMAGE and AOLA give the mage and priest classes and casting art; BVTIEF/AOLA are not used as
 # bodies because the look follows the chosen merchant / harlot / tiefling animation (the female ones are in FEMALE_BODIES).
 cre('XQUBM1', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF02A, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13,
-    xp=900, wpn='IMAC1D4', ai='XQUBM1', loot=2, colors=[9, 197, 40, 5], under=True)
+    xp=2500, wpn='IMAC1D4', ai='XQUBM1', loot=2, colors=[9, 197, 40, 5], under=True)
 cre('XQUBM2', 'Undersigil Battlemage', 'CHOSMAGE', anim=0xF037, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13,
-    xp=900, wpn='IMAC1D4', ai='XQUBM2', loot=2, colors=[7, 197, 40, 5], under=True)
-cre('XQUCL1', 'Undersigil Cleric', 'AOLA', anim=0xF055, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=450,
+    xp=2500, wpn='IMAC1D4', ai='XQUBM2', loot=2, colors=[7, 197, 40, 5], under=True)
+cre('XQUCL1', 'Undersigil Cleric', 'AOLA', anim=0xF055, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=1000,
     wpn='IMAC1D8', ai='XQUCL1', loot=2, colors=[6, 5, 40, 197], race=64, under=True)
-cre('XQUCL2', 'Undersigil Cleric', 'AOLA', anim=0xF053, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=450,
+cre('XQUCL2', 'Undersigil Cleric', 'AOLA', anim=0xF053, hp=30, ac=6, th=17, lvl=6, st=13, dx=12, co=14, xp=1000,
     wpn='IMAC1D8', ai='XQUCL2', loot=2, colors=[7, 5, 41, 197], race=64, under=True)
 cre('XQURDR', 'Undersigil Raider', 'THUGV1', hp=26, ac=5, th=16, lvl=4, st=16, dx=14, co=14, xp=175,
     wpn='ISWD1D8', loot=1, colors=[41, 5, 40, 197], ai='XQUMELEE', under=True)
-cre('XQUMRD', 'Undersigil Marauder', 'GANGLDR', hp=44, ac=4, th=14, att=2, lvl=6, st=17, dx=14, co=15, xp=450,
+cre('XQUMRD', 'Undersigil Marauder', 'GANGLDR', hp=44, ac=4, th=14, att=2, lvl=6, st=17, dx=14, co=15, xp=1200,
     wpn='ISWD2D8', loot=2, colors=[93, 5, 40, 197], ai='XQUMELEE', under=True)
-cre('XQUMRB', 'Undersigil Marauder', 'BARIA', hp=46, ac=5, th=15, att=2, lvl=6, st=17, dx=12, co=16, xp=450,
+cre('XQUMRB', 'Undersigil Marauder', 'BARIA', hp=46, ac=5, th=15, att=2, lvl=6, st=17, dx=12, co=16, xp=1200,
     wpn='POLEARM', loot=2, colors=[91, 5, 130, 197], ai='XQUMELEE', under=True)
 # Level 9 wizard slots are 4/3/3/2/1, all in use. The two battlemages differ: he throws force, frost and meteors behind Blur and
 # makes the marauder beside him stronger, she curses, scares and confuses behind Shroud of Shadows. The clerics differ too.
@@ -1033,9 +1037,10 @@ UNDER_AI = sorted({c['ai'] for c in C.values() if c['under'] and c['ai'] in CAST
 # section and the two existing Trias guards keep their roles and are not in the random sets. Curst Gone and Carceri
 # (AR0900, AR0901, AR3015, AR3016) are left alone: their guards and thugs belong to the executions and the
 # administration scenes.
-# Stats are the mod's level 9 wizard (XQHEDG2 / XQUBM1: hp 36, ac 7, thac0 18, 900 xp) and level 6 wizard (XQHEDG:
+# Stats are the mod's level 9 wizard (XQHEDG2 / XQUBM1: hp 36, ac 7, thac0 18) and level 6 wizard (XQHEDG:
 # hp 24, ac 8, thac0 19, 400 xp) benchmarks. The captain is the game's CRSTCAPT (hp 65, ac 1, thac0 11, sword and
-# RNDTRE03 kept) turned into a level 12 cleric with 1 attack; its XP stays the game's 1675. The Officer is the
+# RNDTRE03 kept) turned into a level 12 cleric with 1 attack; 5000 xp, since the game's 1675 is half of what one of its own
+# guards pays (3250). The Officer pays what the guard in its place did, 3250 (2026-12-31). The Officer is the
 # upper-class townie male (0xF040) and the Mage the Merchant (0xF02A, the Curst merchant's body). Both use the
 # Curst brown and dark grey palette: hair 7, cloth 77, second cloth 197; the Officer's skin is PAL32 row 41 (row 39
 # looked too brown, owner 2026-12-30), the Mage's is still row 39. The captain is the Curst Guard
@@ -1070,10 +1075,10 @@ CURST_GONE = {'AR0702': [('CRSTGRD', 4177, 806), ('CRSTGRD', 3894, 741), ('CRSTG
 CURST_ADD = {'AR0702': dict(global_name='XQ_CURST_AR0702',
                             spots=[('XQCOFF', 2860, 2340, 8), ('XQCOFF', 2860, 2480, 8), ('CRSTGRD', 2730, 2417, 8)])}
 CURST_AREAS = sorted(set(CURST_ARE) | set(CURST_GONE) | set(CURST_ADD))
-cre('XQCOFF', 'Curst Officer', 'CRSTGRD', anim=0xF040, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13, xp=900,
+cre('XQCOFF', 'Curst Officer', 'CRSTGRD', anim=0xF040, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13, xp=3250,
     wpn='IDAG1D4', ai='XQCOFF', loot=2, colors=[7, 77, 41, 197], keepdlg=True, keepdv=True, dflt='0702GARD',
     curst=dict(cls=1, int=16))
-cre('XQCCAP', 'Curst Guard Captain', 'CRSTCAPT', hp=65, ac=1, th=11, lvl=12, xp=1675, ai='XQCCAP', keep=True,
+cre('XQCCAP', 'Curst Guard Captain', 'CRSTCAPT', hp=65, ac=1, th=11, lvl=12, xp=5000, ai='XQCCAP', keep=True,
     keepdlg=True, keepdv=True, colors=[85, 85, 85, 85], dflt='0702GARD', curst=dict(cls=3, wis=16))
 for _res, _tpl in (('XQCRMA', 'CRSTTHG'), ('XQCRMB', 'CRSTTHG2'), ('XQCRMC', 'CRSTTHG3')):
     cre(_res, 'Curst Mage', _tpl, anim=0xF02A, hp=24, ac=8, th=19, lvl=6, st=9, dx=14, co=10, xp=400,
@@ -1144,7 +1149,8 @@ WRMG_AI = sorted({c['ai'] for c in C.values() if c['wrmg'] and c['ai'] in CASTER
 # Stats:
 #   Horned Devil   PST's own Cornugon (CORNUG1: hp 73 ac -2 thac0 11, 3 attacks 3d10, level 10, 10000 xp) with every item and
 #                  resistance kept; horned devil is the cornugon's common name. IWD's Belhifet sprite (owner, 2026-12-30).
-#   Pit Fiend      BG2 DEMPIT01: hp 80 ac -5 thac0 7, 5 attacks, level 13, 9000 xp, STR 18, fire 100, magic 50 (VERIFIED). Its 3d4+4
+#   Pit Fiend      BG2 DEMPIT01: hp 80 ac -5 thac0 7, 5 attacks, level 13, 9000 xp, STR 18, fire 100, magic 50 (VERIFIED). 15000 xp here,
+#                  since the cornugons he leads pay 10000 (2026-12-31). Its 3d4+4
 #                  becomes 2d8 (PST has no 3d4). BG2's Raver sprite, which BG2 itself uses for DEMPIT01 (VERIFIED). The book's
 #                  powers (Planescape MC Appendix I printed p. 28) on the allowed list: fear -> Horror, fireball -> Ball
 #                  Lightning, pyrotechnics -> Blindness, wall of fire -> Fire and Ice [INFERRED].
@@ -1191,13 +1197,13 @@ BAAT_ONCE = {OUTL: OUTL_ONCE, PILL: PILL_ONCE}
 BAAT_SIGHT = 30  # LOS(), in place of the 40 of the ambushes: open plains, and the next squad must not come along
 cre('XQBHRN', 'Horned Devil', 'CORNUG1', anim=0xE256, hp=73, ac=-2, th=11, att=3, lvl=10, xp=10000, keep=True, port=True,
     ai='XQBMELEE', baat=True)
-cre('XQBPIT', 'Pit Fiend', 'CORNUG1', anim=0x7F2E, hp=80, ac=-5, th=7, att=5, lvl=13, st=18, xp=9000, keep=True, port=True,
+cre('XQBPIT', 'Pit Fiend', 'CORNUG1', anim=0x7F2E, hp=80, ac=-5, th=7, att=5, lvl=13, st=18, xp=15000, keep=True, port=True,
     rearm='ISWD2D8', cls=1, mind=dict(int=17), ai='XQBPIT', baat=True)
 cre('XQBMAR', 'Marilith', 'CORNUG1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=16, xp=23000,
     keep=True, port=True, own=('st', 'dx', 'co'), rearm='ISWD1D8', race=62, gen=255, ai='XQBMELEE', baat=True)
 cre('XQBFIR', 'Fire Elemental', 'THUGV1', anim=0x7310, hp=96, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
     wpn='IMAC3D8', race=47, gen=255, port=True, ai='XQBMELEE', extra=dict(res_fire=100), baat=True)
-cre('XQBPTF', 'Pit Fiend', 'CORNUG', anim=0x7F2E, hp=80, ac=-5, th=7, att=5, lvl=13, st=18, xp=9000, keep=True, port=True,
+cre('XQBPTF', 'Pit Fiend', 'CORNUG', anim=0x7F2E, hp=80, ac=-5, th=7, att=5, lvl=13, st=18, xp=15000, keep=True, port=True,
     rearm='ISWD2D8', cls=1, mind=dict(int=17), ai='XQBPTF', baat=True)  # the same one, leading the attack on Fhjull
 CASTERS['XQBPIT'] = dict(attack={2213: 1, 2115: 1, 2301: 2, 2506: 1}, buff={}, heal={})
 CASTERS['XQBPTF'] = CASTERS['XQBPIT']
@@ -1214,9 +1220,9 @@ BAAT_AI = sorted({c['ai'] for c in C.values() if c['baat'] and c['ai'] in CASTER
 #   Minotaur   IWD MIN8013, the Undersigil's XQMINO (VERIFIED).
 #   Yuan-ti    BG2 ICYUAN01: hp 48, ac 0, 2 attacks (VERIFIED). A level 10 priest (owner, 2026-12-30), so thac0 14 and 3000 xp
 #              for the spells [INFERRED]. CON 14: at 15 the engine gives a level 10 priest 10 hp more (seen in game).
-#   Prisoners  PST's Blackrose, who has the same Curst male body: hp 51, ac 4, thac0 15, 2 attacks, level 6, 420 xp (VERIFIED). The
-#              second kind is the Godsman's body with his hammer.
-#   Sorceress  the mod's level 9 wizard (XQHEDG2, XQCOFF).
+#   Prisoners  level 3 (owner, 2026-12-31; before that Blackrose's level 6 stats): hp 28, ac 7, thac0 18, 1 attack, 175 xp, near the mod's
+#              other level 3 and 4 fighters [INFERRED]. The second kind is the Godsman's body with his hammer.
+#   Sorceress  the mod's level 9 wizard (XQHEDG2, XQCOFF), with the 2500 xp of the Trelon in whose place she stands.
 #   Tiefling   the mod's XQTIFB. Bariaur: PST's own BARIA, everything kept (VERIFIED).
 ESC = 'AR0708'
 ESC_AREAS = [ESC]
@@ -1230,11 +1236,11 @@ cre('XQEMIN', 'Escaped Minotaur', 'THUGV1', anim=0xE070, hp=45, ac=6, th=9, att=
     wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, ai='XQEMELEE', part='esc')
 cre('XQEYUA', 'Escaped Yuan-ti', 'THUGV1', anim=0xED00, hp=48, ac=0, th=14, att=2, lvl=10, st=17, dx=16, co=14, xp=3000,
     wpn='ISWD1D10', race=47, gen=255, port=True, loot=3, wanim='S0', ai='XQEYUA', mind=dict(cls=3, wis=16), part='esc')
-cre('XQEPRM', 'Escaped Prisoner', 'CARCMAL', anim=0xF00B, hp=51, ac=4, th=15, att=2, lvl=6, st=18, dx=17, co=16, xp=420,
+cre('XQEPRM', 'Escaped Prisoner', 'CARCMAL', anim=0xF00B, hp=28, ac=7, th=18, lvl=3, st=16, dx=14, co=14, xp=175,
     wpn='IDAG1D8', loot=1, ai='XQEMELEE', part='esc')
-cre('XQEPRG', 'Escaped Prisoner', 'CARCMAL', anim=0xF01F, hp=51, ac=4, th=15, att=2, lvl=6, st=18, dx=17, co=16, xp=420,
+cre('XQEPRG', 'Escaped Prisoner', 'CARCMAL', anim=0xF01F, hp=28, ac=7, th=18, lvl=3, st=16, dx=14, co=14, xp=175,
     wpn='IMAC1D8', loot=1, colors=[7, 77, 41, 85], ai='XQEMELEE', part='esc')
-cre('XQESOR', 'Escaped Sorceress', 'CARCFEM', anim=0xF00A, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13, xp=900,
+cre('XQESOR', 'Escaped Sorceress', 'CARCFEM', anim=0xF00A, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13, xp=2500,
     wpn='IDAG1D4', loot=3, colors=[7, 70, 40, 73], ai='XQESOR', mind=dict(cls=1, int=16), part='esc')
 cre('XQETIF', 'Escaped Tiefling', 'BVTIEFM', hp=38, ac=5, th=15, att=2, lvl=6, st=17, dx=18, co=15, xp=500, wpn='ISWD1D8',
     loot=2, colors=[7, 77, 41, 85], ai='XQEMELEE', part='esc')
@@ -2885,7 +2891,9 @@ def baf_dead_caster(c):
 
 
 # ------------------------------------------------------------------ tp2
-SAVES = {1: 16, 2: 15, 3: 15, 4: 14, 5: 13, 6: 13, 7: 12, 8: 11, 9: 11, 10: 10}
+# From 11 up the average of the 2nd edition warrior's five saves: BG2's level 12 elementals 7/9/8/8/10, its pit fiend 5/7/6/5/8 (cre_full.csv)
+SAVES = {1: 16, 2: 15, 3: 15, 4: 14, 5: 13, 6: 13, 7: 12, 8: 11, 9: 11, 10: 10, 11: 8, 12: 8, 13: 6, 14: 6, 15: 5, 16: 5,
+         **{n: 4 for n in range(17, 31)}}
 
 
 def tp2_creature(res, c):
