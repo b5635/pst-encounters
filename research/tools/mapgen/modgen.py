@@ -1214,8 +1214,8 @@ BAAT_AI = sorted({c['ai'] for c in C.values() if c['baat'] and c['ai'] in CASTER
 #   Minotaur   IWD MIN8013, the Undersigil's XQMINO (VERIFIED).
 #   Yuan-ti    BG2 ICYUAN01: hp 48, ac 0, 2 attacks (VERIFIED). A level 10 priest (owner, 2026-12-30), so thac0 14 and 3000 xp
 #              for the spells [INFERRED]. CON 14: at 15 the engine gives a level 10 priest 10 hp more (seen in game).
-#   Prisoners  PST's Blackrose, who has the same Curst male body: hp 51, ac 4, thac0 15, 2 attacks, level 6, 420 xp (VERIFIED). The
-#              second kind is the Godsman's body with his hammer.
+#   Prisoners  level 3 (owner, 2026-12-31; before that Blackrose's level 6 stats): hp 28, ac 7, thac0 18, 1 attack, 175 xp, near the mod's
+#              other level 3 and 4 fighters [INFERRED]. The second kind is the Godsman's body with his hammer.
 #   Sorceress  the mod's level 9 wizard (XQHEDG2, XQCOFF).
 #   Tiefling   the mod's XQTIFB. Bariaur: PST's own BARIA, everything kept (VERIFIED).
 ESC = 'AR0708'
@@ -1230,9 +1230,9 @@ cre('XQEMIN', 'Escaped Minotaur', 'THUGV1', anim=0xE070, hp=45, ac=6, th=9, att=
     wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, ai='XQEMELEE', part='esc')
 cre('XQEYUA', 'Escaped Yuan-ti', 'THUGV1', anim=0xED00, hp=48, ac=0, th=14, att=2, lvl=10, st=17, dx=16, co=14, xp=3000,
     wpn='ISWD1D10', race=47, gen=255, port=True, loot=3, wanim='S0', ai='XQEYUA', mind=dict(cls=3, wis=16), part='esc')
-cre('XQEPRM', 'Escaped Prisoner', 'CARCMAL', anim=0xF00B, hp=51, ac=4, th=15, att=2, lvl=6, st=18, dx=17, co=16, xp=420,
+cre('XQEPRM', 'Escaped Prisoner', 'CARCMAL', anim=0xF00B, hp=28, ac=7, th=18, lvl=3, st=16, dx=14, co=14, xp=175,
     wpn='IDAG1D8', loot=1, ai='XQEMELEE', part='esc')
-cre('XQEPRG', 'Escaped Prisoner', 'CARCMAL', anim=0xF01F, hp=51, ac=4, th=15, att=2, lvl=6, st=18, dx=17, co=16, xp=420,
+cre('XQEPRG', 'Escaped Prisoner', 'CARCMAL', anim=0xF01F, hp=28, ac=7, th=18, lvl=3, st=16, dx=14, co=14, xp=175,
     wpn='IMAC1D8', loot=1, colors=[7, 77, 41, 85], ai='XQEMELEE', part='esc')
 cre('XQESOR', 'Escaped Sorceress', 'CARCFEM', anim=0xF00A, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13, xp=900,
     wpn='IDAG1D4', loot=3, colors=[7, 70, 40, 73], ai='XQESOR', mind=dict(cls=1, int=16), part='esc')
