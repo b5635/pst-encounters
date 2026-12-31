@@ -35,7 +35,7 @@ local function outlands()
   local s = string.format('%d fire elementals, %d horned devils, %d red abishai, %d mariliths',
     c['Fire Elemental'] or 0, c['Horned Devil'] or 0, c['Red Abishai'] or 0, c['Marilith'] or 0)
   if s ~= out1 then note('Outlands: ' .. s) end
-  check(s == '2 fire elementals, 1 horned devils, 2 red abishai, 1 mariliths', 'Outlands visit ' .. (visit + 1) .. ': ' .. s)
+  check(s == '2 fire elementals, 1 horned devils, 2 red abishai, 0 mariliths', 'Outlands visit ' .. (visit + 1) .. ': ' .. s)
   out1 = s
 end
 -- One tick in Baator: whoever was not there a tick ago is the new wave, and stands on its points. True = the wave is noted.
@@ -116,6 +116,7 @@ function pstfTestTick()
         local new = 0
         for k, v in pairs(total) do if FIEND[k] == 1 then new = new + v end end
         check(new > 0, 'none of the new fiends in ' .. VISITS .. ' visits')
+        check(not total['Pit Fiend'] and not total['Marilith'], 'a pit fiend or a marilith in the random squads')
         finish()
       else state, mark = 'leave', n end
     elseif n > mark + 400 then check(false, 'visit ' .. visit .. ': no wave') finish() end

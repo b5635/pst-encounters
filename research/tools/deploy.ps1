@@ -39,13 +39,15 @@ param(
   [switch]$NoWereratShamans,     # leave the optional Wererat shamans component (21) out
   [switch]$NoWereratMages,       # leave the optional Wererat mages component (22) out
   [switch]$NoBaator,             # leave the optional Baator and Outlands component (23) out
+  [switch]$NoEscapedPrisoners,    # leave the optional escaped prisoners component (24) out
+  [switch]$NoDeadNations,         # leave the optional Dead Nations component (25) out
   [switch]$Remove
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # D:\pst-encounters
 $src  = Join-Path $root 'mod\pst_encounters'
-$all  = @('23', '22', '21', '20', '19', '18', '17', '16', '15', '14', '13', '12', '11', '10', '4', '3', '2', '1', '0')   # uninstall order: every component
+$all  = @('25', '24', '23', '22', '21', '20', '19', '18', '17', '16', '15', '14', '13', '12', '11', '10', '4', '3', '2', '1', '0')   # uninstall order: every component
 
 if (-not (Test-Path (Join-Path $src 'pst_encounters.tp2'))) { Write-Host "missing mod source: $src"; exit 1 }
 
@@ -128,6 +130,8 @@ foreach ($g in $Game) {
   if (-not $NoWereratShamans) { $want += '21' }
   if (-not $NoWereratMages) { $want += '22' }
   if (-not $NoBaator) { $want += '23' }
+  if (-not $NoEscapedPrisoners) { $want += '24' }
+  if (-not $NoDeadNations) { $want += '25' }
   $code = Invoke-WeiDU $g (@('--force-install-list') + $want)
   if ($code -ne 0) { Write-Host "  install failed (exit $code)"; $failed = $true; continue }
   Write-Host "  ok (components $($want -join ', '))"

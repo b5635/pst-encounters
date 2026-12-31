@@ -60,7 +60,7 @@ The rules behind them are in [casters.md](casters.md#if-you-have-to-change-the-s
 | Sound not heard | `PlaySoundNotRanged` in an area script |
 | Screen goes black twice | `TeleportParty` fades by itself, so add no fade |
 | Party member stays in the clump | a jump in the same pass as clearing actions gets lost. `baf_area()` does it over two passes |
-| Hits without a sound | no `PORT_ARMOR` for that sprite |
+| Hits without a sound | no `PORT_ARMOR` for that sprite, or code 6 (spirit), whose HIT_0?G set is silent |
 | Skeleton with empty hands | no `wanim` |
 
 ## Balance

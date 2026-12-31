@@ -1,0 +1,28 @@
+IF
+  OnCreation()
+THEN
+  RESPONSE #100
+    SavePlace()
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    Attack(NearestEnemyOf(Myself))
+END
+
+IF
+  !NearSavedLocationPST(5)
+THEN
+  RESPONSE #100
+    ReturnToSavedPlace()
+END
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    RandomWalk()
+END

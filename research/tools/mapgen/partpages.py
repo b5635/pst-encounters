@@ -325,11 +325,31 @@ def baator():
     im, links = big_map('AR1100', groups, 1, [c[1:3] for c in old])
     im.save(os.path.join(pages.IMG, 'part_AR1100.jpg'), quality=80, optimize=True)
     out += ('<h2>The Outlands</h2><p>Three new groups, once each. The two fire elementals are there from the start. The horned devil with '
-            'its two red abishai and the marilith come after your first trip to Baator. The grey dots are the Gronks and Grilligs, '
+            "its two red abishai comes after your first trip to Baator. The pit fiend waits outside Fhjull's home once you have talked to the "
+            'Pillar, but only if you kept quiet about where Fhjull lives. The grey dots are the Gronks and Grilligs, '
             'who were here already and still are.</p>'
             f'<div class=over><img src="img/part_AR1100.jpg" width={im.width} height={im.height} alt="Map of the Outlands">{links}</div>')
     for n, g in enumerate(groups, 1):
         out += f'<div class=map id=p{n}><h3>{n}. {E(who(shown(g, "after")))}</h3>{pair("AR1100", g, [], f"part_AR1100_{n}")}</div>'
+    n = len(groups) + 1
+    mari = added(modgen.PILL_ONCE[0][2])
+    im, links = big_map('AR1001', [mari], n, [])
+    im.save(os.path.join(pages.IMG, 'part_AR1001.jpg'), quality=80, optimize=True)
+    out += ('<h2>The Pillar of Skulls</h2><p>One marilith stands on the way in and attacks when she sees you. She comes once. The Pillar, '
+            'its questions and the Blood War patrol are the same.</p>'
+            f'<div class=over><img src="img/part_AR1001.jpg" width={im.width} height={im.height} alt="Map of the Pillar of Skulls">{links}</div>'
+            f'<div class=map id=p{n}><h3>{n}. Marilith</h3>{pair("AR1001", mari, [], f"part_AR1001_{n}")}</div>')
+    n += 1
+    boss = changed('AR1101', ['XQBPTF'])
+    assert len(boss) == 1, boss
+    rest = [(c[0], x, y, f) for x, y, f, c in entries(D.G, 'AR1101').values() if c[0] in ('ABISHAR', 'LEMURE')]
+    im, links = big_map('AR1101', [boss], n, [c[1:3] for c in rest])
+    im.save(os.path.join(pages.IMG, 'part_AR1101.jpg'), quality=80, optimize=True)
+    out += ("<h2>Fhjull's home</h2><p>If you told the Pillar where Fhjull lives, fiends come for him the next time you visit and say "
+            'goodbye. A cornugon used to lead them. Now a pit fiend does, with the same three red abishai and six lemures (the grey dots). '
+            'They leave you alone unless you hit one of them.</p>'
+            f'<div class=over><img src="img/part_AR1101.jpg" width={im.width} height={im.height} alt="Map of Fhjull\'s home">{links}</div>'
+            f'<div class=map id=p{n}><h3>{n}. Pit Fiend</h3>{pair("AR1101", boss, rest, f"part_AR1101_{n}")}</div>')
     return out
 
 
@@ -394,7 +414,7 @@ PARTS = [
              'chamber under one of them has three cranium rats with 3 hit points each.',
          now='The Mosaic Crypt has a level 9 skeleton priest with two large shadows. The Dismembered Crypt has a level 9 skeleton mage with '
              'a priest, a guardian and three warriors, and the chamber below has three Skeleton Fiends. All of that is optional: nothing in '
-             'the story sends you in. In the main hall, five in seventeen of the vargouilles are now a skeleton or a shadow.',
+             'the story sends you in. In the main hall, half of the vargouille spawns are now a skeleton or a shadow.',
          areas=[('AR1402', 'Mosaic Crypt'), ('AR1403', 'Dismembered Crypt'), ('AR1404', 'Under the Dismembered Crypt'),
                 ('AR1400', 'Weeping Stone Catacombs')], extra=modgen.CAT_SPAWN,
          save="The two crypts work in any save. The chamber below only changes if you haven't been there."),
@@ -455,17 +475,36 @@ PARTS = [
          now='Three of them, in red, are level 5 mages who stay back with Magic Missile, Blindness and one Ball Lightning. Seven still rush '
              'you. Their health is the same, so the mages drop fast if you reach them.',
          areas=[('AR0508', "Lothar's dungeon")], reach=700, save="Go in for the first time after installing."),
-    dict(file='baator.html', no=23, title='Baator and the Outlands', cre=modgen.BAAT_CRE, custom=baator,
+    dict(file='baator.html', no=23, title='Baator and the Outlands', cre=[c for c in modgen.BAAT_CRE if c != 'XQBPTF'], custom=baator,
          old=[('CORNUG1',), ('ABISHAR1',), ('ABISHAG1',), ('ABISHAB1',), ('NUPPER1',), ('LEMURE1',)],
          level='14. Our party averaged 11.',
-         lede='Horned devils, pit fiends, mariliths and fire elementals join the fiends of Baator and wander the Outlands.',
+         lede='Horned devils and fire elementals join the fiends of Baator and the Outlands. A marilith waits at the Pillar of Skulls, and a pit fiend comes for Fhjull.',
          was="You cross the Outlands to Fhjull Forked-Tongue's home and go through Baator to reach the Pillar of Skulls. In Baator, packs "
              'of abishai, nupperibos and lemures wait at six spots, with new ones on every visit. The Outlands only have Gronks and '
-             'Grilligs.',
-         now="The old fiends still show up, but less often. With Annah or Fall-from-Grace along, about one spot in three has one of the new ones. A "
-             'marilith has the best armour and the most health, and the pit fiend casts five spells before it closes in. The Damsel in Distress, '
-             'the Pillar and Fhjull are the same.',
+             'Grilligs. Nobody attacks you at the Pillar. If you tell it where Fhjull lives, a cornugon and nine lesser fiends attack him at home.',
+         now="The old fiends still show up, but less often. With Annah or Fall-from-Grace along, about three spots in ten have a new one. "
+             'The marilith and the pit fiend are one fight each. She has the best armour and the most health here, and he casts '
+             'five spells before he closes in. The Damsel in Distress is the same.',
          save='Works in any save, from your next visit.'),
+    dict(file='escaped.html', no=24, title='Escaped prisoners', cre=modgen.ESC_CRE, old=[('TRELON',)],
+         level='12 to 13. Our party averaged between 9 and 11.',
+         lede='Some prisoners got out of Curst Prison and now live in the caves under the town.',
+         was='The caves connect the tavern, the prison and the town. Fifteen Trelons hunt in the middle, eleven of them as one '
+             'pack. A hermit and a bootlegger live there too.',
+         now='Four of the Trelons at the southern crossroads are gone. A minotaur, a sorceress and two Curst prisoners stand there now. Five more '
+             'are on the path from the prison tunnel to the Hermit: a level 10 yuan-ti priest who heals himself, a tiefling, a bariaur, a '
+             'Godsman and one more prisoner. They attack on sight. The other eleven Trelons are still around.',
+         areas=[('AR0708', 'Curst Underground')], reach=420, extra={'AR0708': modgen.ESC_ADD['AR0708']['spots']},
+         save="The five near the prison tunnel come in any save. The four at the crossroads only if you haven't been in the caves yet."),
+    dict(file='deadnations.html', no=25, title='Dead Nations', cre=modgen.DEAD_CRE, old=[('DN_SKEL1',), ('ACASTE',)],
+         level='about 7. Our party averaged 6.',
+         lede='Four skeletons in the Dead Nations can cast, and Acaste the ghoul queen can paralyse you.',
+         was='The undead here leave you alone until you start something. The skeletons have 7 hit points each. Acaste has 30 hit '
+             'points and hits hard, but her claws do nothing else.',
+         now='Two of the 17 nameless skeletons are priests in blue rags and two are mages in red. One of each stands at the gate to the Silent '
+             'King, and the others walk the halls. They talk and patrol like before and only cast once you are enemies. Each hit from Acaste '
+             'can paralyse for 5 seconds (one turn in turn-based combat) unless you save against death. Her stats are the same.',
+         areas=[('AR1500', 'Dead Nations')], reach=420, save="Go in for the first time after installing."),
 ]
 
 
@@ -545,7 +584,8 @@ ones from the installed mod.</p>''')
         print(p['file'], 'ok', flush=True)
 
 
-AREA_TITLES = {'AR2000': 'Undersigil', 'AR1000': 'Baator', 'AR1100': "Outlands, near Fhjull's home"}
+AREA_TITLES = {'AR2000': 'Undersigil', 'AR1000': 'Baator', 'AR1100': "Outlands, near Fhjull's home",
+               'AR1001': 'Pillar of Skulls', 'AR1101': "Fhjull's home"}
 
 
 def modgen_areas(no):

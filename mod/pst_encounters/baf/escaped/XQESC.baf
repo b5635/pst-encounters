@@ -1,0 +1,14 @@
+IF
+  AreaCheck("AR0708")
+  Global("XQ_ESC_AR0708","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_ESC_AR0708","GLOBAL",1)
+    CreateCreature("XQEYUA",[920.1620],0)
+    CreateCreature("XQEPRG",[860.1700],0)
+    CreateCreature("XQETIF",[980.1700],0)
+    CreateCreature("XQEBAR",[900.1780],0)
+    CreateCreature("XQEPRM",[1000.1620],0)
+    Continue()
+END
+

@@ -36,21 +36,25 @@ Each name links to a page with the map, who was there before and who you meet no
 | [Alley of Dangerous Angles](https://b5635.github.io/pst-encounters/pst_encounters/alley.html) | 3-5 | Both gang leaders are level 6 with one-use charms, and one gang member in four is a mage |
 | [Tenement of Thugs](https://b5635.github.io/pst-encounters/pst_encounters/tenement.html) | 6-8 | Two Starved Dog Veterans are mages, and two empty rooms hold six recruits each |
 | [Trash Warrens and village thugs](https://b5635.github.io/pst-encounters/pst_encounters/trashwarrens.html) | about 6 | Two mages, two priests and two bariaur brutes among the thugs, and sometimes a mage in the Buried Village |
-| [Catacombs](https://b5635.github.io/pst-encounters/pst_encounters/catacombs.html) | 6-7, more for the crypts | Two empty crypts get undead and a level 9 boss each, and Skeleton Fiends replace three rats |
+| [Catacombs](https://b5635.github.io/pst-encounters/pst_encounters/catacombs.html) | 6-7, more for the crypts | Two empty crypts get undead and a level 9 boss each, Skeleton Fiends replace three rats, and half the Vargouille spawns in the main hall are undead |
+| [Dead Nations](https://b5635.github.io/pst-encounters/pst_encounters/deadnations.html) | about 7 | Four of the 17 nameless skeletons are priests or mages, and Acaste can paralyse you |
 | [Wererat shamans](https://b5635.github.io/pst-encounters/pst_encounters/wererats.html) | about 7 | One wererat in four in the Warrens of Thought is a priest |
 | [Wererat mages](https://b5635.github.io/pst-encounters/pst_encounters/wereratmages.html) | about 8 | Three of the ten wererats in Lothar's dungeon are mages |
 | [Undersigil](https://b5635.github.io/pst-encounters/pst_encounters/undersigil.html) | 8+ | Beetles, lizardmen, orogs, salamanders, minotaurs, humans and a marilith join the worms and Trelons |
 | [Ravel's Maze](https://b5635.github.io/pst-encounters/pst_encounters/ravel.html) | 11-12 | One wandering trigit in four is an elemental or a shambling mound |
 | [Curst](https://b5635.github.io/pst-encounters/pst_encounters/curst.html) | 12-13 | Some guards in the town and its prison are mage officers, and a captain guards Vhailor |
-| [Baator and the Outlands](https://b5635.github.io/pst-encounters/pst_encounters/baator.html) | 14 | Horned devils, pit fiends, mariliths and fire elementals join the fiends |
+| [Escaped prisoners](https://b5635.github.io/pst-encounters/pst_encounters/escaped.html) | 12-13 | Nine escaped prisoners, among them a minotaur, a yuan-ti priest and a sorceress, in place of four Trelons |
+| [Baator and the Outlands](https://b5635.github.io/pst-encounters/pst_encounters/baator.html) | 14 | Horned devils and fire elementals join the fiends, a marilith waits at the Pillar of Skulls, a pit fiend comes for Fhjull |
 
 Every caster has a fixed number of spells memorised and fights by hand when they run out. All of the spells are ones Planescape already has.
 
 ### In a save you already have
 
 - Works in any save, as the area fills up again: the Mausoleum, Hive casters, Collector mages, Wererat shamans, Ravel's Maze, the
-  Undersigil, Baator and the Outlands, and the two crypts in the Catacombs. The respawning Dustmen and the Buried Village's mage too.
-- Only if you haven't been in the area yet: the Tenement of Thugs, Wererat mages, the Trash Warrens, the Alley of Dangerous Angles, Curst,
+  Undersigil, Baator and the Outlands, and the two crypts in the Catacombs. The respawning Dustmen, the Buried Village's mage and five of the nine escaped
+  prisoners too.
+- Only if you haven't been in the area yet: the Tenement of Thugs, Wererat mages, the Trash Warrens, the Alley of Dangerous Angles, Curst, the Dead
+  Nations, the other four escaped prisoners,
   the Skeleton Fiends under the Dismembered Crypt and the two fixed Dustman casters in the Mortuary yard.
 - If you've already killed Strahan, the Mausoleum stays empty in that save.
 

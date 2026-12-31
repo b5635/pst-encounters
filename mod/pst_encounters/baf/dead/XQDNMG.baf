@@ -1,0 +1,93 @@
+IF
+  !Allegiance(Myself,ENEMY)
+  !Global("Ghoul_Attack","GLOBAL",1)
+  AttackedBy([PC],DEFAULT)
+THEN
+  RESPONSE #100
+    SetGlobal("Undead_Alert","AR1500",1)
+    Enemy()
+END
+
+
+IF
+  Allegiance(Myself,ENEMY)
+  !Global("Ghoul_Attack","GLOBAL",1)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  Global("XQ_BUFF","LOCALS",0)
+  HaveSpell(2111)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    SetGlobal("XQ_BUFF","LOCALS",1)
+    Spell(Myself,2111)
+    SetInterrupt(TRUE)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  !Global("Ghoul_Attack","GLOBAL",1)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  RandomNum(2,1)
+  HaveSpell(2107)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2107)
+    SetInterrupt(TRUE)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  !Global("Ghoul_Attack","GLOBAL",1)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  RandomNum(2,2)
+  HaveSpell(2202)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2202)
+    SetInterrupt(TRUE)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  !Global("Ghoul_Attack","GLOBAL",1)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  HaveSpell(2107)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2107)
+    SetInterrupt(TRUE)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  !Global("Ghoul_Attack","GLOBAL",1)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  HaveSpell(2202)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),2202)
+    SetInterrupt(TRUE)
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  !Global("Ghoul_Attack","GLOBAL",1)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),30)
+END

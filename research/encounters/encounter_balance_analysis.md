@@ -121,5 +121,5 @@ owner's saves: the Nameless One's level, then the party's median average. Both a
 | Ravel's Maze | 11-12, 8.6 | Trigit 49 hp, 750 XP | one in four: about 81 hp, 6,000 XP | harder, well paid, fine |
 | Curst | 12-13, 9.6-10.8 | Guard 55 hp, 3,250 XP | Officer 36 hp, 900 XP, casts | dies faster and pays less than the guard |
 | Undersigil | no save; AR0600 next door 9-11, 8.1 | 360 / 65 / 25,000 | level 6-7 about 165 / 26 / 6,000; level 8-9 about 265 / 50 / 13,500 | a bit easier than the original (first version: 128 / 21 / 4,000) |
-| Baator, with Annah or Grace | 14, 11 | 249 / 37 / 26,800 | 213 / 37 / 23,100 | fine |
-| Baator, without them | 14, 11 | 139 / 12 / 10,100 | 135 / 16 / 11,200 | fine |
+| Baator, with Annah or Grace | 14, 11 | 249 / 37 / 26,800 | 226 / not redone / 24,000 | fine; the pit fiend and marilith left the random squads |
+| Baator, without them | 14, 11 | 139 / 12 / 10,100 | 138 / not redone / 11,300 | fine |

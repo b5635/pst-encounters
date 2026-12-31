@@ -24,12 +24,23 @@ END
 
 IF
   AreaCheck("AR1100")
-  Global("XQ_OUTL_MARI","GLOBAL",0)
-  Global("AR1000_Visited","GLOBAL",1)
+  Global("XQ_OUTL_PIT","GLOBAL",0)
+  GlobalGT("Pillar","GLOBAL",0)
+  Global("Evil_Fhjull_1","GLOBAL",0)
 THEN
   RESPONSE #100
-    SetGlobal("XQ_OUTL_MARI","GLOBAL",1)
-    CreateCreature("XQBMAR",[2700.2150],8)
+    SetGlobal("XQ_OUTL_PIT","GLOBAL",1)
+    CreateCreature("XQBPIT",[1330.1500],12)
+    Continue()
+END
+
+IF
+  AreaCheck("AR1001")
+  Global("XQ_PILL_MARI","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_PILL_MARI","GLOBAL",1)
+    CreateCreature("XQBMAR",[860.1330],2)
     Continue()
 END
 

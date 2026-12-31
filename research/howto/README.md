@@ -41,12 +41,13 @@ right now: leave them in, and do not build while somebody else is building.
    `#0 #4` means frequency 4. `#10` is the Mausoleum, `#11` the Hive casters, `#12` the Tenement of Thugs, `#13` the
    Dustman casters, `#14` the Collector mages, `#15` the Catacombs, `#16` the Trash Warrens and village thugs, `#17`
    Ravel's Maze, `#18` the Alley of Dangerous Angles, `#19` the Undersigil, `#20` Curst, `#21` the Wererat shamans,
-   `#22` the Wererat mages and `#23` Baator and the Outlands.
+   `#22` the Wererat mages, `#23` Baator and the Outlands, `#24` the escaped prisoners and `#25` the Dead Nations.
 7. Install with the same parts. Put the frequency from step 6 after `-Component`. Add `-NoMausoleum` if 10 was missing,
    `-NoHiveCasters` if 11 was missing, `-NoTenement` if 12 was missing, `-NoDustmanCasters` if 13 was missing,
    `-NoCollectorMages` if 14 was missing, `-NoCatacombs` if 15 was missing, `-NoTrashWarrens` if 16 was missing,
    `-NoRavelsMaze` if 17 was missing, `-NoAlley` if 18 was missing, `-NoUndersigil` if 19 was missing,
-   `-NoCurst` if 20 was missing, `-NoWereratShamans` if 21 was missing, `-NoWereratMages` if 22 was missing, and `-NoBaator` if 23 was missing:
+   `-NoCurst` if 20 was missing, `-NoWereratShamans` if 21 was missing, `-NoWereratMages` if 22 was missing, `-NoBaator` if 23 was missing,
+   `-NoEscapedPrisoners` if 24 was missing, and `-NoDeadNations` if 25 was missing:
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File research/tools/deploy.ps1 -Game 'C:\GOG Games\Planescape Torment - Enhanced Edition' -Component 4
    ```
@@ -81,7 +82,9 @@ names. Judge your work by the diff of `modgen.py`.
 | Change the Curst guards, captain or mages | [areas.md](areas.md#b10-curst) | `CURST_ARE`, `CURST_GONE`, `CURST_ADD`, `CURST_CRE`, `baf_curst_caster` |
 | Change the Wererat shamans | [areas.md](areas.md#b11-wererat-shamans) | `WRAT`, `WRAT_SHM`, `baf_wrat_caster` |
 | Change the Wererat mages | [areas.md](areas.md#b12-wererat-mages) | `WRMG`, `WRMG_ARE`, `baf_wrat_caster` |
-| Change Baator or the Outlands | [areas.md](areas.md#b13-baator-and-the-outlands) | `BAAT_SQUADS`, `BAAT_SPOTS`, `OUTL_ONCE`, `BAAT_CRE`, `baf_baat_spawn`, `baf_baat_caster`, `baf_outlands` |
+| Change Baator or the Outlands | [areas.md](areas.md#b13-baator-and-the-outlands) | `BAAT_SQUADS`, `BAAT_SPOTS`, `OUTL_ONCE`, `PILL_ONCE`, `BAAT_CRE`, `baf_baat_spawn`, `baf_baat_caster`, `baf_outlands` |
+| Change the escaped prisoners in Curst Underground | [areas.md](areas.md#b14-escaped-prisoners) | `ESC_ARE`, `ESC_ADD`, `ESC_CRE`, `baf_escaped` |
+| Change the Dead Nations or Acaste | [areas.md](areas.md#b15-dead-nations) | `DEAD_ARE`, `DEAD_CRE`, `ACASTE_HOLD`, `baf_dead_caster` |
 | Change some other area or its script | [areas.md](areas.md) | a new part |
 | Ambush maps: walls, spawn points, drop a map | [areas.md](areas.md#the-ambush-maps) | nothing: other tools |
 | Texts the player reads | here | `tra()`; then run the `humanizer` skill on the text |

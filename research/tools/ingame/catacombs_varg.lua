@@ -1,6 +1,6 @@
 -- Catacombs component (15): AR1400's Varg sections can spawn a Catacombs skeleton, mage, priest or Large Shadow.
 -- Sets the Varg group's respawn variable, enters AR1400, looks for one of the new creatures; if all three spots
--- rolled Varg, destroys the Vargs and tries again (the fixed list is 12 Varg and 5 new creatures, so a round has a
+-- rolled Varg, destroys the Vargs and tries again (the fixed list is 5 Varg and 5 new creatures, so a round has a
 -- good chance of one of ours; eight rounds make a miss very unlikely).
 -- Real time, party held (PSTF_TBC_NOFIGHT): nothing about the party or the enemies is changed.
 -- From D:\pst-ee-forever (a save that has not loaded AR1400 since component 15 was installed, or any save):

@@ -1,0 +1,154 @@
+IF
+  OnCreation()
+THEN
+  RESPONSE #100
+    SavePlace()
+END
+
+
+IF
+  LOS(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  Global("XQ_BUFF","LOCALS",0)
+  HaveSpell(1101)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    SetGlobal("XQ_BUFF","LOCALS",1)
+    Spell(Myself,1101)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  Global("XQ_BUFF2","LOCALS",0)
+  HaveSpell(1303)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    SetGlobal("XQ_BUFF2","LOCALS",1)
+    Spell(Myself,1303)
+    SetInterrupt(TRUE)
+END
+
+IF
+  HPPercentLT(Myself,50)
+  !TimerActive(2)
+  HaveSpell(1401)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    StartTimer(2,30)
+    Spell(Myself,1401)
+    SetInterrupt(TRUE)
+END
+
+IF
+  HPPercentLT(Myself,50)
+  !TimerActive(2)
+  HaveSpell(1501)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    StartTimer(2,30)
+    Spell(Myself,1501)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  RandomNum(3,1)
+  HaveSpell(1103)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),1103)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  RandomNum(3,2)
+  HaveSpell(1105)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),1105)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  RandomNum(3,3)
+  HaveSpell(1204)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),1204)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  HaveSpell(1103)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),1103)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  HaveSpell(1105)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),1105)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  HaveSpell(1204)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    FaceObject(NearestEnemyOf(Myself))
+    Spell(NearestEnemyOf(Myself),1204)
+    SetInterrupt(TRUE)
+END
+
+IF
+  LOS(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),30)
+END
+
+IF
+  !NearSavedLocationPST(5)
+THEN
+  RESPONSE #100
+    ReturnToSavedPlace()
+END
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    RandomWalk()
+END

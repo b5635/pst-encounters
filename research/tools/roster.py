@@ -52,12 +52,20 @@ def where(res):
             out.append(f'Curst {ar} (near Trias)')
     if res in m.WRAT_CRE:
         out.append(f'Warrens of Thought (AR1600)')
+    if res in m.ESC_CRE:
+        out.append('Curst Underground (AR0708)')
+    if res in m.DEAD_CRE:
+        out.append('Dead Nations (AR1500)')
     if res in m.WRMG_CRE:
         out.append(f"Lothar's dungeon (AR0508)")
     if any(res in codes for sq in m.BAAT_SQUADS.values() for *_, codes in sq):
         out.append('Baator (AR1000)')
     if any(res == s[0] for *_, spots in m.OUTL_ONCE for s in spots):
         out.append('Outlands (AR1100)')
+    if any(res == s[0] for *_, spots in m.PILL_ONCE for s in spots):
+        out.append('Pillar of Skulls (AR1001)')
+    if res == 'XQBPTF':
+        out.append("the attack on Fhjull (AR1101)")
     out += [f'placed in {p["area"]}' for p in m.PLACED if p['cre'] == res]
     return ', '.join(out) or 'nowhere'
 

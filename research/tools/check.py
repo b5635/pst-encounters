@@ -25,7 +25,7 @@ def caster_problems():
   mod, out = os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters"), []
   src = open(os.path.join(HERE, "mapgen", "modgen.py"), encoding="utf-8").read()
   self_hit = {int(k): int(v) for k, v in re.findall(r"(\d+): (\d+)", re.search(r"^SELF_HIT = \{(.*?)\}", src, re.M | re.S)[1])}
-  scripts = {os.path.basename(f)[:-4]: f for d in ("ai", "tomb", "hive", "tenement", "dust", "collector", "cat", "warrens", "ravel", "alley", "undersigil", "curst", "wererats", "wereratmages", "baator") for f in sorted(glob.glob(os.path.join(mod, "baf", d, "*.baf")))}
+  scripts = {os.path.basename(f)[:-4]: f for d in ("ai", "tomb", "hive", "tenement", "dust", "collector", "cat", "warrens", "ravel", "alley", "undersigil", "curst", "wererats", "wereratmages", "baator", "escaped", "dead") for f in sorted(glob.glob(os.path.join(mod, "baf", d, "*.baf")))}
   for f in scripts.values():
     name = os.path.basename(f)
     for block in re.split(r"^END\s*$", open(f, encoding="utf-8").read(), flags=re.M):
@@ -44,7 +44,7 @@ def caster_problems():
         if f'  Range("{who}",4)' not in block or not re.search(r'XQ_HOLD","GLOBAL",1|^  !LOS\(NearestEnemyOf', block, re.M):
           out.append(f"{name}: spell {sp} on {who} must wait for him beside the caster and before the fight, or it runs after him")
         if f"cre('{who}'" not in src: out.append(f"{name}: spell {sp} on {who}, who is no creature of the mod")
-  tpa = "".join(open(os.path.join(mod, "lib", f + ".tpa"), encoding="utf-8").read() for f in ("main", "mausoleum", "hive", "tenement", "dustman", "collector", "catacomb", "warrens", "ravel", "alley", "undersigil", "curst", "wererats", "wereratmages", "baator"))
+  tpa = "".join(open(os.path.join(mod, "lib", f + ".tpa"), encoding="utf-8").read() for f in ("main", "mausoleum", "hive", "tenement", "dustman", "collector", "catacomb", "warrens", "ravel", "alley", "undersigil", "curst", "wererats", "wereratmages", "baator", "escaped", "deadnations"))
   for part in tpa.split("COPY_EXISTING ")[1:]:  # every spell a script casts is memorised by its CRE, and asked for first
     ai = re.search(r"WRITE_ASCII 0x248 ~(\w+)~", part)
     f = scripts.get(ai[1] if ai else "")
@@ -449,6 +449,34 @@ def wrmg_problems(g):
   return bad
 
 
+def newpart_problems(g):
+  """Escaped prisoners and Dead Nations: the actors they replace are in the clean game, the added ones stand on walkable ground, every
+  creature is installed and used, and none of them comes in an ambush."""
+  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE, os.path.join(HERE, "editor")]
+  import are, editor_data, modgen
+  bad, mod = [], os.path.join(os.path.dirname(ROOT), "mod", "pst_encounters")
+  for title, area, rows, add, codes, lib in (("Escaped prisoners", modgen.ESC, modgen.ESC_ARE, modgen.ESC_ADD, modgen.ESC_CRE, "escaped"),
+                                             ("Dead Nations", modgen.DEAD, modgen.DEAD_ARE, {}, modgen.DEAD_CRE, "deadnations")):
+    have = [((x["cre"] or "").upper(), x["x"], x["y"]) for x in are.parse_area(g, area)["actors"]]
+    for old, _new, x, y in rows:
+      if have.count((old, x, y)) != 1: bad.append(f"{title}: the game has no single {old} at {x},{y} in {area}")
+    used = {new for _old, new, _x, _y in rows}
+    for t in add.values():
+      for r, x, y, _f in t["spots"]:
+        used.add(r)
+        if not editor_data.walkable(area, x, y): bad.append(f"{title}: {r} at {x},{y} in {area} is not on walkable ground")
+    if used != set(codes): bad.append(f"{title}: creatures placed and creatures made differ: {sorted(used ^ set(codes))}")
+    tpa = open(os.path.join(mod, "lib", lib + ".tpa"), encoding="utf-8").read()
+    for r in codes:
+      if f"~override/{r}.CRE~" not in tpa: bad.append(f"{title}: {r} is not installed by lib/{lib}.tpa")
+  n = sum(1 for x in are.parse_area(g, modgen.DEAD)["actors"] if re.fullmatch(r"DN_SKEL\d", (x["cre"] or "").upper()))
+  if n != 17: bad.append(f"Dead Nations: found {n} generic skeletons, expected 17")
+  for x in modgen.G:
+    for r in modgen.members(x):
+      if modgen.C.get(r, {}).get("part"): bad.append(f"group {x['id']} ({x['name']}): {r} belongs to an optional component and must not be in an ambush")
+  return bad
+
+
 def baat_problems(g):
   """Baator and Outlands component: the fixed points are the game's, every spot is walkable, the squads exist, no ambush has its creatures."""
   sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE, os.path.join(HERE, "editor")]
@@ -468,11 +496,16 @@ def baat_problems(g):
           if not editor_data.walkable(modgen.BAAT, x + dx, y + dy):
             bad.append(f"{name}: Baator spawn {codes[0]} at {x + dx},{y + dy} is not walkable")
   used = {c for sq in modgen.BAAT_SQUADS.values() for *_, codes in sq for c in codes}
-  for var, _t, spots in modgen.OUTL_ONCE:
-    for r, x, y, _f in spots:
-      used.add(r)
-      if not editor_data.walkable(modgen.OUTL, x, y):
-        bad.append(f"{var}: Outlands spawn {r} at {x},{y} is not walkable")
+  for area, rows in modgen.BAAT_ONCE.items():
+    for var, _t, spots in rows:
+      for r, x, y, _f in spots:
+        used.add(r)
+        if not editor_data.walkable(area, x, y):
+          bad.append(f"{var}: {area} spawn {r} at {x},{y} is not walkable")
+  used.add("XQBPTF")  # the attack on Fhjull: one Cornugon in the clean INI, which the scenes find by its script name
+  corn = re.findall(r"^\[corn\][^\[]*", g.text(modgen.FHJU, "INI"), re.M | re.I)
+  if len(corn) != 1 or not re.search(r"^cre_file\s*=\s*Cornug\s*$", corn[0], re.M) or not re.search(r"^script_name\s*=\s*Corn\s*$", corn[0], re.M):
+    bad.append("AR1101.INI: no Cornugon named Corn in the attack on Fhjull for the Baator component to change")
   for hard, sq in modgen.BAAT_SQUADS.items():
     if sum(w for _n, w, _c in sq) != 100:
       bad.append(f"Baator squads ({'hard' if hard else 'light'}): the weights do not add up to 100")
@@ -614,6 +647,7 @@ def main(a):
   bad += wrat_problems(game("pstee_clean"))
   bad += wrmg_problems(game("pstee_clean"))
   bad += baat_problems(game("pstee_clean"))
+  bad += newpart_problems(game("pstee_clean"))
   n = {s: sum(v == s for v in state.values()) for s in ("done", "in progress", "skeleton")}
   print("documents:", ", ".join(f"{v} {k}" for k, v in n.items()))
   if "--todo" in a:

@@ -102,3 +102,11 @@ BEGIN @33 DESIGNATED 23
 LABEL ~pst_encounters_baator~
 INCLUDE ~pst_encounters/lib/baator.tpa~
 
+BEGIN @34 DESIGNATED 24
+LABEL ~pst_encounters_escaped_prisoners~
+INCLUDE ~pst_encounters/lib/escaped.tpa~
+
+BEGIN @35 DESIGNATED 25
+LABEL ~pst_encounters_dead_nations~
+INCLUDE ~pst_encounters/lib/deadnations.tpa~
+

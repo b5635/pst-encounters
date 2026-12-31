@@ -7,21 +7,15 @@ THEN
   RESPONSE #6
     CreateCreature("XQBFIR",[1201.535],0)
     Continue()
-  RESPONSE #2
-    CreateCreature("XQBPIT",[1201.535],0)
-    Continue()
-  RESPONSE #2
-    CreateCreature("XQBMAR",[1201.535],0)
-    Continue()
-  RESPONSE #5
+  RESPONSE #7
     CreateCreature("AbishaR1",[1201.535],0)
     Continue()
-  RESPONSE #15
+  RESPONSE #16
     CreateCreature("AbishaG1",[1201.535],0)
     CreateCreature("AbishaG1",[1201.535],0)
     CreateCreature("AbishaG1",[1201.535],0)
     Continue()
-  RESPONSE #18
+  RESPONSE #19
     CreateCreature("AbishaB1",[1201.535],0)
     CreateCreature("AbishaB1",[1201.535],0)
     CreateCreature("AbishaB1",[1201.535],0)
@@ -54,21 +48,15 @@ THEN
   RESPONSE #6
     CreateCreature("XQBFIR",[2908.1066],0)
     Continue()
-  RESPONSE #2
-    CreateCreature("XQBPIT",[2908.1066],0)
-    Continue()
-  RESPONSE #2
-    CreateCreature("XQBMAR",[2908.1066],0)
-    Continue()
-  RESPONSE #5
+  RESPONSE #7
     CreateCreature("AbishaR1",[2908.1066],0)
     Continue()
-  RESPONSE #15
+  RESPONSE #16
     CreateCreature("AbishaG1",[2908.1066],0)
     CreateCreature("AbishaG1",[2908.1066],0)
     CreateCreature("AbishaG1",[2908.1066],0)
     Continue()
-  RESPONSE #18
+  RESPONSE #19
     CreateCreature("AbishaB1",[2908.1066],0)
     CreateCreature("AbishaB1",[2908.1066],0)
     CreateCreature("AbishaB1",[2908.1066],0)
@@ -101,21 +89,15 @@ THEN
   RESPONSE #6
     CreateCreature("XQBFIR",[3882.484],0)
     Continue()
-  RESPONSE #2
-    CreateCreature("XQBPIT",[3882.484],0)
-    Continue()
-  RESPONSE #2
-    CreateCreature("XQBMAR",[3882.484],0)
-    Continue()
-  RESPONSE #5
+  RESPONSE #7
     CreateCreature("AbishaR1",[3882.484],0)
     Continue()
-  RESPONSE #15
+  RESPONSE #16
     CreateCreature("AbishaG1",[3882.484],0)
     CreateCreature("AbishaG1",[3882.484],0)
     CreateCreature("AbishaG1",[3882.484],0)
     Continue()
-  RESPONSE #18
+  RESPONSE #19
     CreateCreature("AbishaB1",[3882.484],0)
     CreateCreature("AbishaB1",[3882.484],0)
     CreateCreature("AbishaB1",[3882.484],0)
@@ -148,21 +130,15 @@ THEN
   RESPONSE #6
     CreateCreature("XQBFIR",[952.2384],0)
     Continue()
-  RESPONSE #2
-    CreateCreature("XQBPIT",[952.2384],0)
-    Continue()
-  RESPONSE #2
-    CreateCreature("XQBMAR",[952.2384],0)
-    Continue()
-  RESPONSE #5
+  RESPONSE #7
     CreateCreature("AbishaR1",[952.2384],0)
     Continue()
-  RESPONSE #15
+  RESPONSE #16
     CreateCreature("AbishaG1",[952.2384],0)
     CreateCreature("AbishaG1",[952.2384],0)
     CreateCreature("AbishaG1",[952.2384],0)
     Continue()
-  RESPONSE #18
+  RESPONSE #19
     CreateCreature("AbishaB1",[952.2384],0)
     CreateCreature("AbishaB1",[952.2384],0)
     CreateCreature("AbishaB1",[952.2384],0)
@@ -195,21 +171,15 @@ THEN
   RESPONSE #6
     CreateCreature("XQBFIR",[2731.2463],0)
     Continue()
-  RESPONSE #2
-    CreateCreature("XQBPIT",[2731.2463],0)
-    Continue()
-  RESPONSE #2
-    CreateCreature("XQBMAR",[2731.2463],0)
-    Continue()
-  RESPONSE #5
+  RESPONSE #7
     CreateCreature("AbishaR1",[2731.2463],0)
     Continue()
-  RESPONSE #15
+  RESPONSE #16
     CreateCreature("AbishaG1",[2731.2463],0)
     CreateCreature("AbishaG1",[2731.2463],0)
     CreateCreature("AbishaG1",[2731.2463],0)
     Continue()
-  RESPONSE #18
+  RESPONSE #19
     CreateCreature("AbishaB1",[2731.2463],0)
     CreateCreature("AbishaB1",[2731.2463],0)
     CreateCreature("AbishaB1",[2731.2463],0)
@@ -242,21 +212,15 @@ THEN
   RESPONSE #6
     CreateCreature("XQBFIR",[2014.1336],0)
     Continue()
-  RESPONSE #2
-    CreateCreature("XQBPIT",[2014.1336],0)
-    Continue()
-  RESPONSE #2
-    CreateCreature("XQBMAR",[2014.1336],0)
-    Continue()
-  RESPONSE #5
+  RESPONSE #7
     CreateCreature("AbishaR1",[2014.1336],0)
     Continue()
-  RESPONSE #15
+  RESPONSE #16
     CreateCreature("AbishaG1",[2014.1336],0)
     CreateCreature("AbishaG1",[2014.1336],0)
     CreateCreature("AbishaG1",[2014.1336],0)
     Continue()
-  RESPONSE #18
+  RESPONSE #19
     CreateCreature("AbishaB1",[2014.1336],0)
     CreateCreature("AbishaB1",[2014.1336],0)
     CreateCreature("AbishaB1",[2014.1336],0)

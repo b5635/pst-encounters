@@ -1006,7 +1006,7 @@ class Editor(QMainWindow):
                                                                      or D.modgen.BASE_C[c['res']]['coll'] or D.modgen.BASE_C[c['res']]['cat']
                                                                      or D.modgen.BASE_C[c['res']]['tw'] or D.modgen.BASE_C[c['res']]['under']
                                                                      or D.modgen.BASE_C[c['res']]['curst'] or D.modgen.BASE_C[c['res']]['wshm'] or D.modgen.BASE_C[c['res']]['wrmg']
-                                                                     or D.modgen.BASE_C[c['res']]['baat'])] + D.game_enemies())
+                                                                     or D.modgen.BASE_C[c['res']]['baat'] or D.modgen.BASE_C[c['res']]['part'])] + D.game_enemies())
 
     def creature(self, res):
         return next(c for c in self.creatures if c['res'] == res)

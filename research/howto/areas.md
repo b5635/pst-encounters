@@ -128,8 +128,8 @@ Do not give them an area script through the ARE: Gibberlings3's EE Fixpack alrea
 area comes from the save, so the ARE change would never reach it.
 AR1404's three `RAT` actors become Skeleton Fiends at the same places and facings; only their CRE, default script and
 name change. AR1400's Varg INI sections keep their place, specific, team, respawn variable and varg script, and `cre_file`
-becomes a list of 12 Varg plus one each of the Catacombs Skeleton, Warrior, Priest, Mage and Large Shadow, so a Varg pack
-sometimes fields one of them. Their own override script runs above the varg default script. Creatures are `cat=True` and never
+becomes a list of 5 Varg plus one each of the Catacombs Skeleton, Warrior, Priest, Mage and Large Shadow, so half of
+the Varg spawns field one of them. Their own override script runs above the varg default script. Creatures are `cat=True` and never
 in the ambushes. Tests: `catacombs.lua` for AR1402/AR1403/AR1404 and the casters' spells.
 
 ### B6. The Trash Warrens and village thugs
@@ -221,7 +221,8 @@ Component 20, in `CURST_ARE`, `CURST_GONE`, `CURST_ADD`, `CURST_CRE`, `baf_curst
 every fourth actor in the clean ARE order after skipping the gate guards (0700GRD1/2), the whole Vhailor section
 (eight guards at 3893,1035, 4165,1035, 4177,806, 4227,846, 3841,786, 3894,741, 3894,851, 3958,822) and the two
 existing guards above Trias's cage. The Officer is a level 9 wizard (hp 36, AC 7, THAC0 18, 900 xp), with the
-upper-class townie male body (0xF040) and brown/dark grey PAL32 rows 7, 77, 39, 197.
+upper-class townie male body (0xF040) and brown/dark grey PAL32 rows 7, 77, 41, 197 (skin row 41; row 39 looked
+too brown, owner 2026-12-30).
 In front of Vhailor the actor at (4227,846) becomes the single `XQCCAP` Curst Guard Captain and the actors at
 (4177,806), (3894,741) and (3894,851) get the override script `XQCRSGON`, which destroys them on load. The Captain is
 the game's `CRSTCAPT` template (hp 65, AC 1, THAC0 11, sword and RNDTRE03 kept, 1 attack, 1,675 xp) turned into a level
@@ -229,8 +230,8 @@ the game's `CRSTCAPT` template (hp 65, AC 1, THAC0 11, sword and RNDTRE03 kept, 
 cage the existing two guards stay, and a block `XQCRST.baf` on BALDUR.BCS creates one `CRSTGRD` at (2730,2417) and two
 `XQCOFF` at (2860,2340) and (2860,2480), in the same facing 8, once per save (global `XQ_CURST_AR0702`).
 The town Curst Thugs are a fixed quarter too: four of the seventeen in AR0700/AR0701 (three and one) become `XQCRMA`,
-`XQCRMB` or `XQCRMC`, keeping the original thug dialogue (`DCSTTHG1`/`2`/`3`), on the Merchant body (0xF02A) with the
-same brown/dark grey rows, as level 6 mages (hp 24, AC 8, THAC0 19, 400 xp). AR0704's Poth, the tavern pimp and the
+`XQCRMB` or `XQCRMC`, keeping the original thug dialogue (`DCSTTHG1`/`2`/`3`), on the Merchant body (0xF02A) with
+brown/dark grey rows 7, 77, 39, 197, as level 6 mages (hp 24, AC 8, THAC0 19, 400 xp). AR0704's Poth, the tavern pimp and the
 Carceri guards and thugs (AR0900, AR0901, AR3015, AR3016) are left alone. Every new creature keeps its template's
 dialogue; the Officers and Captain also keep `CRSTGRD` as death variable, so `Help("CrstGrd")` still finds them. The
 CRE default is 0702GARD for the actors made by CreateCreature at Trias; on an ARE actor its own general/default
@@ -269,7 +270,7 @@ picker. Tests: `wererat_mages.lua`; `check.py` checks all three spots in the cle
 
 ### B13. Baator and the Outlands
 
-Component 23, in `BAAT_SQUADS`, `BAAT_SPOTS`, `BAAT_SCRIPTS`, `OUTL_ONCE` and `tpa_baator()`.
+Component 23, in `BAAT_SQUADS`, `BAAT_SPOTS`, `BAAT_SCRIPTS`, `OUTL_ONCE`, `PILL_ONCE` and `tpa_baator()`.
 
 - **AR1000**: the area script hands over to `AR1000CH`, which runs `AR1000DA`/`DB` with Annah or Fall-from-Grace in the
   party and the lighter `AR1000EA`/`EB` without. The component replaces those four. Each rolls one squad per fixed point;
@@ -277,13 +278,46 @@ Component 23, in `BAAT_SQUADS`, `BAAT_SPOTS`, `BAAT_SCRIPTS`, `OUTL_ONCE` and `t
 - The spawn variables belong to the area: write `Global("Spawn_Set","AR1000",...)` and `Global("Destroy_Fiends","AR1000",...)`.
   `Global("AR1000Spawn_Set","GLOBAL",...)` is another variable, which the game never reads.
 - **AR1100**: `XQOUTL.baf` goes on top of `BALDUR.BCS`. Each squad has its own global (`XQ_OUTL_...`) and comes once. The
-  patrol and the marilith wait for `AR1000_Visited`.
+  patrol waits for `AR1000_Visited`.
+- **AR1001**: one marilith (`PILL_ONCE`, global `XQ_PILL_MARI`) on the way in, 380 px from the Pillar. `XQPILCUT.baf` adds
+  her removal to the Blood War cutscene (`1001CUT4`); a creature's own script does not run while a cutscene plays.
+- **AR1101**: the attack on Fhjull is in `AR1101.INI`. Only `cre_file` of `[corn]` changes, from Cornug to `XQBPTF`. Keep the script name
+  `Corn`: the area script and three cutscenes look for it. His default script stays `1101ATTA`, which sends him at Fhjull; his spells
+  wait for `Demons_Hostile` (`baf_baat_assault()`).
+- One pit fiend either way: the attack only comes if the party betrayed Fhjull (`Evil_Fhjull_1`). If it did not, `XQBPIT` waits in
+  AR1100 (`XQ_OUTL_PIT`) once `Pillar` is above 0. Fhjull's death before he told the party about the Pillar ends the game (`1101FHJU`), so put nothing with
+  area spells near him earlier than that.
 - `XQBHRN` keeps all of CORNUG1. `XQBPIT` and `XQBMAR` keep its resistances, regeneration and immunities, with a weapon of
   their own (`rearm`). Marked `baat`, so they stay out of the ambushes and the editor's place picker.
-- Left alone: the Damsel ambush and the cornugon captain (`AR1000.INI`), the Pillar of Skulls (AR1001), Fhjull's home
-  (AR1101), Gronk and Grillig.
+- Left alone: the Damsel ambush and the cornugon captain (`AR1000.INI`), the Pillar and its Blood War patrol, Gronk and
+  Grillig.
 
-Tests: `baator.lua`, `baator_pitfiend.lua`.
+Tests: `baator.lua`, `baator_places.lua` (Pillar, Fhjull, the pit fiend outside), `baator_pitfiend.lua`.
+
+### B14. Escaped prisoners
+
+Component 24, in `ESC_ARE`, `ESC_ADD` and `tpa_escaped()`. AR0708, Curst Underground. Marked `part='esc'`.
+
+- **South**: `ESC_ARE` puts the Minotaur, the Sorceress and two Prisoners on the places of four Trelons, (2314,2595), (2339,2357),
+  (2196,2484) and (2534,2391). The actor's default script changes too: `0708TRE2` sends the whole pack at the party. Eleven Trelons stay.
+- **North**: `ESC_ADD` makes the Yuan-ti, the Godsman, the Tiefling, the Bariaur and one more Prisoner once per save (global
+  `XQ_ESC_AR0708`), on top of `BALDUR.BCS`.
+- They are hostile from the start and wait at their spot until they see the party (`ESC_SIGHT`).
+
+Tests: `escaped.lua`, `escaped_casters.lua`.
+
+### B15. Dead Nations
+
+Component 25, in `DEAD_ARE`, `ACASTE_HOLD` and `tpa_dead()`. AR1500. Marked `part='dead'`.
+
+- Four of the 17 nameless skeletons (`DN_SKEL1` to `DN_SKEL8`) become `XQDNPR` or `XQDNMG`. Name, dialogue (`DSKELCIT`), facing and default
+  script of the actor stay. `baf_dead_caster()` takes the party's first hit, sets `Undead_Alert` (a variable of the area) as the game's
+  scripts do, and casts while hostile. During the skeletons' war with the ghouls (`Ghoul_Attack`) it does nothing.
+- Acaste gets `XQACASTE`, her own ISWD3D8 with paralysis on every hit, save against death. BG2's ghoul holds for 30 s; here
+  `ACASTE_HOLD` is 5, one round (owner); 6 costs two turns in turn-based combat.
+- Left alone: the four named skeletons, and those `AR1500.INI` makes for the arrival and for Soego.
+
+Test: `dead_nations.lua`.
 
 ### C. The Mausoleum
 

@@ -47,7 +47,8 @@ PAGES = [('maps.html', 'Maps in the mod'), ('unused.html', 'Maps we left out'),
          ('collectors.html', 'Collector mages'), ('catacombs.html', 'Catacombs'),
          ('trashwarrens.html', 'Trash Warrens and village thugs'), ('ravel.html', "Ravel's Maze"),
          ('alley.html', 'Alley of Dangerous Angles'), ('undersigil.html', 'Undersigil'), ('curst.html', 'Curst'),
-         ('wererats.html', 'Wererat shamans'), ('wereratmages.html', 'Wererat mages'), ('baator.html', 'Baator and the Outlands')]
+         ('wererats.html', 'Wererat shamans'), ('wereratmages.html', 'Wererat mages'), ('baator.html', 'Baator and the Outlands'),
+         ('escaped.html', 'Escaped prisoners'), ('deadnations.html', 'Dead Nations')]
 
 
 def page(name, title, body):
@@ -414,6 +415,8 @@ def creature_card(res, label, info):
         weapon = 'fists'
     if c['baat'] and res != 'XQBFIR':
         weapon = 'blades' if res == 'XQBMAR' else 'claws'
+    if res == 'XQEBAR':
+        weapon = 'polearm'
     if (c['tomb'] or c['cat']) and not c['keep']:
         weapon = {'MC': 'mace', 'AX': 'axe', 'S0': 'sword'}.get(c['wanim'], 'dagger' if (c['wpn'] or '').startswith('IDAG') else 'claws' if c['hold'] or res in ('XQTFND', 'XQCSKF') else 'fists')
     m = melee(res)

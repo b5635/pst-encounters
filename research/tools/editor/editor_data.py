@@ -803,6 +803,10 @@ def mod_creatures():
         groups.setdefault(r, []).append('Curst')
     for r in modgen.WRAT_CRE:
         groups.setdefault(r, []).append('Wererat shamans (AR1600)')
+    for r in modgen.ESC_CRE:
+        groups.setdefault(r, []).append('Escaped prisoners (AR0708)')
+    for r in modgen.DEAD_CRE:
+        groups.setdefault(r, []).append('Dead Nations (AR1500)')
     for r in modgen.WRMG_CRE:
         groups.setdefault(r, []).append('Wererat mages (AR0508)')
     for r in modgen.BAAT_CRE:
@@ -877,6 +881,10 @@ def place(p):
         raise ValueError('This one belongs to the optional Wererat mages component and cannot be placed elsewhere.')
     if modgen.BASE_C.get(p['cre'], {}).get('baat'):
         raise ValueError('This one belongs to the optional Baator and Outlands component and cannot be placed elsewhere.')
+    part = modgen.BASE_C.get(p['cre'], {}).get('part')
+    if part:
+        title = {'esc': 'escaped prisoners', 'dead': 'Dead Nations'}[part]
+        raise ValueError(f'This one belongs to the optional {title} component and cannot be placed elsewhere.')
     if not walkable(p['area'], p['x'], p['y']):
         raise ValueError('Nobody can stand there. Pick a spot outside the red (turn on "Blocked ground").')
     ch = changes()

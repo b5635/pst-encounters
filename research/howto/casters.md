@@ -200,7 +200,8 @@ display name to 13.
 ## Curst casters (component 20)
 
 `XQCOFF` is the Curst Officer: a level 9 wizard (hp 36, AC 7, THAC0 18, 900 xp, DEX 15, CON 13), the same benchmark as
-the Hedge Wizard Adept, on the upper-class townie male body (0xF040) in brown and dark grey. It has Shield, Magic
+the Hedge Wizard Adept, on the upper-class townie male body (0xF040) in brown and dark grey, skin PAL32 row 41
+(lighter than the Mages' row 39; owner 2026-12-30). It has Shield, Magic
 Missile x2, Blindness, Adder's Kiss, Ice Knife, Horror, Ball Lightning x2, Tasha's Unbearable Derisive Laughter, Confusion,
 Force Missiles and Fire and Ice (4/3/3/2/1). `XQCRMA`, `XQCRMB` and `XQCRMC` are the Curst Mages: level 6 wizards (hp
 24, AC 8, THAC0 19, 400 xp) on the Merchant body (0xF02A), with Shield, Magic Missile x2, Blindness and Ice Knife. They
@@ -237,9 +238,14 @@ Lightning (the level 5 wizard's 4/2/1 slots). It is neutral until the actor's 05
 still fights by hand. It keeps `DWERERAT` and its wererat items. See
 [areas.md](areas.md#b12-wererat-mages). Test: `wererat_mages.lua`.
 
+## Escaped prisoners (component 24) and Dead Nations (component 25)
+
+`XQEYUA` (level 10 priest): Blessing and Prayer, Curse, Halo, four Spiritual Hammers, two Cure Serious and a Cure Critical for itself.
+`XQESOR` (level 9 mage): Shield, then ten attack spells up to Fire and Ice. `XQDNPR` and `XQDNMG` have the Catacombs' level 4 sets and only
+cast while hostile. See [areas.md](areas.md#b14-escaped-prisoners).
+
 ## Pit Fiend (component 23)
 
-`XQBPIT` in Baator has Horror, Blindness, two Ball Lightnings, and Fire and Ice, then fights by hand. `baf_baat_caster()` is
+`XQBPIT` in the Outlands, and `XQBPTF` in the attack on Fhjull, has Horror, Blindness, two Ball Lightnings, and Fire and Ice, then fights by hand. `baf_baat_caster()` is
 the Undersigil's caster script with a shorter sight (`BAAT_SIGHT`) and Baator's own clean-up variable. It stays at its
-spot until it sees the party. See [areas.md](areas.md#b13-baator-and-the-outlands). Tests: `baator_pitfiend.lua`,
-`casters.lua`, `casters_own.lua`.
+spot until it sees the party. `XQBPTF` casts only after the party has hit one of the attackers. See [areas.md](areas.md#b13-baator-and-the-outlands). Tests: `baator_pitfiend.lua`, `baator_places.lua`.
