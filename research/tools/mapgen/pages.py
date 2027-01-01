@@ -251,7 +251,7 @@ cut into overlapping pieces and put back together. The work was shared over thre
 
 <h2>7. Test it in the game</h2>
 <p>Everything is installed into a sandbox copy of the game (never the real install) and driven by test scripts:
-trigger an ambush, check the right group spawns, walk out of the exit.</p>'''
+trigger an ambush, check the right group spawns, click the exit and check that the whole party gets out.</p>'''
     page('process.html', 'How a map is made', body)
 
 
@@ -360,6 +360,10 @@ def pst():
     return _pst
 
 
+# Weapons the mod makes itself, so the game has no file to read: {item: (the game's item it copies, damage type)}.
+MOD_WEAPONS = {'XQSHADW': ('SHADOW1', 'crushing')}
+
+
 def melee(res):
     """Weapon dice plus Strength damage (PST's STRMOD.2DA), when the weapon's 'add Strength bonus' flag is set."""
     c, d = modgen.C[res], pst()
@@ -373,11 +377,12 @@ def melee(res):
         if not eq:
             return None
         wpn = c['rearm'] or eq[0].split('=', 1)[1]
+    wpn, kind = MOD_WEAPONS.get(wpn, (wpn, None))
     e = d['itm'].parse_itm(d['g'], wpn)['ext_headers'][0]
     hit, dmg = d['strmod'].get(strength, (0, 0)) if e['flags'] & 1 else (0, 0)
     bonus = e['damage_bonus'] + dmg
     dice = f'{e["dice_thrown"]}d{e["dice_sides"]}' + (f'+{bonus}' if bonus > 0 else f'{bonus}' if bonus else '')
-    return dice, e['damage_name'], strength, hit
+    return dice, kind or e['damage_name'], strength, hit
 
 
 _rows = {}
@@ -495,8 +500,8 @@ levels):</b></p><div class=cards>{pool}</div>''')
 {why}{''.join(parts)}<details><summary>Console line for this group</summary>{test}</details></div>''')
     maps = len(mapset.maps())
     body = f'''<h1>Ambushes</h1>
-<p>Travel between two street areas of Sigil and you may get jumped on the way. You land on one of {maps} back-alley maps, and the way out opens
-when everyone who attacked you is dead.</p>
+<p>Travel between two street areas of Sigil and you may get jumped on the way. You land on one of {maps} back-alley maps, and you can
+fight or run.</p>
 <h2>What it was like</h2>
 <p>The game has nothing like this. The streets have thugs, but they stand in place, and most leave you alone.</p>
 <h2>How it works</h2>
@@ -506,7 +511,8 @@ when everyone who attacked you is dead.</p>
 <li>It never happens on your first visit to an area, or when you turn straight back.</li>
 <li>The trip between the Lower Ward and the Clerk's Ward is safe, both ways.</li>
 <li>Level 3 is fine to start with. Groups get bigger and new enemies join in at levels 7, 8 and 9. Some only come out at night.</li>
-<li>Afterwards the exit puts you back where you were.</li>
+<li>To leave, click an open edge of the map, where the cursor changes to the travel one. You can do it in the middle of the fight.
+The whole party goes as soon as one of you gets there, back to where you were.</li>
 </ul>
 <h2>The groups</h2>
 <p>There are {len(modgen.G)}. Each has a leader and a pool of followers, so the same group looks a little different every time. The casters only

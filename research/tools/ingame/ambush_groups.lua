@@ -28,7 +28,14 @@ local GROUPS = {
 local MAPS = {9501, 9502, 9503, 9505, 9506, 9507, 9509, 9510}
 local HOLD, WATCH = 170, 180  -- ticks after landing: hostile by then; and how long to watch them
 local n, i, step, t, bad, street, foes = 0, 0, 'next', 0, 0, nil, {}
-local function eval(s) PSTF_EvalAs(PSTF_PartyId(0), s, 1) end
+-- A member who is panicked or held does not run what he is told, so the first one with nothing wrong does it.
+local function able()
+  for k = 0, 7 do
+    local q = PSTF_PartyId(k)
+    if q and q ~= -1 and PSTF_State(q) % 64 == 0 then return q end
+  end
+end
+local function eval(s) PSTF_EvalAs(able() or PSTF_PartyId(0), s, 1) end
 local function set(k, v) eval(string.format('SetGlobal("%s","GLOBAL",%d)', k, v)) end
 local function note(s) PSTF_Note('ambush_groups: ' .. s) end
 local function fail(s) bad = bad + 1 note('BAD: ' .. GROUPS[i][2] .. ': ' .. s) end
@@ -42,8 +49,10 @@ local function others()
   return out
 end
 function pstfTestTick()
-  n, t = n + 1, t + 1
+  n = n + 1
   if n < 20 then return end
+  if (step == 'force' or step == 'clean' or step == 'leave') and not able() then return end  -- wait until somebody is fit
+  t = t + 1
   if n % 5 == 0 then for k = 0, 7 do local q = PSTF_PartyId(k) if q and q ~= -1 then PSTF_SetHp(q, 900, 900) end end end
   local here = PSTF_AreaRes()
   if step == 'next' then
@@ -60,7 +69,8 @@ function pstfTestTick()
     if t == 6 then set('XQ_FORCE', GROUPS[i][1]) go('travel') end
   elseif step == 'travel' then
     if here == 'AR' .. MAPS[(i - 1) % #MAPS + 1] then go('land')
-    elseif t > 500 then fail('no ambush, still in ' .. here) go('next') end
+    elseif t > 500 then fail('no ambush, still in ' .. here) go('next')
+    end
   elseif step == 'land' and t == HOLD then
     foes = others()
     local c = {}
@@ -94,7 +104,7 @@ function pstfTestTick()
     if t > 20 and #others() == 0 then go('leave')
     elseif t > 600 then fail('they do not go away') go('leave') end
   elseif step == 'leave' then
-    if t == 1 then set('XQ_ACTIVE', 0) elseif t == 6 then set('XQ_MAP', 0) elseif t == 11 then eval('RestorePartyLocations()') end
+    if t == 1 then set('XQ_FLEE', 2) end  -- the area script takes everyone home, as after a click on an exit
     if t > 60 and here == street then go('next')
     elseif t > 400 then fail('not back in ' .. street .. ', in ' .. here) i = #GROUPS go('next') end
   end

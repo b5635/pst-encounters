@@ -61,6 +61,11 @@ The rules behind them are in [casters.md](casters.md#if-you-have-to-change-the-s
 | Sound not heard | `PlaySoundNotRanged` in an area script |
 | Screen goes black twice | `TeleportParty` fades by itself, so add no fade |
 | Party member stays in the clump | a jump in the same pass as clearing actions gets lost. `baf_area()` does it over two passes |
+| Only one member leaves the map in turn-based mode | Forever holds everyone whose turn it is not, so their `LeaveAreaLUA` never runs. `StartCutSceneMode()` ends its fight first (`GO_BACK`); `baf_world()` ends the cutscene at home |
+| A region script thinks the enemies are gone | `NumCreatureGT([ENEMY],0)` in a region counts only the ones near it |
+| Exit shows no travel cursor | proximity regions (type 0) never do; it needs an info region (type 1). Unexplored ground takes no click either, hence `Explore()`. A save that has been on the map keeps the old ARE |
+| `DestroySelf` by script name leaves enemies behind | a name finds only one of several alike. `XQGONE.SPL` hits everyone but the party |
+| A test's order is ignored now and then | `PSTF_EvalAs` on a panicked or held member does nothing. Pick one whose `PSTF_State` is clean (`able()` in `ambush_groups.lua`) |
 | Hits without a sound | no `PORT_ARMOR` for that sprite, or code 6 (spirit), whose HIT_0?G set is silent |
 | Skeleton with empty hands | no `wanim` |
 

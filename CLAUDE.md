@@ -26,6 +26,8 @@ Hard rules:
   ambush frequency already in that folder's `WeiDU.log`; pass `-NoMausoleum` / `-NoHiveCasters` / `-NoTenement` /
   `-NoDustmanCasters` / `-NoCollectorMages` / `-NoCatacombs` / `-NoTrashWarrens` / `-NoRavelsMaze` / `-NoAlley` / `-NoUndersigil` / `-NoCurst` / `-NoWereratShamans` / `-NoWereratMages` / `-NoBaator` / `-NoEscapedPrisoners` / `-NoDeadNations` for each of 10-25 that is not in it.
   The script closes a running game: if Torment is running, ask first. Check `WeiDU.log` afterwards.
+- **Always deploy and test** (owner, 2027-01-01): after the build and `check.py`, install as above and run the in-game test for
+  what changed (the list below). Do not stop at unit tests and `check.py`.
 - **Fights play naturally** (owner, 2026-12-27), in every video and every test of how a fight plays. Never change hit points, levels, stats or dice,
   the party's or the enemies' (no `PSTF_SetHp`). Refreshing spells, giving items and filling quick slots is allowed between fights, never
   during one. The party plays itself with PST:EE Forever's `PSTF_TBC_AUTOPARTY='2'`. Details: [research/howto/testing.md](research/howto/testing.md).

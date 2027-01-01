@@ -1,20 +1,16 @@
 IF
   HarmlessEntered([PC])
   Global("XQ_ACTIVE","GLOBAL",1)
-  NumCreatureGT([ENEMY],0)
-THEN
-  RESPONSE #100
-    DisplayStringHead(Player1,@2)
-END
-
-IF
-  HarmlessEntered([PC])
-  Global("XQ_ACTIVE","GLOBAL",1)
+  GlobalLT("XQ_FLEE","GLOBAL",2)
   Global("XQ_HOLD","GLOBAL",0)
-  !NumCreatureGT([ENEMY],0)
 THEN
   RESPONSE #100
-    SetGlobal("XQ_ACTIVE","GLOBAL",0)
-    SetGlobal("XQ_MAP","GLOBAL",0)
-    RestorePartyLocations()
+    SetGlobal("XQ_FLEE","GLOBAL",2)
+    StartCutSceneMode()
+    ActionOverride(Player1,ClearActions(Myself))
+    ActionOverride(Player2,ClearActions(Myself))
+    ActionOverride(Player3,ClearActions(Myself))
+    ActionOverride(Player4,ClearActions(Myself))
+    ActionOverride(Player5,ClearActions(Myself))
+    ActionOverride(Player6,ClearActions(Myself))
 END

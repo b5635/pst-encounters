@@ -371,15 +371,18 @@ PARTS = [
                 ('AR0400', 'Around the Smoldering Corpse Bar')],
          random=True, short=('AIkZKpZfAzo', 'The Hive Thugs Brought a Mage'),
          save='Works in any save. The thugs already standing there stay, and the next ones can be casters.'),
-    dict(file='tenement.html', no=12, title='Tenement of Thugs', cre=['XQSDMAG', 'XQSDREC'], old=[('SDVET',), ('SDMAGE',), ('SDTHUG1',)],
+    dict(file='tenement.html', no=12, title='Tenement of Thugs', cre=['XQSDMAG', 'XQSDREC', 'XQSYBIL'],
+         cre_title='New and changed characters', old=[('SDVET',), ('SDMAGE',), ('SDTHUG1',), ('SYBIL',)],
          level='about 6 to 8. In our save the Nameless One was level 8 here and the party averaged 6.',
-         lede="The Starved Dogs' den has three mages where it had one, and two empty rooms now hold six recruits each.",
-         was='The Starved Dogs are a Hive gang, and this warehouse is theirs. You fight room by room: thugs, six veterans and one mage. '
+         lede="The Starved Dogs' den now fields seven mages and eleven recruits, and Sybil is a level 7 fighter with charms.",
+         was='The Starved Dogs are a Hive gang, and this warehouse is theirs. You fight room by room: Barking Thugs, seven veterans and one mage. '
              'Once the alarm goes off they come looking for you.',
-         now='Two veterans are now mages. The recruits are weaker than the regular thugs, but there are twelve of them in two rooms, so '
-             "don't walk in with half the party hurt. The mages answer the alarm like everyone else.",
+         now="Two veterans and one Barking Thug are now mages, and three Barking Thugs are now recruits. One empty room has a mage, "
+             "a Barking Thug and four recruits; the other has two mages and four recruits. The recruits are weaker than the regular "
+             "thugs and carry clubs, but there are eleven of them, so don't walk in with half the party hurt. Sybil is level 7 and "
+             "uses a Bone Charm, a Blood Charm and an Adder's Tear in a fight. The mages answer the alarm like everyone else.",
          areas=[('AR0403', 'Tenement of Thugs')], extra={'AR0403': [(c, *p) for c, pts in modgen.TENEMENT['AR0403']['groups'] for p in pts]},
-         save="Go in for the first time after installing. If you've been inside already, the two veterans stay veterans."),
+         save="Go in for the first time after installing. If you've been inside already, the replaced veterans and thugs stay as they were."),
     dict(file='dustmen.html', no=13, title='Dustman casters', cre=modgen.DUST_CRE, old=[('DUSTMB', 'DUSTFB'), ('0201GD1',), ('DUSTHGG',)],
          level='3 and up. The Mortuary is where the game starts.',
          lede='Every third nameless Dustman is now a wizard or a priest.',
@@ -585,7 +588,7 @@ def build(only=()):
 <h2>What you face now</h2><p>{E(p["now"])}</p>
 {clip}
 {body}
-<h2>The new enemies</h2><div class=cards>{new}</div>
+<h2>{E(p.get("cre_title", "The new enemies"))}</h2><div class=cards>{new}</div>
 <h2>The originals</h2><div class=cards>{old}</div>
 <p class=note>Optional, number {p["no"]} in the installer. Works with or without the ambushes. Old positions and stats are read from the game's files, the new
 ones from the installed mod.</p>''')

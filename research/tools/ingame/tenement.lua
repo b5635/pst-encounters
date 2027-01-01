@@ -1,6 +1,7 @@
 -- Tenement of Thugs component (12): the real AR0403, as the component leaves it, in a save that has not been there.
--- The two replaced Starved Dog Veterans are Starved Dog Mages at their old places, the 12 recruits are created, and the
--- mage beside the party casts its own memorised spells (Spell + HaveSpell, never ForceSpell) in the fight that follows.
+-- Two replaced Starved Dog Veterans and one Barking Thug are Starved Dog Mages at their old places; 11 recruits and 7
+-- mages are in the area, with Sybil at level 7 (36 hp, ac 6, thac0 14). The mage beside the party casts its own
+-- memorised spells (Spell + HaveSpell, never ForceSpell) in the fight that follows.
 -- Real time, party held (PSTF_TBC_NOFIGHT): nothing about the party or the enemies is changed.
 -- From D:\pst-ee-forever (save 000700032 has not visited AR0403):
 --   tools\itest.ps1 -Save 000700032 -Lua D:\pst-encounters\research\tools\ingame\tenement.lua -Timeout 160
@@ -38,7 +39,7 @@ function pstfTestTick()
   if not scanned and n == arrived + 25 then
     scanned = n
     local as, best, bd = actors(), nil, nil
-    local nmages, nrecruits, nveterans = 0, 0, 0
+    local nmages, nrecruits, nveterans, nbarks, sybil = 0, 0, 0, 0, nil
     for id, a in pairs(as) do
       if a.name == MAGE then
         nmages = nmages + 1
@@ -47,12 +48,24 @@ function pstfTestTick()
         if not bd or d < bd then best, bd = id, d end
       elseif a.name == RECRUIT then nrecruits = nrecruits + 1
       elseif a.name == 'Starved Dog Veteran' then nveterans = nveterans + 1
+      elseif a.name == 'Sybil' then sybil = id
+      elseif string.find(a.name, 'Starved Dog Barking', 1, true) then nbarks = nbarks + 1
       end
     end
-    check(nmages >= 3, 'only ' .. nmages .. ' Starved Dog Mages (the game has one and the component adds two)')
-    check(nrecruits == 12, tostring(nrecruits) .. ' Starved Dog Recruits (wanted 12, two groups of 6)')
+    check(nmages == 7, tostring(nmages) .. ' Starved Dog Mages (wanted 7: the game has one, two veterans and a thug are mages, three more are in the rooms)')
+    check(nrecruits == 11, tostring(nrecruits) .. ' Starved Dog Recruits (wanted 11: three thugs and two rooms of four)')
     check(nveterans == 5, tostring(nveterans) .. ' Starved Dog Veterans (wanted 5: the other 2 are now mages)')
-    note(string.format('AR0403: %d mages, %d recruits, %d veterans', nmages, nrecruits, nveterans))
+    check(nbarks == 12, tostring(nbarks) .. ' Starved Dog Barking Thugs (wanted 12: 11 of the game\'s, one in the warehouse room)')
+    if sybil then
+      local th, ac, hp, maxhp = PSTF_Stats(sybil)
+      local lv = tonumber(PSTF_Stat(sybil, 34))
+      note(string.format('Sybil: level %s, thac0 %s, ac %s, hp %s/%s', tostring(lv), tostring(th), tostring(ac), tostring(hp), tostring(maxhp)))
+      check(lv == 7, 'Sybil is level ' .. tostring(lv) .. ', 7 wanted')
+      check(th == 14 and ac == 6 and maxhp == 36, 'Sybil is not thac0 14, ac 6, 36 hp')
+    else
+      check(false, 'Sybil is missing from AR0403')
+    end
+    note(string.format('AR0403: %d mages, %d recruits, %d veterans, %d barking thugs', nmages, nrecruits, nveterans, nbarks))
     if not best then finish('no mage near the party') return end
     mage, c0, casts, t = best, PSTF_Casts(best), 0, 0
     note(string.format('%d is %.0f px from the party\'s spot', mage, math.sqrt(bd)))

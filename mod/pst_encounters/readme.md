@@ -202,6 +202,9 @@ C:Eval('SetGlobal("XQ_FORCEMAP","GLOBAL",9501)')
 - The trip between the Lower Ward and the Clerk's Ward is safe, both ways.
 - They also never fire the first time you enter a street area, or while you're already fighting.
 - Your attackers wait about three seconds before they turn hostile, long enough to read the line.
-- You can't leave until every attacker is dead. Then walk off any open edge of the map.
+- You can run away. Point at an open edge of the map, and when the cursor changes to the travel one, click. The whole
+  party leaves as soon as one of you gets there, and you're back where you were. It works during the fight and after it.
+- If your save has already been to one of the ambush maps, that map keeps its old exits: no travel cursor, you just walk
+  into the edge.
 - The BG2 sound and the BG2 creature sprites are included for personal use. They belong to Beamdog and Wizards of the
   Coast.

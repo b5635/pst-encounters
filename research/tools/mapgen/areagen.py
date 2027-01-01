@@ -9,7 +9,7 @@ For each area writes to E:/pst-mapgen/mod_build/<AREA>/:
   AREA.WED                 WED V1.3: 5 overlays (1 used, like AR0200), no doors, wall polygons, wall groups
   AREASR.BMP / HT / LM     search, height, light maps on the 16x12 grid (4, 4, 8 bit like AR0200)
   AREA.MOS                 MOS V1 minimap at 10/64 scale (AR0200.MOS is 610x600 for 3904x3840)
-  AREA.ARE                 ARE V1.0: header and songs/rest from AR0200, global ambients, exit trigger regions,
+  AREA.ARE                 ARE V1.0: header and songs/rest from AR0200, global ambients, exit trigger regions (walk in, and click with the travel cursor),
                            one entrance; actors are spawned by the area script, not placed here
   AREA.json                walk grid, party start, enemy spawn points, exit regions (for the script generator)
 
@@ -235,7 +235,7 @@ def mos(img):
 
 
 # ---------------------------------------------------------------- ARE
-def are(name, kind, start, exits, ambients=True):
+def are(name, kind, start, exits, clicks, ambients=True):
     """ARE V1.0. Header bytes, songs and rest come from AR0200; sections are rebuilt."""
     g = Game('pstee_clean')
     src = g.read('AR0200', 'ARE')
@@ -278,10 +278,32 @@ def are(name, kind, start, exits, ambients=True):
         struct.pack_into('<4H', r, 0x22, min(xs), min(ys), max(xs), max(ys))
         struct.pack_into('<HI', r, 0x2A, len(poly), vcount)
         struct.pack_into('<I', r, 0x60, 0)
-        r[0x7C:0x84] = b'XQEXIT'.ljust(8, b'\0')
+        r[0x7C:0x84] = b'XQFLEE'.ljust(8, b'\0')      # XQEXIT is for maps in old saves (modgen.py)
         for off in (0x70, 0xB4):                          # launch / alternative point: the box centre
             if struct.unpack_from('<H', tmpl, off)[0] == struct.unpack_from('<H', tmpl, 0x70)[0]:
                 struct.pack_into('<HH', r, off, cx, cy)
+        regs += bytes(r)
+        for x, y in poly:
+            verts += struct.pack('<HH', x, y)
+        vcount += len(poly)
+    # The same edges as info regions, because the game shows no cursor and takes no click on a proximity region
+    # (CGameTrigger::IsOver in the PST:EE 3.2.2 pseudocode). Flag 0x400 sends the selected characters to the use point at 0x84
+    # on a click (CGameTrigger::OnActionButton), and the script notes that the player wants to leave.
+    for side, poly, use in clicks:
+        xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+        r = bytearray(0xC4)
+        r[0:32] = f'Leave{side}'.encode().ljust(32, b'\0')
+        struct.pack_into('<H', r, 0x20, 1)                # info region
+        struct.pack_into('<4H', r, 0x22, min(xs), min(ys), max(xs), max(ys))
+        struct.pack_into('<HI', r, 0x2A, len(poly), vcount)
+        struct.pack_into('<I', r, 0x34, TRAVEL_CURSOR)
+        struct.pack_into('<I', r, 0x60, 0x400)
+        struct.pack_into('<i', r, 0x64, -1)               # no text
+        struct.pack_into('<HH', r, 0x70, *use)
+        r[0x7C:0x84] = b'XQLEAVE'.ljust(8, b'\0')
+        struct.pack_into('<HH', r, 0x84, *use)
+        struct.pack_into('<HH', r, 0xB4, *use)
+        struct.pack_into('<i', r, 0xB8, -1)
         regs += bytes(r)
         for x, y in poly:
             verts += struct.pack('<HH', x, y)
@@ -303,7 +325,7 @@ def are(name, kind, start, exits, ambients=True):
     o_rest = place(rest)
     z = lambda f, v, t='<I': struct.pack_into(t, hdr, f, v)
     z(0x54, off); z(0x58, 0, '<H')                        # actors: none
-    z(0x5A, len(exits), '<H'); z(0x5C, o_reg)
+    z(0x5A, len(exits) + len(clicks), '<H'); z(0x5C, o_reg)
     z(0x60, off); z(0x64, 0)                              # spawn points
     z(0x68, o_ent); z(0x6C, 1)
     z(0x70, off); z(0x74, 0, '<H'); z(0x76, 0, '<H'); z(0x78, off)
@@ -320,11 +342,14 @@ def are(name, kind, start, exits, ambients=True):
 
 
 # ---------------------------------------------------------------- per map
-def exits_for(walk, kind):
-    """Trigger polygons along the open edges, over the walkable cells touching each edge (art pixels)."""
+TRAVEL_CURSOR = 34  # the cursor of PST's own street exits (AR0100 to0200, to0300; 289 regions) [VERIFIED: pstee_clean ARE files]
+CLICK_DEPTH = {'N': 5, 'S': 5, 'W': 10, 'E': 10}  # cells; the exit itself is 3 deep. The portraits cover some 80 px of the left side
+
+
+def exits_for(walk, kind, D=3):
+    """Trigger polygons along the open edges, over the walkable cells touching each edge (art pixels), D cells deep."""
     rows, cols = walk.shape
     out = []
-    D = 3  # cells deep
     for side in EXITS[kind]:
         if side == 'S':
             line = walk[-D:].any(0); span = np.nonzero(line)[0]
@@ -347,6 +372,25 @@ def exits_for(walk, kind):
             y0, y1 = span.min() * CH, (span.max() + 1) * CH
             x0, x1 = (cols - D) * CW, cols * CW - 1
         out.append((side, [(int(x0), int(y0)), (int(x1), int(y0)), (int(x1), int(y1)), (int(x0), int(y1))]))
+    return out
+
+
+def clicks_for(walk, kind):
+    """(side, polygon, use point) where the travel cursor shows: the exits, but deeper, so the cursor is easy to find. The
+    use point is the walkable cell inside the exit nearest its middle; a click walks the party there."""
+    out = []
+    room = ndi.binary_erosion(walk, border_value=1)
+    exits = dict(exits_for(walk, kind))
+    for side in exits:
+        wide = dict(exits_for(walk, kind, CLICK_DEPTH[side]))[side]
+        (x0, y0), _, (x1, y1), _ = exits[side]
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        for mask in (room, walk):  # a cell with room around it, else any walkable one
+            inside = [(int(c * CW + CW // 2), int(r * CH + CH // 2)) for r, c in zip(*np.nonzero(mask))]
+            inside = [p for p in inside if x0 < p[0] < x1 and y0 < p[1] < y1]
+            if inside:
+                break
+        out.append((side, wide, min(inside, key=lambda p: np.hypot(p[0] - mx, p[1] - my))))
     return out
 
 
@@ -462,7 +506,7 @@ def relayout(m):
     meta['start'] = start
     meta['spawns'] = spawn_points(walk, start, seed=int(ar[-2:]))
     ex = exits_for(walk, kind)
-    open(os.path.join(out, f'{ar}.ARE'), 'wb').write(are(ar, kind, start, ex))
+    open(os.path.join(out, f'{ar}.ARE'), 'wb').write(are(ar, kind, start, ex, clicks_for(walk, kind)))
     open(os.path.join(out, f'{ar}.json'), 'wb').write(json.dumps(meta, indent=1, default=int).encode())
     d = [int(np.hypot(p[0] - start[0], p[1] - start[1])) for p in meta['spawns']]
     return meta, d
@@ -494,7 +538,7 @@ def build(m):
     files[f'{ar}LM.BMP'] = bmp(np.asarray(q), 8, [tuple(p[i:i + 3]) for i in range(0, 768, 3)])
     files[f'{ar}.MOS'] = mos(img)
     ex = exits_for(walk, kind)
-    files[f'{ar}.ARE'] = are(ar, kind, start, ex)
+    files[f'{ar}.ARE'] = are(ar, kind, start, ex, clicks_for(walk, kind))
     meta = {'area': ar, 'set': st, 'kind': kind, 'seed': seed, 'art': art, 'size': [W, H],
             'start': start, 'spawns': spawn_points(walk, start, seed=int(ar[-2:])),
             'exits': [{'side': s, 'poly': p} for s, p in ex], 'wall_polygons': len(polys),

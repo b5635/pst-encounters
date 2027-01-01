@@ -1,0 +1,28 @@
+IF
+  HPPercentLT(Myself,50)
+  Global("XQ_SYB_BLOOD","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SYB_BLOOD","LOCALS",1)
+    UseItem("BLOOCHRM",Myself)
+END
+
+IF
+  Global("XQ_SYB_BONE","LOCALS",0)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SYB_BONE","LOCALS",1)
+    UseItem("BONECHRM",Myself)
+END
+
+IF
+  Global("XQ_SYB_ADDER","LOCALS",0)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SYB_ADDER","LOCALS",1)
+    UseItem("ADDRTEAR",NearestEnemyOf(Myself))
+END

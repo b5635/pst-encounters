@@ -105,20 +105,23 @@ alone. The Collector's team is unaligned, so the mage does not call for help. De
 ### B4. The Tenement of Thugs
 
 Component 12, in `TENEMENT`, `tpa_tenement()` and `baf_tenement()`. AR0403 has only ARE actors (28, no INI sections). The table's
-`replace` list turns two `SDVET` into `XQSDMAG` at their old places; `tpa_tenement()` patches the ARE actor records directly:
-CRE at 0x80, default script at 0x70 and the actor name at 0. Place, facing and the actor's own `SPECIFIC` number stay (the mage
-script gives the one at 1041,2000 its `SPECIFIC 64` back with `ChangeSpecifics`). The `groups` list adds two groups of six
-`XQSDREC` in empty rooms; `baf_tenement()` writes `XQTEN.baf`, whose `EXTEND_TOP` block on AR0403.BCS creates them once with
-the global `XQ_TENEMENT_AR0403`. The recruits keep the game's own `0403GANG` script; the mage has `XQSDMAG`, built from the
-caster blocks plus `TENEMENT_COMMON`. It starts at or near its post (no BAF_COMMON bookkeeping), increments
-`GLOBALKill_SDThug`, calls for help and reacts to `AttackedBy`, `Help` and the area's `Tenement_Alarm`.
+`replace` list turns two `SDVET` and one `SDTHUG` into `XQSDMAG`, three `SDTHUG` into `XQSDREC`, and `SYBIL` into `XQSYBIL`;
+`tpa_tenement()` patches the ARE actor records directly: CRE at 0x80, default script at 0x70 and the actor name at 0. Place,
+facing and the actor's own `SPECIFIC` number stay (the mage script gives the spots in 0403GANG their `SPECIFIC` back with
+`ChangeSpecifics`, and the recruit keeps `0403GANG`). `XQSYBIL` keeps the game's `0403HIVR` default and adds the item-use
+override; `XQSYBIL` is level 7 (36 hp, ac 6, thac0 14, 400 xp) with Bone, Blood and Adder's Tear charms. The `groups` list adds
+two mixed groups in the empty rooms: the warehouse room has one mage, one `XQSDTHG` (the game's Barking Thug with `0403GANG`)
+and four recruits, the bottom-right room two mages and four recruits; `baf_tenement()` writes `XQTEN.baf`, whose `EXTEND_TOP`
+block on AR0403.BCS creates them once with the global `XQ_TENEMENT_AR0403`. The recruits use a club (`IMAC1D6`). The mage has
+`XQSDMAG`, built from the caster blocks plus `TENEMENT_COMMON`. It starts at or near its post (no BAF_COMMON bookkeeping),
+increments `GLOBALKill_SDThug`, calls for help and reacts to `AttackedBy`, `Help` and the area's `Tenement_Alarm`.
 
-- The replaced spots and the recruit spots were checked against the clean ARE and the editor map; `check.py` refuses a missing
-  replaced actor and any recruit spot that is not walkable.
-- The editor's **Tenement component** switch shows the area with the mage and recruits; the **Modded areas** filter lists AR0403.
-- Tests: `tenement.lua` (real fight, the mage casts, 3 mages / 12 recruits / 5 veterans) and `tenement_recruits.lua` (the
-  twelve fight in their room). They change no hit points or stats.
-- `tenement_alarm.lua`: the two mages come out when the tenement's alarm goes off.
+- The replaced spots and the group spots were checked against the clean ARE and the editor map; `check.py` refuses a missing
+  replaced actor and any group spot that is not walkable.
+- The editor's **Tenement component** switch shows the area with the mages and recruits; the **Modded areas** filter lists AR0403.
+- Tests: `tenement.lua` (real fight, the mage casts, 7 mages / 11 recruits / 5 veterans / 12 Barking Thugs and Sybil's level),
+  `tenement_recruits.lua` (the bottom-right room has four recruits and two mages who fight), `tenement_sybil.lua` (a script
+  check of her level and her three charms) and `tenement_alarm.lua` (the mages come out when the alarm goes off).
 
 ### B5. The Catacombs
 

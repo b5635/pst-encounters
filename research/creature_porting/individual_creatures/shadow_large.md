@@ -22,12 +22,10 @@ armour sound 9 (shadow), the code PST's own shadows use: their RESDATA.INI entri
 the port's own IWD hit cries are damage=shadbg07,shadbg08 in EA20.INI, and those WAVs are in `ports/`.
 [VERIFIED: pstee_clean RESDATA.INI, HIT_0* WAV sizes, mod/pst_encounters/ports/EA20.INI]
 
-PST:EE Forever's gore module has no `ANIM59936 SHADOW` row in its `data/hitmat.2da` for 0xEA20. Its `AnimSection`
-keeps ids below 0xF000 as the id itself, so the gore lookup asks for 59936, finds no material row, and falls back
-to FLESH: the port bleeds. (The negative `[-1504]` RESDATA section this mod writes is for the engine's hit sound,
-not for Forever's lookup.) That is a Forever-side data fix, not a value this mod can set. [VERIFIED:
-D:/pst-ee-forever data/hitmat.2da, src/core/engine_names.h, src/modules/gore/gore_logic.cpp; installed
-hitarmor.tsv]
+PST:EE Forever's gore module looks a port up by its own id (59936), not by the negative `[-1504]` RESDATA section, which
+is for the engine's hit sound only. Without a row in Forever's `data/hitmat.2da` it counted as FLESH and bled. Since
+2026-12-31 the row `ANIM59936 SHADOW` gives it dark wisps. [VERIFIED: D:/pst-ee-forever data/hitmat.2da,
+src/core/engine_names.h, src/modules/gore/gore_logic.cpp; in game with research/tools/ingame/blood.lua]
 
 ## Icewind Dale's own strength drain
 
@@ -41,7 +39,10 @@ no drain-specific sound. [VERIFIED: iwdee SHADOW1.ITM, SHADOW1.SPL, NECROH.VVC, 
 61, 142, 215]
 
 The mod does not port that item or spell: XQCSHD keeps PST's SHADOW base and its SHADOW1.ITM, which does 2d4
-slashing and a 33% chance of -1 Strength for 15 s, no save. [VERIFIED: pstee_clean SHADOW1.ITM; modgen.py]
+and a 33% chance of -1 Strength for 15 s, no save. The Catacombs' Large Shadow uses `XQSHADW`, a copy of SHADOW1
+whose attack is crushing instead of slashing (owner, 2027-01-01). The Hive Shadow and the game's own SHADOW1,
+SHADOW2 and SHADOW3 stay slashing. The dice, strength drain and thac0 are unchanged. [VERIFIED: pstee_clean
+SHADOW1.ITM; modgen.py]
 
 ### The Lesser Shadow is a different creature
 
@@ -62,8 +63,9 @@ STATDESC.2DA]
 
 ## PST creature
 
-`XQCSHD` Large Shadow in `modgen.py` uses PST's own SHADOW CRE as the base (its weapon SHADOW1, PLUS1IM and REGEN01),
-with the source's hp 24, ac 7, thac0 17, one attack, level 4 and 420 xp written over it. Its script is the Catacombs
+`XQCSHD` Large Shadow in `modgen.py` uses PST's own SHADOW CRE as the base (its weapon is replaced by the mod's
+crushing `XQSHADW`, a copy of SHADOW1; PLUS1IM and REGEN01 stay), with the source's hp 24, ac 7, thac0 17, one attack,
+level 4 and 420 xp written over it. Its script is the Catacombs
 melee script `XQCMELEE`, hostile from the start. This is [INFERRED]: the owner asked for the Icewind Dale shadow's
 stats on the listed large-shadow sprite, and no IWD item or script is ported.
 

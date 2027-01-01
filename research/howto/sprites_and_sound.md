@@ -14,7 +14,7 @@ The ones already in the mod are in `PORTS` in `research/tools/mapgen/ports.py`. 
 1. Find its row in the allowed list and its animation id.
 2. Add a row to `PORTS` in `ports.py`: `0xE700: ('MNO1', 'OROG', 'bg2ee')` is id, BAM prefix, name, game.
 3. Run `python -I research/tools/mapgen/ports.py`. It fills `mod/pst_encounters/ports/` and moves the shadow. A sound whose name PST already uses is skipped.
-4. Add its armour code to `PORT_ARMOR` in `modgen.py` (1 leather, 2 plate, 3 stone, 4 bone, 5 hide, 6 spirit, 7 metal, 9 shadow, 10 fire). Without it, hits make no sound. The build stops if it is missing. Code 6 (spirit) is silent: its HIT_01G..HIT_04G files are 367-byte WAVCs (16 KB uncompressed). A creature that should sound like PST's own shadows uses 9; a fire elemental uses 10 (PST's Ignus).
+4. Add its armour code to `PORT_ARMOR` in `modgen.py` (1 leather, 2 plate, 3 stone, 4 bone, 5 hide, 6 spirit, 7 metal, 9 shadow, 10 fire). Without it, hits make no sound. The build stops if it is missing. Code 6 (spirit) is silent: its HIT_01G..HIT_04G files are 367-byte WAVCs (16 KB uncompressed). The build refuses it. A creature that should sound like PST's own shadows uses 9, and so do the air and water elementals; a fire elemental uses 10 (PST's Ignus).
 5. Does it hold a weapon that is a separate layer? Then the creature needs `wanim`, or its hands are empty. Skeletons `MSKT` have no mace, and `MSKB` has no layer at all.
 6. Add a picture row to `PORTED` in `cresprites.py`.
 7. Sync the shadow table, below.

@@ -18,7 +18,7 @@ Facts used (all from this repo's research or the game files, see the notes besid
   uses the memorised spell up. ForceSpell never runs out and ReallyForceSpell fires at once: use neither for a caster.
   Spell numbers: 1xxx priest SPPRxxx, 2xxx wizard SPWIxxx (0900MAGE: 2107 = SPWI107 Magic Missile, 2207 = Ice Knife).
 """
-import copy, csv, json, math, os, random, re, shutil, sys
+import copy, csv, json, math, os, random, re, shutil, struct, sys
 from functools import lru_cache
 import numpy as np
 from PIL import Image
@@ -90,12 +90,13 @@ def cre(res, name, tpl, anim=None, hp=20, ac=7, th=18, att=1, lvl=3, st=15, dx=1
         ai='XQMELEE', keep=False, race=None, gen=None, port=False, loot=None, colors=None, wanim=None, tomb=False, hold=0,
         hive=None, ten=False, dust=None, coll=None, cat=False, cls=None, tw=None, rav=False, keepdlg=False,
         alley=False, items=(), keepname=False, keepdv=False, under=False, curst=None, wshm=None, wrmg=None, dflt=None, mind=None,
-        baat=False, part=None, rearm=None, own=(), extra=None):
+        baat=False, part=None, rearm=None, own=(), extra=None, neutral=False):
     C[res] = dict(name=name, tpl=tpl, anim=anim, hp=hp, ac=ac, th=th, att=att, lvl=lvl, st=st, dx=dx, co=co, xp=xp,
                   wpn=wpn, ai=ai, keep=keep, race=race, gen=gen, port=port, loot=loot, colors=colors, wanim=wanim, tomb=tomb, hold=hold,
                   hive=hive, ten=ten, dust=dust, coll=coll, cat=cat, cls=cls, tw=tw, rav=rav, keepdlg=keepdlg,
                   alley=alley, items=list(items), keepname=keepname, keepdv=keepdv, under=under, curst=curst, wshm=wshm,
-                  wrmg=wrmg, dflt=dflt, mind=mind, baat=baat, part=part, rearm=rearm, own=list(own), extra=dict(extra or {}))
+                  wrmg=wrmg, dflt=dflt, mind=mind, baat=baat, part=part, rearm=rearm, own=list(own), extra=dict(extra or {}),
+                  neutral=neutral)
 
 
 # Female PST bodies (ANIMATE.IDS / RESDATA.INI names). Putting one on a male template leaves the template's gender in the
@@ -108,11 +109,11 @@ FEMALE_BODIES = {0xF00A, 0xF013, 0xF019, 0xF037, 0xF03D, 0xF03F, 0xF04B, 0xF053,
 # section and plays HIT_0<damage type><A + armor>; with no section it plays nothing. BG2/IWD ids sit below 0xF000, so
 # their sections are negative ([-2304] for 0xE700) and never meet PST's own. Codes follow PST bodies (pages.ARMOUR):
 # 1 leather, 2 plate (guards, Harmonium), 3 stone, 4 bone (skeleton workers), 5 hide (abishai), 6 spirit,
-# 9 shadow (PST's own shadows; 6's HIT_01G..04G are 367-byte WAVCs, 16 KB uncompressed, and are silent). Only the air and
-# water elementals (0x7320/0x7321, 0xE24D) stay on 6: they are bodiless and PST has no air or water set.
-PORT_ARMOR = {0xEB00: 4, 0xEB10: 2, 0xEB20: 4, 0xE240: 2, 0xE241: 2, 0xE242: 2, 0x7300: 3, 0x7301: 3, 0x7320: 6,
-              0x7321: 6, 0xE700: 1, 0xE710: 2, 0xE720: 2, 0xED00: 5, 0xED10: 5, 0xEA20: 9,
-              0x7302: 5, 0x7310: 10, 0xE24B: 3, 0xE24C: 3, 0xE24D: 6,
+# 9 shadow. Never 6: its HIT_01G..04G are 367-byte WAVCs, 16 KB uncompressed, and silent, so tp2() stops the build. The air and
+# water elementals (0x7320/0x7321, 0xE24D) take 9, PST's only audible set for a body without substance (owner, 2026-12-31).
+PORT_ARMOR = {0xEB00: 4, 0xEB10: 2, 0xEB20: 4, 0xE240: 2, 0xE241: 2, 0xE242: 2, 0x7300: 3, 0x7301: 3, 0x7320: 9,
+              0x7321: 9, 0xE700: 1, 0xE710: 2, 0xE720: 2, 0xED00: 5, 0xED10: 5, 0xEA20: 9,
+              0x7302: 5, 0x7310: 10, 0xE24B: 3, 0xE24C: 3, 0xE24D: 9,
               0x1300: 5, 0xE020: 5, 0xE220: 5, 0xE200: 5, 0xE230: 5, 0xE900: 5, 0xE910: 5,
               0xE070: 5, 0xE510: 5, 0xE500: 5, 0xE520: 5, 0xE256: 5, 0x7F2E: 5}
 
@@ -283,27 +284,40 @@ cre('XQHWIZ', 'Hive Wizard', 'THUGB1A', anim=0xF05C, hp=12, ac=8, th=20, lvl=3, 
     ai='XQHWIZ', loot=1, colors=[7, 5, 40, 8], hive=dict(cls=1, int=16))
 
 # Tenement of Thugs, an optional component of its own (TENEMENT below). In AR0403 some of the game's Starved Dog Veterans
-# (SDVET) become a Starved Dog Mage, and sparse rooms get groups of Starved Dog Recruits. Templates are the game's own
-# SDMAGE and SDTHUG1: mage and fighter class, Xaositect faction and human race stay. The bodies are the Hive dwellers, female
-# 0xF03D and male 0xF03E (the latter is the Hive Priest's body). Colours: black hair (row 5), tan skin (row 78), an orange top
-# (PAL32 row 74) over a black skirt, or a black top over a brown skirt (row 8). Level 5 mage slots are 4/2/1: four level 1
-# spells, Ice Knife and Blur at level 2, Ball Lightning at level 3. The game's Starved Dog Mage is level 6 with 42 hp, ac 3,
-# 650 xp.
+# and one Barking Thug become Starved Dog Mages, some Barking Thugs become Recruits, and sparse rooms get mixed groups of
+# Mages, a Barking Thug and Recruits. Templates are the game's own SDMAGE, SDTHUG1 and SDVET: mage and fighter class,
+# Xaositect faction and human race stay. The bodies are the Hive dwellers, female 0xF03D and male 0xF03E (the latter is the
+# Hive Priest's body). Colours: black hair (row 5), tan skin (row 78), an orange top (PAL32 row 74) over a black skirt, or a
+# black top over a brown skirt (row 8). Level 5 mage slots are 4/2/1: four level 1 spells, Ice Knife and Blur at level 2,
+# Ball Lightning at level 3. The game's Starved Dog Mage is level 6 with 42 hp, ac 3, 650 xp.
 cre('XQSDMAG', 'Starved Dog Mage', 'SDMAGE', anim=0xF03D, hp=24, ac=8, th=19, lvl=5, st=9, dx=14, co=10, xp=400,
     wpn='IDAG1D4', ai='XQSDMAG', loot=2, colors=[5, 74, 78, 5], ten=True)
 # The recruit is weaker than the game's Starved Dog Barking Thug (SDTHUG1: 28 hp, ac 3, thac0 15, 175 xp): 18/7/18, 65 xp.
 # It keeps the game's own 0403GANG script, so it joins the tenement's alarm and call for help like the other Starved Dogs.
+# Its weapon is a club (IMAC1D6, 1d6 crushing) on the male Hive dweller body, not the thug's dagger.
 cre('XQSDREC', 'Starved Dog Recruit', 'SDTHUG1', anim=0xF03E, hp=18, ac=7, th=18, lvl=2, st=13, dx=13, co=12, xp=65,
-    wpn='IDAG1D6', ai='0403GANG', loot=1, colors=[5, 5, 78, 8], ten=True)
+    wpn='IMAC1D6', ai='0403GANG', loot=1, colors=[5, 5, 78, 8], ten=True)
+# One group of recruits holds a Barking Thug: the game's own SDTHUG1 with the tenement's 0403GANG script, because a
+# CreateCreature copy has no ARE actor above it to give it that script. Name, body, stats and weapon stay the game's.
+cre('XQSDTHG', 'Starved Dog Barking Thug', 'SDTHUG1', hp=28, ac=3, th=15, att=7, lvl=2, xp=175, ai='0403GANG',
+    keep=True, keepname=True, keepdv=True, ten=True)
+# Sybil of the Tenement is a copy of the game's SYBIL so the Sybil copies made in AR0401 stay as they are. Level 7 with
+# the same body, dialogue, death variable and starting weapon/items (keep=True/keepname=True/keepdv=True/keepdlg=True).
+# The numbers are our choice [INFERRED]: one step above the level 6 Alley leaders, hp 36, ac 6, thac0 14 (2e level 7
+# fighter), 400 xp. She gets a Bone Charm and a Blood Charm beside her own Adder's Tear; the override XQSYBIL uses each
+# once and the game's 0403HIVR stays in the default slot. neutral=True keeps her on the game's EA 128, not the dogs' 255.
+cre('XQSYBIL', 'Sybil', 'SYBIL', hp=36, ac=6, th=14, lvl=7, xp=400, ai='XQSYBIL', dflt='0403HIVR',
+    keep=True, keepname=True, keepdv=True, keepdlg=True,
+    items=('BONECHRM', 'BLOOCHRM'), ten=True, neutral=True)
 
 # Weeping Stone Catacombs, an optional component of its own (CATACOMBS below): cat=True keeps these out of the ambushes.
 # The skeleton bodies and stats follow the mod's Mausoleum set (XQTPRI, XQTGUS, XQTSKS, XQTFND), built from IWD KTSKT2
 # (hp 16, ac 7, thac0 18), KTTGA2 (hp 25, ac 6, thac0 17), KTTAS2 (hp 24, ac 7, thac0 17) and BON8005 (hp 50, ac -4,
 # thac0 9). The large shadow is IWD SUMSHAD (Shadow): hp 24, ac 7, thac0 17, 1 attack, level 4, 420 xp, STR/DEX/CON 9;
 # the body is allowed_creatures.md's Shadow Large (IWD MSH2, 0xEA20). Its IWD items and scripts are not ported, so it
-# keeps PST's own SHADOW (weapon SHADOW1, PLUS1IM, REGEN01) as the base of the shadow [INFERRED].
+# keeps PST's own SHADOW (PLUS1IM, REGEN01) as the base; its weapon is the mod's crushing XQSHADW (a copy of SHADOW1) [INFERRED].
 cre('XQCSHD', 'Large Shadow', 'SHADOW', anim=0xEA20, hp=24, ac=7, th=17, lvl=4, st=9, dx=9, co=9, xp=420,
-    keep=True, ai='XQCMELEE', port=True, cat=True)
+    keep=True, rearm='XQSHADW', ai='XQCMELEE', port=True, cat=True)
 cre('XQCSKM', 'Skeleton', 'DN_SKEL', anim=0xEB00, hp=18, ac=7, th=18, lvl=2, st=13, dx=13, xp=65, wpn='ISWD1D6',
     port=True, wanim='S0', ai='XQCMELEE', cat=True)
 cre('XQCSKW', 'Skeleton Warrior', 'DN_SKEL', anim=0xEB10, hp=30, ac=5, th=16, lvl=4, st=17, dx=13, co=16, xp=225,
@@ -633,17 +647,25 @@ HIVE_CRE = ['XQHPRI', 'XQHWIZ']
 HIVE_THUGS = 4  # to one of each caster
 
 # ------------------------------------------------------------------ Tenement of Thugs
-# Component 12, AR0403. Its 28 ARE actors include six SDVET; the two replaced here are the one in the GANG group at
-# 1041,2000 (0403GANG gives the spot SPECIFIC 64) and the one in GGNG at 4289,1980. The game's own Starved Dog Mage
-# (SDMAGE) stays. Recruits go in rooms with nobody in them: the warehouse's upper-left room and the bottom-right
-# building's left room ([VERIFIED: are.py AR0403, editor map 2026-12-28]). The recruit groups of 6 are bigger than the
-# game's 2-4 per room because a recruit (18 hp, ac 7, thac0 18, 1d6) is weaker than the Barking Thug (28, ac 3, 15, 1d8).
+# Component 12, AR0403. Its 28 ARE actors include seven SDVET (one is SDSENTRY) and fifteen SDTHUG. Besides the game's own
+# Starved Dog Mage, the two veterans at 1041,2000 (0403GANG gives the spot SPECIFIC 64) and 4289,1980 become XQSDMAG,
+# as before. In the main fight (the cluster of Barking Thugs around 694-1116, 1907-2097) one Barking Thug at 1086,2062
+# (SPECIFIC 62) becomes a mage and three at 694,2046, 737,2078 and 1076,2028 become recruits; the thug at 1116,2079
+# (SPECIFIC 61) stays, because 0403GANG's group barks hang on it. The two rooms' groups of six are now mixed: the
+# warehouse's upper-left room has one mage, one Barking Thug and four recruits; the bottom-right building's left room has
+# two mages and four recruits. Sybil at 1494,2062 becomes XQSYBIL. The ARE positions are the clean game's ([VERIFIED:
+# are.py AR0403, editor map 2026-12-28]); the group spots are the same empty rooms as before.
 TENEMENT = {'AR0403': dict(
-    replace=[('SDVET', 'XQSDMAG', 1041, 2000, 64), ('SDVET', 'XQSDMAG', 4289, 1980, 0)],
-    groups=[('XQSDREC', [(2232, 2250, 14), (2180, 2080, 6), (2120, 2060, 14), (2215, 2150, 14), (2290, 2245, 6),
-                         (2165, 2140, 14)]),
-            ('XQSDREC', [(3576, 2238, 0), (3640, 2154, 0), (3688, 2010, 0), (3672, 2070, 0), (3496, 2226, 0),
-                         (3624, 2202, 0)])])}
+    replace=[('SDVET', 'XQSDMAG', 1041, 2000, 64), ('SDVET', 'XQSDMAG', 4289, 1980, 0),
+             ('SDTHUG2', 'XQSDMAG', 1086, 2062, 62),
+             ('SDTHUG1', 'XQSDREC', 694, 2046, 0), ('SDTHUG2', 'XQSDREC', 737, 2078, 0),
+             ('SDTHUG3', 'XQSDREC', 1076, 2028, 0),
+             ('SYBIL', 'XQSYBIL', 1494, 2062, 0)],
+    groups=[('XQSDMAG', [(2232, 2250, 14)]),
+            ('XQSDTHG', [(2180, 2080, 6)]),
+            ('XQSDREC', [(2120, 2060, 14), (2215, 2150, 14), (2290, 2245, 6), (2165, 2140, 14)]),
+            ('XQSDMAG', [(3576, 2238, 0), (3640, 2154, 0)]),
+            ('XQSDREC', [(3688, 2010, 0), (3672, 2070, 0), (3496, 2226, 0), (3624, 2202, 0)])])}
 
 # ------------------------------------------------------------------ Dustman casters
 # Component 13: one in three of the generic Dustmen that respawn in the Mortuary and the Hive is a level 1 wizard or
@@ -1561,7 +1583,6 @@ apply_changes(read_changes())
 def tra():
     t = {0: 'This mod needs Planescape: Torment: Enhanced Edition.',
          1: '^0xffffffffYou have been waylaid by enemies and must defend yourself!^-',
-         2: "You can't slip away while they're still after you.",
          10: 'Planescape Torment Encounters: random ambushes on the streets of Sigil',
          11: 'Rare ambushes (about 1 in 20 trips)', 12: 'Normal ambushes (about 1 in 10 trips)',
          13: 'Frequent ambushes (about 1 in 5 trips)', 14: 'Very frequent ambushes (about 1 in 2 trips)',
@@ -1688,7 +1709,11 @@ def baf_world(maps):
     XQ_LAST is the street area the party was in just before. Any other area sets it to 0, so nobody is ambushed for
     stepping out of a building, or for waking up in the Mortuary and leaving it (owner, 2026-12-27).
     A trip in SAFE_TRIPS only moves XQ_LAST on, in a block in front of the roll."""
-    out = [baf_placed(), 'IF\n  !Global("XQ_LAST","GLOBAL",0)\n  Global("XQ_ACTIVE","GLOBAL",0)\n'
+    # home again after an ambush: cutscene mode off (GO_BACK)
+    home = ('IF\n  Global("XQ_FLEE","GLOBAL",3)\n  Global("XQ_ACTIVE","GLOBAL",0)\n'
+            + ''.join(f'  !AreaCheck("{m["area"]}")\n' for m in maps)
+            + 'THEN\n  RESPONSE #100\n    SetGlobal("XQ_FLEE","GLOBAL",0)\n    EndCutSceneMode()\nEND\n\n')
+    out = [baf_placed(), home, 'IF\n  !Global("XQ_LAST","GLOBAL",0)\n  Global("XQ_ACTIVE","GLOBAL",0)\n'
            + ''.join(f'  !AreaCheck("{a}")\n' for a in SIGIL)
            + 'THEN\n  RESPONSE #100\n    SetGlobal("XQ_LAST","GLOBAL",0)\n    Continue()\nEND\n\n']
     for n, a in enumerate(SIGIL, 1):
@@ -1760,6 +1785,7 @@ THEN
   RESPONSE #100
     SetGlobal("XQ_GO","GLOBAL",0)
     SetGlobal("XQ_ACTIVE","GLOBAL",1)
+    SetGlobal("XQ_FLEE","GLOBAL",0)
     SetGlobal("XQ_SPAWN","GLOBAL",1)
     IncrementGlobal("XQ_GEN","GLOBAL",1)
     StorePartyLocations()
@@ -1848,7 +1874,8 @@ def baf_area(m):
     the string carries a white colour code. Player1 shows the line: the game reads a creature field from whoever owns the
     text, and with the area as owner it crashed at Torment.exe+161F0A. One block per
     day/night and level band holds every group, each as VARIANTS fixed rolls (roll()); a group the band can't have
-    spawns the fallback group instead. A group with the gate 'murder' is only in a second set of blocks, tried first."""
+    spawns the fallback group instead. A group with the gate 'murder' is only in a second set of blocks, tried first. The last block takes the
+    party home once an exit was clicked and reached (XQ_FLEE 2)."""
     sp = m['spawns'] * 3
     byid = {g['id']: g for g in G}
     stop = ''.join(f'    ActionOverride(Player{i},ClearActions(Myself))\n' for i in range(1, 7))
@@ -1864,7 +1891,8 @@ THEN
 END
 
 ''']
-    for now, then, acts in ((1, 6, stop + place), (6, 7, place)):
+    # Explore(): the game shows no cursor and takes no click on an exit in unexplored ground
+    for now, then, acts in ((1, 6, stop + place + '    Explore()\n'), (6, 7, place)):
         out.append(f'''IF
   Global("XQ_SPAWN","GLOBAL",{now})
 THEN
@@ -1917,30 +1945,97 @@ THEN
                 for _ in range(VARIANTS):
                     out.append(response(g['w'], use['id'], roll(use, lvl, rng)))
             out.append('END\n\n')
-    return ''.join(out)
-
-
-BAF_EXIT = '''IF
-  HarmlessEntered([PC])
-  Global("XQ_ACTIVE","GLOBAL",1)
-  NumCreatureGT([ENEMY],0)
+    # the party gets away (GO_BACK): whoever else is on the map goes, then the party goes home
+    out.append('''IF
+  Global("XQ_FLEE","GLOBAL",2)
 THEN
   RESPONSE #100
-    DisplayStringHead(Player1,@2)
-END
-
-IF
-  HarmlessEntered([PC])
-  Global("XQ_ACTIVE","GLOBAL",1)
-  Global("XQ_HOLD","GLOBAL",0)
-  !NumCreatureGT([ENEMY],0)
-THEN
-  RESPONSE #100
+    SetGlobal("XQ_FLEE","GLOBAL",3)
+    SmallWait(8)
+    ApplySpellRES("XQGONE",Player1)
+    SmallWait(8)
     SetGlobal("XQ_ACTIVE","GLOBAL",0)
     SetGlobal("XQ_MAP","GLOBAL",0)
     RestorePartyLocations()
 END
+
+''')
+    return ''.join(out)
+
+
+# The exits (areagen.are): Exit* is a proximity region with BAF_FLEE, Leave* the clickable region over it with BAF_LEAVE.
+# The party leaves only after a click on an exit (XQ_FLEE), so a fighter who chases somebody to the edge does not take everyone
+# out of the fight. Everybody leaves as soon as one is there. IsOverMe and not HarmlessEntered: the second comes once per
+# entry, so somebody already at the edge when the player clicks would be missed. It gets the players by name, because
+# IsOverMe([PC]) only asks about the one nearest to the middle of the region. No test for living enemies: a region counts only
+# those near it, so the lock there was before 2027-01-01 let the party out when the enemies stood far away.
+BAF_LEAVE = '''IF
+  Clicked([ANYONE])
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_FLEE","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FLEE","GLOBAL",1)
+END
 '''
+
+# RestorePartyLocations gives every member a LeaveAreaLUA of their own. In PST:EE Forever's turn-based mode the ones whose turn
+# it is not never ran theirs, and three of five stayed behind (owner, in the game, 2027-01-01). Forever ends a fight when cutscene
+# mode starts, so that comes first; an order from the fight (an Attack) goes too, as the trip would wait behind it. baf_world()
+# ends cutscene mode back in the street: once the party is gone, this region runs no more.
+# Creature scripts stand still in cutscene mode, so those left alive can't remove themselves as they do at the next ambush; the
+# area script does it with XQGONE (spl_gone), then sends the party home (baf_area). Left there, they started the next turn-based fight on that map before
+# the new group had come (flee.lua, 2027-01-01).
+GO_BACK = '''  RESPONSE #100
+    SetGlobal("XQ_FLEE","GLOBAL",2)
+    StartCutSceneMode()
+''' + ''.join(f'    ActionOverride(Player{i},ClearActions(Myself))\n' for i in range(1, 7)) + 'END\n'
+
+def spl_gone():
+    """XQGONE.SPL removes everyone who is not in the party: opcode 168 (CGameEffectDestroySelf in PST:EE 3.2.2) on target 5,
+    everyone but the party (the game's SPWI308, SPWI604 and SPWI701 use it). WeiDU 2.49 has no function that adds a spell header."""
+    h = bytearray(0x72)
+    h[:8] = b'SPL V1  '
+    for o in (0x08, 0x0C, 0x50, 0x54):                    # no name, no description
+        struct.pack_into('<i', h, o, -1)
+    struct.pack_into('<H', h, 0x1C, 1)                    # wizard
+    struct.pack_into('<I', h, 0x34, 1)                    # level
+    struct.pack_into('<IHI', h, 0x64, 0x72, 1, 0x72 + 0x28)
+    a = bytearray(0x28)
+    struct.pack_into('<BxH', a, 0, 1, 4)
+    struct.pack_into('<BxHH', a, 0x0C, 5, 1, 1)           # target the caster, range, level
+    struct.pack_into('<HH', a, 0x1E, 1, 0)                # one effect, the first
+    struct.pack_into('<H', a, 0x26, 1)                    # no projectile
+    e = bytearray(0x30)
+    struct.pack_into('<HB', e, 0, 168, 5)
+    struct.pack_into('<B', e, 0x0C, 1)                    # permanent
+    struct.pack_into('<BB', e, 0x12, 100, 0)              # always
+    return bytes(h + a + e)
+
+
+BAF_FLEE = f'''IF
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_FLEE","GLOBAL",1)
+  Global("XQ_HOLD","GLOBAL",0)
+  OR(6)
+    IsOverMe(Player1)
+    IsOverMe(Player2)
+    IsOverMe(Player3)
+    IsOverMe(Player4)
+    IsOverMe(Player5)
+    IsOverMe(Player6)
+THEN
+{GO_BACK}'''
+
+# A saved game keeps the ambush maps the party has been on, with the regions they had then: no Leave*, and XQEXIT on Exit*.
+# Walking in is the only way out there.
+BAF_EXIT = f'''IF
+  HarmlessEntered([PC])
+  Global("XQ_ACTIVE","GLOBAL",1)
+  GlobalLT("XQ_FLEE","GLOBAL",2)
+  Global("XQ_HOLD","GLOBAL",0)
+THEN
+{GO_BACK}'''
 
 BAF_COMMON = '''IF
   Global("XQ_CLEAN","GLOBAL",1)
@@ -2710,6 +2805,41 @@ END
 TENEMENT_COMMON = tenement_common()
 
 
+def baf_tenement_sybil():
+    """Sybil's item use in the override slot above the game's 0403HIVR. Her own script still does the quest, the
+    betrayal, the run for help and the fighting; each charm is used once, and only when she has an enemy in sight. The
+    local flags keep her from using a charm twice, and the default script runs whenever no charm block matches."""
+    return '''IF
+  HPPercentLT(Myself,50)
+  Global("XQ_SYB_BLOOD","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SYB_BLOOD","LOCALS",1)
+    UseItem("BLOOCHRM",Myself)
+END
+
+IF
+  Global("XQ_SYB_BONE","LOCALS",0)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SYB_BONE","LOCALS",1)
+    UseItem("BONECHRM",Myself)
+END
+
+IF
+  Global("XQ_SYB_ADDER","LOCALS",0)
+  LOS(NearestEnemyOf(Myself),40)
+  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_SYB_ADDER","LOCALS",1)
+    UseItem("ADDRTEAR",NearestEnemyOf(Myself))
+END
+'''
+
+
 def baf_tenement_caster(c):
     """The tenement mage: TENEMENT_COMMON, the caster blocks, then the gang's help and alarm reactions (no running at Player1
     from across the map: it stays at its post until it sees the party or is called)."""
@@ -2994,6 +3124,8 @@ SAVES = {1: 16, 2: 15, 3: 15, 4: 14, 5: 13, 6: 13, 7: 12, 8: 11, 9: 11, 10: 10, 
 def tp2_creature(res, c):
     sv = SAVES.get(c['lvl'], 10)
     own = c['hive'] or c['dust'] or c['coll']  # the Hive Thugs, Dustmen and Collectors keep the template's second name, dialogue and death variable
+    hostile = c['tomb'] or c['ten'] or c['cat'] or c['rav'] or c['under'] or c['baat'] or c['part'] == 'esc'
+    ea = 128 if c.get('neutral') else (255 if hostile else 128)  # neutral=True: a Tenement creature that must not start hostile (Sybil)
     p = [f'COPY_EXISTING ~{c["tpl"]}.CRE~ ~override/{res}.CRE~']
     if not c.get('keepname'):
         p.append(f'  SAY NAME1 @{c["tra"]}')
@@ -3004,7 +3136,7 @@ def tp2_creature(res, c):
           f'  WRITE_BYTE 0x52 {c["th"] & 255}', f'  WRITE_BYTE 0x53 {c["att"]}',
           *([] if c['dust'] or c['coll'] else [f'  FOR (i = 0x54; i < 0x59; ++i) BEGIN WRITE_BYTE i {sv} END']),  # Dustmen and Collectors keep the template's saves
           f'  WRITE_BYTE 0x234 {c["lvl"]}',
-          f'  WRITE_BYTE 0x270 {255 if c["tomb"] or c["ten"] or c["cat"] or c["rav"] or c["under"] or c["baat"] or c["part"] == "esc" else 128}',  # hostile: the Mausoleum's dead, the Tenement's dogs, the Catacombs' dead, Ravel's Maze, the Undersigil, Baator and the escaped prisoners; an ambusher is neutral until the script's Enemy() (XQ_HOLD)
+          f'  WRITE_BYTE 0x270 {ea}',  # hostile: the Mausoleum's dead, the Tenement's dogs, the Catacombs' dead, Ravel's Maze, the Undersigil, Baator and the escaped prisoners; an ambusher is neutral until the script's Enemy() (XQ_HOLD)
           f'  WRITE_ASCII 0x248 ~{c["ai"]}~ #8',
           '  FOR (i = 0x250; i < 0x270; i += 8) BEGIN WRITE_ASCII i ~~ #8 END',
           ]
@@ -3076,6 +3208,19 @@ def tp2_creature(res, c):
     return '\n'.join(p) + '\n'
 
 
+def shadow_weapon():
+    """The Catacombs' Large Shadow XQCSHD uses XQSHADW, a copy of PST's SHADOW1 whose 2d4 attack is crushing instead of
+    slashing (owner, 2027-01-01). The Hive Shadow and the game's own SHADOW1/2/3 stay slashing. Every melee ability
+    header carries the damage type at 0x1C (2 = crushing, 3 = slashing): [VERIFIED: pstee_clean SHADOW1.ITM;
+    research/tools/itm_spl.py DAMAGE_TYPES]."""
+    return ('COPY_EXISTING ~SHADOW1.ITM~ ~override/XQSHADW.ITM~\n'
+            '  READ_LONG 0x64 ext\n'
+            '  READ_SHORT 0x68 n\n'
+            '  FOR (i = 0; i < n; ++i) BEGIN\n'
+            '    WRITE_SHORT (ext + i * 0x38 + 0x1C) 2\n'
+            '  END\n')
+
+
 def tp2_items(which):
     """The mod's own weapons: with a sprite layer (wanim), or with a hit that paralyses half the time (hold seconds, save against death).
     which: True the Mausoleum, False the ambush component, 'cat' the Catacombs component, 'under' the Undersigil, 'esc' the escaped prisoners."""
@@ -3098,6 +3243,8 @@ def tp2_items(which):
             # opcode 109 as in BG2 and IWD's GHAST1 and PST's M3CTEETH; EA 0 = anyone; saving throw 4 = death
             out += ('  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 109 target = 2 timing = 0 parameter1 = 0 parameter2 = 2 '
                     f'duration = {c["hold"]} probability1 = 50 savingthrow = 4 END\n')
+    if which == 'cat':  # only the Catacombs' Large Shadow; the Hive Shadow keeps PST's SHADOW1
+        out += shadow_weapon()
     return out
 
 
@@ -3280,6 +3427,8 @@ def tpa_tenement():
 COMPILE ~pst_encounters/baf/tenement~
 ''' + ''.join(tp2_creature(r, C[r]) for r in used)
     # Replace game actors in the ARE file. Their place, facing and SPECIFIC stay; the CRE, default script and name change.
+    # A replacement with its own dflt (Sybil: 0403HIVR) keeps that script in the actor's default slot; the rest use the
+    # new creature's override script there, as before.
     out += 'COPY_EXISTING ~AR0403.ARE~ ~override~\n  READ_LONG 0x54 actors\n  READ_SHORT 0x58 actor_count\n'
     for old, new, x, y, spec in t['replace']:
         out += (f'  SET found = 0\n'
@@ -3295,7 +3444,7 @@ COMPILE ~pst_encounters/baf/tenement~
                 f'      SET o = off + 0x80\n'
                 f'      WRITE_ASCII o ~{new}~ #8\n'
                 f'      SET o = off + 0x70\n'
-                f'      WRITE_ASCII o ~{C[new]["ai"]}~ #8\n'
+                f'      WRITE_ASCII o ~{C[new].get("dflt") or C[new]["ai"]}~ #8\n'
                 f'      WRITE_ASCII off ~{C[new]["name"]}~ #32\n'
                 f'      SET found = found + 1\n'
                 f'    END\n'
@@ -3604,6 +3753,8 @@ def tp2(maps):
     used = sorted({c['anim'] for c in C.values() if c['port']})
     missing = [f'0x{a:04X}' for a in used if a not in PORT_ARMOR]
     assert not missing, f'ported sprites without an armour code: {missing}'
+    silent = [f'0x{a:04X}' for a in used if PORT_ARMOR[a] == 6]
+    assert not silent, f'ported sprites with armour code 6, whose hit sounds are silent: {silent}'
     armor = ''.join(f'APPEND ~RESDATA.INI~ ~[{a - 0xF000}]%LNL%armor={PORT_ARMOR[a]}~ UNLESS ~^\\[{a - 0xF000}\\]~\n'
                     for a in used)
     creatures = tp2_items(False) + ''.join(tp2_creature(r, c) for r, c in sorted(C.items())
@@ -3775,6 +3926,8 @@ def main():
     for m in maps:
         open(os.path.join(MOD, 'baf', 'areas', m['area'] + '.baf'), 'w').write(baf_area(m))
     open(os.path.join(MOD, 'baf', 'ai', 'XQEXIT.baf'), 'w').write(BAF_EXIT)
+    open(os.path.join(MOD, 'baf', 'ai', 'XQLEAVE.baf'), 'w').write(BAF_LEAVE)
+    open(os.path.join(MOD, 'baf', 'ai', 'XQFLEE.baf'), 'w').write(BAF_FLEE)
     open(os.path.join(MOD, 'baf', 'ai', 'XQMELEE.baf'), 'w').write(with_placed(BAF_MELEE))
     open(os.path.join(MOD, 'baf', 'ai', 'XQRAT.baf'), 'w').write(with_placed(BAF_RAT))
     for k in {c['ai'] for c in C.values() if c['rav']}:
@@ -3798,6 +3951,8 @@ def main():
     for k in ten:
         if k in CASTERS:
             open(os.path.join(MOD, 'baf', 'tenement', k + '.baf'), 'w').write(baf_tenement_caster(CASTERS[k]))
+        elif k == 'XQSYBIL':
+            open(os.path.join(MOD, 'baf', 'tenement', k + '.baf'), 'w').write(baf_tenement_sybil())
     open(os.path.join(MOD, 'baf', 'tenement', 'XQTEN.baf'), 'w').write(baf_tenement())
     for k in DUST_CRE:
         open(os.path.join(MOD, 'baf', 'dust', k + '.baf'), 'w').write(baf_dust_caster(CASTERS[k]))
@@ -3868,6 +4023,7 @@ def main():
             p = f'{BUILD}/{a}/{f}'
             if os.path.isfile(p) and not f.endswith('.json'):
                 shutil.copy(p, os.path.join(MOD, 'areas', f))
+    open(os.path.join(MOD, 'areas', 'XQGONE.SPL'), 'wb').write(spl_gone())
     for code, (g, fs) in force_codes().items():
         print(f'  XQ_FORCE {code}: {g["name"]}' + (f' ({fs[0]["name"]})' if len(fs) == 1 and fs[0]['name'] else ''))
     print(f'{len(maps)} areas, {len(C)} creatures, {len(G)} encounter groups, {len(PLACED)} placed enemies -> {MOD}')

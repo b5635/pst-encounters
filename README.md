@@ -3,8 +3,8 @@
 Random ambushes on the streets of Sigil, for Planescape: Torment: Enhanced Edition.
 
 Walk from one street area to another and sometimes you get jumped on the way, like in Baldur's Gate II. You end
-up in a Hive back alley and have to fight your way out. Once they're all dead, walk off the edge of the map and
-you're back where you were.
+up in a Hive back alley with a gang around you. Fight them or run for it: click the edge of the map and you're back
+where you were.
 
 **[Download](https://github.com/b5635/pst-encounters/releases/latest)** | [Website](https://b5635.github.io/pst-encounters/)
 

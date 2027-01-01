@@ -1,4 +1,21 @@
 IF
+  Global("XQ_FLEE","GLOBAL",3)
+  Global("XQ_ACTIVE","GLOBAL",0)
+  !AreaCheck("AR9501")
+  !AreaCheck("AR9502")
+  !AreaCheck("AR9503")
+  !AreaCheck("AR9505")
+  !AreaCheck("AR9506")
+  !AreaCheck("AR9507")
+  !AreaCheck("AR9509")
+  !AreaCheck("AR9510")
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FLEE","GLOBAL",0)
+    EndCutSceneMode()
+END
+
+IF
   !Global("XQ_LAST","GLOBAL",0)
   Global("XQ_ACTIVE","GLOBAL",0)
   !AreaCheck("AR0100")
@@ -290,6 +307,7 @@ THEN
   RESPONSE #100
     SetGlobal("XQ_GO","GLOBAL",0)
     SetGlobal("XQ_ACTIVE","GLOBAL",1)
+    SetGlobal("XQ_FLEE","GLOBAL",0)
     SetGlobal("XQ_SPAWN","GLOBAL",1)
     IncrementGlobal("XQ_GEN","GLOBAL",1)
     StorePartyLocations()

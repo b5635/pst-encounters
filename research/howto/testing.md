@@ -53,8 +53,9 @@ Run only the row of what you changed (owner, 2026-12-30).
 | numbers, names, groups | `ambush_groups.lua` (every group once, over all 8 maps: the right people come, turn hostile and act), or force the group once and look |
 | code all casters share (`caster_blocks()`, `baf_caster()`, `SEES`, `SELF_HIT`), or a caster with no test of its own | `casters.lua`, `casters_own.lua`, `casters_approach.lua`, `rats.lua`, in real time and turn-based |
 | the Mercykillers' `Murder` gate, `baf_area()`'s blocks | `mercykillers.lua` (real time) |
+| leaving an ambush (`BAF_LEAVE`, `BAF_FLEE`, `GO_BACK`, the exits in `areagen.py`) | `flee.lua` (real time and turn-based; run line in its header) |
 | Hive casters | `hive_casters.lua`, `hive_casters_tb.lua`. For the ratio: `hive_spawns.lua` |
-| Tenement of Thugs | `tenement.lua` and `tenement_recruits.lua` (real time, save 000700032; no hit points or stats changed; `tenement.lua` with `with_ini.ps1 -Set 'gameplay.enemy_items=0'`), `tenement_alarm.lua` (save 000000045) |
+| Tenement of Thugs | `tenement.lua` and `tenement_recruits.lua` (real time, save 000700032; no hit points or stats changed; `tenement.lua` with `with_ini.ps1 -Set 'gameplay.enemy_items=0'`), `tenement_sybil.lua` (script check, save 000700032, the same `with_ini`; it lowers the copied Sybil to reach her Blood Charm), `tenement_alarm.lua` (save 000000045) |
 | Dustman casters | `dust_casters.lua`, `dust_casters_tb.lua` |
 | Collector mages | `collector_mages.lua`, `collector_mages_tb.lua`, `collector_attack.lua`; for the spawn list `collector_spawns.lua` in a copy with only this component (no ambushes) |
 | Catacombs | `catacombs.lua` (AR1402, AR1403, AR1404; the party is held, the Ancient Skeleton Mage is watched through all 13 memorised spells and the Ancient Skeleton Priest casts its own) and `catacombs_varg.lua` (AR1400's Varg spawn lists field one of the new creatures) |
@@ -66,6 +67,8 @@ Run only the row of what you changed (owner, 2026-12-30).
 | Wererat shamans | `wererat_spawns.lua` (the real spawn lists of AR1600 bring shamans) and `wererats.lua` (the level 4 shaman stays neutral, casts its four spells, then heals itself under half hp) |
 | Wererat mages | `wererat_mages.lua` (the level 5 mage stays neutral, then casts its seven spells) and `lothar.lua` (three mages and seven wererats in the real AR0508, in the sandbox) |
 | Baator and the Outlands | `baator.lua` (the new creatures' names, the AR1000 waves over eight visits, the three groups placed there, the once-only AR1100 squads), `baator_places.lua` (the marilith at the Pillar, the pit fiend outside Fhjull's home and in the attack on him, both cutscenes) and `baator_pitfiend.lua` (the Pit Fiend stays back and casts; real time and turn-based) ; `baator_pitfiend_tb.lua` is the turn-based run |
+| a new BG2/IWD sprite, or its row in Forever's `data/hitmat.2da` | `blood.lua` (hits the ones that are not flesh and reads the material Forever gives them) |
+| `PORT_ARMOR` (hit sounds of the BG2/IWD sprites) | `hitsounds.lua` (hits one creature per sprite and listens for its HIT_03 file) |
 | What monsters are immune to | `research/tools/gear_audit.py` (files of the install) and `gear.lua` (fear on seven monsters) |
 | Escaped prisoners | `escaped.lua` (who stands in the real AR0708) and `escaped_casters.lua` (the Yuan-ti and the Sorceress use all their spells) |
 | Dead Nations | `dead_nations.lua` (who stands in the real AR1500, the alarm after a hit, the casters' spells, Acaste's paralysis) |

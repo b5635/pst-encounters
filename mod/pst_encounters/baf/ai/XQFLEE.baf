@@ -1,0 +1,22 @@
+IF
+  Global("XQ_ACTIVE","GLOBAL",1)
+  Global("XQ_FLEE","GLOBAL",1)
+  Global("XQ_HOLD","GLOBAL",0)
+  OR(6)
+    IsOverMe(Player1)
+    IsOverMe(Player2)
+    IsOverMe(Player3)
+    IsOverMe(Player4)
+    IsOverMe(Player5)
+    IsOverMe(Player6)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FLEE","GLOBAL",2)
+    StartCutSceneMode()
+    ActionOverride(Player1,ClearActions(Myself))
+    ActionOverride(Player2,ClearActions(Myself))
+    ActionOverride(Player3,ClearActions(Myself))
+    ActionOverride(Player4,ClearActions(Myself))
+    ActionOverride(Player5,ClearActions(Myself))
+    ActionOverride(Player6,ClearActions(Myself))
+END

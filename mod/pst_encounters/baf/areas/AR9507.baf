@@ -24,6 +24,7 @@ THEN
     ActionOverride(Player4,JumpToPoint([632.582]))
     ActionOverride(Player5,JumpToPoint([584.438]))
     ActionOverride(Player6,JumpToPoint([568.570]))
+    Explore()
 END
 
 IF
@@ -12072,5 +12073,18 @@ THEN
     ActionOverride(Player1,FloatMessageFixed([616.388],@1))
     Wait(3)
     SetGlobal("XQ_HOLD","GLOBAL",0)
+END
+
+IF
+  Global("XQ_FLEE","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_FLEE","GLOBAL",3)
+    SmallWait(8)
+    ApplySpellRES("XQGONE",Player1)
+    SmallWait(8)
+    SetGlobal("XQ_ACTIVE","GLOBAL",0)
+    SetGlobal("XQ_MAP","GLOBAL",0)
+    RestorePartyLocations()
 END
 
