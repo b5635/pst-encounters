@@ -28,7 +28,7 @@ cre('XQCUT', 'Hive Cutthroat', 'THUGV1', anim=0xF006, hp=20, ac=7, th=18, lvl=3,
 | `keep=True` | keeps the template's weapon, items and abilities. **`wpn`, `loot`, `st`, `dx` and `co` do nothing then** |
 | `rearm='ISWD2D8'` | with `keep=True`: swap the template's weapon for this one and keep the rest (the Pit Fiend) |
 | `own=('st', 'dx', 'co')` | with `keep=True`: use the row's own values for these after all (the Marilith) |
-| `extra=dict(res_fire=100)` | resistances the template does not have (the Fire Elemental) |
+| `extra=dict(res_fire=100)` | resistances the template does not have. Monsters have theirs in `GEAR`, see [below](#what-a-monster-is-immune-to) |
 | `port=True` | the body is a BG2 or IWD sprite |
 | `wanim` | the weapon drawn on some ported skeletons and yuan-ti: `S0` sword, `AX` axe, `MC` mace |
 | `race`, `gen` | race and general type bytes. Copy them from a similar creature |
@@ -36,7 +36,7 @@ cre('XQCUT', 'Hive Cutthroat', 'THUGV1', anim=0xF006, hp=20, ac=7, th=18, lvl=3,
 | `keepdlg=True` | keep the template's dialogue; the creature still gets its own name and death variable (the Village Mage) |
 | `keepname=True`, `keepdv=True` | keep the template's names or death variable (Krystall and Rotten William) |
 | `mind=dict(cls=1, int=16)` | class (1 mage, 3 cleric) and intelligence or wisdom, when the template is a fighter (the Mercykiller casters) |
-| `items=(...)` | add these items, one charge each, in inventory slots 1, 2, ... (the Alley leaders' items) |
+| `items=(...)` | add these items, one charge each, in inventory slots 1, 2, ... The Alley leaders use theirs; for a boss it is the loot. Only for somebody who comes once per save, `check.py` stops it for the rest |
 | `alley=dict(cls=2, int=16)` | mark it as an Alley creature and set those class/skill bytes (Krystall is a fighter; the mages are wizards with intelligence 16) |
 | `hold` | its hit can paralyse for this many seconds (the ghast) |
 
@@ -62,6 +62,17 @@ The same creature can come in several groups, so look at the last column of `ros
 
 If the numbers in the game do not follow the table, look in `mod/editor_changes.json`. What the owner changed in `editor.bat` goes on top
 of the table and wins.
+
+## What a monster is immune to
+
+A ported monster is built on PST's thug, so it only has what we give it. `GEAR` in `modgen.py` holds one row per monster: `imm` (the weapon it takes to
+hurt it), `mind` (what does not work on it: sleep, charm, hold, fear, poison), `regen`, `wpn` (a weapon that burns or freezes) and resistances. The build stops when a ported
+creature has no row and is not in `GEAR_NONE`.
+
+They are worn items, as PST's own Cornugon and Shadow have them: `PLUS1IM`, `PLUS2IM` and `PLUS3IM` are the game's, the `XQI...` ones are ours and are
+made in `lib/gear.tpa`. Nobody can see, steal or loot them. Take values from the original's CRE and ITM files and the 2nd edition book, and write the source in the row.
+
+`python -I research/tools/gear_audit.py` reads the installed game and compares every creature with the table. `gear.lua` tries fear on seven of them in the game.
 
 ## Weapons
 

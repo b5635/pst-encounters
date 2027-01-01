@@ -1,22 +1,12 @@
 IF
   True()
 THEN
-  RESPONSE #10
-    CreateCreature("XQBHRN",[2026.778],0)
-    Continue()
-  RESPONSE #9
-    CreateCreature("XQBHRN",[2026.748],0)
-    CreateCreature("AbishaR1",[1956.808],0)
-    CreateCreature("AbishaR1",[2096.808],0)
-    Continue()
-  RESPONSE #10
-    CreateCreature("XQBFIR",[1966.778],0)
-    CreateCreature("XQBFIR",[2086.778],0)
+  RESPONSE #30
     Continue()
   RESPONSE #10
     CreateCreature("Cornug1",[2026.778],0)
     Continue()
-  RESPONSE #19
+  RESPONSE #18
     CreateCreature("AbishaR1",[2026.778],0)
     CreateCreature("AbishaR1",[2026.778],0)
     CreateCreature("AbishaR1",[2026.778],0)
@@ -61,22 +51,12 @@ END
 IF
   True()
 THEN
-  RESPONSE #10
-    CreateCreature("XQBHRN",[3608.2183],0)
-    Continue()
-  RESPONSE #9
-    CreateCreature("XQBHRN",[3608.2153],0)
-    CreateCreature("AbishaR1",[3538.2213],0)
-    CreateCreature("AbishaR1",[3678.2213],0)
-    Continue()
-  RESPONSE #10
-    CreateCreature("XQBFIR",[3548.2183],0)
-    CreateCreature("XQBFIR",[3668.2183],0)
+  RESPONSE #30
     Continue()
   RESPONSE #10
     CreateCreature("Cornug1",[3608.2183],0)
     Continue()
-  RESPONSE #19
+  RESPONSE #18
     CreateCreature("AbishaR1",[3608.2183],0)
     CreateCreature("AbishaR1",[3608.2183],0)
     CreateCreature("AbishaR1",[3608.2183],0)
@@ -121,22 +101,12 @@ END
 IF
   True()
 THEN
-  RESPONSE #10
-    CreateCreature("XQBHRN",[1574.2653],0)
-    Continue()
-  RESPONSE #9
-    CreateCreature("XQBHRN",[1574.2623],0)
-    CreateCreature("AbishaR1",[1504.2683],0)
-    CreateCreature("AbishaR1",[1644.2683],0)
-    Continue()
-  RESPONSE #10
-    CreateCreature("XQBFIR",[1514.2653],0)
-    CreateCreature("XQBFIR",[1634.2653],0)
+  RESPONSE #30
     Continue()
   RESPONSE #10
     CreateCreature("Cornug1",[1574.2653],0)
     Continue()
-  RESPONSE #19
+  RESPONSE #18
     CreateCreature("AbishaR1",[1574.2653],0)
     CreateCreature("AbishaR1",[1574.2653],0)
     CreateCreature("AbishaR1",[1574.2653],0)
@@ -181,22 +151,12 @@ END
 IF
   True()
 THEN
-  RESPONSE #10
-    CreateCreature("XQBHRN",[2326.1745],0)
-    Continue()
-  RESPONSE #9
-    CreateCreature("XQBHRN",[2326.1715],0)
-    CreateCreature("AbishaR1",[2256.1775],0)
-    CreateCreature("AbishaR1",[2396.1775],0)
-    Continue()
-  RESPONSE #10
-    CreateCreature("XQBFIR",[2266.1745],0)
-    CreateCreature("XQBFIR",[2386.1745],0)
+  RESPONSE #30
     Continue()
   RESPONSE #10
     CreateCreature("Cornug1",[2326.1745],0)
     Continue()
-  RESPONSE #19
+  RESPONSE #18
     CreateCreature("AbishaR1",[2326.1745],0)
     CreateCreature("AbishaR1",[2326.1745],0)
     CreateCreature("AbishaR1",[2326.1745],0)
@@ -241,22 +201,12 @@ END
 IF
   True()
 THEN
-  RESPONSE #10
-    CreateCreature("XQBHRN",[3021.316],0)
-    Continue()
-  RESPONSE #9
-    CreateCreature("XQBHRN",[3021.286],0)
-    CreateCreature("AbishaR1",[2951.346],0)
-    CreateCreature("AbishaR1",[3091.346],0)
-    Continue()
-  RESPONSE #10
-    CreateCreature("XQBFIR",[2961.316],0)
-    CreateCreature("XQBFIR",[3081.316],0)
+  RESPONSE #30
     Continue()
   RESPONSE #10
     CreateCreature("Cornug1",[3021.316],0)
     Continue()
-  RESPONSE #19
+  RESPONSE #18
     CreateCreature("AbishaR1",[3021.316],0)
     CreateCreature("AbishaR1",[3021.316],0)
     CreateCreature("AbishaR1",[3021.316],0)
@@ -301,22 +251,12 @@ END
 IF
   True()
 THEN
-  RESPONSE #10
-    CreateCreature("XQBHRN",[4445.992],0)
-    Continue()
-  RESPONSE #9
-    CreateCreature("XQBHRN",[4445.962],0)
-    CreateCreature("AbishaR1",[4375.1022],0)
-    CreateCreature("AbishaR1",[4515.1022],0)
-    Continue()
-  RESPONSE #10
-    CreateCreature("XQBFIR",[4385.992],0)
-    CreateCreature("XQBFIR",[4505.992],0)
+  RESPONSE #30
     Continue()
   RESPONSE #10
     CreateCreature("Cornug1",[4445.992],0)
     Continue()
-  RESPONSE #19
+  RESPONSE #18
     CreateCreature("AbishaR1",[4445.992],0)
     CreateCreature("AbishaR1",[4445.992],0)
     CreateCreature("AbishaR1",[4445.992],0)

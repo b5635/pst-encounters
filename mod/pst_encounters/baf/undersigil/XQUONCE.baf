@@ -1,0 +1,11 @@
+IF
+  AreaCheck("AR2000")
+  Global("XQ_UNDER_MARI","GLOBAL",0)
+  LevelPartyGT(8)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_UNDER_MARI","GLOBAL",1)
+    CreateCreature("XQMARI",[3700.3150],6)
+    Continue()
+END
+

@@ -88,6 +88,7 @@ STEPS = {
   function(t)
     if t == 1 then  -- 11: ten fiends to go until Fhjull calms down
       set('CutScene_2', 'AR1101', 1) set('Cutscene', 'AR1101', 11) set('Know_Pillar', 'AR1101', 1) set('Fiend_Fhjull', 'AR1101', 1) set('1101_Spawn_CutScene', 'GLOBAL', 1)
+      set('Curst_Portal', 'GLOBAL', 1)  -- Fhjull's talk sets it; without it his death is the end of the game
     end
     S.pit = S.pit or all('Pit Fiend')[1]
     S.fh = S.fh or all('Fhjull Forked-Tongue')[1] or all('Crippled Cornugon')[1]
@@ -125,7 +126,14 @@ STEPS = {
   end,
   function(t)  -- the party hits him
     if t == 1 then S.c0 = PSTF_Casts(S.pit) check(is('Demons_Hostile', 'AR1101', 0), 'the fiends are hostile before anybody touched them') end
-    if t % 40 == 2 and not S.on then act('AttackReevaluate("Corn",30)') end
+    if t % 40 == 2 and not S.on then  -- everybody, as Fhjull lasts only a few seconds and the fiends leave once he is dead
+      for i = 0, 5 do local q = PSTF_PartyId(i) if q and q ~= -1 then PSTF_EvalAs(q, 'AttackReevaluate("Corn",30)', 1) end end
+    end
+    if t % 200 == 20 then
+      local x, y = PSTF_SpritePos(PSTF_PartyId(0), 1)
+      local px, py = PSTF_SpritePos(S.pit, 1)
+      note(string.format('hit: party %d,%d action %d; pit fiend %d,%d action %d; area %s, game over %s, knows the Pillar %s', x, y, PSTF_Action(PSTF_PartyId(0), 1), px, py, PSTF_Action(S.pit, 1), tostring(PSTF_AreaRes()), tostring(value('Game_Over', 'GLOBAL')), tostring(value('Know_Pillar', 'AR1101'))))
+    end
     if not S.on and is('Demons_Hostile', 'AR1101', 1) then S.on = t note('hostile after ' .. t .. ' ticks') end
     local c = PSTF_Casts(S.pit) - S.c0
     if c ~= S.last then note(c .. ' casts after ' .. t .. ' ticks') S.last = c end

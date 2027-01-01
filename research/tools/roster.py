@@ -58,7 +58,7 @@ def where(res):
         out.append('Dead Nations (AR1500)')
     if res in m.WRMG_CRE:
         out.append(f"Lothar's dungeon (AR0508)")
-    if any(res in codes for sq in m.BAAT_SQUADS.values() for *_, codes in sq):
+    if any(res == s[0] for *_, spots in m.BAAT_PLACED for s in spots):
         out.append('Baator (AR1000)')
     if any(res == s[0] for *_, spots in m.OUTL_ONCE for s in spots):
         out.append('Outlands (AR1100)')

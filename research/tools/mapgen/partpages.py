@@ -89,12 +89,13 @@ def cluster(spots, reach):
     return sorted(groups, key=lambda g: (sum(t['y'] for t in g) / len(g) // 500, sum(t['x'] for t in g) / len(g)))
 
 
-def roll(groups, codes):
+def roll(groups, codes, rare=False):
     """One possible outcome for the random spots, with about as many of the component's creatures as the odds give. Every group's
-    first random spot counts from the odds' start, so a group with a picture has at least one new face in it."""
-    turn = 0
+    first random spot counts from the odds' start, so a group with a picture has at least one new face in it.
+    rare: count through all groups, for a place where most groups have none."""
+    turn = k = 0
     for g in groups:
-        k = 0
+        k = k if rare else 0
         for s in g:
             pool = s['after']
             mine = [c for c in dict.fromkeys(pool) if c in codes]
@@ -234,12 +235,13 @@ def squad_name(codes):
     return who([(c.upper(), 0, 0, 0) for c in codes])
 
 
-def odds(squads):
-    total = sum(w for w, _ in squads)
+def odds(squads, none=0):
+    total = sum(w for w, _ in squads) + none
     rows = {}
     for w, codes in squads:
         rows[squad_name(codes)] = rows.get(squad_name(codes), 0) + w
-    return ''.join(f'<tr><td>{E(k)}</td><td>{100 * w / total:.0f}%</td></tr>' for k, w in sorted(rows.items(), key=lambda t: -t[1]))
+    return ''.join(f'<tr><td>{E(k)}</td><td>{100 * w / total:.0f}%</td></tr>' for k, w in sorted(rows.items(), key=lambda t: -t[1])) + (
+        f'<tr><td>Nobody</td><td>{100 * none / total:.0f}%</td></tr>' if none else '')
 
 
 def spread(codes, x, y, step=75):
@@ -306,17 +308,19 @@ def undersigil():
 
 def baator():
     out = '<h2>Baator</h2>' + point_map('AR1000', [('A', modgen.BAAT_SPOTS['A']), ('B', modgen.BAAT_SPOTS['B'])],
-                                        'Map of Baator with its 12 spawn points')
+                                        'Map of Baator with its 12 spawn points and the three new groups',
+                                        [(c.upper(), x, y, f) for _, _, rows in modgen.BAAT_PLACED for c, x, y, f in rows])
     out += ('<p>The game fills the six A points on one visit and the six B points on the next, with one squad each. The points are the '
             "game's own. The squads are tougher when Annah or Fall-from-Grace is with you, also in the original.</p>")
-    out += rolled('AR1000', 2908, 1066, ['ABISHAR1'] * 3, ['XQBHRN', 'ABISHAR1', 'ABISHAR1'], 'part_AR1000_1',
-                  'The same spot, with one possible roll:')
+    out += ('<p>The new fiends on the map stand where you see them, once per save: a horned devil with two red abishai, another horned devil '
+            'on his own, and two fire elementals. They no longer turn up at the lettered points. In return about three points in ten stay empty.</p>')
     for hard, title in ((True, 'With Annah or Fall-from-Grace'), (False, 'Without them')):
         old = game_squads('AR1000DA' if hard else 'AR1000EA')
-        new = [(w, c) for _, w, c in modgen.BAAT_SQUADS[hard]]
+        new = [(w, c) for _, w, c in modgen.BAAT_SQUADS[hard] if c]
+        none = sum(w for _, w, c in modgen.BAAT_SQUADS[hard] if not c)
         head = '<tr><th>Squad</th><th>Chance per point</th></tr>'
         out += (f'<h3>{title}</h3><div class=ba><div class=scroll><b>Before</b><table>{head}{odds(old)}</table></div>'
-                f'<div class=scroll><b>Now</b><table>{head}{odds(new)}</table></div></div>')
+                f'<div class=scroll><b>Now</b><table>{head}{odds(new, none)}</table></div></div>')
     groups = [added(rows) for _, _, rows in modgen.OUTL_ONCE]
     for g in groups:
         for s in g:
@@ -420,13 +424,14 @@ PARTS = [
          save="The two crypts work in any save. The chamber below only changes if you haven't been there."),
     dict(file='ravel.html', no=17, title="Ravel's Maze", cre=modgen.RAVEL_CRE, old=[('TRIGIT',), ('SHADOW',)],
          level='about 11 to 12. Our party averaged between 8 and 9.',
-         lede="One in four of the maze's wandering trigits is now an elemental or a shambling mound.",
+         lede='Five elementals and a shambling mound now live in the maze, one of each.',
          was='Ravel Puzzlewell is locked in a hedge maze. Trigits, her walking bramble creatures, turn up along the paths and keep coming back, and '
              'shadows close in on you on the way out. A trigit has 49 hit points and does one thing: hit you.',
-         now='Each of the 13 wandering spots has a one in four chance of a shambling mound or a fire, air, earth, water or magma '
-             'elemental. They hit harder than a trigit and take more killing, so rest before you go in. Ravel, her own trigits and the '
-             'shadows are the same.',
-         areas=[('AR0610', "Ravel's Maze")], random=True, save='Works in any save.'),
+         now='A fire, an air, an earth, a water and a magma elemental and a shambling mound each have a place in the maze and come once. The '
+             '13 wandering spots are still trigits nearly all the time, with one in twelve a new creature. Bring +2 weapons or spells: the '
+             "air, earth, fire and water elementals can't be hurt by anything less, and the magma one needs +1. Fire does nothing to the fire "
+             "and magma elementals or the mound. Ravel, her own trigits and the shadows are the same.",
+         areas=[('AR0610', "Ravel's Maze")], random=True, rare=True, extra={'AR0610': modgen.RAVEL_ONCE['AR0610']['spots']}, save='Works in any save.'),
     dict(file='alley.html', no=18, title='Alley of Dangerous Angles', cre=modgen.ALLEY_CRE,
          old=[('KRYSTALL',), ('RWILL',), ('GATHUG',), ('BATHUG',)],
          level='3 to 5 if you only do business with the gangs. The two leaders are level 6, so think twice before you attack one.',
@@ -445,8 +450,9 @@ PARTS = [
          was='The Undersigil is a side area with nothing to do in it but fight and loot. Larval Worms and Trelons come in packs of three '
              'to six, and there are new ones on every visit. People mostly come here for the experience.',
          now='The worms and Trelons are still around. You can also run into beetles, lizardmen, orogs, salamanders, minotaurs, a gang of '
-             'humans, and a marilith once you reach level 9. What you get depends on the party\'s level. A point is a bit easier than '
-             'before and gives less experience: about 14,000 at level 9, where it was 25,000.',
+             'humans. What you get depends on the party\'s level. A point is a bit easier than before and gives less experience: about 14,000 '
+             'at level 9, where it was 25,000. From level 9 a marilith stands in the big tunnel in the south-east. You meet her once, only '
+             '+2 weapons or better hurt her, and she drops a Mirror of Imaging and a Chaos Feather.',
          save='Works in any save, from your next visit.'),
     dict(file='curst.html', no=20, title='Curst', cre=modgen.CURST_CRE, old=[('CRSTGRD',), ('CRSTTHG5',), ('CRSTCAPT',)],
          level='12 to 13. Our party averaged between 9 and 11.',
@@ -482,9 +488,10 @@ PARTS = [
          was="You cross the Outlands to Fhjull Forked-Tongue's home and go through Baator to reach the Pillar of Skulls. In Baator, packs "
              'of abishai, nupperibos and lemures wait at six spots, with new ones on every visit. The Outlands only have Gronks and '
              'Grilligs. Nobody attacks you at the Pillar. If you tell it where Fhjull lives, a cornugon and nine lesser fiends attack him at home.',
-         now="The old fiends still show up, but less often. With Annah or Fall-from-Grace along, about three spots in ten have a new one. "
-             'The marilith and the pit fiend are one fight each. She has the best armour and the most health here, and he casts '
-             'five spells before he closes in. The Damsel in Distress is the same.',
+         now='Baator rolls fewer fiends, and the new ones have fixed places: two horned devils, one with two red abishai, and a pair of fire '
+             'elementals. The marilith and the pit fiend are one fight each and carry good loot. She has the best armour and the most health '
+             'here and needs +2 weapons. He casts five spells before he closes in, heals as you fight, and only +3 weapons and spells hurt '
+             'him. The Damsel in Distress is the same.',
          save='Works in any save, from your next visit.'),
     dict(file='escaped.html', no=24, title='Escaped prisoners', cre=modgen.ESC_CRE, old=[('TRELON',)],
          level='12 to 13. Our party averaged between 9 and 11.',
@@ -514,7 +521,7 @@ def areas_html(p):
         spots = changed(area, codes, p.get('gone', {}).get(area, ())) + added(p.get('extra', {}).get(area, []))
         assert spots, f"{p['file']}: nothing changed in {area}"
         groups = cluster(spots, p.get('reach', 420))
-        roll(groups, codes)
+        roll(groups, codes, p.get('rare'))
         names = {name_of(c) for s in spots for c in s['before']}
         taken = {(s['x'], s['y']) for s in spots}
         same = [(c['cre'], c['x'], c['y'], c['dir']) for c in D.creatures_in(area)
@@ -534,7 +541,8 @@ def areas_html(p):
             note += f' Grey dots: {plural(len(same), " or ".join(sorted(names)))} that stayed the same.' if len(names) == 1 else (
                 f' Grey dots: {len(same)} of the same enemies that stayed as they were.')
         out += f'<p class=note>{E(note)}</p>'
-        pick = [max(range(len(groups)), key=lambda i: (len({c for s in groups[i] for c in s['after'] if c in codes}), len(groups[i])))] if p.get('random') else [
+        pick = [max(range(len(groups)), key=lambda i: (
+            len({c[0] for c in shown(groups[i], 'after') if c[0] in codes} if p.get('rare') else {c for s in groups[i] for c in s['after'] if c in codes}), len(groups[i])))] if p.get('random') else [
             i for i, g in enumerate(groups) if not p.get('show') or any(c in p['show'] for s in g for c in s['after'])]
         cards = ''
         for i, g in enumerate(groups):

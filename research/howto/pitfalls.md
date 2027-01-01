@@ -15,6 +15,7 @@ Every one of these really happened. Look for what you see, then read the cause b
 | `git diff` shows changes you did not make | another chat is working in the same folder | leave them, and tell the owner |
 | Old files got installed | a build ran during the install | one after the other |
 | WeiDU does not switch the frequency | it cannot swap them in place | `deploy.ps1` uninstalls first, so use that |
+| "another mod changed this spawn list" on a reinstall | an earlier install was stopped halfway, and its changed files stayed in `override` | the originals of the files named have to go back first, with the owner's OK (from the clean game, or another mod's version of it in `pst_encounters\backup`), then install again. Let `deploy.ps1` finish, never give it a time limit |
 | The ambush hook is there two or three times | somebody deleted `pst_encounters\backup` | never delete it |
 | WeiDU hangs and writes gigabytes | no `weidu.conf` with `lang_dir = en_US` | `deploy.ps1` writes it |
 | Windows removes WeiDU | version 251 is flagged by Defender | the mod uses 2.49 |

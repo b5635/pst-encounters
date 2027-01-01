@@ -6,14 +6,6 @@ THEN
 END
 
 IF
-  Global("Destroy_Fiends","AR1000",1)
-  !Range([PC],30)
-THEN
-  RESPONSE #100
-    DestroySelf()
-END
-
-IF
   LOS(NearestEnemyOf(Myself),30)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
 THEN

@@ -1,0 +1,15 @@
+IF
+  AreaCheck("AR0610")
+  Global("XQ_RAVEL_PLACED","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_RAVEL_PLACED","GLOBAL",1)
+    CreateCreature("XQRMFE",[1500.1400],8)
+    CreateCreature("XQRMAE",[1900.900],8)
+    CreateCreature("XQRMWE",[3150.900],0)
+    CreateCreature("XQRSHM",[3350.1500],4)
+    CreateCreature("XQRMMA",[3900.2050],4)
+    CreateCreature("XQRMEE",[3250.2500],4)
+    Continue()
+END
+

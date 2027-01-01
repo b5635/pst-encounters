@@ -1,5 +1,6 @@
--- Baator and the Outlands component (23): the four new fiends exist under their names, the Outlands squads come once, and
--- Baator's spawn scripts field the new squads, take turns between their two sets of points and clear the last wave, up to one creature per point.
+-- Baator and the Outlands component (23): the four new fiends exist under their names, the Outlands squads come once, the three
+-- groups placed in Baator are there on the first visit and stay without a second set, and Baator's spawn scripts field only the game's
+-- own squads, leave some points empty, take turns between their two sets of points and clear the last wave, up to one creature per point.
 -- From the Outlands a wave is cut to about that many right after it appears; the game's own scripts do the same (compared
 -- 2026-12-30).
 -- Script check, not a difficulty test: the party is held and its hit points are reset. From D:\pst-ee-forever:
@@ -11,7 +12,9 @@ local FIEND = {['Horned Devil'] = 1, ['Pit Fiend'] = 1, ['Marilith'] = 1, ['Fire
 local SETS = {
   A = {{2026, 778}, {3608, 2183}, {1574, 2653}, {2326, 1745}, {3021, 316}, {4445, 992}},
   B = {{1201, 535}, {2908, 1066}, {3882, 484}, {952, 2384}, {2731, 2463}, {2014, 1336}}}
-local VISITS = 12
+local PLACED = {{'Horned Devil', 2480, 1180}, {'Horned Devil', 3100, 2130}, {'Fire Elemental', 4150, 600}, {'Fire Elemental', 4270, 640}}
+local VISITS = 8
+local empty, full = 0, 0
 local n, tno, bad, X, Y, before = 0, nil, '', 0, 0, {}
 local state, mark, visit, lastset, total, out1 = 'names', 0, 0, nil, {}, nil
 local function note(s) PSTF_Note('baator: ' .. s) end
@@ -48,9 +51,11 @@ local function baator()
     if not seen[id] then
       first = first or n
       local x, y = PSTF_SpritePos(id, 1)
-      for k, spots in pairs(SETS) do
-        for _, p in ipairs(spots) do
-          if math.abs(x - p[1]) < 140 and math.abs(y - p[2]) < 110 then at[k] = at[k] + 1 end
+      if FIEND[name] == 0 then
+        for k, spots in pairs(SETS) do
+          for i, p in ipairs(spots) do
+            if math.abs(x - p[1]) < 140 and math.abs(y - p[2]) < 110 then at[k] = at[k] + 1 at[k .. i] = true end
+          end
         end
       end
       names[name] = (names[name] or 0) + 1
@@ -59,6 +64,16 @@ local function baator()
     end
   end
   if not first or n < first + 60 then return end  -- the clean-up takes about 30 ticks
+  local ours, hit = 0, 0
+  for id, name in pairs(now) do
+    if FIEND[name] == 1 then
+      ours = ours + 1
+      local x, y = PSTF_SpritePos(id, 1)
+      for _, p in ipairs(PLACED) do if p[1] == name and math.abs(x - p[2]) < 250 and math.abs(y - p[3]) < 200 then hit = hit + 1 break end end
+    end
+  end
+  note(string.format('visit %d: %d placed fiends, %d at their places', visit, ours, hit))
+  check(ours == 4 and (visit > 1 or hit == 4), 'visit ' .. visit .. ': ' .. ours .. ' of our fiends in Baator, ' .. hit .. ' at their places, not 4')
   local px, py = PSTF_SpritePos(tno, 1)
   for id in pairs(old) do  -- the game keeps those who stand near the party: !Range([PC],30)
     if now[id] then
@@ -70,8 +85,9 @@ local function baator()
   for k, v in pairs(names) do s = s .. ' ' .. v .. ' ' .. k .. ',' end
   note(string.format('visit %d: %d left of the old wave; new: %d at set A, %d at set B:%s', visit, left, at.A, at.B, s))
   local set = at.A > at.B and 'A' or 'B'
+  for i = 1, 6 do if at[set .. i] then full = full + 1 else empty = empty + 1 end end
   check(left <= 6, 'visit ' .. visit .. ': the last wave is still there')
-  check(at.A + at.B >= 6 and math.min(at.A, at.B) == 0, 'visit ' .. visit .. ': not one squad on each point of one set')
+  check(at.A + at.B >= 1 and math.min(at.A, at.B) == 0, 'visit ' .. visit .. ': squads on no point, or on both sets')
   if lastset then check(set ~= lastset, 'visit ' .. visit .. ': set ' .. set .. ' twice in a row') end
   lastset, seen = set, nil
   return true
@@ -113,9 +129,8 @@ function pstfTestTick()
   elseif state == 'enter' then
     if PSTF_AreaRes() == 'AR1000' and n >= mark + 10 and baator() then
       if visit >= VISITS then
-        local new = 0
-        for k, v in pairs(total) do if FIEND[k] == 1 then new = new + v end end
-        check(new > 0, 'none of the new fiends in ' .. VISITS .. ' visits')
+        note(string.format('%d points with a squad, %d empty', full, empty))
+        check(empty > 0 and full > empty, 'empty points: ' .. empty .. ' of ' .. empty + full)
         check(not total['Pit Fiend'] and not total['Marilith'], 'a pit fiend or a marilith in the random squads')
         finish()
       else state, mark = 'leave', n end

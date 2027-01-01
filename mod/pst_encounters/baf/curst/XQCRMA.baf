@@ -26,8 +26,9 @@ END
 
 IF
   Allegiance(Myself,NEUTRAL)
-  LOS(NearestEnemyOf(Myself),40)
-  !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
+  AreaCheck("AR0702")
+  LOS([PC],40)
+  !StateCheck([PC],STATE_INVISIBLE)
 THEN
   RESPONSE #100
     Enemy()
@@ -37,7 +38,6 @@ END
 
 IF
   Allegiance(Myself,ENEMY)
-  !HPPercentLT(Myself,50)
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   Global("XQ_BUFF","LOCALS",0)
@@ -52,7 +52,6 @@ END
 
 IF
   Allegiance(Myself,ENEMY)
-  !HPPercentLT(Myself,50)
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   RandomNum(3,1)
@@ -67,7 +66,6 @@ END
 
 IF
   Allegiance(Myself,ENEMY)
-  !HPPercentLT(Myself,50)
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   !StateCheck(NearestEnemyOf(Myself),STATE_BLIND)
@@ -83,7 +81,6 @@ END
 
 IF
   Allegiance(Myself,ENEMY)
-  !HPPercentLT(Myself,50)
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   !Range(NearestEnemyOf(Myself),8)
@@ -99,7 +96,6 @@ END
 
 IF
   Allegiance(Myself,ENEMY)
-  !HPPercentLT(Myself,50)
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   HaveSpell(2107)
@@ -113,7 +109,6 @@ END
 
 IF
   Allegiance(Myself,ENEMY)
-  !HPPercentLT(Myself,50)
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   !StateCheck(NearestEnemyOf(Myself),STATE_BLIND)
@@ -128,7 +123,6 @@ END
 
 IF
   Allegiance(Myself,ENEMY)
-  !HPPercentLT(Myself,50)
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
   !Range(NearestEnemyOf(Myself),8)
@@ -143,7 +137,6 @@ END
 
 IF
   Allegiance(Myself,ENEMY)
-  !HPPercentLT(Myself,50)
   LOS(NearestEnemyOf(Myself),40)
   !StateCheck(NearestEnemyOf(Myself),STATE_INVISIBLE)
 THEN

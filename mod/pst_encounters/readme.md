@@ -40,8 +40,8 @@ Each name links to a page with the map, who was there before and who you meet no
 | [Dead Nations](https://b5635.github.io/pst-encounters/pst_encounters/deadnations.html) | about 7 | Four of the 17 nameless skeletons are priests or mages, and Acaste can paralyse you |
 | [Wererat shamans](https://b5635.github.io/pst-encounters/pst_encounters/wererats.html) | about 7 | One wererat in four in the Warrens of Thought is a priest |
 | [Wererat mages](https://b5635.github.io/pst-encounters/pst_encounters/wereratmages.html) | about 8 | Three of the ten wererats in Lothar's dungeon are mages |
-| [Undersigil](https://b5635.github.io/pst-encounters/pst_encounters/undersigil.html) | 8+ | Beetles, lizardmen, orogs, salamanders, minotaurs, humans and a marilith join the worms and Trelons |
-| [Ravel's Maze](https://b5635.github.io/pst-encounters/pst_encounters/ravel.html) | 11-12 | One wandering trigit in four is an elemental or a shambling mound |
+| [Undersigil](https://b5635.github.io/pst-encounters/pst_encounters/undersigil.html) | 8+ | Beetles, lizardmen, orogs, salamanders, minotaurs and humans join the worms and Trelons, and one marilith waits from level 9 |
+| [Ravel's Maze](https://b5635.github.io/pst-encounters/pst_encounters/ravel.html) | 11-12 | Five elementals and a shambling mound, one of each, and now and then another among the trigits |
 | [Curst](https://b5635.github.io/pst-encounters/pst_encounters/curst.html) | 12-13 | Some guards in the town and its prison are mage officers, and a captain guards Vhailor |
 | [Escaped prisoners](https://b5635.github.io/pst-encounters/pst_encounters/escaped.html) | 12-13 | Nine escaped prisoners, among them a minotaur, a yuan-ti priest and a sorceress, in place of four Trelons |
 | [Baator and the Outlands](https://b5635.github.io/pst-encounters/pst_encounters/baator.html) | 14 | Horned devils and fire elementals join the fiends, a marilith waits at the Pillar of Skulls, a pit fiend comes for Fhjull |

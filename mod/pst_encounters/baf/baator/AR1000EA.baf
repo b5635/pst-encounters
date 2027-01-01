@@ -1,27 +1,23 @@
 IF
   True()
 THEN
-  RESPONSE #8
-    CreateCreature("XQBHRN",[2026.778],0)
+  RESPONSE #30
     Continue()
-  RESPONSE #6
-    CreateCreature("XQBFIR",[2026.778],0)
-    Continue()
-  RESPONSE #7
+  RESPONSE #4
     CreateCreature("AbishaR1",[2026.778],0)
     Continue()
-  RESPONSE #16
+  RESPONSE #10
     CreateCreature("AbishaG1",[2026.778],0)
     CreateCreature("AbishaG1",[2026.778],0)
     CreateCreature("AbishaG1",[2026.778],0)
     Continue()
-  RESPONSE #19
+  RESPONSE #14
     CreateCreature("AbishaB1",[2026.778],0)
     CreateCreature("AbishaB1",[2026.778],0)
     CreateCreature("AbishaB1",[2026.778],0)
     CreateCreature("AbishaB1",[2026.778],0)
     Continue()
-  RESPONSE #22
+  RESPONSE #21
     CreateCreature("Nupper1",[2026.778],0)
     CreateCreature("Nupper1",[2026.778],0)
     CreateCreature("Nupper1",[2026.778],0)
@@ -29,7 +25,7 @@ THEN
     CreateCreature("Nupper1",[2026.778],0)
     CreateCreature("Nupper1",[2026.778],0)
     Continue()
-  RESPONSE #22
+  RESPONSE #21
     CreateCreature("Lemure1",[2026.778],0)
     CreateCreature("Lemure1",[2026.778],0)
     CreateCreature("Lemure1",[2026.778],0)
@@ -42,27 +38,23 @@ END
 IF
   True()
 THEN
-  RESPONSE #8
-    CreateCreature("XQBHRN",[3608.2183],0)
+  RESPONSE #30
     Continue()
-  RESPONSE #6
-    CreateCreature("XQBFIR",[3608.2183],0)
-    Continue()
-  RESPONSE #7
+  RESPONSE #4
     CreateCreature("AbishaR1",[3608.2183],0)
     Continue()
-  RESPONSE #16
+  RESPONSE #10
     CreateCreature("AbishaG1",[3608.2183],0)
     CreateCreature("AbishaG1",[3608.2183],0)
     CreateCreature("AbishaG1",[3608.2183],0)
     Continue()
-  RESPONSE #19
+  RESPONSE #14
     CreateCreature("AbishaB1",[3608.2183],0)
     CreateCreature("AbishaB1",[3608.2183],0)
     CreateCreature("AbishaB1",[3608.2183],0)
     CreateCreature("AbishaB1",[3608.2183],0)
     Continue()
-  RESPONSE #22
+  RESPONSE #21
     CreateCreature("Nupper1",[3608.2183],0)
     CreateCreature("Nupper1",[3608.2183],0)
     CreateCreature("Nupper1",[3608.2183],0)
@@ -70,7 +62,7 @@ THEN
     CreateCreature("Nupper1",[3608.2183],0)
     CreateCreature("Nupper1",[3608.2183],0)
     Continue()
-  RESPONSE #22
+  RESPONSE #21
     CreateCreature("Lemure1",[3608.2183],0)
     CreateCreature("Lemure1",[3608.2183],0)
     CreateCreature("Lemure1",[3608.2183],0)
@@ -83,27 +75,23 @@ END
 IF
   True()
 THEN
-  RESPONSE #8
-    CreateCreature("XQBHRN",[1574.2653],0)
+  RESPONSE #30
     Continue()
-  RESPONSE #6
-    CreateCreature("XQBFIR",[1574.2653],0)
-    Continue()
-  RESPONSE #7
+  RESPONSE #4
     CreateCreature("AbishaR1",[1574.2653],0)
     Continue()
-  RESPONSE #16
+  RESPONSE #10
     CreateCreature("AbishaG1",[1574.2653],0)
     CreateCreature("AbishaG1",[1574.2653],0)
     CreateCreature("AbishaG1",[1574.2653],0)
     Continue()
-  RESPONSE #19
+  RESPONSE #14
     CreateCreature("AbishaB1",[1574.2653],0)
     CreateCreature("AbishaB1",[1574.2653],0)
     CreateCreature("AbishaB1",[1574.2653],0)
     CreateCreature("AbishaB1",[1574.2653],0)
     Continue()
-  RESPONSE #22
+  RESPONSE #21
     CreateCreature("Nupper1",[1574.2653],0)
     CreateCreature("Nupper1",[1574.2653],0)
     CreateCreature("Nupper1",[1574.2653],0)
@@ -111,7 +99,7 @@ THEN
     CreateCreature("Nupper1",[1574.2653],0)
     CreateCreature("Nupper1",[1574.2653],0)
     Continue()
-  RESPONSE #22
+  RESPONSE #21
     CreateCreature("Lemure1",[1574.2653],0)
     CreateCreature("Lemure1",[1574.2653],0)
     CreateCreature("Lemure1",[1574.2653],0)
@@ -124,27 +112,23 @@ END
 IF
   True()
 THEN
-  RESPONSE #8
-    CreateCreature("XQBHRN",[2326.1745],0)
+  RESPONSE #30
     Continue()
-  RESPONSE #6
-    CreateCreature("XQBFIR",[2326.1745],0)
-    Continue()
-  RESPONSE #7
+  RESPONSE #4
     CreateCreature("AbishaR1",[2326.1745],0)
     Continue()
-  RESPONSE #16
+  RESPONSE #10
     CreateCreature("AbishaG1",[2326.1745],0)
     CreateCreature("AbishaG1",[2326.1745],0)
     CreateCreature("AbishaG1",[2326.1745],0)
     Continue()
-  RESPONSE #19
+  RESPONSE #14
     CreateCreature("AbishaB1",[2326.1745],0)
     CreateCreature("AbishaB1",[2326.1745],0)
     CreateCreature("AbishaB1",[2326.1745],0)
     CreateCreature("AbishaB1",[2326.1745],0)
     Continue()
-  RESPONSE #22
+  RESPONSE #21
     CreateCreature("Nupper1",[2326.1745],0)
     CreateCreature("Nupper1",[2326.1745],0)
     CreateCreature("Nupper1",[2326.1745],0)
@@ -152,7 +136,7 @@ THEN
     CreateCreature("Nupper1",[2326.1745],0)
     CreateCreature("Nupper1",[2326.1745],0)
     Continue()
-  RESPONSE #22
+  RESPONSE #21
     CreateCreature("Lemure1",[2326.1745],0)
     CreateCreature("Lemure1",[2326.1745],0)
     CreateCreature("Lemure1",[2326.1745],0)
@@ -165,27 +149,23 @@ END
 IF
   True()
 THEN
-  RESPONSE #8
-    CreateCreature("XQBHRN",[3021.316],0)
+  RESPONSE #30
     Continue()
-  RESPONSE #6
-    CreateCreature("XQBFIR",[3021.316],0)
-    Continue()
-  RESPONSE #7
+  RESPONSE #4
     CreateCreature("AbishaR1",[3021.316],0)
     Continue()
-  RESPONSE #16
+  RESPONSE #10
     CreateCreature("AbishaG1",[3021.316],0)
     CreateCreature("AbishaG1",[3021.316],0)
     CreateCreature("AbishaG1",[3021.316],0)
     Continue()
-  RESPONSE #19
+  RESPONSE #14
     CreateCreature("AbishaB1",[3021.316],0)
     CreateCreature("AbishaB1",[3021.316],0)
     CreateCreature("AbishaB1",[3021.316],0)
     CreateCreature("AbishaB1",[3021.316],0)
     Continue()
-  RESPONSE #22
+  RESPONSE #21
     CreateCreature("Nupper1",[3021.316],0)
     CreateCreature("Nupper1",[3021.316],0)
     CreateCreature("Nupper1",[3021.316],0)
@@ -193,7 +173,7 @@ THEN
     CreateCreature("Nupper1",[3021.316],0)
     CreateCreature("Nupper1",[3021.316],0)
     Continue()
-  RESPONSE #22
+  RESPONSE #21
     CreateCreature("Lemure1",[3021.316],0)
     CreateCreature("Lemure1",[3021.316],0)
     CreateCreature("Lemure1",[3021.316],0)
@@ -206,27 +186,23 @@ END
 IF
   True()
 THEN
-  RESPONSE #8
-    CreateCreature("XQBHRN",[4445.992],0)
+  RESPONSE #30
     Continue()
-  RESPONSE #6
-    CreateCreature("XQBFIR",[4445.992],0)
-    Continue()
-  RESPONSE #7
+  RESPONSE #4
     CreateCreature("AbishaR1",[4445.992],0)
     Continue()
-  RESPONSE #16
+  RESPONSE #10
     CreateCreature("AbishaG1",[4445.992],0)
     CreateCreature("AbishaG1",[4445.992],0)
     CreateCreature("AbishaG1",[4445.992],0)
     Continue()
-  RESPONSE #19
+  RESPONSE #14
     CreateCreature("AbishaB1",[4445.992],0)
     CreateCreature("AbishaB1",[4445.992],0)
     CreateCreature("AbishaB1",[4445.992],0)
     CreateCreature("AbishaB1",[4445.992],0)
     Continue()
-  RESPONSE #22
+  RESPONSE #21
     CreateCreature("Nupper1",[4445.992],0)
     CreateCreature("Nupper1",[4445.992],0)
     CreateCreature("Nupper1",[4445.992],0)
@@ -234,7 +210,7 @@ THEN
     CreateCreature("Nupper1",[4445.992],0)
     CreateCreature("Nupper1",[4445.992],0)
     Continue()
-  RESPONSE #22
+  RESPONSE #21
     CreateCreature("Lemure1",[4445.992],0)
     CreateCreature("Lemure1",[4445.992],0)
     CreateCreature("Lemure1",[4445.992],0)

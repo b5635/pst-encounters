@@ -1,4 +1,43 @@
 IF
+  AreaCheck("AR1000")
+  Global("XQ_BAAT_PATROL","GLOBAL",0)
+  Global("Current_Area","GLOBAL",1000)
+  Global("Destroy_Fiends","AR1000",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_BAAT_PATROL","GLOBAL",1)
+    CreateCreature("XQBHRN",[2480.1180],6)
+    CreateCreature("AbishaR1",[2400.1240],6)
+    CreateCreature("AbishaR1",[2560.1240],6)
+    Continue()
+END
+
+IF
+  AreaCheck("AR1000")
+  Global("XQ_BAAT_GUARD","GLOBAL",0)
+  Global("Current_Area","GLOBAL",1000)
+  Global("Destroy_Fiends","AR1000",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_BAAT_GUARD","GLOBAL",1)
+    CreateCreature("XQBHRN",[3100.2130],4)
+    Continue()
+END
+
+IF
+  AreaCheck("AR1000")
+  Global("XQ_BAAT_FIRE","GLOBAL",0)
+  Global("Current_Area","GLOBAL",1000)
+  Global("Destroy_Fiends","AR1000",0)
+THEN
+  RESPONSE #100
+    SetGlobal("XQ_BAAT_FIRE","GLOBAL",1)
+    CreateCreature("XQBFIR",[4150.600],4)
+    CreateCreature("XQBFIR",[4270.640],4)
+    Continue()
+END
+
+IF
   AreaCheck("AR1100")
   Global("XQ_OUTL_FIRE","GLOBAL",0)
 THEN

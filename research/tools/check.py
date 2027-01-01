@@ -188,10 +188,16 @@ def trash_problems(g):
 
 def ravel_problems(g):
   """Ravel's Maze component: the 5min_tree_spawn trigit sections it changes must be in the game's AR0610.INI."""
-  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE]
-  import modgen
+  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE, os.path.join(HERE, "editor")]
+  import editor_data, modgen
   bad = []
+  for area, t in modgen.RAVEL_ONCE.items():
+    if sorted(s[0] for s in t["spots"]) != sorted(modgen.RAVEL_POOL): bad.append(f"{area}: not one of each new creature is placed")
+    for r, x, y, _f in t["spots"]:
+      if not editor_data.walkable(area, x, y): bad.append(f"{area}: {r} at {x},{y} is not walkable")
   for area, sections in modgen.RAVEL.items():
+    if {r for i in range(len(sections)) for r in modgen.ravel_list(i)} != set(modgen.RAVEL_POOL):
+      bad.append(f"{area}: not every creature of the pool is in a section's list")
     text = g.text(area, "INI")
     group = re.search(r"^\[5min_tree_spawn\][^\[]*^critters[ \t]*=[ \t]*([^\r\n]*)", text, re.M | re.S | re.I)
     crit = [x.strip().lower() for x in (group[1].split(",") if group else [])]
@@ -253,6 +259,23 @@ def alley_problems(g):
     for item in modgen.C[r].get("items", ()):
       if f"ADD_CRE_ITEM ~{item}~ #1 #0 #0" not in tpa:
         bad.append(f"{modgen.ALLEY}: {r}'s {item} is not installed with one charge")
+  return bad
+
+
+def loot_problems(g):
+  """`items` are items of the game that can be used, and nobody who respawns or ambushes has any (the Alley's leaders use theirs)."""
+  sys.path[:0] = [os.path.join(HERE, "mapgen"), HERE]
+  import struct
+  import modgen
+  again = {r for x in modgen.G for r in modgen.members(x)} | {r for e in modgen.UNDER_ENCOUNTERS for r in e[5]} \
+    | {r for sq in modgen.BAAT_SQUADS.values() for *_, codes in sq for r in codes} | set(modgen.RAVEL_POOL)
+  bad = []
+  for r, c in modgen.C.items():
+    if c["items"] and r in again: bad.append(f"{r} has items but comes again and again: they could be farmed")
+    for i in c["items"]:
+      d = g.read(i, "ITM")
+      if d is None: bad.append(f"{r}: the game has no item {i}")
+      elif not struct.unpack_from("<H", d, 0x68)[0]: bad.append(f"{r}: {i} has no ability, it cannot be used")
   return bad
 
 
@@ -347,6 +370,11 @@ def under_problems(g):
             if not editor_data.walkable(modgen.UNDER, x + dx, y + dy):
               bad.append(f"{name}: Undersigil spawn {code} at {x + dx},{y + dy} is not walkable")
   used = {code for *_, codes in modgen.UNDER_ENCOUNTERS for code in codes}
+  for var, _t, spots in modgen.UNDER_ONCE:
+    for r, x, y, _f in spots:
+      if r in used: bad.append(f"{var}: {r} is placed once and must not be in the random squads")
+      if not editor_data.walkable(modgen.UNDER, x, y): bad.append(f"{var}: {r} at {x},{y} is not walkable")
+  used |= {s[0] for *_, spots in modgen.UNDER_ONCE for s in spots}
   unused = set(modgen.UNDER_UNUSED)
   for r in modgen.UNDER_CRE:
     if r in unused:
@@ -492,9 +520,10 @@ def baat_problems(g):
       if f"[{x}.{y}]" not in text:
         bad.append(f"{name}: the game has no spawn point {x},{y} for the Baator component")
       for _n, _w, codes in modgen.BAAT_SQUADS[spec["hard"]]:
-        for dx, dy in modgen.BAAT_FORM[len(codes)] if codes[0] in modgen.C else [(0, 0)]:
-          if not editor_data.walkable(modgen.BAAT, x + dx, y + dy):
-            bad.append(f"{name}: Baator spawn {codes[0]} at {x + dx},{y + dy} is not walkable")
+        if codes and not editor_data.walkable(modgen.BAAT, x, y):
+          bad.append(f"{name}: Baator spawn {codes[0]} at {x},{y} is not walkable")
+        for r in codes:
+          if r in modgen.C: bad.append(f"{name}: {r} is placed once and must not be in Baator's random squads")
   used = {c for sq in modgen.BAAT_SQUADS.values() for *_, codes in sq for c in codes}
   for area, rows in modgen.BAAT_ONCE.items():
     for var, _t, spots in rows:
@@ -647,6 +676,7 @@ def main(a):
   bad += wrat_problems(game("pstee_clean"))
   bad += wrmg_problems(game("pstee_clean"))
   bad += baat_problems(game("pstee_clean"))
+  bad += loot_problems(game("pstee_clean"))
   bad += newpart_problems(game("pstee_clean"))
   n = {s: sum(v == s for v in state.values()) for s in ("done", "in progress", "skeleton")}
   print("documents:", ", ".join(f"{v} {k}" for k, v in n.items()))

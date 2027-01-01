@@ -157,19 +157,20 @@ casts its spells alone).
 
 ### B7. Ravel's Maze
 
-Component 17, in `RAVEL`, `RAVEL_POOL`, `RAVEL_KEEP`, `RAVEL_CRE`, `BAF_RAVEL_MELEE` and `tpa_ravel()`. AR0610's
-`5min_tree_spawn` group has 13 creature sections (`trig7`..`trig19`), each with `cre_file = trigit`, `spec = trigitN`
-and a `script_name = trigitN`. The component changes only those `cre_file` lines to a 24-entry list: 18 `trigit` and
-one of each of the six new creatures (`XQRMFE` fire, `XQRMAE` air, `XQRMEE` earth, `XQRMWE` water, `XQRMMA` magma,
-`XQRSHM` shambling mound). A spawn is therefore a new creature one time in four, and which of the six is random
-(`RAVEL_KEEP == 3 * len(RAVEL_POOL)`). The intro cutscene trigits (`trig1`..`trig6`) and the Ravel/Nameless story
-trigits (`htrig1`, `htrig2`, `ftrig`) stay untouched.
+Component 17, in `RAVEL`, `RAVEL_POOL`, `RAVEL_KEEP`, `RAVEL_PICK`, `RAVEL_ONCE`, `RAVEL_CRE`, `BAF_RAVEL_MELEE` and `tpa_ravel()`.
+
+- **Placed** (`RAVEL_ONCE`, global `XQ_RAVEL_PLACED`): one of each of the six new creatures (`XQRMFE` fire, `XQRMAE` air, `XQRMEE` earth, `XQRMWE` water,
+  `XQRMMA` magma, `XQRSHM` shambling mound) at its own spot, once per save. `XQRAVEL.baf` goes on top of `BALDUR.BCS`.
+- **Wandering**: AR0610's `5min_tree_spawn` group has 13 creature sections (`trig7`..`trig19`), each with `cre_file = trigit`, `spec = trigitN` and a
+  `script_name = trigitN`. Only the `cre_file` lines change, to `RAVEL_KEEP` (22) trigits and `RAVEL_PICK` (2) of the six, so one spawn in twelve is
+  new. The pairs rotate over the sections. The intro cutscene trigits (`trig1`..`trig6`) and the Ravel/Nameless story trigits (`htrig1`,
+  `htrig2`, `ftrig`) stay untouched.
+
 The new creatures keep the section's `script_general` (`0610tr00`) and `script_default` (`0610tr07`..`19`), so they
 still patrol the maze; their own override script `XQRMLEE` only attacks what it sees (the Catacombs' stationary melee
 block). They are `rav=True` (hostile from the start, as the trigits are), so they stay out of the ambushes and cannot
 be placed in the editor. The editor lists AR0610 under modded areas and the creatures under "Ravel's Maze".
-Tests: `ravels_maze.lua` (the 13 `trig7`..`trig19` actors and their names; a re-roll every round until all six kinds
-have appeared).
+Tests: `ravels_maze.lua` (the six placed ones at their spots, once; the 13 `trig7`..`trig19` actors and how many are new).
 
 ### B8. Alley of Dangerous Angles
 
@@ -199,7 +200,8 @@ Component 19, in `UNDER`, `UNDER_SPOTS`, `UNDER_SCRIPTS`, `UNDER_ENCOUNTERS`, `U
 (`AR2000A/B/C`, `AR2000EA/EB/EC`) cycle on each visit; `AR2000CH` uses the A/B/C three after `AR0901_Visited`, else
 EA/EB/EC. The component replaces those six scripts with level-gated encounter tables at the same fixed points. The
 A/B/C set adds the glabrezu. `XQDEMO` and `XQMINL` are in `UNDER_UNUSED`: their CREs and scripts stay installed but
-they are not in the tables. Worms, Trelons and glabrezus are the game's own CREs; the other creatures
+they are not in the tables. The marilith (`XQMARI`) is a boss: `UNDER_ONCE` puts her at (3700,3150) once per save (global `XQ_UNDER_MARI`, `XQUONCE.baf` on
+`BALDUR.BCS`) from average level 9, and her script `XQUBOSS` leaves out the clean-up of old waves. Worms, Trelons and glabrezus are the game's own CREs; the other creatures
 are `under=True` and stay out of the ambushes and the editor picker. The casters (Lizardman Shaman, the level 9 male
 and female battlemages and the Undersigil Cleric) use `baf_under_caster()` and the ordinary memorised `CASTERS` rows; all
 the others use `XQUMELEE` (`BAF_UNDER_MELEE`). Both keep to the spawn point and go with the game's clean-up
@@ -211,7 +213,7 @@ Larval Worms and Sohmien) are untouched. `UNDER_BANDS` uses `LevelPartyGT` (the 
 character's highest class level) so the Nameless One's other class levels count; the ambushes' `BANDS` are
 unchanged. Tests: `undersigil.lua` (AR2000 spawns at a low-level and a level-9 save, with the two unused names not
 accepted), `undersigil_creatures.lua` (every new code's name), `undersigil_casters_approach.lua` (its casters stay back and cast) and
-`undersigil_casters_tb.lua` (its casters in turn-based combat).
+`undersigil_casters_tb.lua` (its casters in turn-based combat) and `undersigil_marilith.lua` (she is there once, and attacks).
 
 ### B10. Curst
 
@@ -237,8 +239,13 @@ dialogue; the Officers and Captain also keep `CRSTGRD` as death variable, so `He
 CRE default is 0702GARD for the actors made by CreateCreature at Trias; on an ARE actor its own general/default
 scripts stay for patrol, the `Die()` globals and fighting by hand. `check.py` checks every spot against the clean
 ARE, the three walkable Trias spots and the absence of Curst creatures from the ambushes. Tests: `curst.lua` (the
-AR0700/AR0701/AR0702 actor counts) and `curst_casters.lua` (the Officer, Mage and Captain cast; the Captain heals a
+AR0700/AR0701/AR0702 actor counts), `curst_captain.lua` (the Captain at his real post, in a natural fight: spells first) and `curst_casters.lua` (the Officer, Mage and Captain cast; the Captain heals a
 hurt guard that calls for help).
+
+Two things kept the Captain from casting until 2026-12-31. He starts neutral, and a neutral creature has no `NearestEnemyOf(Myself)`, so his own script never
+fired and the default script 0702GARD attacked first; `Attack` then runs until the target is dead. In AR0702 `CURST_COMMON` now turns him hostile on
+`LOS([PC],40)`. And below half health nothing but healing was allowed, so with the healing timer running he fought by hand; the attack spells have no
+such condition any more. In town the guards stay peaceful as before.
 
 ### B11. Wererat shamans
 
@@ -270,11 +277,15 @@ picker. Tests: `wererat_mages.lua`; `check.py` checks all three spots in the cle
 
 ### B13. Baator and the Outlands
 
-Component 23, in `BAAT_SQUADS`, `BAAT_SPOTS`, `BAAT_SCRIPTS`, `OUTL_ONCE`, `PILL_ONCE` and `tpa_baator()`.
+Component 23, in `BAAT_SQUADS`, `BAAT_SPOTS`, `BAAT_SCRIPTS`, `BAAT_PLACED`, `OUTL_ONCE`, `PILL_ONCE` and `tpa_baator()`. The new fiends are all placed by hand
+and come once (owner, 2026-12-31); the random squads are the game's own.
 
 - **AR1000**: the area script hands over to `AR1000CH`, which runs `AR1000DA`/`DB` with Annah or Fall-from-Grace in the
   party and the lighter `AR1000EA`/`EB` without. The component replaces those four. Each rolls one squad per fixed point;
-  A and B take turns. The weights in each table add up to 100, `check.py` checks that.
+  A and B take turns. The weights in each table add up to 100, `check.py` checks that. 30 of the 100 are nobody, to make room for the placed ones.
+- **AR1000, placed** (`BAAT_PLACED`, `XQ_BAAT_...`): a horned devil with two red abishai at (2480,1180), one on his own at (3100,2130), two fire elementals at
+  (4150,600). They wait for `BAAT_CLEAN`, the end of the area's own clean-up. Ours stay until killed; the two abishai run the game's script and go
+  with its next clean-up.
 - The spawn variables belong to the area: write `Global("Spawn_Set","AR1000",...)` and `Global("Destroy_Fiends","AR1000",...)`.
   `Global("AR1000Spawn_Set","GLOBAL",...)` is another variable, which the game never reads.
 - **AR1100**: `XQOUTL.baf` goes on top of `BALDUR.BCS`. Each squad has its own global (`XQ_OUTL_...`) and comes once. The
@@ -287,8 +298,8 @@ Component 23, in `BAAT_SQUADS`, `BAAT_SPOTS`, `BAAT_SCRIPTS`, `OUTL_ONCE`, `PILL
 - One pit fiend either way: the attack only comes if the party betrayed Fhjull (`Evil_Fhjull_1`). If it did not, `XQBPIT` waits in
   AR1100 (`XQ_OUTL_PIT`) once `Pillar` is above 0. Fhjull's death before he told the party about the Pillar ends the game (`1101FHJU`), so put nothing with
   area spells near him earlier than that.
-- `XQBHRN` keeps all of CORNUG1. `XQBPIT` and `XQBMAR` keep its resistances, regeneration and immunities, with a weapon of
-  their own (`rearm`). Marked `baat`, so they stay out of the ambushes and the editor's place picker.
+- `XQBHRN` keeps all of CORNUG1. `XQBPIT` and `XQBMAR` start from it with a weapon of their own (`rearm`); their immunities are in `GEAR`
+  ([creatures.md](creatures.md#what-a-monster-is-immune-to)). Marked `baat`, so they stay out of the ambushes and the editor's place picker.
 - Left alone: the Damsel ambush and the cornugon captain (`AR1000.INI`), the Pillar and its Blood War patrol, Gronk and
   Grillig.
 

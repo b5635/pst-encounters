@@ -74,6 +74,15 @@ def attacks_raw(apr):
 # Hive Boss sits between Rotten William and the Thug Boss. Everything that can come at leader level 6 or 7 went down with them,
 # except the casters (only the wererat priest did) and the githzerai, who has the stats of PST's own CRSDSTL. What is held
 # back for level 8 and up stayed.
+# Boss loot (owner, 2026-12-31): `items` of those who come once per save, never of anybody who respawns or ambushes, so nothing can be
+# farmed. All are the game's own items, unidentified as usual, and fit the owner:
+#   Marilith, Pillar      Umei Kaihen (UMEI), the big serrated +3 punch daggers. One of the relics in row 5 of RNDTREAS.2DA.
+#   Marilith, Undersigil  Mirror of Imaging (MIRIMAG) and a Chaos Feather (FEATHER), a vrock's: both in the files, placed nowhere in the game.
+#   Pit Fiend             Brimstone Hammer (BRIMHAM: +1, 4 fire damage) and Shards of Fate (SHARD), made of crystals from Baator.
+#   Curst Guard Captain   Enchanted Battle Axe (AXMAG) and a scroll of Heal, which he casts.
+#   Escaped Yuan-ti       Serpent Ring (THIEF2). Escaped Sorceress: Magus Shield (MAGE4) and a scroll of her Fire and Ice.
+#   Ancient Skeleton Mage a scroll of his Cone of Cold; the Priest a Bone Charm; the Mausoleum's Necromancer a scroll of Vampiric Touch.
+# VERIFIED with itm_spl.py. The game's other cut copy of the Fiend Femur (WHETSTON) has no attack and cannot be used.
 C = {}
 
 
@@ -112,6 +121,8 @@ def weapon(c):
     """The item a creature is given: PST's generic weapon, or for a BG2/IWD sprite that draws its weapon as a separate
     layer (MSKA + A/M/S + sequence, MYU1 + A/C/S + ...), a mod copy carrying a BG2 item animation code (ITM 0x22, BG2
     SW1H01 'S0', AX1H01 'AX', BLUN01 'CL'); PST's generic weapons have none, so nothing is drawn."""
+    if c.get('gear', {}).get('wpn'):
+        return c['gear']['wpn']
     if c['hold']:
         return f'XQH{c["wpn"][4:]}'
     return f'XQ{c["wanim"]}{c["wpn"][4:]}' if c['wanim'] else c['wpn']
@@ -258,7 +269,7 @@ cre('XQTFND', 'Bone Fiend', 'DN_SKEL', anim=0xEB20, hp=45, ac=3, th=15, att=2, l
     wpn='IMAC1D8', ai='XQTMELEE', port=True, tomb=True)
 # the ambushes' necromancer, a level lower: Strahan is level 7 himself
 cre('XQTNEC', 'Necromancer', 'CHOSMAGE', anim=0xF013, hp=30, ac=7, th=18, lvl=7, st=10, dx=13, co=13, xp=500,
-    wpn='IDAG1D6', ai='XQTNEC', loot=2, colors=[7, 78, 40, 200], tomb=True)
+    wpn='IDAG1D6', ai='XQTNEC', loot=2, items=('SPWI309',), colors=[7, 78, 40, 200], tomb=True)
 
 # Hive casters, an optional component of its own (see HIVE below): one in three of the respawning Hive Thugs is one of these. They
 # are the thug's own CRE (THUGB1A: hp 16, ac 8, thac0 19, 65 xp, dialogue DTHUGB1, team THUGS) made into a level 3 priest or mage,
@@ -315,9 +326,9 @@ cre('XQCSKF', 'Skeleton Fiend', 'DN_SKEL', anim=0xEB20, hp=45, ac=3, th=14, att=
 # Spiritual Hammer, Call Lightning, Prayer); PST's only level 4 and 5 priest spells are cures, which the undead do not get, and
 # Raise Dead, which is not a combat spell. Both are [INFERRED] where the source is silent.
 cre('XQCSAM', 'Ancient Skeleton Mage', 'DN_SKEL', anim=0xEB00, hp=40, ac=5, th=15, att=1, lvl=9, st=15, dx=9, co=9,
-    xp=1500, wpn=None, ai='XQCSAM', port=True, loot=2, cat=True, cls=1)
+    xp=1500, wpn=None, ai='XQCSAM', port=True, loot=2, items=('SPWI502',), cat=True, cls=1)
 cre('XQCSAP', 'Ancient Skeleton Priest', 'DN_SKEL', anim=0xEB10, hp=40, ac=4, th=15, lvl=9, st=14, dx=12, co=14,
-    xp=1000, wpn='IMAC1D8', ai='XQCSAP', port=True, wanim='MC', loot=2, cat=True, cls=3)
+    xp=1000, wpn='IMAC1D8', ai='XQCSAP', port=True, wanim='MC', loot=2, items=('BONECHRM',), cat=True, cls=3)
 
 # caster AI: what each caster has memorised, {spell: times} (1xxx priest, 2xxx wizard; the hundreds digit is the spell level).
 # attack = cast at the nearest enemy in random order until used up, then it fights by hand; buff = once at the start of
@@ -793,8 +804,9 @@ CASTERS['XQVMAG'] = dict(attack={2107: 2, 2201: 1, 2207: 1}, buff={2111: 1}, hea
 
 # ------------------------------------------------------------------ Ravel's Maze
 # Component 17, AR0610. The maze's wandering trigits (the 5min_tree_spawn sections trig7..trig19) are the game's
-# TRIGIT. Each section's cre_file becomes 18 trigits and each of the six new creatures once: a spawn is a trigit three
-# times in four and one of the six new creatures one time in four, picked at random (owner, 2026-12-28). The intro
+# TRIGIT. Each section's cre_file becomes 22 trigits and two of the six new creatures, so a spawn is new one time in twelve;
+# the pairs take turns over the 13 sections. One of each of the six also stands at a place of its own, once per save
+# (RAVEL_ONCE; owner, 2026-12-31. Before that it was one spawn in four and nobody placed). The intro
 # cutscene trigits (trig1..trig6) and the Ravel/Nameless story trigits (htrig1, htrig2, ftrig) stay as they are.
 # rav=True keeps these out of the ambushes.
 # The four full elementals use the complete BG2/IWD elementals' own stats; the mod's ambush elementals
@@ -806,13 +818,13 @@ CASTERS['XQVMAG'] = dict(attack={2107: 2, 2201: 1, 2207: 1}, buff={2111: 1}, hea
 #   Water  IWD ELEMWAT  hp 84 ac 2 thac0 9, 1 attack, level 12, 6000 xp, STR 9, WELEM 4d8 (2D10 here).
 #   Magma  Planescape Monstrous Compendium Appendix III p.69 (PDF) / printed 68, Magma Paraelemental: 8 HD, AC 3,
 #          THAC0 13, 1 attack 3d6, 8 HD 3000 xp, level 8, L, neutral. 8 HD at IWD's 7 hp/HD = 56 hp [INFERRED].
-#          Its heat aura and fire immunity are left out, like the mound's entangle: PST has no such spell.
+#          Its heat aura is left out, like the mound's entangle: PST has no such spell.
 #   Mound  IWD SSHAMB    hp 70 ac 0 thac0 9, 2 attacks, level 11, 9000 xp, STR 17 DEX 9 CON 20, SHMBLR 2d8, fire 100 cold 50
 #          electricity 100. CON 14 here: it is a FIGHTER by its template, and at 20 the engine would add about 55 hp. Its
 #          entangle/suffocation is left out (research/creatures/iwd_64_mappings_draft.md: no PST equivalent).
 # Magma uses the IWD fire sprite (MELF 0xE24C) and Earth the IWD earth sprite (MELE 0xE24B), as the owner asked.
 cre('XQRMFE', 'Fire Elemental', 'THUGV1', anim=0x7310, hp=96, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
-    wpn='IMAC3D8', race=47, gen=255, port=True, ai='XQRMLEE', extra=dict(res_fire=100), rav=True)
+    wpn='IMAC3D8', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
 cre('XQRMAE', 'Air Elemental', 'THUGV1', anim=0x7320, hp=96, ac=2, th=9, lvl=12, st=19, dx=9, co=9, xp=7000,
     wpn='IMAC2D10', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
 cre('XQRMEE', 'Earth Elemental', 'THUGV1', anim=0xE24B, hp=84, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
@@ -822,12 +834,24 @@ cre('XQRMWE', 'Water Elemental', 'THUGV1', anim=0xE24D, hp=84, ac=2, th=9, lvl=1
 cre('XQRMMA', 'Magma Elemental', 'THUGV1', anim=0xE24C, hp=56, ac=3, th=13, lvl=8, st=9, dx=9, co=9, xp=3000,
     wpn='IMAC3D6', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
 cre('XQRSHM', 'Shambling Mound', 'THUGV1', anim=0x7302, hp=70, ac=0, th=9, att=2, lvl=11, st=17, dx=9, co=14,
-    xp=9000, wpn='IMAC2D8', race=47, gen=255, port=True, ai='XQRMLEE', extra=dict(res_fire=100, res_cold=50, res_elec=100), rav=True)
+    xp=9000, wpn='IMAC2D8', race=47, gen=255, port=True, ai='XQRMLEE', rav=True)
 RAVEL = {'AR0610': ['trig7', 'trig8', 'trig9', 'trig10', 'trig11', 'trig12', 'trig13', 'trig14', 'trig15',
                     'trig16', 'trig17', 'trig18', 'trig19']}
-RAVEL_KEEP = 18  # trigit entries in each cre_file list
+RAVEL_KEEP = 22  # trigit entries in each cre_file list
 RAVEL_POOL = ['XQRSHM', 'XQRMFE', 'XQRMMA', 'XQRMWE', 'XQRMAE', 'XQRMEE']
-assert RAVEL_KEEP == 3 * len(RAVEL_POOL), 'RAVEL_KEEP and RAVEL_POOL must make a new creature one in four'
+RAVEL_PICK = 2   # how many of the pool are in one section's list
+# In dead ends and bends of the maze, 600 px or more apart, and away from Ravel, the portals, the intro cutscenes and the shadows.
+RAVEL_ONCE = {'AR0610': dict(global_name='XQ_RAVEL_PLACED',
+                             spots=[('XQRMFE', 1500, 1400, 8), ('XQRMAE', 1900, 900, 8), ('XQRMWE', 3150, 900, 0),
+                                    ('XQRSHM', 3350, 1500, 4), ('XQRMMA', 3900, 2050, 4), ('XQRMEE', 3250, 2500, 4)])}
+
+
+def ravel_list(i):
+    """What the i-th wandering section picks from, besides the trigits."""
+    n = len(RAVEL_POOL)
+    return [RAVEL_POOL[(RAVEL_PICK * i + k) % n] for k in range(RAVEL_PICK)]
+
+
 RAVEL_AREAS = sorted(RAVEL)
 RAVEL_CRE = [r for r, c in C.items() if c['rav']]
 
@@ -951,8 +975,10 @@ UNDER_ENCOUNTERS = [
     ('Human raiders', 6, 6, 7, False, ['XQURDR'] * 4),
     ('Human band, male leaders', 5, 7, 9, False, ['XQUBM1', 'XQUCL1', 'XQUMRD', 'XQUMRD', 'XQURDR', 'XQURDR']),
     ('Human band, female leaders', 5, 7, 9, False, ['XQUBM2', 'XQUCL2', 'XQUMRB', 'XQUMRB', 'XQURDR', 'XQURDR']),
-    ('Marilith', 5, 9, 9, False, ['XQMARI']),
 ]
+# The marilith is a boss: one per save, at a place of her own in the wide tunnel to the south-east, once the party's average level is 9
+# (owner, 2026-12-31; before that a random squad on any point, visit after visit). XQUBOSS is XQUMELEE without the clean-up of old waves.
+UNDER_ONCE = [('XQ_UNDER_MARI', 'LevelPartyGT(8)', [('XQMARI', 3700, 3150, 6)])]
 # Kept built and installed (CRE, sprite, scripts), but left out of the spawn tables for now.
 UNDER_UNUSED = ('XQDEMO', 'XQMINL')
 # Ported monsters from BG2:EE / IWD:EE. Stats are the source creatures' (VERIFIED against cre_full.csv and cre.py:
@@ -976,9 +1002,9 @@ cre('XQCBEET', 'Copper Beetle', 'THUGV1', anim=0xE200, hp=24, ac=3, th=17, lvl=1
 cre('XQRHINO', 'Rhinoceros Beetle', 'THUGV1', anim=0xE230, hp=84, ac=2, th=12, att=2, lvl=12, st=20, dx=9, co=9,
     xp=4000, wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQSALF', 'Fire Salamander', 'THUGV1', anim=0xE900, hp=56, ac=5, th=13, att=2, lvl=8, st=9, dx=9, co=9, xp=2000,
-    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', extra=dict(res_fire=100, res_cold=-12), under=True)
+    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQSALC', 'Frost Salamander', 'THUGV1', anim=0xE910, hp=56, ac=2, th=13, att=2, lvl=8, st=9, dx=9, co=9, xp=2000,
-    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', extra=dict(res_cold=100, res_fire=-50), under=True)
+    wpn='IDAG1D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQMINO', 'Minotaur', 'THUGV1', anim=0xE070, hp=45, ac=6, th=9, att=2, lvl=6, st=18, dx=9, co=9, xp=3000,
     wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQMINL', 'Minotaur Lord', 'THUGV1', anim=0xE070, hp=142, ac=-5, th=5, att=3, lvl=20, st=19, dx=16, co=18,
@@ -991,10 +1017,10 @@ cre('XQLIZB', 'Lizardman Brute', 'THUGV1', anim=0xE520, hp=63, ac=3, th=13, att=
     xp=2500, wpn='IDAG2D10', race=47, gen=255, port=True, loot=2, ai='XQUMELEE', under=True)
 cre('XQLIZS', 'Lizardman Shaman', 'THUGV1', anim=0xE500, hp=30, ac=4, th=17, att=2, lvl=5, st=17, dx=13, co=13,
     xp=1200, wpn='IMAC2D8', wanim='CL', ai='XQLIZS', race=47, gen=255, port=True, loot=2, cls=3, under=True)
-# Resistances as the marilith at the Pillar (XQBMAR), but plain weapons hurt this one. CON 14, so the engine adds no hp.
+# Resistances and immunities as the marilith at the Pillar (XQBMAR): see GEAR. CON 14, so the engine adds no hp.
 cre('XQMARI', 'Marilith', 'THUGV1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=14, xp=23000,
-    wpn='ISWD1D8', race=62, gen=255, port=True, loot=4, ai='XQUMELEE',
-    extra=dict(res_fire=100, res_cold=50, res_elec=100, res_magic=50), under=True)
+    wpn='ISWD1D8', race=62, gen=255, port=True, loot=4, ai='XQUBOSS',
+    items=('MIRIMAG', 'FEATHER'), under=True)
 # The Undersigil's own people. Bodies: the battlemages are the Merchant (0xF02A) and the Harlot (0xF037, UCHO1; no casting art, so
 # she casts stiffly), both bare-handed, so a crushing weapon (owner, 2026-12-30; before that the upper-class townies), the raider the thug
 # (0xF006), the thug boss (0xF054) or bariaur (0xF056), and male/female tieflings (0xF055/0xF053). Clothes are black
@@ -1079,7 +1105,7 @@ cre('XQCOFF', 'Curst Officer', 'CRSTGRD', anim=0xF040, hp=36, ac=7, th=18, lvl=9
     wpn='IDAG1D4', ai='XQCOFF', loot=2, colors=[7, 77, 41, 197], keepdlg=True, keepdv=True, dflt='0702GARD',
     curst=dict(cls=1, int=16))
 cre('XQCCAP', 'Curst Guard Captain', 'CRSTCAPT', hp=65, ac=1, th=11, lvl=12, xp=5000, ai='XQCCAP', keep=True,
-    keepdlg=True, keepdv=True, colors=[85, 85, 85, 85], dflt='0702GARD', curst=dict(cls=3, wis=16))
+    keepdlg=True, keepdv=True, items=('AXMAG', 'SPPR601'), colors=[85, 85, 85, 85], dflt='0702GARD', curst=dict(cls=3, wis=16))
 for _res, _tpl in (('XQCRMA', 'CRSTTHG'), ('XQCRMB', 'CRSTTHG2'), ('XQCRMC', 'CRSTTHG3')):
     cre(_res, 'Curst Mage', _tpl, anim=0xF02A, hp=24, ac=8, th=19, lvl=6, st=9, dx=14, co=10, xp=400,
         wpn='IDAG1D4', ai=_res, loot=2, colors=[7, 77, 39, 197], keepdlg=True, dflt='0702GARD',
@@ -1173,18 +1199,16 @@ BAAT_SCRIPTS = {
     'AR1000EA': dict(spots='A', next=1, hard=False),
     'AR1000EB': dict(spots='B', next=0, hard=False),
 }
-# (name, weight, creature codes) for the hard scripts (True) and the light ones (False). The game's own squads keep their size and
-# appear on the point itself, as in the game; ours are spread out by BAAT_FORM.
+# (name, weight, creature codes) for the hard scripts (True) and the light ones (False). Only the game's own squads, in their own size, on the
+# point itself. Three points in ten stay empty: our strong fiends are placed by hand instead (BAAT_PLACED; owner, 2026-12-31).
 BAAT_SQUADS = {
-    True: [('Horned devil', 10, ['XQBHRN']), ('Horned devil and red abishai', 9, ['XQBHRN', 'AbishaR1', 'AbishaR1']),
-           ('Fire elementals', 10, ['XQBFIR'] * 2),
-           ('Cornugon', 10, ['Cornug1']), ('Red abishai', 19, ['AbishaR1'] * 3), ('Green abishai', 18, ['AbishaG1'] * 5),
+    True: [('Nobody', 30, []),
+           ('Cornugon', 10, ['Cornug1']), ('Red abishai', 18, ['AbishaR1'] * 3), ('Green abishai', 18, ['AbishaG1'] * 5),
            ('Black abishai', 14, ['AbishaB1'] * 6), ('Nupperibos', 6, ['Nupper1'] * 8), ('Lemures', 4, ['Lemure1'] * 8)],
-    False: [('Horned devil', 8, ['XQBHRN']), ('Fire elemental', 6, ['XQBFIR']),
-            ('Red abishai', 7, ['AbishaR1']), ('Green abishai', 16, ['AbishaG1'] * 3), ('Black abishai', 19, ['AbishaB1'] * 4),
-            ('Nupperibos', 22, ['Nupper1'] * 6), ('Lemures', 22, ['Lemure1'] * 6)],
+    False: [('Nobody', 30, []),
+            ('Red abishai', 4, ['AbishaR1']), ('Green abishai', 10, ['AbishaG1'] * 3), ('Black abishai', 14, ['AbishaB1'] * 4),
+            ('Nupperibos', 21, ['Nupper1'] * 6), ('Lemures', 21, ['Lemure1'] * 6)],
 }
-BAAT_FORM = {1: [(0, 0)], 2: [(-60, 0), (60, 0)], 3: [(0, -30), (-70, 30), (70, 30)]}
 # (global, extra trigger, [(creature, x, y, facing)]): created once in the Outlands
 OUTL_ONCE = [
     ('XQ_OUTL_FIRE', None, [('XQBFIR', 1440, 2350, 8), ('XQBFIR', 1560, 2380, 8)]),
@@ -1193,18 +1217,28 @@ OUTL_ONCE = [
     ('XQ_OUTL_PIT', 'GlobalGT("Pillar","GLOBAL",0)\n  Global("Evil_Fhjull_1","GLOBAL",0)', [('XQBPIT', 1330, 1500, 12)]),
 ]
 PILL_ONCE = [('XQ_PILL_MARI', None, [('XQBMAR', 860, 1330, 2)])]  # 380 px from the Pillar, 610 from where the party comes in
-BAAT_ONCE = {OUTL: OUTL_ONCE, PILL: PILL_ONCE}
+# In Baator itself, between the game's points: a patrol where the ways meet, a second devil before the way out to the Pillar, and two fire
+# elementals in the basin in the north-east, which nobody has to enter. They wait until AR1000 has cleared the last wave, because
+# the abishai run the game's 1000FNDS and would be cleared with it.
+BAAT_CLEAN = 'Global("Current_Area","GLOBAL",1000)\n  Global("Destroy_Fiends","AR1000",0)'
+BAAT_PLACED = [
+    ('XQ_BAAT_PATROL', BAAT_CLEAN, [('XQBHRN', 2480, 1180, 6), ('AbishaR1', 2400, 1240, 6), ('AbishaR1', 2560, 1240, 6)]),
+    ('XQ_BAAT_GUARD', BAAT_CLEAN, [('XQBHRN', 3100, 2130, 4)]),
+    ('XQ_BAAT_FIRE', BAAT_CLEAN, [('XQBFIR', 4150, 600, 4), ('XQBFIR', 4270, 640, 4)]),
+]
+BAAT_ONCE = {BAAT: BAAT_PLACED, OUTL: OUTL_ONCE, PILL: PILL_ONCE}
 BAAT_SIGHT = 30  # LOS(), in place of the 40 of the ambushes: open plains, and the next squad must not come along
 cre('XQBHRN', 'Horned Devil', 'CORNUG1', anim=0xE256, hp=73, ac=-2, th=11, att=3, lvl=10, xp=10000, keep=True, port=True,
     ai='XQBMELEE', baat=True)
 cre('XQBPIT', 'Pit Fiend', 'CORNUG1', anim=0x7F2E, hp=80, ac=-5, th=7, att=5, lvl=13, st=18, xp=15000, keep=True, port=True,
-    rearm='ISWD2D8', cls=1, mind=dict(int=17), ai='XQBPIT', baat=True)
+    rearm='ISWD2D8', cls=1, mind=dict(int=17), items=('BRIMHAM', 'SHARD'), ai='XQBPIT', baat=True)
 cre('XQBMAR', 'Marilith', 'CORNUG1', anim=0xE020, hp=120, ac=-9, th=7, att=5, lvl=14, st=19, dx=18, co=16, xp=23000,
-    keep=True, port=True, own=('st', 'dx', 'co'), rearm='ISWD1D8', race=62, gen=255, ai='XQBMELEE', baat=True)
+    keep=True, port=True, own=('st', 'dx', 'co'), rearm='ISWD1D8', race=62, gen=255,
+    items=('UMEI',), ai='XQBMELEE', baat=True)
 cre('XQBFIR', 'Fire Elemental', 'THUGV1', anim=0x7310, hp=96, ac=2, th=9, lvl=12, st=9, dx=9, co=9, xp=6000,
-    wpn='IMAC3D8', race=47, gen=255, port=True, ai='XQBMELEE', extra=dict(res_fire=100), baat=True)
+    wpn='IMAC3D8', race=47, gen=255, port=True, ai='XQBMELEE', baat=True)
 cre('XQBPTF', 'Pit Fiend', 'CORNUG', anim=0x7F2E, hp=80, ac=-5, th=7, att=5, lvl=13, st=18, xp=15000, keep=True, port=True,
-    rearm='ISWD2D8', cls=1, mind=dict(int=17), ai='XQBPTF', baat=True)  # the same one, leading the attack on Fhjull
+    rearm='ISWD2D8', cls=1, mind=dict(int=17), items=('BRIMHAM', 'SHARD'), ai='XQBPTF', baat=True)  # the same one, leading the attack on Fhjull
 CASTERS['XQBPIT'] = dict(attack={2213: 1, 2115: 1, 2301: 2, 2506: 1}, buff={}, heal={})
 CASTERS['XQBPTF'] = CASTERS['XQBPIT']
 BAAT_CRE = [r for r, c in C.items() if c['baat']]
@@ -1235,13 +1269,13 @@ ESC_SIGHT = 30  # LOS(), as in Baator: the two groups and the Trelons do not all
 cre('XQEMIN', 'Escaped Minotaur', 'THUGV1', anim=0xE070, hp=45, ac=6, th=9, att=2, lvl=6, st=18, dx=9, co=9, xp=3000,
     wpn='ISWD2D8', race=47, gen=255, port=True, loot=2, ai='XQEMELEE', part='esc')
 cre('XQEYUA', 'Escaped Yuan-ti', 'THUGV1', anim=0xED00, hp=48, ac=0, th=14, att=2, lvl=10, st=17, dx=16, co=14, xp=3000,
-    wpn='ISWD1D10', race=47, gen=255, port=True, loot=3, wanim='S0', ai='XQEYUA', mind=dict(cls=3, wis=16), part='esc')
+    wpn='ISWD1D10', race=47, gen=255, port=True, loot=3, wanim='S0', items=('THIEF2',), ai='XQEYUA', mind=dict(cls=3, wis=16), part='esc')
 cre('XQEPRM', 'Escaped Prisoner', 'CARCMAL', anim=0xF00B, hp=28, ac=7, th=18, lvl=3, st=16, dx=14, co=14, xp=175,
     wpn='IDAG1D8', loot=1, ai='XQEMELEE', part='esc')
 cre('XQEPRG', 'Escaped Prisoner', 'CARCMAL', anim=0xF01F, hp=28, ac=7, th=18, lvl=3, st=16, dx=14, co=14, xp=175,
     wpn='IMAC1D8', loot=1, colors=[7, 77, 41, 85], ai='XQEMELEE', part='esc')
 cre('XQESOR', 'Escaped Sorceress', 'CARCFEM', anim=0xF00A, hp=36, ac=7, th=18, lvl=9, st=9, dx=15, co=13, xp=2500,
-    wpn='IDAG1D4', loot=3, colors=[7, 70, 40, 73], ai='XQESOR', mind=dict(cls=1, int=16), part='esc')
+    wpn='IDAG1D4', loot=3, items=('MAGE4', 'SPWI506'), colors=[7, 70, 40, 73], ai='XQESOR', mind=dict(cls=1, int=16), part='esc')
 cre('XQETIF', 'Escaped Tiefling', 'BVTIEFM', hp=38, ac=5, th=15, att=2, lvl=6, st=17, dx=18, co=15, xp=500, wpn='ISWD1D8',
     loot=2, colors=[7, 77, 41, 85], ai='XQEMELEE', part='esc')
 cre('XQEBAR', 'Escaped Bariaur', 'BARIA', hp=56, ac=6, th=13, att=1, lvl=7, xp=2000, keep=True, ai='XQEMELEE', part='esc')
@@ -1319,6 +1353,61 @@ EXTRA = {'save_death': (0x54, 0, 20), 'save_wands': (0x55, 0, 20), 'save_poly': 
 for _k, _c in CASTERS.items():
     _c.setdefault('ally', {})
     _c['to'] = ALLIES.get(_k, ())
+
+# ------------------------------------------------------------------ what a monster is immune to
+# Creature-only items, as PST's own monsters carry them: undroppable, never shown. A ported monster is built on the thug (THUGV1), so without a
+# row here it has its original's numbers and none of its nature. Sources, 2026-12-31: the CRE and ITM files of BG2:EE, IWD:EE and PST:EE
+# (cre_full.csv, itm_spl.py dump) and the 2nd edition books (PDF pages; MM = Monstrous Manual). VERIFIED unless marked.
+#   PLUS1IM, PLUS2IM, PLUS3IM  PST's own: hurt only by weapons of +1, +2, +3 or better (BG2's IMMUNE2 is +2, IMMUNE3 is +3)
+#   IMHOLDCR                   PST's own: cannot be held
+#   the XQI... items below     the mod's own, copies of PLUS1IM with the opcodes PST's spells and the originals' rings use
+# GEAR_ITEMS: item -> opcodes it blocks (101) and whether poison does nothing (173). 3 berserk, 5 charm, 24 horror, 25 poison, 39 sleep, 45 stun,
+# 55 slay, 76 feeblemind, 78 disease, 93 fatigue, 109 and 175 hold, 128 confusion, 134 petrify, 135 polymorph, 210 and 217 power words.
+# Hold Undead (SPWI307) is opcode 185 and works on the undead as before.
+GEAR_ITEMS = {
+    'XQIUND': ([3, 5, 24, 25, 39, 45, 55, 93, 109, 128, 134, 175, 210, 217], True),   # undead: BG2 and IWD RING95; MM p.315, p.312
+    'XQIGHO': ([5, 39], False),                                                       # ghouls and ghasts: sleep and charm only, MM p.131
+    'XQICON': ([3, 5, 24, 25, 39, 45, 78, 93, 109, 128, 175, 210, 217], True),        # animated armour: IWD BDCONSTR
+    'XQIFND': ([5, 24, 25, 76, 128, 135], True),                                      # fiends: BG2 RINGDEMN; no poison, Planescape MC I p.17, p.94
+}
+GEAR_REGEN = 'XQIREG'  # 1 hp every 3 seconds, 2 a round: BG2 REGHP2R, Planescape MC I p.29. PST's REGEN02 is 1 in 7 seconds
+# Weapons that burn or freeze for 1d6 more: BG2 FIREELEM, IWD SALFIRE and SALFROS. name: (PST weapon, damage type of opcode 12)
+GEAR_WEAPONS = {'XQF3D8': ('IMAC3D8', 0x80000), 'XQF1D8': ('IDAG1D8', 0x80000), 'XQC1D8': ('IDAG1D8', 0x20000)}
+# code: imm (weapons), mind (the items above), regen, wpn (GEAR_WEAPONS), and resistances in per cent (res_fire and res_cold count for the magic kinds too).
+# The copies for the low ambush bands have about half their original's hit points, so they need +1 where the original needs +2 [our choice].
+_ELEM, _LESSER = dict(imm='PLUS2IM'), dict(imm='PLUS1IM')                              # BG2 EL*01, IWD ELEM*; MM p.99, p.100: +2 or better
+_FIRE = dict(imm='PLUS2IM', wpn='XQF3D8', res_fire=100)                                # BG2 ELFIR01
+_ARMOUR = dict(mind='XQICON', res_fire=100, res_elec=50, res_magic=25, res_slash=50, res_pierce=50, res_missile=80)  # IWD CYANIMP1, TARNSEN
+_YUAN = dict(res_magic=20)                                                             # MM p.369
+_MARI = dict(imm='PLUS2IM', mind='XQIFND', res_fire=100, res_cold=50, res_elec=100, res_magic=70)  # BG2 DEMOSUM1; MM p.337: +2, 70 %
+_PIT = dict(imm='PLUS3IM', mind='XQIFND', regen=True, res_fire=100, res_cold=50, res_elec=0, res_magic=50)  # BG2 DEMPIT01; Planescape MC I p.17, p.29
+GEAR = {
+    'XQELES': _LESSER, 'XQELAS': _LESSER, 'XQELEL': _ELEM, 'XQELAL': _ELEM,
+    'XQRMAE': _ELEM, 'XQRMEE': _ELEM, 'XQRMWE': _ELEM, 'XQRMFE': _FIRE, 'XQBFIR': _FIRE,
+    'XQRMMA': dict(imm='PLUS1IM', res_fire=100),  # Planescape MC III p.70: like the ice one, which needs +1 and is immune to its own element [INFERRED]
+    'XQRSHM': dict(res_fire=100, res_cold=50, res_elec=100, res_slash=50, res_crush=90, res_pierce=50, res_missile=50),  # IWD SSHAMB; MM p.295
+    'XQPLAB': dict(_ARMOUR, imm='PLUS1IM'), 'XQPLAD': dict(_ARMOUR, imm='PLUS1IM'), 'XQPLAG': dict(_ARMOUR, imm='PLUS2IM'),
+    'XQSALF': dict(imm='PLUS1IM', wpn='XQF1D8', res_fire=100, res_cold=-12),  # IWD SALAMAND; MM p.103: +1 or better
+    'XQSALC': dict(wpn='XQC1D8', res_cold=100, res_fire=-50),                 # IWD FROSTSAL
+    'XQYUAN': _YUAN, 'XQYUAE': _YUAN,
+    'XQEYUA': dict(res_magic=20, res_fire=30, res_cold=30, res_elec=30, res_acid=30),  # BG2 ICYUAN01
+    'XQMARI': _MARI, 'XQBMAR': _MARI, 'XQBPIT': _PIT, 'XQBPTF': _PIT,
+    'XQBHRN': dict(mind='XQIFND'),  # the rest is PST's own Cornugon
+    'XQDEMO': dict(imm='PLUS3IM', mind='XQIFND', res_fire=100, res_cold=50, res_elec=100, res_magic=90, res_slash=10, res_crush=10, res_pierce=10,
+                   res_missile=10),  # BG2 DEMOGOR2
+    'XQMINL': dict(mind='IMHOLDCR'),  # IWD MINLRD's RING09
+    'XQSHAD': dict(mind='XQIUND'), 'XQCSHD': dict(mind='XQIUND'),  # PST's SHADOW already needs +1, regenerates and ignores cold; MM p.312
+    'XQGHOU': dict(mind='XQIGHO'), 'XQGHOF': dict(mind='XQIGHO'), 'XQTGHA': dict(mind='XQIGHO'),
+    # DN_SKEL already halves slashing and piercing and ignores cold; the originals halve arrows too
+    **{_r: dict(mind='XQIUND', res_missile=50) for _r, _c in C.items() if _c['tpl'] == 'DN_SKEL'},
+}
+# Nothing special in either source: orogs, beetles, minotaurs, lizard men (MM p.18, p.227, p.252, p.281)
+GEAR_NONE = {'XQOROG', 'XQOROE', 'XQOROC', 'XQUORO', 'XQUOROE', 'XQUOROC', 'XQBBET', 'XQCBEET', 'XQRHINO', 'XQMINO', 'XQEMIN', 'XQLIZM', 'XQLIZE',
+             'XQLIZB', 'XQLIZS'}
+assert {_r for _r, _c in C.items() if _c['port']} <= set(GEAR) | GEAR_NONE, 'a ported monster has no row in GEAR'
+for _r, _g in GEAR.items():
+    C[_r]['extra'] = {**C[_r]['extra'], **{k: v for k, v in _g.items() if k in EXTRA}}
+    C[_r]['gear'] = {k: v for k, v in _g.items() if k not in EXTRA}
 BASE_C, BASE_CASTERS = copy.deepcopy(C), copy.deepcopy(CASTERS)
 PLACED = []
 
@@ -2301,6 +2390,8 @@ THEN
 END
 '''
 BAF_UNDER_MELEE = UNDER_START + BAF_CAT_MELEE + UNDER_POST
+STAY_START = UNDER_START[:UNDER_START.index('IF\n  Global("Destroy_Cattys"')]  # only SavePlace(): for one who is made once and must not be cleared away
+BAF_UNDER_BOSS = STAY_START + BAF_CAT_MELEE + UNDER_POST
 
 
 def baf_under_caster(c):
@@ -2318,10 +2409,9 @@ def baf_baat_spawn(name):
     for px, py in BAAT_SPOTS[spec['spots']]:
         out.append('IF\n  True()\nTHEN\n')
         for _n, w, codes in BAAT_SQUADS[spec['hard']]:
-            offs = BAAT_FORM[len(codes)] if codes[0] in C else [(0, 0)] * len(codes)
             out.append(f'  RESPONSE #{w}\n')
-            for code, (dx, dy) in zip(codes, offs):
-                out.append(f'    CreateCreature("{code}",[{px + dx}.{py + dy}],0)\n')
+            for code in codes:
+                out.append(f'    CreateCreature("{code}",[{px}.{py}],0)\n')
             out.append('    Continue()\n')
         out.append('END\n\n')
     out.append(f'''IF
@@ -2335,11 +2425,11 @@ END
     return ''.join(out)
 
 
-# What the game's 1000FNDS gives Baator's fiends, except that ours look all round (LOS, not See): they keep to their spawn
-# point and go when AR1000 clears the last wave (Destroy_Fiends, a variable of that area; it is never set in the Outlands).
-BAAT_START = UNDER_START.replace('Global("Destroy_Cattys","AR2000",1)', 'Global("Destroy_Fiends","AR1000",1)')
+# What the game's 1000FNDS gives Baator's fiends, except that ours look all round (LOS, not See) and stay when AR1000 clears the last wave
+# (Destroy_Fiends): each of them is made once and waits for the party.
+BAAT_START = STAY_START
 BAAT_POST = UNDER_POST.replace('NearSavedLocationPST(5)', 'NearSavedLocationPST(10)')
-assert BAAT_START != UNDER_START and BAAT_POST != UNDER_POST
+assert BAAT_POST != UNDER_POST
 BAF_BAAT_MELEE = (BAAT_START + BAF_CAT_MELEE + BAAT_POST).replace(',40)', f',{BAAT_SIGHT})')
 
 
@@ -2394,10 +2484,10 @@ def baf_baat_caster(c):
     return (BAAT_START + caster_blocks(c) + BAAT_POST).replace(',40)', f',{BAAT_SIGHT})')
 
 
-def baf_outlands():
-    """The squads of the Outlands and the Pillar, once each, on top of BALDUR.BCS."""
+def baf_once(table):
+    """{area: [(global, extra trigger, spots)]}: each group is made once per save, on top of BALDUR.BCS."""
     out = ''
-    for area, var, extra, spots in [(a, *row) for a, rows in BAAT_ONCE.items() for row in rows]:
+    for area, var, extra, spots in [(a, *row) for a, rows in table.items() for row in rows]:
         made = ''.join(f'    CreateCreature("{r}",[{x}.{y}],{face})\n' for r, x, y, face in spots)
         out += (f'IF\n  AreaCheck("{area}")\n  Global("{var}","GLOBAL",0)\n' + (f'  {extra}\n' if extra else '')
                 + f'THEN\n  RESPONSE #100\n    SetGlobal("{var}","GLOBAL",1)\n{made}    Continue()\nEND\n\n')
@@ -2737,6 +2827,8 @@ def baf_trash_caster(c):
 # get to a spell. Our override takes that transition itself and casts while hostile; the actor's own general/default
 # scripts stay below for patrol, Die() globals and fighting by hand once the spells are gone. The AR0702 guards are
 # moved to team 49 by their script; copy that here because an override block can take the OnCreation pass first.
+# In the prison the guards attack on sight (0702GARD's See([PC])). Ours look for [PC] themselves, a bit further, to turn hostile before that. A
+# neutral creature has no NearestEnemyOf(), so SEES never matched here: 0702GARD's Attack won and the captain cast nothing at all (curst_captain.lua, 2026-12-31).
 CURST_COMMON = '''IF
   OnCreation()
   AreaCheck("AR0702")
@@ -2765,7 +2857,9 @@ END
 
 IF
   Allegiance(Myself,NEUTRAL)
-''' + SEES_BAF + '''
+  AreaCheck("AR0702")
+  LOS([PC],40)
+  !StateCheck([PC],STATE_INVISIBLE)
 THEN
   RESPONSE #100
     Enemy()
@@ -2805,9 +2899,10 @@ def baf_curst_caster(c):
     s = baf_caster(c)
     assert s.startswith(BAF_COMMON)
     out = CURST_COMMON + curst_heal_blocks(c)
+    # No "attack spells only above half hp" as for the Hive's: who had nothing to heal with matched no block below half and was left to
+    # 0702GARD's Attack for the rest of the fight. The heal blocks come first anyway.
     for block in s[len(BAF_COMMON):s.rindex('\nIF\n  True()\n')].split('\nIF\n')[1:]:
-        well = '' if 'HPPercentLT(Myself,50)' in block else '  !HPPercentLT(Myself,50)\n'
-        out += f'\nIF\n  Allegiance(Myself,ENEMY)\n{well}{block}'
+        out += f'\nIF\n  Allegiance(Myself,ENEMY)\n{block}'
     return out
 
 
@@ -2946,6 +3041,12 @@ def tp2_creature(res, c):
             p.append(f'  ADD_CRE_ITEM ~RNDTRE0{c["loot"]}~ #0 #0 #0 ~NONE~ ~INV5~')
     if c['rearm']:  # the template's items, but this weapon
         p.append(f'  REPLACE_CRE_ITEM ~{c["rearm"]}~ #0 #0 #0 ~NONE~ ~WEAPON1~ EQUIP')
+    gear = c.get('gear', {})
+    for item, slot in ((gear.get('imm'), 'RRING'), (GEAR_REGEN if gear.get('regen') else None, 'HELMET'), (gear.get('mind'), 'LRING')):
+        if item:  # the slots PST's own monsters have them in; REPLACE also drops what a keep=True template has there
+            p.append(f'  REPLACE_CRE_ITEM ~{item}~ #0 #0 #0 ~NONE~ ~{slot}~')
+    if c['tpl'].startswith('CORNUG') and gear.get('imm') and not gear.get('regen'):
+        p.append('  REMOVE_CRE_ITEM ~REGEN02~')  # the Cornugon's; a marilith does not regenerate (BG2 DEMOSUM1, MM p.337)
     for i, item in enumerate(c.get('items', ()), 1):
         # the Alley's charms and Murk bottle are one-use items: one charge, as CHOSMAGE and APPRENT2 carry theirs
         p.append(f'  ADD_CRE_ITEM ~{item}~ #1 #0 #0 ~NONE~ ~INV{i}~')
@@ -2953,6 +3054,8 @@ def tp2_creature(res, c):
         p.append(f'  WRITE_BYTE 0x{dict(st=0x238, dx=0x23C, co=0x23D)[k]:X} {c[k]}')
     for k, v in c.get('extra', {}).items():
         p.append(f'  WRITE_BYTE 0x{EXTRA[k][0]:X} {v & 255}')
+        if k in ('res_fire', 'res_cold'):  # magic fire and magic cold have bytes of their own; the game's monsters have the same number in both
+            p.append(f'  WRITE_BYTE 0x{dict(res_fire=0x5E, res_cold=0x5F)[k]:X} {v & 255}')
     if c['anim']:
         p.append(f'  WRITE_LONG 0x28 0x{c["anim"]:04X}')
         if not c['port']:  # ported monsters keep the template's
@@ -2996,6 +3099,30 @@ def tp2_items(which):
             out += ('  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 109 target = 2 timing = 0 parameter1 = 0 parameter2 = 2 '
                     f'duration = {c["hold"]} probability1 = 50 savingthrow = 4 END\n')
     return out
+
+
+def tpa_gear():
+    """The creature-only items of GEAR. Every component with a creature that needs one includes this file (with_gear)."""
+    out = '// The monsters\' own immunities: undroppable, unseen. Generated by research/tools/mapgen/modgen.py.\n'
+    eq = '  LPF ADD_ITEM_EQEFFECT INT_VAR opcode = {} target = 1 timing = 2 parameter1 = {} parameter2 = {} END\n'
+    for item, (blocks, poison) in GEAR_ITEMS.items():
+        out += f'COPY_EXISTING ~PLUS1IM.ITM~ ~override/{item}.ITM~\n  LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 120 END\n'
+        out += ''.join(eq.format(101, 0, op) for op in blocks) + (eq.format(173, 100, 0) if poison else '')
+    out += (f'COPY_EXISTING ~REGEN02.ITM~ ~override/{GEAR_REGEN}.ITM~\n  LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 98 END\n'
+            + eq.format(98, 3, 3))
+    for item, (base, kind) in GEAR_WEAPONS.items():
+        out += (f'COPY_EXISTING ~{base}.ITM~ ~override/{item}.ITM~\n  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 12 target = 2 timing = 1 '
+                f'parameter2 = {kind} dicenumber = 1 dicesize = 6 END\n')
+    return out
+
+
+def with_gear(tpa):
+    """A component's file, with gear.tpa included in front when one of its creatures carries something from there."""
+    if not any(f'~{i}~' in tpa for i in (*GEAR_ITEMS, GEAR_REGEN, *GEAR_WEAPONS)):
+        return tpa
+    head, rest = tpa.split('\n', 1)
+    assert head.startswith('//'), head
+    return f'{head}\nINCLUDE ~pst_encounters/lib/gear.tpa~\n{rest}'
 
 
 def tomb_ini(ar):
@@ -3272,19 +3399,19 @@ COMPILE ~pst_encounters/baf/cat~
 
 
 def tpa_ravel():
-    out = '''// Optional component: Ravel's Maze's wandering trigits (AR0610) are 18 trigits and one each of the six new creatures, so one in four is new. Generated by research/tools/mapgen/modgen.py.
+    out = '''// Optional component: Ravel's Maze's wandering trigits (AR0610) are now and then one of six new creatures, and one of each stands in the maze once. Generated by research/tools/mapgen/modgen.py.
 INCLUDE ~pst_encounters/lib/ports.tpa~
 COMPILE ~pst_encounters/baf/ravel~
 ''' + ''.join(tp2_creature(r, C[r]) for r in RAVEL_CRE)
-    tail = ','.join(['trigit'] * (RAVEL_KEEP - 1) + [r.lower() for r in RAVEL_POOL])
     for ar, sections in RAVEL.items():
         out += f'COPY_EXISTING ~{ar}.INI~ ~override~\n'
-        for section in sections:
+        for i, section in enumerate(sections):
+            tail = ','.join(['trigit'] * (RAVEL_KEEP - 1) + [r.lower() for r in ravel_list(i)])
             find = (f'~\\(\\[{section}\\][^[]*cre_file[ %TAB%]*=[ %TAB%]*trigit\\)[ %TAB%]*\\([%WNL%]\\)~')
             out += (f'  SET n = INDEX_BUFFER(CASE_INSENSITIVE {find})\n'
                     f'  PATCH_IF (n < 0) BEGIN PATCH_FAIL ~{ar}.INI: no trigit spawn [{section}], another mod changed it~ END\n'
                     f'  REPLACE_TEXTUALLY CASE_INSENSITIVE {find} ~\\1,{tail}\\2~\n')
-    return out
+    return out + 'EXTEND_TOP ~BALDUR.BCS~ ~pst_encounters/baf/ravel/XQRAVEL.baf~\n'
 
 
 def tpa_alley():
@@ -3470,7 +3597,7 @@ def tpa_undersigil():
 INCLUDE ~pst_encounters/lib/ports.tpa~
 COMPILE ~pst_encounters/baf/undersigil~
 ''' + tp2_items('under') + ''.join(tp2_creature(r, C[r]) for r in UNDER_CRE)
-    return out
+    return out + 'EXTEND_TOP ~BALDUR.BCS~ ~pst_encounters/baf/undersigil/XQUONCE.baf~\n'
 
 
 def tp2(maps):
@@ -3682,8 +3809,11 @@ def main():
     for name in UNDER_SCRIPTS:
         open(os.path.join(MOD, 'baf', 'undersigil', name + '.baf'), 'w').write(baf_under_spawn(name))
     open(os.path.join(MOD, 'baf', 'undersigil', 'XQUMELEE.baf'), 'w').write(BAF_UNDER_MELEE)
+    open(os.path.join(MOD, 'baf', 'undersigil', 'XQUBOSS.baf'), 'w').write(BAF_UNDER_BOSS)
+    open(os.path.join(MOD, 'baf', 'undersigil', 'XQUONCE.baf'), 'w').write(baf_once({UNDER: UNDER_ONCE}))
     for k in UNDER_AI:
         open(os.path.join(MOD, 'baf', 'undersigil', k + '.baf'), 'w').write(baf_under_caster(CASTERS[k]))
+    open(os.path.join(MOD, 'baf', 'ravel', 'XQRAVEL.baf'), 'w').write(baf_curst_add(RAVEL_ONCE))
     for k in CURST_CRE:
         open(os.path.join(MOD, 'baf', 'curst', k + '.baf'), 'w').write(baf_curst_caster(CASTERS[k]))
     open(os.path.join(MOD, 'baf', 'curst', 'XQCRSGON.baf'), 'w').write(CURST_GONE_SCRIPT)
@@ -3694,7 +3824,7 @@ def main():
         open(os.path.join(MOD, 'baf', 'baator', name + '.baf'), 'w').write(baf_baat_spawn(name))
     open(os.path.join(MOD, 'baf', 'baator', 'XQBMELEE.baf'), 'w').write(BAF_BAAT_MELEE)
     open(os.path.join(MOD, 'baf', 'baator', 'XQPILCUT.baf'), 'w').write(BAF_BAAT_CUT)
-    open(os.path.join(MOD, 'baf', 'baator', 'XQOUTL.baf'), 'w').write(baf_outlands())
+    open(os.path.join(MOD, 'baf', 'baator', 'XQOUTL.baf'), 'w').write(baf_once(BAAT_ONCE))
     for k in BAAT_AI:
         open(os.path.join(MOD, 'baf', 'baator', k + '.baf'), 'w').write((baf_baat_assault if k == 'XQBPTF' else baf_baat_caster)(CASTERS[k]))
     open(os.path.join(MOD, 'baf', 'escaped', 'XQEMELEE.baf'), 'w').write(baf_escaped())
@@ -3713,23 +3843,24 @@ def main():
     main_tp2, ports_tpa, main_tpa = tp2(maps)
     open(os.path.join(MOD, 'pst_encounters.tp2'), 'w').write(main_tp2)
     open(os.path.join(MOD, 'lib', 'ports.tpa'), 'w').write(ports_tpa)
-    open(os.path.join(MOD, 'lib', 'main.tpa'), 'w').write(main_tpa)
-    open(os.path.join(MOD, 'lib', 'mausoleum.tpa'), 'w').write(tpa_mausoleum())
-    open(os.path.join(MOD, 'lib', 'hive.tpa'), 'w').write(tpa_hive())
-    open(os.path.join(MOD, 'lib', 'tenement.tpa'), 'w').write(tpa_tenement())
-    open(os.path.join(MOD, 'lib', 'dustman.tpa'), 'w').write(tpa_dust())
-    open(os.path.join(MOD, 'lib', 'collector.tpa'), 'w').write(tpa_collector())
-    open(os.path.join(MOD, 'lib', 'catacomb.tpa'), 'w').write(tpa_catacomb())
-    open(os.path.join(MOD, 'lib', 'warrens.tpa'), 'w').write(tpa_warrens())
-    open(os.path.join(MOD, 'lib', 'ravel.tpa'), 'w').write(tpa_ravel())
-    open(os.path.join(MOD, 'lib', 'alley.tpa'), 'w').write(tpa_alley())
-    open(os.path.join(MOD, 'lib', 'undersigil.tpa'), 'w').write(tpa_undersigil())
-    open(os.path.join(MOD, 'lib', 'curst.tpa'), 'w').write(tpa_curst())
-    open(os.path.join(MOD, 'lib', 'wererats.tpa'), 'w').write(tpa_wererats())
-    open(os.path.join(MOD, 'lib', 'wereratmages.tpa'), 'w').write(tpa_wererat_mages())
-    open(os.path.join(MOD, 'lib', 'baator.tpa'), 'w').write(tpa_baator())
-    open(os.path.join(MOD, 'lib', 'escaped.tpa'), 'w').write(tpa_escaped())
-    open(os.path.join(MOD, 'lib', 'deadnations.tpa'), 'w').write(tpa_dead())
+    open(os.path.join(MOD, 'lib', 'main.tpa'), 'w').write(with_gear(main_tpa))
+    open(os.path.join(MOD, 'lib', 'gear.tpa'), 'w').write(tpa_gear())
+    open(os.path.join(MOD, 'lib', 'mausoleum.tpa'), 'w').write(with_gear(tpa_mausoleum()))
+    open(os.path.join(MOD, 'lib', 'hive.tpa'), 'w').write(with_gear(tpa_hive()))
+    open(os.path.join(MOD, 'lib', 'tenement.tpa'), 'w').write(with_gear(tpa_tenement()))
+    open(os.path.join(MOD, 'lib', 'dustman.tpa'), 'w').write(with_gear(tpa_dust()))
+    open(os.path.join(MOD, 'lib', 'collector.tpa'), 'w').write(with_gear(tpa_collector()))
+    open(os.path.join(MOD, 'lib', 'catacomb.tpa'), 'w').write(with_gear(tpa_catacomb()))
+    open(os.path.join(MOD, 'lib', 'warrens.tpa'), 'w').write(with_gear(tpa_warrens()))
+    open(os.path.join(MOD, 'lib', 'ravel.tpa'), 'w').write(with_gear(tpa_ravel()))
+    open(os.path.join(MOD, 'lib', 'alley.tpa'), 'w').write(with_gear(tpa_alley()))
+    open(os.path.join(MOD, 'lib', 'undersigil.tpa'), 'w').write(with_gear(tpa_undersigil()))
+    open(os.path.join(MOD, 'lib', 'curst.tpa'), 'w').write(with_gear(tpa_curst()))
+    open(os.path.join(MOD, 'lib', 'wererats.tpa'), 'w').write(with_gear(tpa_wererats()))
+    open(os.path.join(MOD, 'lib', 'wereratmages.tpa'), 'w').write(with_gear(tpa_wererat_mages()))
+    open(os.path.join(MOD, 'lib', 'baator.tpa'), 'w').write(with_gear(tpa_baator()))
+    open(os.path.join(MOD, 'lib', 'escaped.tpa'), 'w').write(with_gear(tpa_escaped()))
+    open(os.path.join(MOD, 'lib', 'deadnations.tpa'), 'w').write(with_gear(tpa_dead()))
     # area files
     for m in maps:
         a = m['area']

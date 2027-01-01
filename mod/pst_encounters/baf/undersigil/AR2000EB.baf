@@ -339,9 +339,6 @@ THEN
     CreateCreature("XQURDR",[2436.872],0)
     CreateCreature("XQURDR",[2468.872],0)
     Continue()
-  RESPONSE #5
-    CreateCreature("XQMARI",[2436.856],0)
-    Continue()
 END
 
 IF
@@ -684,9 +681,6 @@ THEN
     CreateCreature("XQUMRB",[3128.684],0)
     CreateCreature("XQURDR",[3160.684],0)
     CreateCreature("XQURDR",[3192.684],0)
-    Continue()
-  RESPONSE #5
-    CreateCreature("XQMARI",[3160.668],0)
     Continue()
 END
 
@@ -1031,9 +1025,6 @@ THEN
     CreateCreature("XQURDR",[3244.1762],0)
     CreateCreature("XQURDR",[3276.1762],0)
     Continue()
-  RESPONSE #5
-    CreateCreature("XQMARI",[3244.1746],0)
-    Continue()
 END
 
 IF
@@ -1376,9 +1367,6 @@ THEN
     CreateCreature("XQUMRB",[4248.2394],0)
     CreateCreature("XQURDR",[4280.2394],0)
     CreateCreature("XQURDR",[4312.2394],0)
-    Continue()
-  RESPONSE #5
-    CreateCreature("XQMARI",[4280.2378],0)
     Continue()
 END
 
@@ -1723,9 +1711,6 @@ THEN
     CreateCreature("XQURDR",[2644.3160],0)
     CreateCreature("XQURDR",[2676.3160],0)
     Continue()
-  RESPONSE #5
-    CreateCreature("XQMARI",[2644.3144],0)
-    Continue()
 END
 
 IF
@@ -2069,9 +2054,6 @@ THEN
     CreateCreature("XQURDR",[504.2330],0)
     CreateCreature("XQURDR",[536.2330],0)
     Continue()
-  RESPONSE #5
-    CreateCreature("XQMARI",[504.2314],0)
-    Continue()
 END
 
 IF
@@ -2414,9 +2396,6 @@ THEN
     CreateCreature("XQUMRB",[1275.1680],0)
     CreateCreature("XQURDR",[1307.1680],0)
     CreateCreature("XQURDR",[1339.1680],0)
-    Continue()
-  RESPONSE #5
-    CreateCreature("XQMARI",[1307.1664],0)
     Continue()
 END
 

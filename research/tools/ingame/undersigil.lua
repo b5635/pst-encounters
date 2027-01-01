@@ -12,7 +12,7 @@ local TIER = {['Larval Worm'] = 6, ['Trelon'] = 6, ['Black Beetle'] = 6, ['Coppe
               ['Fire Salamander'] = 7, ['Frost Salamander'] = 7, ['Minotaur'] = 7,
               ['Undersigil Battlemage'] = 7, ['Undersigil Cleric'] = 7, ['Undersigil Marauder'] = 7,
               ['Rhinoceros Beetle'] = 8, ['Lizardman Brute'] = 8,
-              ['Marilith'] = 9, ['Greater Glabrezu'] = 9}
+              ['Greater Glabrezu'] = 9}
 -- The Demogorgon and Minotaur Lord CREs stay installed but are not in the spawn tables, so they are not allowed here.
 local DEEP = {['Greater Glabrezu'] = true}
 local WORM_BASE = {{1016, 719}, {1064, 754}, {972, 753}, {989, 792}, {1064, 799}}
@@ -31,6 +31,7 @@ local function party()
 end
 local function isbase(name, x, y)
   if name == 'Sohmien' then return true end
+  if name == 'Marilith' then return band >= 9 and math.abs(x - 3700) < 250 and math.abs(y - 3150) < 200 end  -- the boss, not rolled
   if name == 'Larval Worm' then
     for _, p in ipairs(WORM_BASE) do
       if math.abs(x - p[1]) < 30 and math.abs(y - p[2]) < 30 then return true end
