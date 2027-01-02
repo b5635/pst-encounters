@@ -13,24 +13,24 @@ URL = 'https://b5635.github.io/pst-encounters/'
 REPO = 'https://github.com/b5635/pst-encounters'
 E = html.escape
 
-# The optional parts in the order you reach them: page, title, the Nameless One's level, one line, picture of the place, one of its new enemies.
+# The optional parts in the order you reach them: page, title, one line, picture of the place, one of its new enemies.
 AREAS = [
-    ('mausoleum.html', 'Mausoleum', '3-4', 'Skeleton priests, a mage, a ghast, and two Bone Fiends beside Strahan.', 'tomb_10_after.jpg', 'xqtnec'),
-    ('hive.html', 'Hive casters', '3+', 'One Hive Thug in three is a priest or a wizard.', 'part_11_AR0300_2_after.jpg', 'xqhwiz'),
-    ('dustmen.html', 'Dustman casters', '3+', 'One nameless Dustman in three knows a spell or two.', 'part_13_AR0205_1_after.jpg', 'xqdm1'),
-    ('collectors.html', 'Collector mages', '3+', 'Hit a Collector and he hits back with Magic Missile.', 'part_14_AR0101_5_after.jpg', 'xqcrma'),
-    ('alley.html', 'Alley of Dangerous Angles', '3-5', 'Both gang leaders are level 6, and their gangs have mages.', 'part_18_AR0301_14_after.jpg', 'xqkryst'),
-    ('tenement.html', 'Tenement of Thugs', '6-8', 'Seven mages instead of one, and eleven recruits. Your ally Sybil is tougher too.', 'part_12_AR0403_3_after.jpg', 'xqsdmag'),
-    ('trashwarrens.html', 'Trash Warrens and village thugs', '6', 'Mages, priests and bariaur brutes among the thugs.', 'part_16_AR0108_2_after.jpg', 'xqtmbr'),
-    ('catacombs.html', 'Catacombs', '6-7', 'Two empty crypts now hold undead and a level 9 boss each.', 'part_15_AR1403_1_after.jpg', 'xqcsam'),
-    ('deadnations.html', 'Dead Nations', '7', 'Skeleton priests and mages, and Acaste can paralyse you.', 'part_25_AR1500_2_after.jpg', 'xqdnpr'),
-    ('wererats.html', 'Wererat shamans', '7', 'One wererat in four in the Warrens of Thought is a priest.', 'part_21_AR1600_3_after.jpg', 'xqwshm'),
-    ('wereratmages.html', 'Wererat mages', '8', "Three of the ten wererats in Lothar's dungeon are mages.", 'part_22_AR0508_1_after.jpg', 'xqwrmg'),
-    ('undersigil.html', 'Undersigil', '8+', 'Orogs, minotaurs, salamanders, lizardmen, and a marilith.', 'part_AR2000_1_after.jpg', 'xqmino'),
-    ('ravel.html', "Ravel's Maze", '11-12', 'Five elementals and a shambling mound in the hedges.', 'part_17_AR0610_14_after.jpg', 'xqrmfe'),
-    ('curst.html', 'Curst', '12-13', 'Mage officers in the prison, and a captain at Vhailor\'s cell.', 'part_20_AR0702_1_after.jpg', 'xqccap'),
-    ('escaped.html', 'Escaped prisoners', '12-13', 'Nine of them are loose in the caves under Curst.', 'part_24_AR0708_1_after.jpg', 'xqeyua'),
-    ('baator.html', 'Baator and the Outlands', '14', 'Horned devils, a marilith and a pit fiend.', 'part_AR1001_4_after.jpg', 'xqbpit'),
+    ('mausoleum.html', 'Mausoleum', 'Skeleton priests, a mage, a ghast, and two Bone Fiends beside Strahan.', 'tomb_10_after.jpg', 'xqtnec'),
+    ('hive.html', 'Hive casters', 'One Hive Thug in three is a priest or a wizard.', 'part_11_AR0300_2_after.jpg', 'xqhwiz'),
+    ('dustmen.html', 'Dustman casters', 'One nameless Dustman in three knows a spell or two.', 'part_13_AR0205_1_after.jpg', 'xqdm1'),
+    ('collectors.html', 'Collector mages', 'Hit a Collector and he hits back with Magic Missile.', 'part_14_AR0101_5_after.jpg', 'xqcrma'),
+    ('alley.html', 'Alley of Dangerous Angles', 'Both gang leaders are tougher, and their gangs have mages.', 'part_18_AR0301_14_after.jpg', 'xqkryst'),
+    ('tenement.html', 'Tenement of Thugs', 'Seven mages instead of one, and eleven recruits. Your ally Sybil is tougher too.', 'part_12_AR0403_3_after.jpg', 'xqsdmag'),
+    ('trashwarrens.html', 'Trash Warrens and village thugs', 'Mages, priests and bariaur brutes among the thugs.', 'part_16_AR0108_2_after.jpg', 'xqtmbr'),
+    ('catacombs.html', 'Catacombs', 'Two empty crypts now hold undead and a boss each.', 'part_15_AR1403_1_after.jpg', 'xqcsam'),
+    ('deadnations.html', 'Dead Nations', 'Skeleton priests and mages, and Acaste can paralyse you.', 'part_25_AR1500_2_after.jpg', 'xqdnpr'),
+    ('wererats.html', 'Wererat shamans', 'One wererat in four in the Warrens of Thought is a priest.', 'part_21_AR1600_3_after.jpg', 'xqwshm'),
+    ('wereratmages.html', 'Wererat mages', "Three of the ten wererats in Lothar's dungeon are mages.", 'part_22_AR0508_1_after.jpg', 'xqwrmg'),
+    ('undersigil.html', 'Undersigil', 'Orogs, minotaurs, salamanders, lizardmen, and a marilith.', 'part_AR2000_1_after.jpg', 'xqmino'),
+    ('ravel.html', "Ravel's Maze", 'Five elementals and a shambling mound in the hedges.', 'part_17_AR0610_14_after.jpg', 'xqrmfe'),
+    ('curst.html', 'Curst', 'Mage officers in the prison, and a captain at Vhailor\'s cell.', 'part_20_AR0702_1_after.jpg', 'xqccap'),
+    ('escaped.html', 'Escaped prisoners', 'Nine of them are loose in the caves under Curst.', 'part_24_AR0708_1_after.jpg', 'xqeyua'),
+    ('baator.html', 'Baator and the Outlands', 'Horned devils, a marilith and a pit fiend.', 'part_AR1001_4_after.jpg', 'xqbpit'),
 ]
 # The header of every page: (id, text, path from docs/).
 NAV = [('ambushes', 'Ambushes', 'pst_encounters/ambushes.html'), ('areas', 'Areas', None),
@@ -46,8 +46,8 @@ def frame(path, title, body, desc='', here='', picture='nexus/fight_3_orogs.jpg'
         if to:
             nav += f'<a href="{up}{to}"{on}>{text}</a>'
         else:
-            rows = ''.join(f'<a href="{up}pst_encounters/{f}"{" class=on" if f == here else ""}><b>{E(t)}</b><span>Level {lv}</span></a>'
-                           for f, t, lv, *_ in AREAS)
+            rows = ''.join(f'<a href="{up}pst_encounters/{f}"{" class=on" if f == here else ""}><b>{E(t)}</b></a>'
+                           for f, t, *_ in AREAS)
             nav += f'<details><summary{on}>{text}</summary><div class=menu>{rows}</div></details>'
     name = title if path == 'index.html' else f'{title} - Planescape Torment Encounters'
     about = E(desc or 'An enemy overhaul for Planescape: Torment: Enhanced Edition.')
@@ -91,8 +91,8 @@ def neighbours(file):
     out = ''
     for j, word in ((i - 1, 'Before this'), (i + 1, 'After this')):
         if 0 <= j < len(AREAS):
-            f, t, lv, _, pic, _ = AREAS[j]
-            out += f'<a href="{f}"><img src="img/{pic}" alt="" loading=lazy><span>{word}</span><b>{E(t)}</b><i>Level {lv}</i></a>'
+            f, t, _, pic, _ = AREAS[j]
+            out += f'<a href="{f}"><img src="img/{pic}" alt="" loading=lazy><span>{word}</span><b>{E(t)}</b></a>'
     return f'<nav class=next aria-label="Other areas">{out}</nav>'
 
 

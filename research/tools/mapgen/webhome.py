@@ -43,9 +43,9 @@ def home():
     kinds = len({modgen.C[r]['name'] for r in enemies()})
     crowd = ''.join(f'<a href="{P}{to}"><div class=ring><img src="{P}img/cre_{c}.png" alt=""></div>{E(n)}</a>' for c, n, to in CROWD)
     fights = ''.join(f'<figure><img src="nexus/{f}.jpg" alt="{E(t)}" loading=lazy><figcaption>{E(t)}</figcaption></figure>' for f, t in FIGHTS)
-    areas = ''.join(f'<a href="{P}{f}"><span class=pic><img src="{P}img/{pic}" alt="" loading=lazy><i>Level {lv}</i>'
+    areas = ''.join(f'<a href="{P}{f}"><span class=pic><img src="{P}img/{pic}" alt="" loading=lazy>'
                     f'<span class=ring><img src="{P}img/cre_{spr}.png" alt="" loading=lazy></span></span><b>{E(t)}</b><span>{E(about)}</span></a>'
-                    for f, t, lv, about, pic, spr in L.AREAS)
+                    for f, t, about, pic, spr in L.AREAS)
     loot = ''.join(f'<a href="{P}{page}"><div class=ring><img src="{P}img/cre_{c.lower()}.png" alt="" loading=lazy></div>'
                    f'<div><b>{E(modgen.C[c]["name"])}</b><i>{E(where)}</i><span>{E(L.drops(modgen.C[c], SPELLS))}</span></div></a>' for c, where, page in LOOT)
     maps = ''.join(f'<a href="{P}img/{m[0].lower()}.jpg"><img src="{P}img/{m[0].lower()}.jpg" alt="Ambush map {m[0]}" loading=lazy></a>' for m in mapset.maps())
@@ -62,7 +62,7 @@ monsters from Baldur's Gate II and Icewind Dale.</p><div class=row>{crowd}</div>
 <p><a href="{P}mausoleum.html">See the rest of the Mausoleum</a></p></div>
 {L.compare('tomb_10_before.jpg', 'tomb_10_after.jpg', (760, 570), 'Strahan, 6 skeleton workers', 'Strahan, 2 Bone Fiends, a priest, a guardian, 2 workers', up=P)}</div></section>
 <section id=parts><h2>{len(L.AREAS)} areas changed</h2>
-<p class=intro>Install all of them or only the ones you want. In order of the Nameless One's level when you get there.</p>
+<p class=intro>Install all of them or only the ones you want. They're in the order you reach them.</p>
 <div class=areas>{areas}</div></section>
 <section id=loot><h2>Bosses with loot</h2>
 <p class=intro>Each one comes once per save. This is what they drop.</p>

@@ -508,7 +508,7 @@ def build(only=()):
 
 def page(file, no, lede, middle, new, old, level, where, save, clip=''):
     """Every part's page, the Mausoleum's too: the same pieces in the same order."""
-    _, title, _, _, picture, _ = next(a for a in L.AREAS if a[0] == file)
+    _, title, _, picture, _ = next(a for a in L.AREAS if a[0] == file)
     middle = middle.replace(f'<h2>{E(title)}</h2>', '<h2>Where they are</h2>')  # one area, named the same as the page
     film = f'<section><h2>Watch it</h2>{clip}</section>' if clip else ''
     L.frame('pst_encounters/' + file, title, f'''{L.head(title, E(lede), 'img/' + picture, L.component(no))}

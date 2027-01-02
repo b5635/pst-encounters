@@ -19,6 +19,7 @@ Do not undo these without asking. New decisions go here with a date.
 - Party level, where and "your save" go at the end of an area page. No "What it was like" or "What you face now".
 - Show what bosses drop. The cards on the main page each show one of the new enemies.
 - Short and plain. No notes on how the page was made.
+- No levels on links and cards (menu, previous and next, main page). The party level is only in "Before you install" (2027-01-01).
 - Sybil in the Tenement is an ally who can join the fight, not an enemy. She has a section of her own with a green ring, and no loot (2027-01-01).
 
 ## Fights
