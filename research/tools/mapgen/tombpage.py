@@ -11,23 +11,22 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), 'editor'), os.path.dirname(HERE)]
-import modgen, pages  # noqa: E402
+import modgen, pages, weblook as L  # noqa: E402
 import editor_data as D  # noqa: E402
 
 E = pages.E
 # modgen.TOMB group (its name up to the colon) -> title on the page, what is different
 ROOMS = [
-    ("Strahan's door", "Strahan's door", "The last fight before Strahan. The necromancer opens with Shroud of Shadows, and she's the one enemy here "
-     "who's still alive. Kill her once and she stays dead."),
-    ('Crypt 7', 'The mage\'s crypt', "The mage has no weapon. It throws Magic Missile, Chromatic Orb and Blindness while three skeletons keep you busy."),
-    ('Crypt 8', 'The workers\' crypt', "This one keeps the game's own skeletons, there are just more of them."),
-    ('Crypts 5 and 6', 'The priest\'s crypts', "The priest carries a mace, curses you, then uses Spiritual Hammer. Two guardians and two skeletons go with it."),
-    ('Crypt 12', 'The guardians\' crypt', 'Guardians are tougher skeletons in armour.'),
-    ('Junction', 'The junction', "Same giant skeleton as before."),
-    ('Crypt 9', 'The ghast\'s crypt', "Half of the ghast's hits can paralyse you for a round (6 seconds), unless you save against death."),
-    ('Crypts 1 to 3', 'The armed skeletons', "Three of them now carry swords and axes, and there's one more than before."),
-    ('trap', 'The ambush in the east corridor', "Walk into the middle and four skeletons with swords and axes come at you from both ends."),
-    ('Inner sanctum', "Strahan's sanctum", "Strahan is the same as before. Two Bone Fiends, a guardian and a priest now stand with him."),
+    ("Strahan's door", "Strahan's door", "She opens with Shroud of Shadows. She's the only one down here who's still alive, so she stays dead."),
+    ('Crypt 7', 'The mage\'s crypt', "Magic Missile, Chromatic Orb and Blindness from the back while three skeletons keep you busy."),
+    ('Crypt 8', 'The workers\' crypt', "The game's own skeletons, just more of them."),
+    ('Crypts 5 and 6', 'The priest\'s crypts', "The priest curses you, then throws Spiritual Hammers."),
+    ('Crypt 12', 'The guardians\' crypt', 'Guardians are tougher and wear armour.'),
+    ('Junction', 'The junction', "Nothing changed here."),
+    ('Crypt 9', 'The ghast\'s crypt', "Half of its hits paralyse you for a round (6 seconds) unless you save against death."),
+    ('Crypts 1 to 3', 'The armed skeletons', "Three of them carry swords and axes now."),
+    ('trap', 'The east corridor', "Walk into the middle and they come at you from both ends."),
+    ('Inner sanctum', "Strahan's sanctum", "Strahan himself is the same as before."),
 ]
 
 
@@ -90,9 +89,11 @@ def old_card(label, note, *cres):
     d = {k: '-'.join(str(v) for v in sorted({min(a[k] for a in all_), max(a[k] for a in all_)})) for k in ('hp_max', 'ac_effective', 'thac0', 'xp')}
     name = f'cre_{res.lower()}.png'
     open(os.path.join(pages.IMG, name), 'wb').write(s['png'])
-    return (f'<div class=cre><img class=spr src="img/{name}" alt="{E(label)}"><div><h4>{E(label)}</h4>'
-            f'<p class=stats>HP {d["hp_max"]} · AC {d["ac_effective"]} · THAC0 {d["thac0"]} · {d["xp"]} XP</p>'
-            f'<p class=stats>{E(note)}</p></div></div>')
+    return old_html(name, label, note, d['hp_max'], d['ac_effective'], d['thac0'], d['xp'])
+
+
+def old_html(img, label, note, hp, ac, thac0, xp):
+    return L.creature('img/' + img, label, [('HP', hp), ('AC', ac), ('THAC0', thac0), ('XP', f'{int(xp):,}' if str(xp).isdigit() else xp)], note=note)
 
 
 def build():
@@ -103,57 +104,42 @@ def build():
     big = big.crop((int(x0), int(y0), int(x0 + dw), int(y0 + dh)))
     big.thumbnail((1500, 1500), Image.LANCZOS)
     big.save(os.path.join(pages.IMG, 'tomb_map.jpg'), quality=80, optimize=True)
-    dots, rooms, table = '', '', ''
-    total = [0, 0]
-    for n, (key, title, text) in enumerate(ROOMS, 1):
+    dots, rooms, total = '', [], [0, 0]
+    for n, (key, title, _text) in enumerate(ROOMS, 1):
         area, before, after = got[key]
         box = frame(area, before + after)
-        w, h = scene(area, box, before, f'tomb_{n}_before.jpg')
+        size = scene(area, box, before, f'tomb_{n}_before.jpg')
         scene(area, box, after, f'tomb_{n}_after.jpg')
         total[0] += sum(c['cre'] != 'STRAHAN' for c in before)
         total[1] += sum(c['cre'] != 'STRAHAN' for c in after)
         if area == 'AR0208':
-            cx = (sum(c['x'] for c in after) / len(after) - x0) / dw * 100
-            cy = (sum(c['y'] for c in after) / len(after) - y0) / dh * 100
-            dots += f'<a href="#room{n}" style="left:{cx:.1f}%;top:{cy:.1f}%" title="{E(title)}">{n}</a>'
-        table += f'<tr><td><a href="#room{n}">{n}. {E(title)}</a></td><td>{E(who(before))}</td><td>{E(who(after))}</td></tr>'
-        pic = lambda t, c: (f'<figure><img src="img/tomb_{n}_{t}.jpg" width={w} height={h} loading=lazy alt="{E(title)}, {t}: {E(who(c))}">'
-                            f'<figcaption><b>{t.capitalize()}:</b> {E(who(c))}</figcaption></figure>')
-        rooms += (f'<div class=map id="room{n}"><h3>{n}. {E(title)}</h3><p>{E(text)}</p>'
-                  f'<div class=ba>{pic("before", before)}{pic("after", after)}</div></div>')
+            dots += L.marker(n, (sum(c['x'] for c in after) / len(after) - x0) / dw * 100,
+                             (sum(c['y'] for c in after) / len(after) - y0) / dh * 100, f'room{n}', title)
+        rooms.append((size, who(before), who(after)))
+    old = (old_card('Skeleton Worker', 'Still in some of the crypts.', 'SKELW1', 'SKELW3', 'SKELW4', 'SKELW5')
+           + old_card('Giant Skeleton', 'Both are still here.', 'SKELG1'))
+    write(rooms, L.board('tomb_map.jpg', big.size, "Map of the Mausoleum's crypts", dots), total, old)
+
+
+def write(rooms, board, total, old):
+    """The page itself. rooms: [(picture size, who before, who after)] in the order of ROOMS."""
+    spots = ''.join(f'<div class=spot id=room{n}><h3><span class=num>{n}</span>{E(title)}</h3><p>{E(text)}</p>'
+                    + (L.compare(f'tomb_{n}_before.jpg', f'tomb_{n}_after.jpg', size, b, a) if b != a
+                       else L.shot(f'img/tomb_{n}_after.jpg', L.cap(a), size=size)) + '</div>'
+                    for n, ((_k, title, text), (size, b, a)) in enumerate(zip(ROOMS, rooms), 1))
     label = {'XQTSKS': 'sword', 'XQTSKA': 'axe', 'XQTGUS': 'sword', 'XQTGUA': 'axe'}
     order = ['XQTNEC', 'XQTFND', 'XQTPRI', 'XQTMAG', 'XQTGHA', 'XQTGUS', 'XQTGUA', 'XQTSKS', 'XQTSKA']
     assert set(order) == {r for r, c in modgen.C.items() if c['tomb']}
-    new = ''.join(pages.creature_card(r, label.get(r, ''), None) for r in order)
-    old = (old_card('Skeleton Worker', 'Still in some of the crypts.', 'SKELW1', 'SKELW3', 'SKELW4', 'SKELW5')
-           + old_card('Giant Skeleton', 'Both are still here.', 'SKELG1'))
-    from partpages import CSS
-    pages.page('mausoleum.html', 'Mausoleum', f'''{CSS}<h1>Mausoleum</h1>
-<p>Strahan's crypt has a proper mix of undead now: {total[1]} of them, where there were {total[0]} of nearly the same skeleton.</p>
-<dl class=facts><dt>Party level</dt><dd>3 to 4 in our saves. The necromancer at Strahan's door is level 7, so leave her for last.</dd>
-<dt>Where</dt><dd>Mausoleum (AR0208) and the inner sanctum (AR0209)</dd>
-<dt>Your save</dt><dd>Works in any save, as the crypts refill.</dd></dl>
-<h2>What it was like</h2>
-<p>It's an early dungeon next to the Mortuary. The Guardian Spirit asks you to find out who disturbs the dead, and the
-answer is Strahan Runeshadow, a necromancer in the back. On the way you hack through skeleton workers with 10 to 15 hit points that keep
-coming back until he dies. Two giant skeletons are the only other enemies.</p>
-<h2>What you face now</h2>
-<p>Skeletons with swords and axes, armoured guardians, two priests, a mage, a ghast, and two Bone Fiends next to Strahan. They still come
-back while he lives and fall when he dies. The necromancer at his door is the exception: she's alive, and she stays dead once you
-kill her. The spirit, Strahan and the quest are the same.</p>
-<h2>Watch it</h2>
-{pages.short('-VniRwP0V60', 'Revamping the Necromancer Dungeon in Planescape Torment')}
-<h2>Where everyone is</h2>
-<p>Pick a number to see that room. Number {len(ROOMS)}, the sanctum, is behind Strahan's door and has a map of its own.</p>
-<div class=over><img src="img/tomb_map.jpg" width={big.width} height={big.height} alt="Map of the Mausoleum's crypts">{dots}</div>
-<div class=scroll><table><tr><th>Room</th><th>Before</th><th>Now</th></tr>{table}</table></div>
-<h2>Room by room</h2>
-{rooms}
-<h2>The new enemies</h2>
-<div class=cards>{new}</div>
-<h2>The originals</h2>
-<div class=cards>{old}</div>
-<p class=note>Optional, number 10 in the installer. Works with or without the ambushes.</p>''')
+    new = pages.cards([(r, label.get(r, '')) for r in order])
+    from partpages import page
+    page('mausoleum.html', 10,
+         f"Strahan's crypt holds {total[1]} enemies instead of {total[0]}, and they're no longer all the same skeleton. They keep coming back until he dies. "
+         "The necromancer at his door is level 7, so leave her for last.",
+         f'''<section><h2>Where everyone is</h2>{board}
+<p class=note>Press a number to see that room. Number {len(ROOMS)} is behind Strahan's door.</p></section>
+<section class=flush><div class=spots>{spots}</div></section>''', new, old, '3 to 4', 'Mausoleum (AR0208) and the inner sanctum (AR0209)',
+         "Works in any save, as the crypts refill. If you've already killed Strahan, they stay empty.",
+         pages.short('-VniRwP0V60', 'Revamping the Necromancer Dungeon in Planescape Torment'))
     print('mausoleum.html:', total[0], '->', total[1])
 
 

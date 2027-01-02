@@ -14,8 +14,8 @@ You must know which of the three it is before you change it.
 
 `modgen.PARTS` lists each optional component with its number, title and the areas whose enemies it changes. The editor's modded filter reads it,
 so a new component without a row would show its areas as untouched. `check.py` compares it with the areas the written `.tpa` and `.baf` files
-name, and fails on a difference. The website page needs an entry in `partpages.PARTS` with the same number and title: party level, what the place was
-like, what you face now. The maps and the before/after pictures come from the game files (`pstee_clean` against `pstee_sandbox`), so
+name, and fails on a difference. The website page needs an entry in `partpages.PARTS` with the same number and title (what you meet, party level,
+your save) and a row in `weblook.AREAS` for the menu and the main page. The maps and the before/after pictures come from the game files (`pstee_clean` against `pstee_sandbox`), so
 reinstall the sandbox with every component first: `sbinstall.py 1 10 11 ... 23`. Look at the pictures afterwards. Walkable ground reaches
 under the black edges and behind walls, and `check.py` can't see that.
 

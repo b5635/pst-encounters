@@ -6,6 +6,8 @@ The 4B release dropped west_south_1 and diagonal_3 from both sets and G east_wes
 Art sets: G2/K2 = FLUX.2 klein 4B + pstsigil_v1_2000 (first release). G9/K9 = klein 9B Q4 + pstsigil9b_v1_2000
 (owner chose the 9B maps, 2026-12-18). G9 east_west_3 uses the r_0300 style ref: with r_0401 the 9B copies the ref.
 """
+import os
+
 G, K = 'G9', 'K9'  # art sets in use
 KINDS = ['south_open', 'east_west', 'west_south', 'diagonal']
 # Picks for the 9B sets (owner, 2026-12-18): every G map except east_west 2 and diagonal 2. K diagonal 1 (AR9511) was
@@ -45,6 +47,8 @@ STREET = {
 def _street(key, size=(1280, 960)):
     from PIL import Image, ImageDraw
     path = f'E:/pst-mapgen/final/{key[0]}/{key[0]}_{key[1]}_{key[2]}_street.png'
+    if not os.path.isdir(os.path.dirname(path)):  # not on the owner's PC: the website only wants the names
+        return path
     im = Image.new('L', size, 0)
     for poly in STREET[key]:
         ImageDraw.Draw(im).polygon(poly, fill=255)

@@ -4,188 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planescape Torment Encounters</title>
-<meta name="description" content="Random ambushes on the streets of Sigil for Planescape: Torment: Enhanced Edition.">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#141312;color:#e6dfd2;font:17px/1.6 "Segoe UI",system-ui,sans-serif}
-a{color:#e0a54e}
-nav{background:#0f0e0d;border-bottom:1px solid #2c2822;padding:10px 20px;
-  display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px}
-nav a{text-decoration:none;color:#b5ab99}
-nav a:hover{color:#e0a54e}
-nav a.on{color:#f3ead9;font-weight:600}
-h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:#f3ead9}
-.hero{position:relative;padding:90px 24px 70px;text-align:center;
-  background:linear-gradient(rgba(20,19,18,.55),#141312 96%),url(pst_encounters/img/ar9505.jpg) center/cover}
-.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 14px;letter-spacing:.5px}
-.hero p{font-size:20px;margin:0 auto 30px;max-width:620px;color:#d8cfbf}
-.btn{display:inline-block;padding:12px 26px;margin:6px;border-radius:4px;text-decoration:none;font-weight:600}
-.btn.main{background:#c8842e;color:#1a1511}
-.btn.main:hover{background:#e0a54e}
-.btn.alt{border:1px solid #6b5a43;color:#e6dfd2}
-.btn.alt:hover{border-color:#e0a54e}
-main{max-width:980px;margin:0 auto;padding:0 24px 60px}
-section{margin-top:56px}
-h2{font-size:30px;margin:0 0 16px;border-bottom:1px solid #3a342c;padding-bottom:8px}
-ul.facts{padding-left:20px}ul.facts li{margin:6px 0}
-.maps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.maps img{width:100%;display:block;border-radius:4px;border:1px solid #2c2822}
-.crew{display:flex;flex-wrap:wrap;gap:18px 22px;align-items:flex-end;justify-content:center;
-  background:#1b1a18;border:1px solid #2c2822;border-radius:6px;padding:26px 18px 18px}
-.crew figure{margin:0;text-align:center;width:104px}
-.crew img{height:150px;width:auto;max-width:104px;object-fit:contain;image-rendering:pixelated}
-.crew figcaption{font-size:13px;color:#b5ab99;line-height:1.3;margin-top:6px}
-ol li{margin:6px 0}
-code{background:#24211d;padding:1px 6px;border-radius:3px;font-size:15px}
-.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.more a{display:block;padding:14px 16px;background:#1b1a18;border:1px solid #2c2822;border-radius:6px;text-decoration:none;color:#e6dfd2}
-.more a:hover{border-color:#e0a54e}
-.more b{display:block;color:#e0a54e;font-weight:600}
-.more i{display:block;font-size:13px;color:#cfc5b2;font-style:normal}
-.more span{font-size:14px;color:#a89f8f}
-footer{max-width:980px;margin:0 auto;padding:24px;border-top:1px solid #2c2822;font-size:14px;color:#8f8676}
-@media(max-width:640px){.maps{grid-template-columns:1fr}.hero{padding-top:60px}}
-</style>
+<meta name="description" content="An enemy overhaul for Planescape: Torment: Enhanced Edition. 100 new and reworked enemies, bosses with loot, and random ambushes in the streets of Sigil.">
+<meta property="og:title" content="Planescape Torment Encounters">
+<meta property="og:description" content="An enemy overhaul for Planescape: Torment: Enhanced Edition. 100 new and reworked enemies, bosses with loot, and random ambushes in the streets of Sigil.">
+<meta property="og:image" content="https://b5635.github.io/pst-encounters/nexus/fight_3_orogs.jpg">
+<link rel="icon" href="site/ring.svg">
+<link rel="preload" href="site/fonts/metamorphous-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/site.css">
+<script>document.documentElement.className='js'</script>
+<script src="site/site.js" defer></script>
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="on">PST encounters</a>
-  <a href="pst_encounters/maps.html">Maps in the mod</a>
-  <a href="pst_encounters/unused.html">Maps we left out</a>
-  <a href="pst_encounters/process.html">How a map is made</a>
-  <a href="pst_encounters/ambushes.html">Ambushes</a>
-  <a href="pst_encounters/mausoleum.html">Mausoleum</a>
-  <a href="pst_encounters/hive.html">Hive casters</a>
-  <a href="pst_encounters/tenement.html">Tenement of Thugs</a>
-  <a href="pst_encounters/dustmen.html">Dustman casters</a>
-  <a href="pst_encounters/collectors.html">Collector mages</a>
-  <a href="pst_encounters/catacombs.html">Catacombs</a>
-  <a href="pst_encounters/trashwarrens.html">Trash Warrens and village thugs</a>
-  <a href="pst_encounters/ravel.html">Ravel&#x27;s Maze</a>
-  <a href="pst_encounters/alley.html">Alley of Dangerous Angles</a>
-  <a href="pst_encounters/undersigil.html">Undersigil</a>
-  <a href="pst_encounters/curst.html">Curst</a>
-  <a href="pst_encounters/wererats.html">Wererat shamans</a>
-  <a href="pst_encounters/wereratmages.html">Wererat mages</a>
-  <a href="pst_encounters/escaped.html">Escaped prisoners</a>
-  <a href="pst_encounters/deadnations.html">Dead Nations</a>
-  <a href="pst_encounters/baator.html">Baator and the Outlands</a>
-</nav>
-
-<header class="hero">
-  <h1>Planescape Torment Encounters</h1>
-  <p>Random ambushes on the streets of Sigil, for Planescape: Torment: Enhanced Edition.</p>
-  <a class="btn main" href="https://github.com/b5635/pst-encounters/releases/latest">Download</a>
-  <a class="btn alt" href="https://github.com/b5635/pst-encounters">GitHub</a>
-</header>
-
+<header class=bar><a class=home href="index.html">Torment Encounters</a><nav><a href="pst_encounters/ambushes.html">Ambushes</a><details><summary>Areas</summary><div class=menu><a href="pst_encounters/mausoleum.html"><b>Mausoleum</b><span>Level 3-4</span></a><a href="pst_encounters/hive.html"><b>Hive casters</b><span>Level 3+</span></a><a href="pst_encounters/dustmen.html"><b>Dustman casters</b><span>Level 3+</span></a><a href="pst_encounters/collectors.html"><b>Collector mages</b><span>Level 3+</span></a><a href="pst_encounters/alley.html"><b>Alley of Dangerous Angles</b><span>Level 3-5</span></a><a href="pst_encounters/tenement.html"><b>Tenement of Thugs</b><span>Level 6-8</span></a><a href="pst_encounters/trashwarrens.html"><b>Trash Warrens and village thugs</b><span>Level 6</span></a><a href="pst_encounters/catacombs.html"><b>Catacombs</b><span>Level 6-7</span></a><a href="pst_encounters/deadnations.html"><b>Dead Nations</b><span>Level 7</span></a><a href="pst_encounters/wererats.html"><b>Wererat shamans</b><span>Level 7</span></a><a href="pst_encounters/wereratmages.html"><b>Wererat mages</b><span>Level 8</span></a><a href="pst_encounters/undersigil.html"><b>Undersigil</b><span>Level 8+</span></a><a href="pst_encounters/ravel.html"><b>Ravel&#x27;s Maze</b><span>Level 11-12</span></a><a href="pst_encounters/curst.html"><b>Curst</b><span>Level 12-13</span></a><a href="pst_encounters/escaped.html"><b>Escaped prisoners</b><span>Level 12-13</span></a><a href="pst_encounters/baator.html"><b>Baator and the Outlands</b><span>Level 14</span></a></div></details><a href="pst_encounters/development.html">Development</a></nav><a class=get href="https://github.com/b5635/pst-encounters/releases/latest">Download</a></header>
 <main>
-
-<section>
-  <p>Walk from one street area to another and sometimes you get jumped on the way, like in Baldur's Gate II.
-  You end up in a Hive back alley with a gang around you. Fight them or run for it: click the edge of the map and
-  you're back where you were.</p>
-  <ul class="facts">
-    <li>12 ambush groups, from knife gangs and Collectors to yuan-ti flesh traders and a necromancer with skeletons</li>
-    <li>8 new back-alley maps</li>
-    <li>Tougher groups show up as you level, and some only come out at night</li>
-    <li>You pick how often it happens: rare, normal, frequent or very frequent</li>
-    <li>16 optional parts that change who lives in the game's own areas, from the Mausoleum to Baator</li>
-  </ul>
-</section>
-
-<section>
-  <h2>Where it happens</h2>
-  <div class="maps">
-    <a href="pst_encounters/maps.html"><img src="pst_encounters/img/ar9501.jpg" alt="Hive back alley" loading="lazy"></a>
-    <a href="pst_encounters/maps.html"><img src="pst_encounters/img/ar9503.jpg" alt="Hive back alley" loading="lazy"></a>
-    <a href="pst_encounters/maps.html"><img src="pst_encounters/img/ar9507.jpg" alt="Hive back alley" loading="lazy"></a>
-    <a href="pst_encounters/maps.html"><img src="pst_encounters/img/ar9510.jpg" alt="Hive back alley" loading="lazy"></a>
-  </div>
-</section>
-
-<section>
-  <h2>Who jumps you</h2>
-  <div class="crew">
-    <figure><img src="pst_encounters/img/cre_xqcut.png" alt="" loading="lazy"><figcaption>Hive Cutthroat</figcaption></figure>
-    <figure><img src="pst_encounters/img/cre_xqcoll.png" alt="" loading="lazy"><figcaption>Corpse Collector</figcaption></figure>
-    <figure><img src="pst_encounters/img/cre_xqhedg.png" alt="" loading="lazy"><figcaption>Hedge Wizard</figcaption></figure>
-    <figure><img src="pst_encounters/img/cre_xqxbrm.png" alt="" loading="lazy"><figcaption>Xaositect Brawler</figcaption></figure>
-    <figure><img src="pst_encounters/img/cre_xqtifb.png" alt="" loading="lazy"><figcaption>Tiefling Blademaster</figcaption></figure>
-    <figure><img src="pst_encounters/img/cre_xqwrcl.png" alt="" loading="lazy"><figcaption>Wererat Priest</figcaption></figure>
-    <figure><img src="pst_encounters/img/cre_xqnecr.png" alt="" loading="lazy"><figcaption>Necromancer</figcaption></figure>
-    <figure><img src="pst_encounters/img/cre_xqoroc.png" alt="" loading="lazy"><figcaption>Orog Chieftain</figcaption></figure>
-    <figure><img src="pst_encounters/img/cre_xqshad.png" alt="" loading="lazy"><figcaption>Hive Shadow</figcaption></figure>
-    <figure><img src="pst_encounters/img/cre_xqyuan.png" alt="" loading="lazy"><figcaption>Yuan-ti Flesh Trader</figcaption></figure>
-  </div>
-  <p><a href="pst_encounters/ambushes.html">Every group, with stats and spells</a></p>
-</section>
-
-<section id="parts">
-  <h2>Optional parts</h2>
-  <p>The installer asks about each one. Every page has the map, who was there before and who you meet now. The levels are roughly
-  what the Nameless One had there in our own saves.</p>
-  <div class="maps">
-    <img src="pst_encounters/img/tomb_10_before.jpg" alt="Strahan's sanctum in the original game, with skeleton workers" loading="lazy">
-    <img src="pst_encounters/img/tomb_10_after.jpg" alt="Strahan's sanctum with two Bone Fiends, a guardian and a priest" loading="lazy">
-  </div>
-  <p>Strahan's sanctum in the Mausoleum, before and after.</p>
-  <div class="more">
-    <a href="pst_encounters/mausoleum.html"><b>Mausoleum</b><i>Level 3-4</i><span>Armed skeletons, guardians, two priests, a mage, a ghast and two Bone Fiends in place of plain skeleton workers</span></a>
-    <a href="pst_encounters/hive.html"><b>Hive casters</b><i>Level 3+</i><span>One Hive Thug in three is a priest or a wizard</span></a>
-    <a href="pst_encounters/dustmen.html"><b>Dustman casters</b><i>Level 3+</i><span>One nameless Dustman in three casts a spell or two</span></a>
-    <a href="pst_encounters/collectors.html"><b>Collector mages</b><i>Level 3+</i><span>The nameless Collectors are level 2 mages, and still peaceful</span></a>
-    <a href="pst_encounters/alley.html"><b>Alley of Dangerous Angles</b><i>Level 3-5</i><span>Both gang leaders are level 6 with one-use charms, and one gang member in four is a mage</span></a>
-    <a href="pst_encounters/tenement.html"><b>Tenement of Thugs</b><i>Level 6-8</i><span>Two Starved Dog Veterans are mages, and two empty rooms hold six recruits each</span></a>
-    <a href="pst_encounters/trashwarrens.html"><b>Trash Warrens and village thugs</b><i>Level about 6</i><span>Two mages, two priests and two bariaur brutes among the thugs, and sometimes a mage in the Buried Village</span></a>
-    <a href="pst_encounters/catacombs.html"><b>Catacombs</b><i>Level 6-7, more for the crypts</i><span>Two empty crypts get undead and a level 9 boss each, and Skeleton Fiends replace three rats</span></a>
-    <a href="pst_encounters/deadnations.html"><b>Dead Nations</b><i>Level about 7</i><span>Four of the 17 nameless skeletons are priests or mages, and Acaste can paralyse you</span></a>
-    <a href="pst_encounters/wererats.html"><b>Wererat shamans</b><i>Level about 7</i><span>One wererat in four in the Warrens of Thought is a priest</span></a>
-    <a href="pst_encounters/wereratmages.html"><b>Wererat mages</b><i>Level about 8</i><span>Three of the ten wererats in Lothar&#x27;s dungeon are mages</span></a>
-    <a href="pst_encounters/undersigil.html"><b>Undersigil</b><i>Level 8+</i><span>Beetles, lizardmen, orogs, salamanders, minotaurs and humans join the worms and Trelons, and one marilith waits from level 9</span></a>
-    <a href="pst_encounters/ravel.html"><b>Ravel&#x27;s Maze</b><i>Level 11-12</i><span>Five elementals and a shambling mound, one of each, and now and then another among the trigits</span></a>
-    <a href="pst_encounters/curst.html"><b>Curst</b><i>Level 12-13</i><span>Some guards in the town and its prison are mage officers, and a captain guards Vhailor</span></a>
-    <a href="pst_encounters/escaped.html"><b>Escaped prisoners</b><i>Level 12-13</i><span>Nine escaped prisoners, among them a minotaur, a yuan-ti priest and a sorceress, in place of four Trelons</span></a>
-    <a href="pst_encounters/baator.html"><b>Baator and the Outlands</b><i>Level 14</i><span>Horned devils and fire elementals join the fiends, a marilith waits at the Pillar of Skulls, a pit fiend comes for Fhjull</span></a>
-  </div>
-</section>
-
-<section>
-  <h2>Install</h2>
-  <ol>
-    <li>Download the zip for your system from the <a href="https://github.com/b5635/pst-encounters/releases/latest">latest release</a>.</li>
-    <li>Unzip it into your game folder, next to <code>Torment.exe</code>.</li>
-    <li>Run <code>setup-pst_encounters</code> and pick how often you want ambushes. Then say yes or no to each optional part.</li>
-  </ol>
-  <p>Needs the Enhanced Edition. Works with PST:EE Forever. To uninstall, run the setup again.</p>
-</section>
-
-<section>
-  <h2>The editor</h2>
-  <a href="editor/index.html"><img src="editor/img/area.jpg" alt="The Buried Village in the encounter editor" loading="lazy" style="width:100%;border-radius:4px;border:1px solid #2c2822"></a>
-  <p>We made a tool for working on the mod. It shows where every enemy in the game spawns, and you can use it to place
-  new ones or change their stats. <a href="editor/index.html">See what it does and how to help out</a>.</p>
-</section>
-
-<section>
-  <h2>More</h2>
-  <div class="more">
-    <a href="pst_encounters/maps.html"><b>The maps</b><span>All 8 ambush maps</span></a>
-    <a href="pst_encounters/ambushes.html"><b>Ambushes</b><span>Groups, stats and spells</span></a>
-    <a href="editor/index.html"><b>Encounter editor</b><span>See spawns, place enemies</span></a>
-    <a href="pst_encounters/process.html"><b>How the maps were made</b><span>Step by step</span></a>
-    <a href="pst_encounters/unused.html"><b>Maps we left out</b><span>And why</span></a>
-    <a href="sprite_gallery/sprite_gallery.html"><b>Sprite gallery</b><span>For modders, big page (36 MB)</span></a>
-  </div>
-</section>
-
+<div class=hero><img src="nexus/fight_3_orogs.jpg" alt="The party fighting a band of orogs in a Hive back street"><div class=in>
+<h1>Planescape Torment Encounters</h1>
+<p class=lede>An enemy overhaul for the Enhanced Edition. 100 new and reworked enemies, from the Mortuary to Baator, and ambushes in the streets of Sigil.</p>
+<a class=btn href="https://github.com/b5635/pst-encounters/releases/latest">Download</a></div></div>
+<div class=crowd><img class=back src="pst_encounters/img/ar9505.jpg" alt=""><div class=in><h2>Torment's enemies, redone</h2>
+<p class=lede>The original sends the same thugs and skeletons at you over and over. Now they come with mages, priests and bosses, next to
+monsters from Baldur's Gate II and Icewind Dale.</p><div class=row><a href="pst_encounters/hive.html"><div class=ring><img src="pst_encounters/img/cre_xqhwiz.png" alt=""></div>Hive Wizard</a><a href="pst_encounters/mausoleum.html"><div class=ring><img src="pst_encounters/img/cre_xqtfnd.png" alt=""></div>Bone Fiend</a><a href="pst_encounters/ambushes.html#bounty-hunters"><div class=ring><img src="pst_encounters/img/cre_xqoroc.png" alt=""></div>Orog Chieftain</a><a href="pst_encounters/ambushes.html#hedge-wizard"><div class=ring><img src="pst_encounters/img/cre_xqplag.png" alt=""></div>Tarnished Sentry</a><a href="pst_encounters/baator.html"><div class=ring><img src="pst_encounters/img/cre_xqbmar.png" alt=""></div>Marilith</a><a href="pst_encounters/baator.html"><div class=ring><img src="pst_encounters/img/cre_xqbpit.png" alt=""></div>Pit Fiend</a><a href="pst_encounters/ravel.html"><div class=ring><img src="pst_encounters/img/cre_xqrmfe.png" alt=""></div>Fire Elemental</a><a href="pst_encounters/ambushes.html#yuan-ti-flesh-traders"><div class=ring><img src="pst_encounters/img/cre_xqyuan.png" alt=""></div>Yuan-ti</a><a href="pst_encounters/undersigil.html"><div class=ring><img src="pst_encounters/img/cre_xqmino.png" alt=""></div>Minotaur</a><a href="pst_encounters/ambushes.html#tieflings"><div class=ring><img src="pst_encounters/img/cre_xqtifb.png" alt=""></div>Tiefling Blademaster</a></div></div></div>
+<section><div class=split><div><h2>Before and after</h2>
+<p>Strahan's sanctum used to have six skeleton workers in it. Drag the handle to see who's there now.</p>
+<p><a href="pst_encounters/mausoleum.html">See the rest of the Mausoleum</a></p></div>
+<figure class=vs><div class=pic style="aspect-ratio:760/570"><img src="pst_encounters/img/tomb_10_before.jpg" width=760 height=570 loading=lazy alt="Before: Strahan, 6 skeleton workers"><img class=new src="pst_encounters/img/tomb_10_after.jpg" width=760 height=570 loading=lazy alt="Now: Strahan, 2 Bone Fiends, a priest, a guardian, 2 workers"><input type=range min=0 max=100 value=30 aria-label="Slide between before and after"></div><figcaption><span><b>Before</b> Strahan, 6 skeleton workers</span><span class=now><b>Now</b> Strahan, 2 Bone Fiends, a priest, a guardian, 2 workers</span></figcaption></figure></div></section>
+<section id=parts><h2>16 areas changed</h2>
+<p class=intro>Install all of them or only the ones you want. In order of the Nameless One's level when you get there.</p>
+<div class=areas><a href="pst_encounters/mausoleum.html"><span class=pic><img src="pst_encounters/img/tomb_10_after.jpg" alt="" loading=lazy><i>Level 3-4</i><span class=ring><img src="pst_encounters/img/cre_xqtnec.png" alt="" loading=lazy></span></span><b>Mausoleum</b><span>Skeleton priests, a mage, a ghast, and two Bone Fiends beside Strahan.</span></a><a href="pst_encounters/hive.html"><span class=pic><img src="pst_encounters/img/part_11_AR0300_2_after.jpg" alt="" loading=lazy><i>Level 3+</i><span class=ring><img src="pst_encounters/img/cre_xqhwiz.png" alt="" loading=lazy></span></span><b>Hive casters</b><span>One Hive Thug in three is a priest or a wizard.</span></a><a href="pst_encounters/dustmen.html"><span class=pic><img src="pst_encounters/img/part_13_AR0205_1_after.jpg" alt="" loading=lazy><i>Level 3+</i><span class=ring><img src="pst_encounters/img/cre_xqdm1.png" alt="" loading=lazy></span></span><b>Dustman casters</b><span>One nameless Dustman in three knows a spell or two.</span></a><a href="pst_encounters/collectors.html"><span class=pic><img src="pst_encounters/img/part_14_AR0101_5_after.jpg" alt="" loading=lazy><i>Level 3+</i><span class=ring><img src="pst_encounters/img/cre_xqcrma.png" alt="" loading=lazy></span></span><b>Collector mages</b><span>Hit a Collector and he hits back with Magic Missile.</span></a><a href="pst_encounters/alley.html"><span class=pic><img src="pst_encounters/img/part_18_AR0301_14_after.jpg" alt="" loading=lazy><i>Level 3-5</i><span class=ring><img src="pst_encounters/img/cre_xqkryst.png" alt="" loading=lazy></span></span><b>Alley of Dangerous Angles</b><span>Both gang leaders are level 6, and their gangs have mages.</span></a><a href="pst_encounters/tenement.html"><span class=pic><img src="pst_encounters/img/part_12_AR0403_3_after.jpg" alt="" loading=lazy><i>Level 6-8</i><span class=ring><img src="pst_encounters/img/cre_xqsdmag.png" alt="" loading=lazy></span></span><b>Tenement of Thugs</b><span>Seven mages instead of one, eleven recruits, and a tougher Sybil.</span></a><a href="pst_encounters/trashwarrens.html"><span class=pic><img src="pst_encounters/img/part_16_AR0108_2_after.jpg" alt="" loading=lazy><i>Level 6</i><span class=ring><img src="pst_encounters/img/cre_xqtmbr.png" alt="" loading=lazy></span></span><b>Trash Warrens and village thugs</b><span>Mages, priests and bariaur brutes among the thugs.</span></a><a href="pst_encounters/catacombs.html"><span class=pic><img src="pst_encounters/img/part_15_AR1403_1_after.jpg" alt="" loading=lazy><i>Level 6-7</i><span class=ring><img src="pst_encounters/img/cre_xqcsam.png" alt="" loading=lazy></span></span><b>Catacombs</b><span>Two empty crypts now hold undead and a level 9 boss each.</span></a><a href="pst_encounters/deadnations.html"><span class=pic><img src="pst_encounters/img/part_25_AR1500_2_after.jpg" alt="" loading=lazy><i>Level 7</i><span class=ring><img src="pst_encounters/img/cre_xqdnpr.png" alt="" loading=lazy></span></span><b>Dead Nations</b><span>Skeleton priests and mages, and Acaste can paralyse you.</span></a><a href="pst_encounters/wererats.html"><span class=pic><img src="pst_encounters/img/part_21_AR1600_3_after.jpg" alt="" loading=lazy><i>Level 7</i><span class=ring><img src="pst_encounters/img/cre_xqwshm.png" alt="" loading=lazy></span></span><b>Wererat shamans</b><span>One wererat in four in the Warrens of Thought is a priest.</span></a><a href="pst_encounters/wereratmages.html"><span class=pic><img src="pst_encounters/img/part_22_AR0508_1_after.jpg" alt="" loading=lazy><i>Level 8</i><span class=ring><img src="pst_encounters/img/cre_xqwrmg.png" alt="" loading=lazy></span></span><b>Wererat mages</b><span>Three of the ten wererats in Lothar&#x27;s dungeon are mages.</span></a><a href="pst_encounters/undersigil.html"><span class=pic><img src="pst_encounters/img/part_AR2000_1_after.jpg" alt="" loading=lazy><i>Level 8+</i><span class=ring><img src="pst_encounters/img/cre_xqmino.png" alt="" loading=lazy></span></span><b>Undersigil</b><span>Orogs, minotaurs, salamanders, lizardmen, and a marilith.</span></a><a href="pst_encounters/ravel.html"><span class=pic><img src="pst_encounters/img/part_17_AR0610_14_after.jpg" alt="" loading=lazy><i>Level 11-12</i><span class=ring><img src="pst_encounters/img/cre_xqrmfe.png" alt="" loading=lazy></span></span><b>Ravel&#x27;s Maze</b><span>Five elementals and a shambling mound in the hedges.</span></a><a href="pst_encounters/curst.html"><span class=pic><img src="pst_encounters/img/part_20_AR0702_1_after.jpg" alt="" loading=lazy><i>Level 12-13</i><span class=ring><img src="pst_encounters/img/cre_xqccap.png" alt="" loading=lazy></span></span><b>Curst</b><span>Mage officers in the prison, and a captain at Vhailor&#x27;s cell.</span></a><a href="pst_encounters/escaped.html"><span class=pic><img src="pst_encounters/img/part_24_AR0708_1_after.jpg" alt="" loading=lazy><i>Level 12-13</i><span class=ring><img src="pst_encounters/img/cre_xqeyua.png" alt="" loading=lazy></span></span><b>Escaped prisoners</b><span>Nine of them are loose in the caves under Curst.</span></a><a href="pst_encounters/baator.html"><span class=pic><img src="pst_encounters/img/part_AR1001_4_after.jpg" alt="" loading=lazy><i>Level 14</i><span class=ring><img src="pst_encounters/img/cre_xqbpit.png" alt="" loading=lazy></span></span><b>Baator and the Outlands</b><span>Horned devils, a marilith and a pit fiend.</span></a></div></section>
+<section id=loot><h2>Bosses with loot</h2>
+<p class=intro>Each one comes once per save. This is what they drop.</p>
+<div class=loot><a href="pst_encounters/mausoleum.html"><div class=ring><img src="pst_encounters/img/cre_xqtnec.png" alt="" loading=lazy></div><div><b>Necromancer</b><i>Mausoleum, at Strahan&#x27;s door</i><span>Scroll of Vampiric Touch</span></div></a><a href="pst_encounters/catacombs.html"><div class=ring><img src="pst_encounters/img/cre_xqcsap.png" alt="" loading=lazy></div><div><b>Ancient Skeleton Priest</b><i>Mosaic Crypt</i><span>Bone Charm</span></div></a><a href="pst_encounters/catacombs.html"><div class=ring><img src="pst_encounters/img/cre_xqcsam.png" alt="" loading=lazy></div><div><b>Ancient Skeleton Mage</b><i>Dismembered Crypt</i><span>Scroll of Cone of Cold</span></div></a><a href="pst_encounters/undersigil.html"><div class=ring><img src="pst_encounters/img/cre_xqmari.png" alt="" loading=lazy></div><div><b>Marilith</b><i>Undersigil</i><span>Mirror of Imaging, Chaos Feather</span></div></a><a href="pst_encounters/escaped.html"><div class=ring><img src="pst_encounters/img/cre_xqeyua.png" alt="" loading=lazy></div><div><b>Escaped Yuan-ti</b><i>Caves under Curst</i><span>Serpent Ring</span></div></a><a href="pst_encounters/escaped.html"><div class=ring><img src="pst_encounters/img/cre_xqesor.png" alt="" loading=lazy></div><div><b>Escaped Sorceress</b><i>Caves under Curst</i><span>Magus Shield, Scroll of Fire and Ice</span></div></a><a href="pst_encounters/curst.html"><div class=ring><img src="pst_encounters/img/cre_xqccap.png" alt="" loading=lazy></div><div><b>Curst Guard Captain</b><i>Curst Prison, Vhailor&#x27;s cell</i><span>Enchanted Battle Axe, Scroll of Heal</span></div></a><a href="pst_encounters/baator.html"><div class=ring><img src="pst_encounters/img/cre_xqbmar.png" alt="" loading=lazy></div><div><b>Marilith</b><i>Pillar of Skulls</i><span>Umei Kaihen (+3 punch daggers)</span></div></a><a href="pst_encounters/baator.html"><div class=ring><img src="pst_encounters/img/cre_xqbpit.png" alt="" loading=lazy></div><div><b>Pit Fiend</b><i>Outlands, or Fhjull&#x27;s home</i><span>Brimstone Hammer (+1, fire damage), Shards of Fate</span></div></a></div></section>
+<section><div class=split><div><h2>Ambushes</h2>
+<p>Travel between two streets and you can get waylaid, like in Baldur's Gate II. 12 groups, tougher as you level, some only at night.</p>
+<p>You pick the odds: 1 trip in 20, 10, 5 or 2.</p>
+<p><a href="pst_encounters/ambushes.html">All the groups, with stats</a></p></div>
+<img src="nexus/fight_1_waylaid.jpg" alt="The party in an alley, with the line: You have been waylaid by enemies and must defend yourself!" loading=lazy style="border-radius:4px"></div></section>
+<section class=flush><div class=fights><figure><img src="nexus/fight_4_bounty_hunters.jpg" alt="Bounty hunters: orogs and a bariaur" loading=lazy><figcaption>Bounty hunters: orogs and a bariaur</figcaption></figure><figure><img src="nexus/fight_7_necromancer_night.jpg" alt="The necromancer, at night" loading=lazy><figcaption>The necromancer, at night</figcaption></figure><figure><img src="nexus/fight_2_yuan_ti.jpg" alt="Yuan-ti flesh traders" loading=lazy><figcaption>Yuan-ti flesh traders</figcaption></figure><figure><img src="nexus/fight_5_hedge_wizard.jpg" alt="The hedge wizard opens with Magic Missile" loading=lazy><figcaption>The hedge wizard opens with Magic Missile</figcaption></figure><figure><img src="nexus/fight_6_animated_armour.jpg" alt="His animated armour" loading=lazy><figcaption>His animated armour</figcaption></figure></div></section>
+<section><h2>New ambush maps</h2><div class=maps><a href="pst_encounters/img/ar9501.jpg"><img src="pst_encounters/img/ar9501.jpg" alt="Ambush map AR9501" loading=lazy></a><a href="pst_encounters/img/ar9502.jpg"><img src="pst_encounters/img/ar9502.jpg" alt="Ambush map AR9502" loading=lazy></a><a href="pst_encounters/img/ar9503.jpg"><img src="pst_encounters/img/ar9503.jpg" alt="Ambush map AR9503" loading=lazy></a><a href="pst_encounters/img/ar9505.jpg"><img src="pst_encounters/img/ar9505.jpg" alt="Ambush map AR9505" loading=lazy></a><a href="pst_encounters/img/ar9506.jpg"><img src="pst_encounters/img/ar9506.jpg" alt="Ambush map AR9506" loading=lazy></a><a href="pst_encounters/img/ar9507.jpg"><img src="pst_encounters/img/ar9507.jpg" alt="Ambush map AR9507" loading=lazy></a><a href="pst_encounters/img/ar9509.jpg"><img src="pst_encounters/img/ar9509.jpg" alt="Ambush map AR9509" loading=lazy></a><a href="pst_encounters/img/ar9510.jpg"><img src="pst_encounters/img/ar9510.jpg" alt="Ambush map AR9510" loading=lazy></a></div></section>
+<section id=install><h2>Install</h2>
+<ol class=steps><li>Download the zip for your system from the <a href="https://github.com/b5635/pst-encounters/releases/latest">latest release</a>.</li>
+<li>Unzip it into your game folder, next to <code>Torment.exe</code>.</li>
+<li>Run <code>setup-pst_encounters</code> and pick what you want.</li></ol>
+<p class=intro>Needs the Enhanced Edition. Works with PST:EE Forever. Run the setup again to uninstall.</p></section>
 </main>
-
-<footer>
-  The "waylaid" sound and the Baldur's Gate II and Icewind Dale sprites belong to Beamdog and Wizards of the Coast.
-  Report bugs on <a href="https://github.com/b5635/pst-encounters/issues">GitHub</a>.
-</footer>
-
+<footer class=foot><p>The "waylaid" sound and the Baldur's Gate II and Icewind Dale sprites belong to Beamdog and Wizards of the Coast.</p>
+<p><a href="https://github.com/b5635/pst-encounters">GitHub</a> <a href="https://github.com/b5635/pst-encounters/issues">Report a bug</a></p></footer>
 </body>
 </html>

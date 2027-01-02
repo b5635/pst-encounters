@@ -13,6 +13,13 @@ Do not undo these without asking. New decisions go here with a date.
 - The mod is always installed in the GOG game after a change, without asking, unless the game is running.
 - WeiDU stays at 2.49.
 
+## The website
+- The main page shows off the mod and says the enemies as a whole got a big revamp. The maps, how they're made, the editor and the sprite gallery are on the Development page only (2027-01-01).
+- Every page has the same header and stylesheet, and says at the top which component of the installer it is.
+- Party level, where and "your save" go at the end of an area page. No "What it was like" or "What you face now".
+- Show what bosses drop. The cards on the main page each show one of the new enemies.
+- Short and plain. No notes on how the page was made.
+
 ## Fights
 
 - A caster has its spells memorised, takes casting time, runs out, then fights by hand.

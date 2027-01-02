@@ -1,63 +1,25 @@
-"""HTML pages about the Planescape Torment Encounters mod for the GitHub Pages site (docs/pst_encounters/).
+"""HTML pages about the Planescape Torment Encounters mod for the GitHub Pages site (docs/).
 
   python -I pages.py
 
-Pages: maps (the ambush maps in the mod, with every file made for them), unused (9B maps
-we made and left out), process (how a map is made), ambushes (groups, creatures, stats, how an ambush starts), mausoleum
-(tombpage.py)
-and one page per other optional component (partpages.py).
+Pages: the main page, Development and the editor (webhome.py), ambushes (groups, creatures, stats, loot, how an ambush starts),
+mausoleum (tombpage.py) and one page per other optional component (partpages.py). The look they share is weblook.py.
 Reads E:/pst-mapgen (art, mod_build, hd, pages/shots from pageshots.py) and modgen.py's roster; writes JPG/PNG
 copies small enough to commit into docs/pst_encounters/img/.
 """
-import html, json, os, sys
+import os, re, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import mapset, modgen  # noqa: E402
+import mapset, modgen, weblook as L  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 OUT = os.path.join(ROOT, 'docs', 'pst_encounters')
 IMG = os.path.join(OUT, 'img')
 W = 'E:/pst-mapgen'
 SHOTS = f'{W}/pages/shots'
-E = html.escape
-
-CSS = '''body{background:#17171a;color:#e8e6e1;font:16px/1.55 "Segoe UI",system-ui,sans-serif;margin:0}
-main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}a{color:#d9a24a}
-nav{background:#101012;border-bottom:1px solid #333;padding:10px 20px}nav a{margin-right:18px;text-decoration:none}
-nav a.on{color:#fff;font-weight:600}h1{margin:.2em 0 .3em}h2{margin-top:2em;border-bottom:1px solid #333;padding-bottom:4px}
-p,li{max-width:820px}img{max-width:100%;display:block;border-radius:3px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.grid figure{margin:0}figcaption{font-size:14px;color:#aaa;margin-top:4px}
-.map{border:1px solid #333;border-radius:6px;padding:16px;margin:26px 0;background:#1d1d21}
-.map h3{margin:0 0 8px}.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
-.small{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-table{border-collapse:collapse;margin:10px 0;font-size:15px}td,th{border:1px solid #3a3a40;padding:4px 9px;text-align:left}
-th{background:#26262b}.tag{display:inline-block;background:#2c2c33;border-radius:3px;padding:0 6px;font-size:13px;margin-right:4px}
-code{background:#26262b;padding:0 4px;border-radius:3px}.note{color:#aaa;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}.cre{display:flex;gap:16px;align-items:flex-end;margin:0;padding:8px;background:#232328;border-radius:4px}
-.cre img.spr{image-rendering:pixelated;width:auto;max-height:230px;flex:none}.cre h4{margin:0 0 4px}.stats{margin:2px 0}
-.short{margin:18px 0}.short iframe{display:block;width:min(320px,100%);aspect-ratio:9/16;height:auto;border:0;border-radius:6px;background:#000}
-@media(max-width:760px){.row,.small{grid-template-columns:1fr}}'''
-
-PAGES = [('maps.html', 'Maps in the mod'), ('unused.html', 'Maps we left out'),
-         ('process.html', 'How a map is made'), ('ambushes.html', 'Ambushes'), ('mausoleum.html', 'Mausoleum'),
-         ('hive.html', 'Hive casters'), ('tenement.html', 'Tenement of Thugs'), ('dustmen.html', 'Dustman casters'),
-         ('collectors.html', 'Collector mages'), ('catacombs.html', 'Catacombs'),
-         ('trashwarrens.html', 'Trash Warrens and village thugs'), ('ravel.html', "Ravel's Maze"),
-         ('alley.html', 'Alley of Dangerous Angles'), ('undersigil.html', 'Undersigil'), ('curst.html', 'Curst'),
-         ('wererats.html', 'Wererat shamans'), ('wereratmages.html', 'Wererat mages'), ('baator.html', 'Baator and the Outlands'),
-         ('escaped.html', 'Escaped prisoners'), ('deadnations.html', 'Dead Nations')]
-
-
-def page(name, title, body):
-    nav = ''.join(f'<a href="{f}"{" class=on" if f == name else ""}>{E(t)}</a>' for f, t in PAGES)
-    doc = (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
-           f'content="width=device-width,initial-scale=1"><title>{E(title)}</title><style>{CSS}</style></head>'
-           f'<body><nav><a href="../index.html">PST encounters</a>{nav}</nav><main>{body}</main></body></html>\n')
-    open(os.path.join(OUT, name), 'w', encoding='utf-8').write(doc)
-
+E = L.E
 
 def jpg(src, name, width, q=80, crop=None, nearest=False):
     """Copy src as a JPG (or PNG for .png names) of the given width into img/; returns the page path."""
@@ -76,57 +38,28 @@ def jpg(src, name, width, q=80, crop=None, nearest=False):
     return 'img/' + name
 
 
-def fig(path, cap, alt=None):
-    if not path:
-        return f'<figure><div class=note>(no picture yet: {E(cap)})</div></figure>'
-    return f'<figure><a href="{path}"><img src="{path}" alt="{E(alt or cap)}" loading=lazy></a><figcaption>{cap}</figcaption></figure>'
-
-
-def short(vid, title, note=None):
-    """An embedded YouTube Short (vertical video) with a plain link under it."""
-    return (f'<div class=short><iframe src="https://www.youtube.com/embed/{vid}" title="{E(title)}" loading=lazy '
+def short(vid, title):
+    """An embedded YouTube Short (vertical video) with a plain link beside it."""
+    return (f'<div class=film><iframe src="https://www.youtube.com/embed/{vid}" title="{E(title)}" loading=lazy '
             f'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
             f'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
-            f'<p class=note><a href="https://www.youtube.com/shorts/{vid}">{E(note or "Watch on YouTube")}</a></p></div>')
-
-
-KIND = {'south_open': 'open to the south', 'east_west': 'street running east to west',
-        'west_south': 'street from the west, bending south', 'diagonal': 'diagonal street'}
+            f'<p><a href="https://www.youtube.com/shorts/{vid}">{E(title)}</a></p></div>')
 
 
 def art_of(st, kind, s):
     return (f'{W}/final/{st}/{st}_{kind}_{s}_d.png' if st[0] == 'G' else f'{W}/final/{st}_{kind}_{s}_day.png')
 
 
-# ---------------------------------------------------------------- maps
-def maps_page(maps):
-    parts = [f'''<h1>Maps in the mod</h1>
-<p>These are the {len(maps)} ambush maps. Each one is a single screen-and-a-half of street (1280 by 960 pixels,
-the size of a small Planescape area). Click any picture to see it full size.</p>
-<p>What's shown for each map:</p>
-<ul>
-<li><b>The map</b> as the game draws it.</li>
-<li><b>Walkable</b>: red is where the party and enemies can walk. Everything else (buildings, junk piles, walls) is
-blocked. The game stores this as the search map. Most are worked out automatically from the art; the ones marked
-hand-painted were painted by hand.</li>
-<li><b>Height map</b> and <b>light map</b>: two small files every area needs. The height map is flat here (the
-street is level). The light map tells the game how bright a creature standing on each spot should look, so they
-get darker in the shade of a building.</li>
-<li><b>Night</b>: we only make the day version. These areas use the same area flags as the Hive (outdoors), and
-the game darkens outdoor areas at night by itself. In-game screenshots will be added once the capture script works
-reliably.</li>
-<li><b>HD</b>: a close-up of the normal map next to the 4x version for PST:EE Forever.</li>
-</ul>''']
-    for ar, st, kind, seed, art, prior in maps:
-        meta = json.load(open(f'{W}/mod_build/{ar}/{ar}.json'))
+# ---------------------------------------------------------------- pictures for the Development page (webhome.py has its words)
+def map_pictures(maps):
+    for ar, _st, _kind, _seed, art, _prior in maps:
         a = ar.lower()
-        p_art = jpg(art, f'{a}.jpg', 1280, 82)
-        p_walk = jpg(f'{W}/mod_build/check_{ar}.png', f'{a}_walk.jpg', 640, 78)
-        p_ht = jpg(f'{W}/mod_build/{ar}/{ar}HT.BMP', f'{a}_ht.png', 320, nearest=True)
-        p_lm = jpg(f'{W}/mod_build/{ar}/{ar}LM.BMP', f'{a}_lm.png', 320, nearest=True)
-        p_day = jpg(f'{SHOTS}/day_{ar}.bmp', f'{a}_day.jpg', 960, 80)
-        p_night = jpg(f'{SHOTS}/night_{ar}.bmp', f'{a}_night.jpg', 960, 80)
-        p_hd = None
+        jpg(art, f'{a}.jpg', 1280, 82)
+        jpg(f'{W}/mod_build/check_{ar}.png', f'{a}_walk.jpg', 640, 78)
+        jpg(f'{W}/mod_build/{ar}/{ar}HT.BMP', f'{a}_ht.png', 320, nearest=True)
+        jpg(f'{W}/mod_build/{ar}/{ar}LM.BMP', f'{a}_lm.png', 320, nearest=True)
+        jpg(f'{SHOTS}/day_{ar}.bmp', f'{a}_day.jpg', 960, 80)
+        jpg(f'{SHOTS}/night_{ar}.bmp', f'{a}_night.jpg', 960, 80)
         hd = f'{W}/hd/{ar}-x4.png'
         if os.path.exists(hd):
             cx, cy = 480, 300
@@ -134,125 +67,28 @@ reliably.</li>
             x4 = Image.open(hd).convert('RGB').crop((cx * 4, cy * 4, (cx + 240) * 4, (cy + 180) * 4))
             both = Image.new('RGB', (1920, 720))
             both.paste(x1, (0, 0)); both.paste(x4, (960, 0))
-            both = both.resize((1280, 480), Image.LANCZOS)
-            both.save(os.path.join(IMG, f'{a}_hd.jpg'), quality=82, optimize=True)
-            p_hd = f'img/{a}_hd.jpg'
-        exits = ', '.join({'N': 'north', 'S': 'south', 'W': 'west', 'E': 'east'}[e['side']] for e in meta['exits'])
-        made = ('generated from a block layout' if st[0] == 'G' else 'kitbashed from Planescape pieces, then repainted')
-        parts.append(f'''<div class=map id="{a}"><h3>{ar} <span class=tag>{E(KIND[kind])}</span>
-<span class=tag>{st} {kind} {seed}</span></h3>
-<p class=note>{made}. Exits: {exits}. The party arrives at {tuple(meta["start"])}; enemies appear on
-{len(meta["spawns"])} spawn points spread over the street. Walkable cells: {meta["walk_cells"]}.</p>
-<div class=row>{fig(p_art, 'The map')}{fig(p_walk, 'Walkable (red, hand-painted)' if meta.get('walk_source') == 'painted' else 'Walkable (red)')}</div>
-<div class=small>{fig(p_ht, 'Height map')}{fig(p_lm, 'Light map')}{fig(p_hd, 'Normal (left) and HD x4 (right), same spot')}</div>
-{f'<div class=small>{fig(p_day, "In the game, noon")}{fig(p_night, "In the game, midnight")}</div>' if p_day and p_night else ''}</div>''')
-    page('maps.html', 'Maps in the mod', '\n'.join(parts))
+            both.resize((1280, 480), Image.LANCZOS).save(os.path.join(IMG, f'{a}_hd.jpg'), quality=82, optimize=True)
 
 
-# ---------------------------------------------------------------- unused
-def unused_page(maps):
-    used = {(m[1], m[2], m[3]) for m in maps}
-    why = {('G9', 'east_west', 2): 'Owner left it out. The model copied the style reference picture here instead of '
-                                   'drawing the street layout.',
-           ('G9', 'diagonal', 2): 'Owner left it out.'}
-    for m in mapset.maps(include_opted_out=True):
-        if m[0] in mapset.OPT_OUT:
-            why[m[1:4]] = f'Was {m[0]}. Owner took it out of the mod for now (2026-12-20).'
-    items = []
+def unused_pictures(maps):
+    used = {m[1:4] for m in maps}
     for st, seeds in ((mapset.G, (1, 2, 3)), (mapset.K, (1, 2, 3, 4))):
         for kind in mapset.KINDS:
             for s in seeds:
-                if (st, kind, s) in used:
-                    continue
-                p = jpg(art_of(st, kind, s), f'unused_{st}_{kind}_{s}.jpg'.lower(), 640, 78)
-                note = why.get((st, kind, s), 'Owner left the kitbashed maps out.' if st[0] == 'K' else '')
-                items.append(fig(p, f'<b>{st} {kind} {s}</b> ({E(KIND[kind])}). {E(note)}'))
-    old = []
-    for name, cap in (('cmp_4b_9b_lora.jpg', 'First version (4B model, rows marked 4B) next to the 9B maps'),):
-        p = jpg(f'{W}/{name}', 'old_4b_vs_9b.jpg', 1100, 78)
-        old.append(fig(p, cap))
-    body = f'''<h1>Maps we left out</h1>
-<p>The model made more maps than the mod uses. These are the ones the owner didn't pick. There are two kinds:</p>
-<ul><li><b>G</b> maps were drawn from a block layout (a sketch of where the street and the buildings go).</li>
-<li><b>K</b> maps were kitbashed: we cut real Planescape buildings and props into a layout and had the model paint
-over the result so it reads as one picture. They have a lot of open ground and look flatter.</li></ul>
-<div class=grid>{''.join(items)}</div>
-<h2>The first version</h2>
-<p>The mod's first maps were made with a smaller model (FLUX.2 klein 4B). They were replaced by the 9B model's maps,
-which are sharper and closer to the real Hive art.</p>
-<div>{''.join(old)}</div>'''
-    page('unused.html', 'Maps we left out', body)
+                if (st, kind, s) not in used:
+                    jpg(art_of(st, kind, s), f'unused_{st}_{kind}_{s}.jpg'.lower(), 640, 78)
+    jpg(f'{W}/cmp_4b_9b_lora.jpg', 'old_4b_vs_9b.jpg', 1100, 78)  # the first version (4B model) next to the 9B maps
 
 
-# ---------------------------------------------------------------- process
-def process_page():
-    p_lay = jpg(f'{W}/in/lay_south_open_1.png', 'p_layout.jpg', 640, 80)
-    p_ref = jpg(f'{W}/in/r_0401.png', 'p_ref.jpg', 640, 80)
-    p_out = jpg(f'{W}/final/{mapset.G}/{mapset.G}_south_open_1_d.png', 'p_result.jpg', 640, 80)
-    p_ds = jpg(f'{W}/dataset/AR0400_0_0.png', 'p_dataset.jpg', 480, 80)
-    p_prog = jpg(f'{W}/samples9b_progress.jpg', 'p_training.jpg', 1100, 78)
-    p_ew = jpg(f'{W}/ew_refcopy.jpg', 'p_refcopy.jpg', 900, 78)
-    p_kb = jpg(f'{W}/final/K9_diagonal_1_kb.png', 'p_kitbash.jpg', 640, 80)
-    p_kbd = jpg(f'{W}/final/K9_diagonal_1_day.png', 'p_kitbash_done.jpg', 640, 80)
-    p_mask = jpg(f'{W}/in/lay_south_open_1_mask.png', 'p_mask.jpg', 640, 80)
-    p_walk = jpg(f'{W}/mod_build/check_AR9501.png', 'p_walk.jpg', 640, 80)
-    n_ds = len([f for f in os.listdir(f'{W}/dataset') if f.endswith('.png')])
-    body = f'''<h1>How a map is made</h1>
-<p>Short version: an image model draws the street, a script works out where you can walk, another script turns the
-picture into the files the game reads, and an upscaler makes the HD copy. Nothing in a map is hand-painted. The only
-hand work is picking the good ones and fixing the walkable area where the model put a building on the street.</p>
-
-<h2>1. Teach the model what Sigil looks like</h2>
-<p>The base model is FLUX.2 klein 9B (Black Forest Labs, non-commercial licence). Out of the box it draws generic
-fantasy towns: tan dirt and half-timbered houses. So we trained a LoRA, a small add-on that pulls it towards one
-style, on Planescape's own outdoor art: {n_ds} crops of 1024 pixels cut from the Hive, the Lower Ward, the
-Clerk's Ward and Curst. Each crop has a one-line caption starting with the trigger word <code>pstsigil</code>.</p>
-<p>Training ran for 2000 steps on one RTX 4060 Ti (16 GB). The full 9B model doesn't fit in 32 GB of RAM, so it was
-first converted to 8-bit, and the text encoder was kept in system memory while the image model sat on the GPU. It
-took about seven hours.</p>
-<div class=grid>{fig(p_ds, 'One training crop (the Hive, AR0400)')}</div>
-{fig(p_prog, 'Training samples at steps 500, 1000 and 1500: the spikes, ribs and domes come in as it trains')}
-
-<h2>2. Sketch the layout</h2>
-<p>Each map starts as a block sketch: flat grey boxes for buildings and a brown floor for the street. There are four
-layouts (open to the south, east to west, west to south, diagonal), each with a few random variations. The sketch
-decides where the street goes, so the exits end up where the game needs them.</p>
-<div class=grid>{fig(p_lay, 'Block layout')}{fig(p_mask, 'The street part of it')}</div>
-
-<h2>3. Paint it</h2>
-<p>The model gets the sketch, one real Planescape picture for style, and a prompt that asks for the Hive: riveted
-iron domes, blade spikes, plank heaps, no ordinary houses, smooth packed dirt. Each map takes about 36 seconds on
-the 16 GB card.</p>
-<div class=grid>{fig(p_lay, 'In: layout')}{fig(p_ref, 'In: style reference (a real Hive area)')}{fig(p_out, 'Out: the map (AR9501)')}</div>
-<p>The 9B model sometimes copies the style picture instead of following the sketch. It happened on the east-west
-layout every time with one reference, so that layout uses a different reference picture.</p>
-{fig(p_ew, 'Top: the layout and the reference picture. Bottom left: the 9B copying the reference (note the cottage). Bottom right: the old 4B map. The fixed 9B version is AR9505 on the maps page.')}
-
-<h2>3b. Or kitbash it</h2>
-<p>The K maps start from real Planescape pieces: buildings and props cut from the game's areas and dropped onto a
-layout. The model then repaints the whole thing at partial strength so the seams disappear. None of them made it into the mod.</p>
-<div class=grid>{fig(p_kb, 'Kitbash')}{fig(p_kbd, 'After the repaint')}</div>
-
-<h2>4. Work out where you can walk</h2>
-<p>The game needs a search map: a grid of 16 by 12 pixel cells that says which spots are walkable. A script looks
-at the colour and texture of the street in the sketch, then marks every cell nearby that looks like the same dirt.
-Buildings, metal and junk look different and stay blocked. Where it gets it wrong, usually a flat roof that looks
-like mud, we draw a blocker by hand.</p>
-<div class=grid>{fig(p_walk, 'Red = walkable')}</div>
-
-<h2>5. Build the area files</h2>
-<p>A script turns each picture into a real Planescape area: the tiles (TIS and PVRZ texture pages), the tile layout
-and wall shapes (WED), the area file with its exits and the party's arrival point (ARE), the search, height and
-light maps, and a small overview picture for the map screen (MOS). Exits are trigger regions along the open edges.</p>
-
-<h2>6. HD for PST:EE Forever</h2>
-<p>The HD copy is made with the same recipe PST:EE Forever uses for the game's own areas: SeedVR2 7B at 4x, the map
-cut into overlapping pieces and put back together. The work was shared over three PCs on the home network.</p>
-
-<h2>7. Test it in the game</h2>
-<p>Everything is installed into a sandbox copy of the game (never the real install) and driven by test scripts:
-trigger an ambush, check the right group spawns, click the exit and check that the whole party gets out.</p>'''
-    page('process.html', 'How a map is made', body)
+def process_pictures():
+    for src, name, width, q in (
+            ('in/lay_south_open_1.png', 'p_layout.jpg', 640, 80), ('in/r_0401.png', 'p_ref.jpg', 640, 80),
+            (f'final/{mapset.G}/{mapset.G}_south_open_1_d.png', 'p_result.jpg', 640, 80),
+            ('dataset/AR0400_0_0.png', 'p_dataset.jpg', 480, 80), ('samples9b_progress.jpg', 'p_training.jpg', 1100, 78),
+            ('ew_refcopy.jpg', 'p_refcopy.jpg', 900, 78), ('final/K9_diagonal_1_kb.png', 'p_kitbash.jpg', 640, 80),
+            ('final/K9_diagonal_1_day.png', 'p_kitbash_done.jpg', 640, 80), ('in/lay_south_open_1_mask.png', 'p_mask.jpg', 640, 80),
+            ('mod_build/check_AR9501.png', 'p_walk.jpg', 640, 80)):
+        jpg(f'{W}/{src}', name, width, q)
 
 
 # ---------------------------------------------------------------- encounters
@@ -273,67 +109,48 @@ SPELLS = {1101: 'Blessing', 1102: 'Cure Light Wounds', 1103: 'Curse', 1106: 'Pro
 # names from PST:EE's SPL files (spell_text.py, 2026-12-18; research/creatures/planescape/pst_spells.csv)
 WPN = {'IDAG': 'dagger', 'IMAC': 'club', 'ISWD': 'blade', 'POLE': 'polearm'}
 
-# Why each group fits Sigil's streets, keyed by modgen.G group id: (reason, source line). The labels follow the
+# What the page says about each group, keyed by modgen.G group id: (text, source line for why it fits Sigil's streets). The labels follow the
 # lore comments in modgen.G; "our idea" marks what the sources don't say outright.
 WHY = {
-    1: ("The Hive runs on knives. The game already fills its streets with Hive Thugs, and angry thugs keep showing "
-        "back up in the Marketplace spawns. The Sigil sourcebook says Hive buildings carry chalk marks for "
-        "hired muscle. A gang that jumps strangers is about the most ordinary thing that can happen there.",
+    1: ("A Hive knife gang. The most ordinary way to get robbed in Sigil.",
         "PST AR0100/AR0300 thugs and INI respawns (research/planescape/areas/hive.md), VERIFIED; In the Cage printed "
         "p. 114, Scratch Wall marks, VERIFIED"),
-    2: ("Collectors drag bodies to the Mortuary and the Dustmen pay them per corpse. You meet them in the Hive in "
-        "the game. Someone who walks around with scars and looks half dead is easy money to them if they help him "
-        "along. Hired thugs do the heavy lifting.",
+    2: ("Collectors get paid by the corpse, and a scarred man who looks half dead is easy money.",
         "In the Cage printed p. 13, Dustmen pay Collectors, VERIFIED; collector spawns in the Hive INIs, VERIFIED; "
         "the motive is our idea, INFERRED"),
-    3: ("Sigil is full of low-rent spellcasters, and the game has its own townie wizards. This one doesn't bother "
-        "much with hired help. He brings animated suits of armour, or a few elementals of one kind pulled through "
-        "one of Sigil's doors to the planes. At higher levels a more seasoned adept shows up instead, sometimes "
-        "with an apprentice. No book names him.",
+    3: ("He brings animated armour or a few elementals, all of one kind. From level 8 a tougher adept can take his "
+         "place. Bring magic weapons: nothing he summons can be hurt without at least +1.",
         "PST townie wizard body 0xF05C (research/creatures/planescape/humanoid_kit.md), VERIFIED; armour and "
         "elemental sprites from the allowed list (research/creatures/allowed_creatures.md), VERIFIED; the group "
         "itself is our idea, INFERRED"),
-    5: ("The Xaositects have their headquarters in the Hive, spread over squats and empty tenements. They're the "
-        "faction of chaos. A street fight with them for no reason at all is just them being themselves. A chaos "
-        "caster or a tiefling blade leads a mob of brawlers, Hive thugs who joined up and, later on, a big bruiser.",
+    5: ("The faction of chaos doesn't need a reason. A chaos caster or a tiefling leads a mob of brawlers and "
+         "thugs.",
         "In the Cage printed p. 100 and p. 113, Xaositects in the Hive, VERIFIED"),
-    6: ("Sigil has cranium rats. The city pays a bounty for them. The wererats live along the Ditch. Both are "
-        "already in Planescape: Torment, and Thesik the wererat lives in a Hive cellar. A pack of cranium rats led by a "
-        "wererat brings nothing new into the game. Later on a wererat priest in its own colours may lead them. As in the "
-        "game's own packs, one rat casts spells while the others keep back. They rush you when it dies or runs out.",
+    6: ("One rat casts spells while the rest keep back. When it dies or runs out, they all rush you.",
         "In the Cage printed p. 6 (cranium rats) and p. 50 (wererats of the Ditch), VERIFIED; PST CREs RAT, "
         "SPELRAT, WERERAT, THESIK and scripts 0108SRAT, 1500RATL, VERIFIED; the wererat priest is our idea, INFERRED"),
-    8: ("The game already sends shadows after the party on the Lower Ward and Clerk's Ward streets. Running into "
-        "them after dark in other streets is a small step. They only come at night.",
+    8: ("The game already sends shadows after you in the Lower Ward. After dark they turn up in the other streets "
+         "too.",
         "PST AR0500 and AR0600 Spawn_Shadows (research/planescape/areas/lower_ward.md, clerks_ward_and_mazes.md), "
         "VERIFIED"),
-    9: ("Sigil has no sewers. Under the streets are catacombs and crypts, and the game's Catacombs and Dead "
-        "Nations are full of ghouls, men and women both. Some climbing up at night to feed in the slums fits.",
+    9: ("The catacombs under Sigil are full of them. At night some come up to feed.",
         "In the Cage printed p. 7, catacombs under Sigil, VERIFIED; PST ghouls in AR1400-AR1700 "
         "(research/planescape/areas/catacombs_and_nations.md), VERIFIED; coming to the surface is our idea, INFERRED"),
-    13: ("Sigil is a crossroads where anything is for sale, people included, and the Hive's Night Market sells "
-         "what nobody else will. Yuan-ti are planar-travelling snake people, and their sprites run in the game. "
-         "We put them with hired cutthroats as flesh traders grabbing people off the street. The books we have "
-         "don't place yuan-ti in Sigil, so this group has the weakest lore of the lot.",
+    13: ("They grab people off the street to sell, with hired cutthroats to help.",
          "In the Cage printed p. 111, Night Market, VERIFIED; yuan-ti in Sigil, UNKNOWN; the group is our idea, "
          "INFERRED"),
-    14: ("Tieflings are all over Planescape: Torment, from the Lower Ward to the Buried Village. A gang of them works "
-         "the street like any other gang, with a sword-dancer or a hexer who throws Infernal Orbs in charge.",
+    14: ("A street gang led by a sword-dancer, or by a hexer who throws Infernal Orbs.",
          "PST CREs LWTIEFM, LWTIEFF, BVTIEFM, BVTIEFF, VERIFIED; the gang is our idea, INFERRED"),
-    15: ("Not every death-obsessed caster in Sigil is a Dustman. This one raises skeletons of his own, from cheap "
-         "bone workers up to armoured skeleton warriors and, later, a bone fiend. Sometimes a skeleton priest walks "
-         "with him, an ordinary bone worker that learned a few prayers.",
+    15: ("He raises his own skeletons: bone workers at first, armoured warriors and a bone fiend later. Sometimes a "
+         "skeleton priest walks with him.",
          "PST bone workers DN_SKEL, VERIFIED; skeleton sprites from the allowed list, "
          "VERIFIED; the necromancer is our idea, INFERRED"),
-    16: ("Someone has put a price on a scarred man's head, and Sigil has no shortage of people who'll collect. "
-         "Sometimes it's just an orog band under its chieftain. Sometimes it's a mixed crew: a well-dressed mage or "
-         "priest from the upper wards paying orogs, a thokola, a bariaur or a githzerai sellsword to do the "
-         "dirty work.",
+    16: ("Someone put a price on your head. Either a band of orogs comes to collect, or a mixed crew that works for "
+         "a mage or a priest.",
          "PST thokola THKGRD, bariaur BARIA and githzerai CRSDSTL, VERIFIED; orog sprites from the allowed list, "
          "VERIFIED; the bounty is our idea, INFERRED"),
-    17: ("The Mercykillers live to punish the guilty. The three in the Smoldering Corpse Bar attack the Nameless One "
-         "once he has murdered enough people, and at that same count a patrol starts looking for him in the streets. "
-         "Some patrols bring a mage or a cleric, and they get bigger as he gains levels.",
+    17: ("Murder more than 12 people and they start looking for you. Some patrols bring a mage or a cleric, and "
+         "they grow as you level.",
          "PST Mercykiller Patron SCMKRS and the Murder checks in DMERKIL1, DMERKIL2 and DMERKIL3, VERIFIED; the "
          "patrol, the mage and the cleric are our idea, INFERRED"),
 }
@@ -397,27 +214,18 @@ def modgen_row(tpl, col):
     return _rows[tpl][col]
 
 
-def creature_card(res, label, info):
-    """One creature: its sprite as the game draws it (own colours), then its stats."""
+def weapon_text(res):
+    """What it hits with, with dice, for example 'blade 1d8+1 slashing (+1 to hit)'."""
     c = modgen.C[res]
-    src = os.path.join(W, 'pages', 'cre', res + '.png')
-    img = ''
-    if os.path.exists(src):
-        im = Image.open(src)
-        im.thumbnail((200, 230), Image.NEAREST)
-        im.save(os.path.join(IMG, f'cre_{res.lower()}.png'), optimize=True)
-        img = f'<img class=spr src="img/cre_{res.lower()}.png" alt="{E(c["name"])}">'
     wpn = c['wpn']
-    weapon = 'natural weapons' if c['keep'] else ('unarmed' if wpn is None else WPN.get(wpn[:4], wpn[:4]))
+    weapon = 'hits for' if c['keep'] or c['port'] else ('unarmed' if wpn is None else WPN.get(wpn[:4], wpn[:4]))
     if c['keep'] and (c['dust'] or c['coll'] or c['alley']):
         # The Dustman and Collector cards keep the game's own weapon; the rats and ghouls above keep the same slot but
-        # count as natural weapons. Read the real item's name so the card says "Jagged Knife", not "natural weapons".
+        # only say what they hit for. Read the real item's name so the card says "Jagged Knife".
         eq = [x for x in modgen_row(c['tpl'], 'equipped').split(';') if x.startswith('Weapon1=')]
         if eq:
             item = eq[0].split('=', 1)[1]
             weapon = pst()['itm'].parse_itm(pst()['g'], item).get('name_id') or WPN.get(item[:4], item)
-    if wpn and wpn.startswith('IMAC') and c.get('race') == 47:  # elementals and the mound swing the club file's dice
-        weapon = 'fists'
     if c['baat'] and res != 'XQBFIR':
         weapon = 'blades' if res == 'XQBMAR' else 'claws'
     if res == 'XQEBAR':
@@ -426,113 +234,160 @@ def creature_card(res, label, info):
         weapon = {'MC': 'mace', 'AX': 'axe', 'S0': 'sword'}.get(c['wanim'], 'dagger' if (c['wpn'] or '').startswith('IDAG') else 'claws' if c['hold'] or res in ('XQTFND', 'XQCSKF') else 'fists')
     m = melee(res)
     if m:
-        dice, kind, strength, hit = m
+        dice, kind, _strength, hit = m
         weapon += f' {dice} {kind}'
         if hit:
             weapon += f' ({hit:+d} to hit)'
+    return weapon
+
+
+# PST's own SHADOW template already needs +1 (modgen.GEAR's note), so it has no row of its own there.
+NEED = {'XQSHAD': 'PLUS1IM', 'XQCSHD': 'PLUS1IM'}
+
+
+def need_text(res):
+    """The weapon bonus it takes to hurt it, from modgen.GEAR."""
+    m = re.fullmatch(r'PLUS(\d)IM', (modgen.GEAR.get(res) or {}).get('imm') or NEED.get(res, ''))
+    return f'Needs +{m[1]} weapons or better' if m else ''
+
+
+def listed(spells):
+    return ', '.join(SPELLS.get(x, str(x)) + (f' x{n}' if n > 1 else '') for x, n in sorted(spells.items(), key=lambda t: t[0] // 100 % 10))
+
+
+def spell_rows(res):
     cast = modgen.CASTERS.get(res)
-    spells = ''
-    if cast:
-        def listed(kind):
-            levels = {}
-            for x, n in cast[kind].items():
-                levels.setdefault(x // 100 % 10, []).append(SPELLS.get(x, str(x)) + (f' x{n}' if n > 1 else ''))
-            return '; '.join(f'Level {l}: ' + ', '.join(names) for l, names in sorted(levels.items()))
-        spells = listed('attack')
-        if cast['buff']:
-            spells += f'. Opens with {listed("buff")}'
-        if cast['heal']:
-            spells += f', heals itself with {listed("heal")}'
-        if cast.get('ally'):
-            spells += f'. Before the fight casts {listed("ally")} on the fighter beside it'
-    return f'''<div class=cre>{img}<div><h4>{E(c["name"])}{f' <span class=tag>{E(label)}</span>' if label else ''}</h4>
-<p class=stats>Level {c["lvl"]} · HP {c["hp"]} · AC {c["ac"]} · THAC0 {c["th"]} · {modgen.attacks_text(c["att"])} attack{"s" if modgen.attacks_per_round(c["att"]) != 1 else ""}
-per round · {E(weapon)} · {c["xp"]} XP</p>
-{f'<p class=stats>Spells: {E(spells)}</p>' if spells else ''}</div></div>'''
+    if not cast:
+        return []
+    return [(k, listed(v)) for k, v in (('Casts', cast['attack']), ('Opens with', cast['buff']), ('Heals with', cast['heal']),
+                                        ('Boosts an ally with', cast.get('ally'))) if v]
+
+
+def creature_card(res, label=''):
+    """One creature: its sprite as the game draws it (own colours), then its stats."""
+    c = modgen.C[res]
+    src = os.path.join(W, 'pages', 'cre', res + '.png')
+    name = f'cre_{res.lower()}.png'
+    if os.path.exists(src):
+        im = Image.open(src)
+        im.thumbnail((200, 230), Image.NEAREST)
+        im.save(os.path.join(IMG, name), optimize=True)
+    n = modgen.attacks_per_round(c['att'])
+    hit = f'{weapon_text(res)}, {modgen.attacks_text(c["att"])} attack{"s" if n != 1 else ""} a round'
+    return L.creature('img/' + name if os.path.exists(os.path.join(IMG, name)) else '', c['name'],
+                      [('Level', c['lvl']), ('HP', c['hp']), ('AC', c['ac']), ('THAC0', c['th']), ('XP', f'{c["xp"]:,}')],
+                      label, hit, need_text(res), spell_rows(res), L.drops(c, SPELLS))
+
+
+def cards(pairs):
+    """Cards for [(creature, tag)]. Look-alikes that share a name and every number (three Curst Mages) get one card."""
+    out = {}
+    for r, tag in pairs:
+        html = creature_card(r, tag)
+        out.setdefault(re.sub(r'img/cre_\w+', '', html), html)
+    return ''.join(out.values())
 
 
 def force_cmd(code):
-    return f"<pre>C:Eval('SetGlobal(\"XQ_FORCE\",\"GLOBAL\",{code})')</pre>"
+    return f"<div class=cmd><pre>C:Eval('SetGlobal(\"XQ_FORCE\",\"GLOBAL\",{code})')</pre></div>"
+
+
+def band(entry):
+    """From which party level on an entry of a group can turn up."""
+    lo, hi = entry[2], (entry[3] if len(entry) > 3 else 9)
+    if lo <= 6 and hi >= 9:
+        return ''
+    if hi >= 9:
+        return f'from level {lo}'
+    return f'level {lo} to {hi}' if lo > 6 else f'up to level {hi}'
+
+
+def group_html(g):
+    """One ambush group: how often, who leads it, who comes along, and the console line to try it."""
+    gate, fl = g['gate'], g['flavours']
+    when = ('at night' if gate == 'night' else f'after {modgen.MURDER} murders' if gate == 'murder'
+            else f'from level {gate}' if isinstance(gate, int) else 'any time')
+
+    def foes(pairs):
+        return f'<div class=foes>{cards(pairs)}</div>'
+
+    def leaders(f):
+        out = [(e[0], band(e)) for e in f['boss']]
+        return out + [(e[0], ('sometimes along, ' + band(e)).rstrip(', ')) for e in f['second'] if e[0] not in {b[0] for b in f['boss']}]
+
+    def crew(f):
+        lo, hi = f['size']
+        return f'{lo}{f" to {hi}" if hi > lo else ""} of these, more at higher levels'
+
+    parts = ''
+    same = len(fl) > 1 and all(leaders(f) == leaders(fl[0]) and f['size'] == fl[0]['size'] for f in fl)
+    for f in fl[:1] if same else fl:
+        title = f'{L.cap(f["name"])}: ' if len(fl) > 1 and not same else ''
+        if leaders(f):
+            parts += f'<h4>{E(title)}led by one of these</h4>{foes(leaders(f))}' if title else f'<h4>Led by one of these</h4>{foes(leaders(f))}'
+            title = ''
+        if f['always']:
+            parts += f'<h4>Always with one of these</h4>{foes([(e[0], band(e)) for e in f["always"]])}'
+        if same:  # one leader, several kinds of company: everybody once
+            pairs = [(r, band(e)) for r, e in {e[0]: e for v in fl for e in v['pool']}.items()]
+        else:
+            pairs = [(e[0], band(e)) for e in f['pool']]
+        parts += f'<h4>{E(title)}{"With" if leaders(f) or f["always"] else L.cap(crew(f))}{" " + crew(f) if leaders(f) or f["always"] else ""}</h4>{foes(pairs)}'
+    code = g['id'] * 10
+    test = force_cmd(code)
+    if len(fl) > 1:
+        test += ''.join(f'<p>{E(L.cap(f["name"]))} only</p>{force_cmd(code + n)}' for n, f in enumerate(fl, 1))
+    total = sum(x['w'] for x in modgen.G)
+    text = WHY.get(g['id'], ('', ''))[0]  # where that comes from stays in WHY
+    return (f'<div class=group id="{slug(g["name"])}"><h3>{E(g["name"])}</h3><p class=when>{round(100 * g["w"] / total)}% of ambushes, {when}</p>'
+            f'<p>{E(text)}</p>{parts}<details class=line><summary>Try this one</summary>{test}</details></div>')
+
+
+def slug(name):
+    return re.sub(r'[^a-z]+', '-', name.lower()).strip('-')
 
 
 def ambushes_page():
-    sys.path.insert(0, HERE)
     import cresprites
-    info = cresprites.main(os.path.join(W, 'pages', 'cre'))
+    cresprites.main(os.path.join(W, 'pages', 'cre'))
     total = sum(g['w'] for g in modgen.G)
-    rows = []
-
-    def band(entry):
-        lo, hi = entry[2], (entry[3] if len(entry) > 3 else 9)
-        if lo <= 6 and hi >= 9:
-            return ''
-        if hi >= 9:
-            return f'level {lo}+'
-        return f'level {lo}-{hi}' if lo > 6 else f'up to level {hi}'
-
-    for g in modgen.G:
-        gate = g['gate']
-        when = ('only at night' if gate == 'night' else f'only if you murdered more than {modgen.MURDER} people' if gate == 'murder' else f'party leader level {gate}+' if isinstance(gate, int)
-                else 'any time')
-        parts = []
-        for f in g['flavours']:
-            boss = ''.join(creature_card(e[0], band(e), info) for e in f['boss'])
-            extra = [e for e in f['second'] if e[0] not in {b[0] for b in f['boss']}]
-            boss += ''.join(creature_card(e[0], ('second boss, ' + band(e)).rstrip(', '), info) for e in extra)
-            pool = ''.join(creature_card(e[0], band(e), info) for e in f['pool'])
-            head = f'<h4>{E(f["name"].capitalize())}</h4>' if len(g['flavours']) > 1 else ''
-            lead = f'<p><b>Led by one of:</b></p><div class=cards>{boss}</div>' if boss else ''
-            if f['always']:
-                lead += ('<p><b>Always with one of:</b></p><div class=cards>'
-                         + ''.join(creature_card(e[0], ('casts spells, ' + band(e)).rstrip(', '), info) for e in f['always']) + '</div>')
-            lo, hi = f['size']
-            parts.append(f'''{head}{lead}<p><b>With {lo}{f"-{hi}" if hi > lo else ""} of these (more at higher
-levels):</b></p><div class=cards>{pool}</div>''')
-        reason, src = WHY.get(g['id'], ('', ''))
-        why = f'<p>{E(reason)}</p>' if reason else ''  # where that comes from stays in WHY
-        code = g['id'] * 10
-        test = force_cmd(code)
-        if len(g['flavours']) > 1:
-            test += ''.join(f'<p>{E(f["name"].capitalize())} only:</p>{force_cmd(code + n)}'
-                            for n, f in enumerate(g['flavours'], 1))
-        rows.append(f'''<div class=map><h3>{E(g["name"])}</h3>
-<p><span class=tag>chance {g["w"]}/{total}</span><span class=tag>{when}</span></p>
-{why}{''.join(parts)}<details><summary>Console line for this group</summary>{test}</details></div>''')
-    maps = len(mapset.maps())
-    body = f'''<h1>Ambushes</h1>
-<p>Travel between two street areas of Sigil and you may get jumped on the way. You land on one of {maps} back-alley maps, and you can
-fight or run.</p>
-<h2>What it was like</h2>
-<p>The game has nothing like this. The streets have thugs, but they stand in place, and most leave you alone.</p>
-<h2>How it works</h2>
-<ul>
-<li>It can happen in eight areas: five in the Hive, Ragpicker's Square, the Lower Ward and the Clerk's Ward.</li>
-<li>You pick the odds in the installer: about 1 in 20 trips, 1 in 10, 1 in 5 or 1 in 2.</li>
-<li>It never happens on your first visit to an area, or when you turn straight back.</li>
-<li>The trip between the Lower Ward and the Clerk's Ward is safe, both ways.</li>
-<li>Level 3 is fine to start with. Groups get bigger and new enemies join in at levels 7, 8 and 9. Some only come out at night.</li>
-<li>To leave, click an open edge of the map, where the cursor changes to the travel one. You can do it in the middle of the fight.
-The whole party goes as soon as one of you gets there, back to where you were.</li>
-</ul>
-<h2>The groups</h2>
-<p>There are {len(modgen.G)}. Each has a leader and a pool of followers, so the same group looks a little different every time. The casters only
-use spells the game already has. Lower AC and THAC0 are better.</p>
-{''.join(rows)}
-<h2>Try one yourself</h2>
+    index = ''.join(f'<a href="#{slug(g["name"])}">{E(g["name"])} <span>{round(100 * g["w"] / total)}%</span></a>' for g in modgen.G)
+    c = L.components()
+    lede = f'{len(modgen.G)} groups can jump you between two streets of Sigil. You land in a back alley with a gang around you, and you can fight or run.'
+    top = (f'<p class=weidu><b>Components 0 to 4</b> <span>Pick how often: rare, normal, frequent, very frequent, or guaranteed for testing</span></p>')
+    assert [c[i].split()[0] for i in range(5)] == ['Rare', 'Normal', 'Frequent', 'Very', 'Guaranteed'], c
+    body = f'''{L.head('Ambushes', lede, '../nexus/fight_4_bounty_hunters.jpg', top)}
+<main>
+<section><div class=two><div><h2>When it happens</h2>
+<ul><li>On the way from one street area to another: five in the Hive, Ragpicker's Square, the Lower Ward and the Clerk's Ward.</li>
+<li>In about 1 trip in 20, 10, 5 or 2, depending on what you picked.</li>
+<li>Never on your first visit to an area, never when you step out of a building, and never between the Lower Ward and the Clerk's Ward.</li></ul></div>
+<div><h2>What to expect</h2>
+<ul><li>Level 3 is enough to start. Bigger groups and new enemies come in at levels 7, 8 and 9.</li>
+<li>To run, click an open edge of the map, where the cursor changes. Everyone leaves as soon as one of you gets there, and you're back where you were.</li>
+<li>Casters only use spells the game already has, and they run out.</li>
+<li>Nobody here carries special items, just the game's usual random treasure. The good loot is on the <a href="../index.html#loot">bosses in the areas</a>.</li></ul></div></div></section>
+<section><h2>The groups</h2><p class=intro>The leader and the company change from fight to fight. Lower AC and THAC0 are better.</p>
+<nav class=index aria-label="Groups">{index}</nav></section>
+<section>{''.join(group_html(g) for g in modgen.G)}</section>
+<section id=try><h2>Start one yourself</h2>
 <p>Stand on any map outside a fight, open the console with Ctrl+Space and paste the line under a group. If the console doesn't open, add
-<code>SetPrivateProfileString('Program Options','Debug Mode','1')</code> to <code>Baldur.lua</code> in the game's documents folder
-and restart.</p>
-<p>To pick the map as well, enter this first, with 9501, 9502, 9503, 9505, 9506, 9507, 9509 or 9510:</p>
-<pre>C:Eval('SetGlobal("XQ_FORCEMAP","GLOBAL",9501)')</pre>'''
-    page('ambushes.html', 'Ambushes', body)
+<code>SetPrivateProfileString('Program Options','Debug Mode','1')</code> to <code>Baldur.lua</code> in the game's documents folder and restart.</p>
+<p>To pick the map too, enter this first, with {', '.join(m[0][2:] for m in mapset.maps()[:-1])} or {mapset.maps()[-1][0][2:]}:</p>
+<div class=cmd><pre>C:Eval('SetGlobal("XQ_FORCEMAP","GLOBAL",9501)')</pre></div></section>
+</main>'''
+    L.frame('pst_encounters/ambushes.html', 'Ambushes', body, f'The {len(modgen.G)} ambush groups, with stats and spells for every enemy.',
+            'ambushes', 'nexus/fight_4_bounty_hunters.jpg')
 
 
 def main():
     os.makedirs(IMG, exist_ok=True)
     maps = mapset.maps()
-    maps_page(maps)
-    unused_page(maps)
-    process_page()
+    map_pictures(maps)
+    unused_pictures(maps)
+    process_pictures()
+    import webhome
+    webhome.build()
     ambushes_page()
     import tombpage
     tombpage.build()
