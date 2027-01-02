@@ -263,7 +263,7 @@ def spell_rows(res):
                                         ('Boosts an ally with', cast.get('ally'))) if v]
 
 
-def creature_card(res, label=''):
+def creature_card(res, label='', ally=''):
     """One creature: its sprite as the game draws it (own colours), then its stats."""
     c = modgen.C[res]
     src = os.path.join(W, 'pages', 'cre', res + '.png')
@@ -273,9 +273,12 @@ def creature_card(res, label=''):
         im.thumbnail((200, 230), Image.NEAREST)
         im.save(os.path.join(IMG, name), optimize=True)
     n = modgen.attacks_per_round(c['att'])
+    nums = [('Level', c['lvl']), ('HP', c['hp']), ('AC', c['ac']), ('THAC0', c['th']), ('XP', f'{c["xp"]:,}')]
     hit = f'{weapon_text(res)}, {modgen.attacks_text(c["att"])} attack{"s" if n != 1 else ""} a round'
-    return L.creature('img/' + name if os.path.exists(os.path.join(IMG, name)) else '', c['name'],
-                      [('Level', c['lvl']), ('HP', c['hp']), ('AC', c['ac']), ('THAC0', c['th']), ('XP', f'{c["xp"]:,}')],
+    img = 'img/' + name if os.path.exists(os.path.join(IMG, name)) else ''
+    if ally:  # what it carries is for the fight, not loot, and nobody gets xp for it
+        return L.creature(img, c['name'], nums[:-1], label, hit, '', [('Uses', f'{ally}, once each')], ally=True)
+    return L.creature(img, c['name'], nums,
                       label, hit, need_text(res), spell_rows(res), L.drops(c, SPELLS))
 
 

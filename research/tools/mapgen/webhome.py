@@ -32,7 +32,7 @@ def enemies():
     """Everybody the mod puts in the game: the ambush groups and the parts."""
     out = {e[0] for g in modgen.G for f in g['flavours'] for k in ('boss', 'second', 'always', 'pool') for e in f[k]}
     parts = (modgen.HIVE_CRE, modgen.DUST_CRE, modgen.COLL_CRE, modgen.TRASH_ALL, modgen.CAT_CRE, modgen.RAVEL_CRE, modgen.ALLEY_CRE, modgen.CURST_CRE,
-             modgen.WRAT_CRE, modgen.WRMG_CRE, modgen.BAAT_CRE, modgen.ESC_CRE, modgen.DEAD_CRE, ('XQSDMAG', 'XQSDREC', 'XQSYBIL'),
+             modgen.WRAT_CRE, modgen.WRMG_CRE, modgen.BAAT_CRE, modgen.ESC_CRE, modgen.DEAD_CRE, ('XQSDMAG', 'XQSDREC'),
              [r for r in modgen.UNDER_CRE if r not in modgen.UNDER_UNUSED], [r for r, c in modgen.C.items() if c['tomb']])
     return out.union(*parts)
 

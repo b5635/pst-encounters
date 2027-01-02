@@ -358,10 +358,11 @@ PARTS = [
                 ('AR0400', 'Around the Smoldering Corpse Bar')],
          random=True, short=('AIkZKpZfAzo', 'The Hive Thugs Brought a Mage'),
          save='Works in any save. The thugs already standing there stay, and the next ones can be casters.'),
-    dict(file='tenement.html', no=12, title='Tenement of Thugs', cre=['XQSDMAG', 'XQSDREC', 'XQSYBIL'], old=[('SDVET',), ('SDMAGE',), ('SDTHUG1',), ('SYBIL',)],
+    dict(file='tenement.html', no=12, title='Tenement of Thugs', cre=['XQSDMAG', 'XQSDREC'], old=[('SDVET',), ('SDMAGE',), ('SDTHUG1',)],
+         ally=('XQSYBIL', 'SYBIL', "Bone Charm, Blood Charm and Adder's Tear", 'Sybil can join the fight on your side.'),
          level='6 to 8',
-         lede="The Starved Dogs have seven mages instead of one, eleven recruits, and people in two rooms that used to be empty. Sybil is a "
-              "level 7 fighter now, with two charms and an Adder's Tear.",
+         lede="The Starved Dogs have seven mages instead of one, eleven recruits, and people in two rooms that used to be empty. Your ally "
+              "Sybil is level 7 now, so she can hold her own.",
          areas=[('AR0403', 'Tenement of Thugs')], extra={'AR0403': [(c, *p) for c, pts in modgen.TENEMENT['AR0403']['groups'] for p in pts]},
          save="Go in for the first time after installing. If you've been inside already, the replaced veterans and thugs stay as they were."),
     dict(file='dustmen.html', no=13, title='Dustman casters', cre=modgen.DUST_CRE, old=[('DUSTMB', 'DUSTFB'), ('0201GD1',), ('DUSTHGG',)],
@@ -494,6 +495,11 @@ def build(only=()):
         body = p['custom']() if p.get('custom') else areas_html(p)
         new = pages.cards([(r, CLASS.get(r, '')) for r in p['cre']])
         old = ''.join(old_card(name_of(o[0]), '', *o) for o in p['old'])
+        if p.get('ally'):  # not an enemy: a section of its own, green rings
+            res, was, uses, text = p['ally']
+            before = old_card(name_of(was), '', was).replace('class="foe"', 'class="foe ally"').replace('</h4>', ' <span>before</span></h4>')
+            before = re.sub(r'<div><dt>XP</dt>.*?</div>', '', before)
+            body += f'<section><h2>Your ally</h2><p class=intro>{E(text)}</p><div class=foes>{pages.creature_card(res, "", uses)}{before}</div></section>'
         clip = pages.short(*p['short']) if p.get('short') else ''
         places = ', '.join(f'{t} ({a})' for a, t in p['areas']) if p.get('areas') else ', '.join(modgen_areas(p['no']))
         page(p['file'], p['no'], p['lede'], body, new, old, p['level'], places, p['save'], clip)

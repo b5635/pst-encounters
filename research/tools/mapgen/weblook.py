@@ -20,7 +20,7 @@ AREAS = [
     ('dustmen.html', 'Dustman casters', '3+', 'One nameless Dustman in three knows a spell or two.', 'part_13_AR0205_1_after.jpg', 'xqdm1'),
     ('collectors.html', 'Collector mages', '3+', 'Hit a Collector and he hits back with Magic Missile.', 'part_14_AR0101_5_after.jpg', 'xqcrma'),
     ('alley.html', 'Alley of Dangerous Angles', '3-5', 'Both gang leaders are level 6, and their gangs have mages.', 'part_18_AR0301_14_after.jpg', 'xqkryst'),
-    ('tenement.html', 'Tenement of Thugs', '6-8', 'Seven mages instead of one, eleven recruits, and a tougher Sybil.', 'part_12_AR0403_3_after.jpg', 'xqsdmag'),
+    ('tenement.html', 'Tenement of Thugs', '6-8', 'Seven mages instead of one, and eleven recruits. Your ally Sybil is tougher too.', 'part_12_AR0403_3_after.jpg', 'xqsdmag'),
     ('trashwarrens.html', 'Trash Warrens and village thugs', '6', 'Mages, priests and bariaur brutes among the thugs.', 'part_16_AR0108_2_after.jpg', 'xqtmbr'),
     ('catacombs.html', 'Catacombs', '6-7', 'Two empty crypts now hold undead and a level 9 boss each.', 'part_15_AR1403_1_after.jpg', 'xqcsam'),
     ('deadnations.html', 'Dead Nations', '7', 'Skeleton priests and mages, and Acaste can paralyse you.', 'part_25_AR1500_2_after.jpg', 'xqdnpr'),
@@ -68,7 +68,7 @@ def frame(path, title, body, desc='', here='', picture='nexus/fight_3_orogs.jpg'
 <script src="{up}site/site.js" defer></script>
 </head>
 <body>
-<header class=bar><a class=home href="{up}index.html">Torment Encounters</a><nav>{nav}</nav><a class=get href="{REPO}/releases/latest">Download</a></header>
+<header class=bar><a class=home href="{up}index.html">Planescape Torment Encounters</a><nav>{nav}</nav><a class=get href="{REPO}/releases/latest">Download</a></header>
 {body}
 <footer class=foot><p>The "waylaid" sound and the Baldur's Gate II and Icewind Dale sprites belong to Beamdog and Wizards of the Coast.</p>
 <p><a href="{REPO}">GitHub</a> <a href="{REPO}/issues">Report a bug</a></p></footer>
@@ -129,8 +129,8 @@ def marker(text, left, top, to=None, title=''):
     return f'<a{go}{tip} style="left:{left:.1f}%;top:{top:.1f}%">{E(str(text))}</a>'
 
 
-def creature(img, name, nums, tag='', hit='', need='', spells=(), drops='', note=''):
-    """One enemy standing in its red ring. nums: [(label, value)]; spells: [(when, text)]."""
+def creature(img, name, nums, tag='', hit='', need='', spells=(), drops='', note='', ally=False):
+    """One enemy standing in its red ring, or an ally in a green one. nums: [(label, value)]; spells: [(when, text)]."""
     pic = f'<div class=ring><img src="{img}" alt="{E(name)}" loading=lazy></div>' if img else '<div class=ring></div>'
     dl = ''.join(f'<div><dt>{E(k)}</dt><dd>{E(str(v))}</dd></div>' for k, v in nums)
     rows = f'<p>{E(cap(hit))}</p>' if hit else ''
@@ -138,7 +138,7 @@ def creature(img, name, nums, tag='', hit='', need='', spells=(), drops='', note
     rows += ''.join(f'<p><b>{E(k)}</b> {E(v)}</p>' for k, v in spells)
     rows += f'<p class=drops><b>Drops</b> {E(drops)}</p>' if drops else ''
     rows += f'<p>{E(note)}</p>' if note else ''
-    return (f'<article class="foe{" boss" if drops else ""}">{pic}<div><h4>{E(name)}{f" <span>{E(tag)}</span>" if tag else ""}</h4>'
+    return (f'<article class="foe{" boss" if drops else ""}{" ally" if ally else ""}">{pic}<div><h4>{E(name)}{f" <span>{E(tag)}</span>" if tag else ""}</h4>'
             f'<dl>{dl}</dl>{rows}</div></article>')
 
 
@@ -157,8 +157,8 @@ def drops(c, spells):
     for code in c['items']:
         m = re.fullmatch(r'SP(PR|WI)(\d+)', code)
         out.append('Scroll of ' + spells[(1000 if m[1] == 'PR' else 2000) + int(m[2])] if m else ITEMS[code])
-    # the Alley's two leaders and Sybil use theirs up in the fight
-    return ', '.join(out) + (' (whatever is left after the fight)' if (c['alley'] or c['ten']) and out else '')
+    # the Alley's two leaders use theirs up in the fight
+    return ', '.join(out) + (' (whatever is left after the fight)' if c['alley'] and out else '')
 
 
 # ------------------------------------------------------------------ the installer
